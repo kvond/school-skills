@@ -16,6 +16,7 @@ Skills and School Claude prompts for Dr. V's high school science classes (Biolog
 | improve-system | Run the School Operations Weekly Review on demand. | [SKILL.md](skills/improve-system/SKILL.md) |
 | lesson-site-release | For School Claude (the Claude in Chrome extension in Katherine's Red Clay Chrome profile). | [SKILL.md](skills/lesson-site-release/SKILL.md) |
 | make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
+| parent-notes | Biology parent notes in I-Tracker: daily after Biology and Friday weekly, each approved by Katherine. | [SKILL.md](skills/parent-notes/SKILL.md) |
 | renew-lesson-slides | Compatibility alias for the consolidated vt-skill; load vt-skill and select its B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |
 | repaginate-taught-lesson | Compatibility alias for the consolidated vt-skill; load vt-skill and select its E. | [SKILL.md](skills/repaginate-taught-lesson/SKILL.md) |
 | scheduled-school-work | Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. | [SKILL.md](skills/scheduled-school-work/SKILL.md) |
@@ -23,7 +24,7 @@ Skills and School Claude prompts for Dr. V's high school science classes (Biolog
 | simplify-teaching-materials | Create or revise Katherine's student worksheets, lab sheets, handouts, teacher notes and preparation materials using concise plain language  | [SKILL.md](skills/simplify-teaching-materials/SKILL.md) |
 | ste | Write or rewrite text in ASD-STE100 Simplified Technical English. | [SKILL.md](skills/ste/SKILL.md) |
 | student-feedback | Write students' lesson feedback and science-writing reports for Biology, Forensics and A&P in Katherine's approved formats, and render them  | [SKILL.md](skills/student-feedback/SKILL.md) |
-| sunday-biology-parent-notes | Weekly Biology parent notes in I-Tracker Pro for students on Katherine's current Biology roster. | [SKILL.md](skills/sunday-biology-parent-notes/SKILL.md) |
+| sunday-biology-parent-notes | Former name, moved to parent-notes on 2026-12-02. | [SKILL.md](skills/sunday-biology-parent-notes/SKILL.md) |
 | teacher-guide | Write a teacher guide Katherine can teach from for one lesson or unit, her own VT deck or an outside curriculum (Concord SageModeler, HHMI,  | [SKILL.md](skills/teacher-guide/SKILL.md) |
 | vt-deck-authoring | Compatibility alias for the consolidated vt-skill; load vt-skill and select its A. | [SKILL.md](skills/vt-deck-authoring/SKILL.md) |
 | vt-deck-completion | Compatibility alias for the consolidated vt-skill; load vt-skill and select its D. | [SKILL.md](skills/vt-deck-completion/SKILL.md) |
