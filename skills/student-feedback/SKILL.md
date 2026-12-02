@@ -32,7 +32,7 @@ python3 skills/student-feedback/scripts/render.py "$SCRATCH/report.json" "$SCRAT
 
 This skill prepares lesson feedback, separate science-writing reports, teacher records and printable packets for Biology, Forensics and Anatomy/A&P. It never changes grades, completion scores, IC, Forms, decks or original student work. Conceptual levels are not numeric IC grades.
 
-For Cycle 09 Biology Lesson Host, use the [inline feedback and revision exception](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision).
+For Cycle 09 Biology Lesson Host, use the [inline feedback and revision exception](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision). Lesson Host answers are coded by critical aspect under [vt-lesson-site §4.22](../vt-lesson-site/SKILL.md#422-code-lesson-host-answers-by-critical-aspect-2026-12-02) (discerned / partly / not yet = Proficient-Extending / Developing / Beginning here); use those codes as growth history for the same student, lesson and aspect.
 
 **Preflight and reuse**
 • Resolve current class/section roster, exact lesson, actual assignment/Form, latest submitted source and genuine earlier submissions. Use Agenda, lesson-name bindings and turn-in evidence, not week number or filename alone. Historical offsets: Forensics intake runs one week ahead from Mock Crime Scene; A&P one week behind from Cell Structure; Biology uses cycles. Verify the actual binding. A&P Cell Structure and continued can be one grade but two lessons.
