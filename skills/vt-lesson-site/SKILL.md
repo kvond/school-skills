@@ -436,13 +436,62 @@ Do:
   answer with `code: true`, newest version, from the lesson's `coding_starts` day.
   Codes: `discerned`, `partly`, `not yet`. Rate the relationship the aspect names,
   not vocabulary or length. A blank answer gets no code, never `not yet`. Codes
-  are for her and the Hub; the student sees the feedback, not the code.
+  are for her and the Hub; the student sees the feedback and the scores below,
+  never the code.
 - **Where codes go:** the private Biology answers spreadsheet in the Red Clay
   Drive, tabs `Critical aspects` and `Critical aspect codes`. Exact columns:
   `critical-aspects/sheet-columns.json`. Append only. `Teacher code`, when she
   fills it, wins. Student words never go to GitHub.
 - **Same scale as paper:** not yet = Beginning, partly = Developing, discerned =
   Proficient or Extending (student-feedback levels).
+- **Students see scores, not codes** (her choice, 2026-12-02). The lesson home
+  page shows a "My scores" card under "My progress across the lesson", for **this
+  lesson** and **across lessons**: one cumulative critical-aspects score
+  (discerned 1, partly ½, not yet 0, averaged over the newest version of each
+  coded answer; `Teacher code` wins) and one writing score (claim 1, + evidence 2,
+  + reasoning 3, averaged over the newest version of each written answer). No
+  per-aspect cards, no answer text, no evidence quotes. The writing score counts
+  only lessons that save a writing level: Cycles 09 and 10, and each later lesson
+  once step 4 below has been released. Built in `kvond/lesson-host`
+  `release/student-scores` (PR 5, open as of 2026-12-02); run its `build.py`
+  last on each page.
+
+**Each later lesson, before it is taught** (Cycle 11 was done 2026-12-02 in
+`kvond/lesson-host` PR 6). Do these as one pull request in `kvond/lesson-host`;
+never merge your own, and nothing goes live until School Claude releases on her
+yes. Model for each step, per her rule (Fable for the hardest thinking, then
+Opus, Sonnet, Haiku):
+
+1. **Pick the aspects (Fable).** Start from the page's own day labels (`"ca":`
+   in the lesson page, one per day) and the deck's "Critical aspect" labels;
+   names must match the deck exactly. Two per lesson unless she names more. If
+   the page and deck disagree, or a label is not an idea students must discern,
+   ask her before tagging; otherwise propose the names in your report and write
+   `(proposed <date>; Katherine to confirm)` in the README table.
+2. **Write what each looks like (Fable).** For each aspect: `idea` (the
+   relationship in one sentence) and `discerned`, `partly`, `not_yet` (what an
+   answer at that level says, in plain words). Rate the relationship, not
+   vocabulary or length.
+3. **Tag every question (Opus).** One entry per response code on the served
+   question list (`lesson-site-backups/<date>/serving-*/questions/<unit>.json`):
+   `aspect`, `focus`, `code`. `code` is false for tables, links, word roots,
+   recall, word cards, planning notes, Relates to me and bridges to the next
+   cycle. Add `day_order` (the page's own day names) and `writing_evidence` (the
+   lesson's own evidence words as one pattern, such as `checkpoint|tally|tumou?r`;
+   no `/`, backtick, `$` or line break).
+4. **Turn on the writing level (Opus to build, Sonnet to check).** At the next
+   release, after `tools/lesson-host/add-question-details.cjs`, run
+   `tools/lesson-host/add-writing-level.cjs BUNDLE_ZIP OUT_DIR --units <unit>`,
+   then `--check` on the new zip. It changes only the `writingLevel` stub and
+   `saveMeta`, never question text or codes, and refuses to write if anything
+   else would change. Only answers saved after the import get a level. Never
+   release a bundle that changes a page taught tomorrow.
+5. **Check (Sonnet).** Add the unit to `LISTS` in `critical-aspects/check.cjs`,
+   run `node critical-aspects/check.cjs`, and re-read every `code: true` tag
+   against its question.
+6. **Copy rows (Haiku).** When the coding service runs, copy the lesson's aspect
+   rows into the `Critical aspects` tab and append codes to `Critical aspect
+   codes`, exact columns from `sheet-columns.json`. Copying only; no judging.
 
 ## 5. Checks before staging
 
