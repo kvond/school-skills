@@ -142,7 +142,7 @@ families; edit the deck itself (that is `vt-skill`).
 For the proposed morning route, Dot gives School Claude this prompt separately from the grade-import prompt. A no-batch result or an early grade-import stop cannot skip this prompt. Before switching, verify a normal run with no Ready batch, an exact signed-in readback for the date handoff, and no second date writer. Until then, leave the existing weekday 3 p.m. Dot task enabled for its due-dates-only scope. A merged skill is not a running job.
 
 ```
-Daily Schoology check. Read skills/schoology-interface/SKILL.md in kvond/optimized-system
+Daily Schoology check. Read skills/schoology-interface/SKILL.md in kvond/school-skills
 and do §2 for every current Biology, A&P and Forensics section, using §3 for new assignments and
 §4 for due dates. Apply every Add and Update without waiting for approval; read each change back.
 Then post one short list: added, updated, on hold with the reason. Course, section and lesson

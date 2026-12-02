@@ -20,7 +20,7 @@ keys, and her own lesson files. Never add student work, rosters, grades or any f
 Do not change who can see the notebook.
 
 1. List the sources in the notebook. Compare them with the publisher materials the teacher-guide
-   skill asks for, in skills/teacher-guide/SKILL.md in kvond/optimized-system, and list anything
+   skill asks for, in skills/teacher-guide/SKILL.md in kvond/school-skills, and list anything
    missing so Katherine can add it.
 2. Answer Duet's questions for the Teacher Guide only from those sources, with the citation
    NotebookLM gives for each claim: the unit's purpose as the publisher states it, its pedagogy,

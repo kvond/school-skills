@@ -16,7 +16,7 @@ Image set for one VT deck. You hand back files only.
 
 The deck job gives you: the deck, the slides that need images, and what each image has to show,
 such as the two cases in a contrast or the unusual case on a Pattern Break slide. Read
-skills/vt-skill/reference/06-images.md in kvond/optimized-system and follow it.
+skills/vt-skill/reference/06-images.md in kvond/school-skills and follow it.
 
 For each slide:
 1. Find candidate images on Wikimedia Commons only. Public domain and CC0 are best; CC BY and

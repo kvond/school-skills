@@ -200,9 +200,9 @@ Account for every in-scope student/lesson as new/revised, reused or explicitly h
 **6/6 — Related prompts, source precedence and captured conflicts**
 
 **GitHub only (2026-11-28)**
-For every skill and saved task, read the applicable skill only from `kvond/optimized-system` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Agenda Feedback Prompts remains a preserved quick reference, not a second skill source. Follow explicit current teacher corrections within required safeguards.
+For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28). Agenda Feedback Prompts remains a preserved quick reference, not a second skill source. Follow explicit current teacher corrections within required safeguards.
 
-See the [School operations runbook](../../ai-ops/workflow-contracts/school-operations-runbook.md) for the cross-workflow checklist. Routine feedback/writing must finish/file/link/be print-ready without blanket teacher pre-review. Authorship alerts, substantive teaching choices, privacy/identity/source/final-grade safeguards and separately authorized sending remain distinct.
+See the [School operations runbook](https://github.com/kvond/ai-operations/blob/main/ai-ops/workflow-contracts/school-operations-runbook.md) for the cross-workflow checklist. Routine feedback/writing must finish/file/link/be print-ready without blanket teacher pre-review. Authorship alerts, substantive teaching choices, privacy/identity/source/final-grade safeguards and separately authorized sending remain distinct.
 
 **Other Agenda prompts are preserved but not new authority**
 • Prompt0/B7 is a separate deck-labeling procedure: identify actual received questions/response types, preserve all content/order/styles/answers/source/history, exact selectable ASCII labels outside response boxes, same exact ID for genuine NOTES/DRAFT partners, and one matching inventory. Missing code is not evidence a printed question is absent. Do not edit a deck while doing feedback.
