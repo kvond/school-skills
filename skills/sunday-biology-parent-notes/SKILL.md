@@ -111,7 +111,7 @@ record; check the saved task's actual time before relying on the times here.
 
 1. Check new Schoology submissions and returned Revision Paper scans since the last verified sweep, across every turn-in route in §1.
 2. Prepare only verified scores in the existing Schoology CSV Upload under the established scoring rules. Record the number of new verified scores, including zero. Then hand this sweep's run receipt to the Hub as in [Scheduled school work, intake step 5](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), so the School Work status reads this run. The receipt holds aggregate counts only, never student details, and it is not a grade upload.
-3. Schoology posting is handled separately: Dot opens School Claude through Desktop Commander to post Ready batches ([school_claude_handoff](../../ai-ops/architecture/overview.md#operational-handoffs)). Do not upload or post grades in the parent-note workflow. A Ready batch is not proof that scores posted.
+3. Schoology posting is handled separately: Dot opens School Claude through Desktop Commander to post Ready batches ([school_claude_handoff](https://github.com/kvond/ai-operations/blob/main/ai-ops/architecture/overview.md#operational-handoffs)). Do not upload or post grades in the parent-note workflow. A Ready batch is not proof that scores posted.
 
 **Sunday 9 a.m.: draft, then automatic post**
 

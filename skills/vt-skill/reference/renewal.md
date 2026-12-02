@@ -50,7 +50,7 @@ Skills Page is authoritative when accessible; GitHub updates require sync verifi
 
 - **One writer per deck.** Each deck is claimed by one agent in #work-que before any
   write, following the #parallel-agents process (issue, file claim, draft PR for repo
-  changes). Routine repository merges follow [review and merge](../../../ai-ops/review-and-merge.md);
+  changes). Routine repository merges follow [review and merge](https://github.com/kvond/ai-operations/blob/main/ai-ops/review-and-merge.md);
   classroom deck publishing and release keep their existing authorization and acceptance gates.
 - **Pilot first:** one deck per course passes §17.6 and Claude's review before the
   rest of that course is dispatched.

@@ -99,7 +99,7 @@ Use this section for a failure found in the requested review or an existing scho
 
 ## 7. Close the loop (Working Agreement 22)
 
-When Katherine approves a procedure change, update the canonical GitHub skill through a pull request and verify it on `main`. For every skill and saved task, read the applicable skill only from `kvond/optimized-system` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28).
+When Katherine approves a procedure change, update the canonical GitHub skill through a pull request and verify it on `main`. For every skill and saved task, read the applicable skill only from `kvond/school-skills` on GitHub `main` under `skills/`. Claude account copies, old Skills Pages and Slack are not current skill sources (Katherine, 2026-11-28).
 
 Before adding another rule, check the previous skill improvement against its observed outcome. Rehearse the proposed correction against the sanitized failing case and a relevant alternative cause, using existing checks or fixtures where useful; do not replay live school actions. Change only the step that evidence shows was missing or misleading. Record the causal finding, counterevidence, correction, verification, skill version, owner and next applicable actual-use check in the existing record. A rehearsal or merged skill is not operational success: keep recurrence verification pending until that real result supports keeping, revising or reversing the improvement. Do not let maintenance displace priority student work.
 

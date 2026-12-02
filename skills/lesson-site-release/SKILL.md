@@ -14,7 +14,7 @@ three active web app deployments instead of one.
 This skill is for **School Claude**, the Claude in Chrome extension signed in to
 Katherine's Red Clay Google account in her Red Clay Chrome profile. That profile
 is the only place the Apps Script editor and the class site open for her account.
-School Claude reads this skill only from `kvond/optimized-system` on GitHub
+School Claude reads this skill only from `kvond/school-skills` on GitHub
 `main` at `skills/lesson-site-release/SKILL.md` (Katherine, 2026-11-28). Building and staging pages is a different skill, `skills/vt-lesson-site/`. This
 skill only releases what was staged there and checks what is live.
 
