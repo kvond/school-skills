@@ -77,7 +77,7 @@ The rules below are Katherine's standing additions to this procedure, moved here
 
 ## Schoology submission intake and CSV staging
 
-Use this section for intake and staging, with the currently approved scoring rules for the exact assignment. It does not replace an assignment-specific scoring rule. For Sunday preflight also read the 2:30 a.m. phase of [Sunday Biology Parent Notes](../sunday-biology-parent-notes/SKILL.md).
+Use this section for intake and staging, with the currently approved scoring rules for the exact assignment. It does not replace an assignment-specific scoring rule.
 
 1. Start from the last verified cutoff. Identify all in-scope sections and assignments from the verified teaching schedule and Schoology assignment lists, independently of Notifications. For assignments that collect work natively in Schoology, begin in [Schoology Notifications](https://redclayschools.schoology.com/home/notifications?from_popup) in the authorized school session. Open the notification, then verify the exact course section, assignment, student, submitted version and actual submission time in Schoology. A detail page for one selected student does not show the whole assignment. Check the submissions list for every in-scope native assignment, including any not in Notifications. Mark the source partial if any in-scope list goes unchecked or the cutoff cannot be verified.
    - Use the three course folders under School Drive FILES to locate matching files, not as proof of a Schoology turn-in. Check SCANS separately for eligible paper returns. Keep the existing source of record for work that is not submitted in Schoology. A Drive working copy or modified time is not proof; retired Forms are not routine sources.
@@ -113,5 +113,5 @@ Changing a job's time, adding a job or pausing one is a schedule change: update 
 ## Related scheduled tasks
 
 - **Confirmed Agenda and Schoology due dates:** use [schoology-interface](../schoology-interface/SKILL.md), within the saved due-dates-only handoff. The broader creation and nightly catch-up steps are not authorization.
-- **Sunday parent notes:** use [Sunday Biology Parent Notes](../sunday-biology-parent-notes/SKILL.md). Sunday notes post from that skill's own run, after its guardian check. This scheduled status task never opens a note entry form, enters text, selects recipients, saves, or sends.
+- **Parent notes:** use [parent-notes](../parent-notes/SKILL.md). Each note waits for Katherine's yes. This scheduled status task never opens a note entry form, enters text, selects recipients, saves, or sends.
 - **Skills maintenance:** use the current GitHub skill files and live scheduler to reconcile active references; apply the saved maintenance phases. Slack is optional communication, not a skill or schedule source.
