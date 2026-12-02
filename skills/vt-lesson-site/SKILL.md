@@ -424,7 +424,8 @@ feedbacking skills so that this coding is put in starting with day 2 of 09."
 Do:
 - **One tag file per lesson** in `kvond/lesson-host`, `critical-aspects/<unit>.json`:
   the lesson's critical aspects (names exactly from the deck's "Critical aspect"
-  labels, as in student-feedback) and one tag per response code: `aspect`,
+  labels, as in student-feedback, plus any she names: Cycle 09 has CA3 Osmosis,
+  her words "osmosis is clearly a third aspect") and one tag per response code: `aspect`,
   `focus`, `code`. Key tags by response code, never page number. A code's name is
   not its tag. Run `node critical-aspects/check.cjs` after every change. Cycle 09
   (from Day 2) and Cycle 10 are done; tag each later lesson before it is taught.
