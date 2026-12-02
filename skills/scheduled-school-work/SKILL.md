@@ -48,13 +48,15 @@ The rules below are Katherine's standing additions to this procedure, moved here
 Katherine, December 2, 2026: "every time you prepare two weeks ahead prepare 1 week of revisions since the first week of school - add that". The purpose is coding student work by critical aspect, so earlier work can be coded the same way as new work.
 
 - **Which week.** Each Two Week Lesson Preparation run also revises one past teaching week, all courses taught that week, working forward from the first week of school. Read [`revision-pointer.json`](revision-pointer.json) for the next week; after the week is revised and read back, move the pointer on by one in a one-line pull request. If an earlier pointer pull request is still open, read the pointer from that branch and update the same pull request.
-- **What a revision adds.** For each lesson in that week:
+- **What a revision does.** For each lesson in that week, in Biology, Anatomy and Physiology, and Forensics:
+  - **Guide first.** Rewrite its teacher guide in the short layout from the [teacher-guide skill](../teacher-guide/SKILL.md). Keep the old full version in the same document, in a second tab, the way the Cycle 09 Biology guide kept it (Katherine, December 2, 2026: "Yes, add it"). As of that date only the Cycle 09 Biology guide and the Forensics week 14 to 16 guides were in the short layout.
+  - **Aspects from the guide.** Take the critical-aspect list for coding from that short guide. If the guide and the deck name an aspect differently, stop on that lesson and report it rather than choosing.
   - the `Critical aspect: <name>` label on every slide in that aspect's block, as the [VT skill's marker rules](../vt-skill/reference/07-icons-and-marker-strings.md) say;
   - the CRITICAL ASPECTS block on slide 1, read off those labels ([post-import history §3](../vt-skill/reference/post-import-history.md));
-  - the cycle's row in [`critical-aspects-by-cycle.md`](critical-aspects-by-cycle.md): course, cycle or unit, and its aspects in order, named exactly as the labels name them.
+  - the cycle's row in [`critical-aspects-by-cycle.md`](critical-aspects-by-cycle.md): course, cycle or unit, and its aspects in order, named exactly as the guide names them.
 - **Match the Lesson Host format.** The biology-lesson-host work is adding critical-aspect tags and coding to Lesson Host and the feedback skill from Cycle 09 Day 2 on. Before tagging, check [vt-lesson-site](../vt-lesson-site/SKILL.md) and [student-feedback](../student-feedback/SKILL.md) for that tag format and use it if it is there. As of December 2, 2026 it was not published; until it is, use the deck conventions above and say so in the run's handoff.
 - **Add, never remove.** Keep every original slide (Katherine, December 2, 2026: "do not take out a single original slide"). Edit in place so Drive IDs and Schoology links stay the same. Do not touch student work, scores or grades; coding the student work itself belongs to [student-feedback](../student-feedback/SKILL.md).
-- **Report.** One line in the run's handoff and receipt `result`: the week revised, lessons tagged, and any lesson blocked.
+- **Report.** One line in the run's handoff and receipt `result`: the week revised, guides rewritten, lessons tagged, and any lesson blocked.
 
 ### Buy / Bring / Mix or test / Print list
 
