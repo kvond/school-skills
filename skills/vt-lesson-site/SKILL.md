@@ -445,19 +445,23 @@ Do:
 - **Same scale as paper:** not yet = Beginning, partly = Developing, discerned =
   Proficient or Extending (student-feedback levels).
 - **Students see scores, not codes** (her choice, 2026-12-02). The lesson home
-  page shows a "My scores" card under "My progress across the lesson", for **this
-  lesson** and **across lessons**: one cumulative critical-aspects score
+  page shows a "Biology Concepts" card under "My progress across the lesson", for
+  **this lesson** and **across lessons**: one cumulative critical-aspects score
   (discerned 1, partly ½, not yet 0, averaged over the newest version of each
-  coded answer; `Teacher code` wins) and one writing score (claim 1, + evidence 2,
-  + reasoning 3, averaged over the newest version of each written answer). No
-  per-aspect cards, no answer text, no evidence quotes. The writing score counts
-  only lessons that save a writing level: Cycles 09 and 10, and each later lesson
-  once step 4 below has been released. Built in `kvond/lesson-host`
-  `release/student-scores` (PR 5, open as of 2026-12-02); run its `build.py`
-  last on each page.
+  coded answer; `Teacher code` wins), with the student's mastery list of critical
+  aspects under it, and one writing score (claim 1, + evidence 2, + reasoning 3,
+  averaged over the newest version of each written answer). She gets a class view
+  per concept. No answer text or evidence quotes on the student's card. Cycles 09,
+  10 and 11 count from the start (her words, 2026-12-02: "include cycle 10 and
+  09"); each later lesson counts once its steps below are done, and its writing
+  score once step 4 has been released. Built in `kvond/lesson-host`
+  `release/student-scores` (PR 5, being reworked as of 2026-12-02); run its
+  `build.py` last on each page.
 
-**Each later lesson, before it is taught** (Cycle 11 was done 2026-12-02 in
-`kvond/lesson-host` PR 6). Do these as one pull request in `kvond/lesson-host`;
+**Each later lesson, before it is taught.** Cycles 09 and 10 already have all of
+it (tags, descriptions, writing level on the page). Cycle 11 was done 2026-12-02
+in `kvond/lesson-host` PR 6; her answer on its two aspects was "yes for now", so
+they may change. Do these as one pull request in `kvond/lesson-host`;
 never merge your own, and nothing goes live until School Claude releases on her
 yes. Model for each step, per her rule (Fable for the hardest thinking, then
 Opus, Sonnet, Haiku):
