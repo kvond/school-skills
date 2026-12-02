@@ -17,7 +17,7 @@ night does under the plan, so anyone can compare it with what Dot has saved.
 Dot's overnight runs, as Dot reports them. GitHub only; nothing live.
 
 Monday night: check GitHub for changes. Compare the current and stale skills and schedules in
-kvond/optimized-system and kvond/school-workflow-hub. List each stale, superseded or conflicting
+kvond/school-skills, kvond/ai-operations and kvond/school-workflow-hub. List each stale, superseded or conflicting
 item with its file path. Change nothing.
 
 Wednesday night: flag rewrites. From Monday's list, name each skill or prompt that needs a

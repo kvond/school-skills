@@ -10,7 +10,7 @@ description: >
 
 # GitHub Maintenance
 
-The process itself lives in this repository (`kvond/optimized-system`) at `tools/github-maintenance/`. Read its
+The process itself lives in the private repository `kvond/ai-operations` at `tools/github-maintenance/` (moved from `kvond/optimized-system` on 2026-12-02; until `optimized-system` is archived, its monthly scheduled run still happens there, and the `ai-operations` copy runs only by hand). Read its
 `README.md` for the rules and `AGENTS.md` for how an agent behaves inside it. This skill
 is the procedure for a session with Katherine. It is a review-and-approve loop, not an
 automation: the schedule only reports, and every archive or delete action starts with a
@@ -31,10 +31,10 @@ The monthly maintenance workflow reports through its own Maintenance log issue.
 
 | What | Where |
 |---|---|
-| Latest report | `tools/github-maintenance/reports/latest.md` in `kvond/optimized-system`, and the newest comment on the **Maintenance log** issue |
+| Latest report | `tools/github-maintenance/reports/latest.md` in `kvond/ai-operations`, and the newest comment on the **Maintenance log** issue |
 | Findings as data | `reports/latest.json` |
 | Rules | `retention.yml` (the only file to edit) |
-| Start a run by hand | GitHub → `optimized-system` → **Actions** → **maintenance** → **Run workflow** |
+| Start a run by hand | GitHub → `ai-operations` → **Actions** → **maintenance** → **Run workflow** |
 | Off switch | Repository variable `MAINT_ENABLED` = `false` (Settings → Secrets and variables → Actions → Variables) |
 | Token | Repository secret `MAINT_TOKEN`; creation steps in `docs/TOKEN_SETUP.md` |
 | Reversals | `docs/UNDO.md` |
@@ -67,7 +67,7 @@ Through the Composio GitHub connection, dispatch the workflow (the tool is
 `GITHUB_CREATE_A_WORKFLOW_DISPATCH_EVENT`; the inputs are shown as the API body):
 
 ```
-POST /repos/kvond/optimized-system/actions/workflows/maintenance.yml/dispatches
+POST /repos/kvond/ai-operations/actions/workflows/maintenance.yml/dispatches
 {"ref": "main", "inputs": {"mode": "dry-run"}}
 {"ref": "main", "inputs": {"mode": "archive"}}
 {"ref": "main", "inputs": {"mode": "archive", "only": "answerableteaching-com"}}

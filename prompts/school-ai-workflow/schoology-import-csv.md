@@ -4,7 +4,7 @@ School Claude's daily grade-posting handoff, drafted December 1, 2026.
 
 School Claude posts automatically after the access, batch, grade, and import preview checks pass. It reloads the gradebook to verify the saved scores and reports any held rows with the reason.
 
-**How it starts (Katherine, 2026-12-01).** After its morning sweep marks a batch Ready, Dot opens School Claude on the home laptop through Desktop Commander and gives it this prompt ([school_claude_handoff](../../ai-ops/architecture/overview.md#operational-handoffs)). "It's always going to be with desktop commander if it's on the home computer." At the school computer, Katherine can give the same prompt to the Claude extension herself. No School Claude schedule.
+**How it starts (Katherine, 2026-12-01).** After its morning sweep marks a batch Ready, Dot opens School Claude on the home laptop through Desktop Commander and gives it this prompt ([school_claude_handoff](https://github.com/kvond/ai-operations/blob/main/ai-ops/architecture/overview.md#operational-handoffs)). "It's always going to be with desktop commander if it's on the home computer." At the school computer, Katherine can give the same prompt to the Claude extension herself. No School Claude schedule.
 
 A prompt in GitHub is not a running job: the copy saved in School Claude's own account is what actually runs.
 
