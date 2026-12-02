@@ -388,6 +388,17 @@ update notes."
   Credit every picture under it: the author or site, a link to its page, and the
   license. Don't show a result students are about to discover (for example, use
   empty axes before a model that draws the curve).
+- **Ideas first before a revamp (2026-12-02).** Before revamping a page, send
+  Katherine the card, concept-map and drawing ideas and wait for her pick. Her
+  Cycle 09 Day 1 map is the pattern she chose: five big cards in a row (the last a
+  dashed "?" for the open question), a small sketch box under each card, a few
+  side words to drop onto the cards, and a "(draw)" box at the bottom. A simple
+  concept map, not drag-everything.
+- **Don't break a day being taught tomorrow.** Change a page in a way that could
+  break it only after that day is taught. Saved codes and question text stay the
+  same unless she says so.
+- **These rules go in each release's HTML update notes** (the README of the
+  release folder), so School Claude sees them when it releases.
 
 ### 4.21 Deck pictures always go into the page (2026-11-28)
 Her words, when asked whether to put missing deck pictures back into the lesson
