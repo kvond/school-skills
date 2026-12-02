@@ -1,0 +1,9 @@
+Untyped legacy packets: old renderer, git blob 8b375720b48b, versus patched scripts/render.py.
+Both rendered with reportlab invariant mode, RL_invariant=1, reportlab 5.0.1, on 2026-11-17, after the displayed-name check change.
+Result per input: IDENTICAL means the two PDFs are the same bytes.
+
+IDENTICAL  examples/biology-lesson.json  before sha256 5d4dc14258201550961a38bdf82871cabd5b35c386f41857bdf93b6aaa8b4ca9  after sha256 5d4dc14258201550961a38bdf82871cabd5b35c386f41857bdf93b6aaa8b4ca9
+IDENTICAL  examples/ap-lessons-grouped.json  before sha256 3dd36c9f50f0ff228f7e562d67a859b4784773d2c865c2d13226e8e0bdd11132  after sha256 3dd36c9f50f0ff228f7e562d67a859b4784773d2c865c2d13226e8e0bdd11132
+IDENTICAL  examples/biology-writing.json  before sha256 f3fd6244bf79772a6b554b9421309dbd378c5e7b7a61a342eb5ed96bee076e03  after sha256 f3fd6244bf79772a6b554b9421309dbd378c5e7b7a61a342eb5ed96bee076e03
+IDENTICAL  examples/forensics-writing-cer.json  before sha256 00a925d0b2cc11c3ab9085df8358ef4ca47721591f304bfcc3d3d1401c597518  after sha256 00a925d0b2cc11c3ab9085df8358ef4ca47721591f304bfcc3d3d1401c597518
+IDENTICAL  examples/heading-fix-2026-11-17/fictional-legacy-untyped.json  before sha256 55412665ce3713ab00e63e402cc3a2ace4bf982d652a0ec8d2b5aedd6905e973  after sha256 55412665ce3713ab00e63e402cc3a2ace4bf982d652a0ec8d2b5aedd6905e973

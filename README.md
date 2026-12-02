@@ -1,0 +1,35 @@
+# School skills
+
+Skills and School Claude prompts for Dr. V's high school science classes (Biology, Anatomy & Physiology, Forensics).
+
+- Each skill is one folder under `skills/` with a `SKILL.md`.
+- School Claude prompts are in `prompts/school-ai-workflow/`.
+- No student information is kept here. Private file IDs and links were removed; open those files by name in the school Drive.
+- Some links point to files in a private repository. Those stay private.
+
+## Skills
+
+| Skill | What it is for | Link |
+|---|---|---|
+| drive-tidy | The one way any file in Katherine's school Drive moves into ~delete or an archive folder. | [SKILL.md](skills/drive-tidy/SKILL.md) |
+| github-maintenance | Review the monthly upkeep of the kvond GitHub account. | [SKILL.md](skills/github-maintenance/SKILL.md) |
+| improve-system | Run the School Operations Weekly Review on demand. | [SKILL.md](skills/improve-system/SKILL.md) |
+| lesson-site-release | For School Claude (the Claude in Chrome extension in Katherine's Red Clay Chrome profile). | [SKILL.md](skills/lesson-site-release/SKILL.md) |
+| make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
+| renew-lesson-slides | Compatibility alias for the consolidated vt-skill; load vt-skill and select its B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |
+| repaginate-taught-lesson | Compatibility alias for the consolidated vt-skill; load vt-skill and select its E. | [SKILL.md](skills/repaginate-taught-lesson/SKILL.md) |
+| scheduled-school-work | Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. | [SKILL.md](skills/scheduled-school-work/SKILL.md) |
+| schoology-interface | Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. | [SKILL.md](skills/schoology-interface/SKILL.md) |
+| simplify-teaching-materials | Create or revise Katherine's student worksheets, lab sheets, handouts, teacher notes and preparation materials using concise plain language  | [SKILL.md](skills/simplify-teaching-materials/SKILL.md) |
+| ste | Write or rewrite text in ASD-STE100 Simplified Technical English. | [SKILL.md](skills/ste/SKILL.md) |
+| student-feedback | Write students' lesson feedback and science-writing reports for Biology, Forensics and A&P in Katherine's approved formats, and render them  | [SKILL.md](skills/student-feedback/SKILL.md) |
+| sunday-biology-parent-notes | Weekly Biology parent notes in I-Tracker Pro for students on Katherine's current Biology roster. | [SKILL.md](skills/sunday-biology-parent-notes/SKILL.md) |
+| teacher-guide | Write a teacher guide Katherine can teach from for one lesson or unit, her own VT deck or an outside curriculum (Concord SageModeler, HHMI,  | [SKILL.md](skills/teacher-guide/SKILL.md) |
+| vt-deck-authoring | Compatibility alias for the consolidated vt-skill; load vt-skill and select its A. | [SKILL.md](skills/vt-deck-authoring/SKILL.md) |
+| vt-deck-completion | Compatibility alias for the consolidated vt-skill; load vt-skill and select its D. | [SKILL.md](skills/vt-deck-completion/SKILL.md) |
+| vt-fusion-retrofit | Compatibility alias for the consolidated vt-skill; load vt-skill and select its F. | [SKILL.md](skills/vt-fusion-retrofit/SKILL.md) |
+| vt-lesson-site | Turn a finished Biology VT cycle deck into the class lesson website (one self-contained HTML page per cycle, served by the Apps Script web a | [SKILL.md](skills/vt-lesson-site/SKILL.md) |
+| vt-post-import | Compatibility alias for the consolidated vt-skill; load vt-skill and select its I. | [SKILL.md](skills/vt-post-import/SKILL.md) |
+| vt-skill | Build, renew, complete, inspect and repaginate Biology, Forensics and Anatomy & Physiology teacher lesson decks. | [SKILL.md](skills/vt-skill/SKILL.md) |
+| vt-teaching-notes | Former name, folded into teacher-guide on 2026-11-23. | [SKILL.md](skills/vt-teaching-notes/SKILL.md) |
+| whole-class-records-and-teaching-notes | Preview the class growth summary after each lesson, its teacher-facing teaching note, and DTGSS across lessons from verified school records. | [SKILL.md](skills/whole-class-records-and-teaching-notes/SKILL.md) |

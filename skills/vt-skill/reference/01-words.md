@@ -1,0 +1,57 @@
+<!-- Part of vt-skill. Moved verbatim from SKILL.md on 2026-11-23; section numbers unchanged; the one pointer to the former vt-fusion-retrofit skill now names its merged file. -->
+
+## 1. Words to use
+
+The term is **5 core questions**. A slide has a **slide type**. Use no other
+vocabulary for either — not in a deck, not in the manual, not in sales copy, not
+in this file.
+
+### The 5 core questions
+
+Use this order, one time for each critical aspect.
+
+1. **Critical Aspect question.** The question that opens the aspect.
+2. **Contrast Set.** Case A against Case B. All conditions stay the same except one.
+3. **Build a Rule.** The student completes a sentence that states a general rule.
+4. **Pattern Break.** The case that strains the rule the student just made.
+5. **3-Tier Question.** Getting Started, Working On It, and Mastery. Add a word
+   bank. Offer the word bank as "use any, modify any, or use none".
+
+### The 4 conditional slide types
+
+Use these four slide types only when the content needs them. They are moves 6
+through 9; the 5 core questions are moves 1 through 5.
+
+- **6. Continuity question.** The question that has no answer to look up.
+- **7. Stock-and-flow model.** Use it only when the aspect turns on a quantity
+  that fills and drains.
+- **8. Compensatory pair.** Two aspects vary inversely while the outcome is held
+  invariant, so neither aspect alone predicts it. *Sea turtle and elephant: a
+  hundred eggs with almost no survival, one calf with high survival, both
+  populations steady.*
+- **9. Conflict case.** One case in which one aspect points one way and a second
+  points the other, so the case cannot be resolved from either alone. *Legless
+  snakes.*
+
+Cycle 02 has the Continuity question and the Stock-and-flow model on Critical
+Aspect 1 and neither type on Critical Aspect 2. That is correct. Do not force a
+conditional slide type onto an aspect that does not need it.
+
+**Moves 7, 8 and 9 are the coordination structures, and they are not the same kind
+of object.** Stock-and-flow is a representation and can be *added* to any cycle
+whose content accumulates. A compensatory pair is a case set and a conflict case is
+a single case, and both have to be *found* in the content. Neither can be
+manufactured, and a manufactured one teaches a relationship that is not there.
+Diagnosing whether a cycle can carry one is job F, [`fusion-retrofit.md`](fusion-retrofit.md), not this file.
+
+**Every coordination structure is read by a What if.** The What if does not create
+coordination; it tests whether coordination happened, which makes it evidence
+rather than an occasion. Moves 8 and 9 may run as group work; the What if may not.
+In Biology this costs nothing to enforce, because §3 already puts a What if in
+every deck — a cycle that gains a coordination structure gains the occasion for a
+slide it already had. See §2.2 and §3.
+
+[Left open, and not resolved here: whether the What if is a tenth move or a
+required companion to whichever coordination structure a cycle carries. This file
+treats it as a companion, which is why it sits in the end-of-deck order in §2.2
+rather than in the list above.]

@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle 09 Membrane Transport Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column per page, a numbered page strip top and bottom, teacher stops as amber bands. */
+:root{ --bg:#f1f6f5; --surface:#ffffff; --ink:#12303a; --muted:#52707a; --accent:#0b7a75; --accent-ink:#ffffff; --stop:#a85b06; --stop-bg:#fff4dd; --line:#cddbd9; --soft:#e3efed;
+  --good:#1f8a4c; --warn:#b7791f; --crit:#b3372f; --display:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif; --body:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark; --bg:#0e1c20; --surface:#16292f; --ink:#e6f1ef; --muted:#9db6ba; --accent:#4fc4bb; --accent-ink:#06211f; --stop:#f2b25c; --stop-bg:#3a2a12; --line:#2c444b; --soft:#1e353c; --good:#5fcf8c; --warn:#e6b45e; --crit:#f08a80; } }
+:root[data-theme="dark"]{ color-scheme:dark; --bg:#0e1c20; --surface:#16292f; --ink:#e6f1ef; --muted:#9db6ba; --accent:#4fc4bb; --accent-ink:#06211f; --stop:#f2b25c; --stop-bg:#3a2a12; --line:#2c444b; --soft:#1e353c; --good:#5fcf8c; --warn:#e6b45e; --crit:#f08a80; }
+*{box-sizing:border-box} html,body{margin:0} body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0 0 .4em} h1{font-size:1.9rem} h2{font-size:1.3rem} h3{font-size:1.08rem}
+p{margin:0 0 .7em} a{color:var(--accent)} .small{font-size:.86rem;color:var(--muted)} .eyebrow{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .3em;font-weight:700}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .brand{font-family:var(--display);font-weight:700;text-decoration:none;color:var(--ink)} .top select{max-width:220px}
+.proto{background:var(--stop-bg);color:var(--ink);font-size:.86rem;padding:6px 16px;border-bottom:1px solid var(--line)}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:18px}
+.hero{padding:6px 0} .hero p{max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.daycard{text-decoration:none;color:var(--ink);border-top:5px solid var(--accent)} .daycard.ext{border-top-color:var(--stop)} .daycard:hover,.daycard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--accent)} .btn:disabled{opacity:.45;cursor:not-allowed} .btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--stop);outline-offset:2px}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:6px 8px} textarea{width:100%;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;margin-top:8px} .row.wrap{flex-wrap:wrap} .grow{flex:1;min-width:200px;display:flex;gap:6px;align-items:center} .grow input{flex:1}
+.meter{display:grid;grid-template-columns:96px 1fr minmax(96px,auto);gap:10px;align-items:center;font-size:.92rem} .meter b{font-weight:700;text-align:right}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden} .bar i{display:block;height:100%;background:var(--accent)} .bar.sm{width:70px;display:inline-block;vertical-align:middle;margin-right:6px}
+.day{max-width:760px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:14px} .crumb{font-size:.86rem;margin:0}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center} .pager a{min-width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);background:var(--surface);font-weight:700;font-size:.9rem}
+.pager a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)} .pager a.done{border-color:var(--good);box-shadow:inset 0 -4px 0 var(--good)} .pager a.off{opacity:.35}
+#pg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.blk{display:flex;flex-direction:column;gap:6px} .b-key{background:var(--soft);border-radius:10px;padding:12px 14px} dl{margin:0} dt{font-weight:700;margin-top:.5em} dd{margin:0 0 .2em}
+.b-stop{background:var(--stop-bg);border-left:6px solid var(--stop);border-radius:8px;padding:12px 14px} .b-stop.open{border-left-color:var(--good)}
+.callout{background:var(--soft);border-radius:10px;padding:10px 14px} .trio,.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px} .trio>div,.duo>div{border:1.5px solid var(--line);border-radius:10px;padding:10px} .trio .good{border-color:var(--good)}
+.qhead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;font-weight:700} .qhead label{font-weight:700}
+.pill{font-size:.74rem;font-weight:700;border-radius:20px;padding:2px 9px;white-space:nowrap;border:1.5px solid var(--line);color:var(--muted)} .pill.ok,.pill.got{border-color:var(--good);color:var(--good)} .pill.rev{background:var(--good);border-color:var(--good);color:var(--surface)} .pill.todo,.pill.partly{border-color:var(--warn);color:var(--warn)} .pill.notyet{border-color:var(--crit);color:var(--crit)}
+.ans{border-left:4px solid var(--line);padding:6px 12px;background:var(--bg);border-radius:0 8px 8px 0} .ans.rev{border-left-color:var(--good)} .ans p:last-child{margin:0;white-space:pre-wrap} .part{font-weight:700;margin:.5em 0 .2em}
+.fb{border:1.5px dashed var(--accent);border-radius:10px;padding:10px 14px} .fb ol{margin:.2em 0 .5em;padding-left:1.2em} .fbline{font-size:.92rem} .tiers{background:var(--soft);border-radius:10px;padding:10px 14px} .tiers p{margin:.2em 0}
+.locknote{background:var(--stop-bg);padding:8px 12px;border-radius:8px}
+.ext{font-weight:700} .status,.stops,.edges{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px} .status a{text-decoration:none;color:var(--ink)} .revrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:8px} .tile{font:inherit;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer} .tile.on{background:var(--accent);color:var(--accent-ink)} .tile.new{border-style:dashed} .tile.right{border-color:var(--good)} .tile.wrong{border-color:var(--warn);border-width:3px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px} .bin{border:2px dashed var(--line);border-radius:10px;padding:10px;min-height:92px;display:flex;flex-direction:column;gap:6px;cursor:pointer} .bin p{font-weight:700;font-size:.9rem;margin:0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px} legend{font-weight:700;padding:0;margin-bottom:6px} .opt{display:flex;gap:8px;align-items:center}
+details.model{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--soft)} details.model summary{cursor:pointer;font-weight:700;color:var(--accent)} details.model[open] summary{margin-bottom:8px} .exans{border-left:4px solid var(--accent);padding-left:10px}
+figure{margin:0} figure img{max-width:100%;height:auto;border:1.5px solid var(--line);border-radius:10px;display:block;background:#fff} .ptitle{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap} .btn.sm{font-size:.8rem;padding:3px 9px} .btn.onflag{background:var(--accent);color:var(--accent-ink)} .flagrow{display:flex;gap:6px;flex-wrap:wrap}
+.wall{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px} .wall h2{font-size:1.6rem;max-width:40ch} .wallgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px} .wcard{border:2px solid var(--line);border-radius:12px;padding:14px;font-size:1.35rem;line-height:1.35;display:flex;flex-direction:column;gap:8px} .wcard.f-mis{border-color:var(--warn)} .wcard.f-int{border-color:var(--good)} .wcard p{margin:0}
+canvas{max-width:100%;height:auto;border:1.5px solid var(--line);border-radius:10px;display:block} canvas.draw{touch-action:none;cursor:crosshair}
+.pens,.simbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .pen{font:inherit;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:3px 10px;cursor:pointer;display:flex;gap:6px;align-items:center} .pen.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)} .pen i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.readout{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;font-variant-numeric:tabular-nums} .readout i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+svg.map{width:100%;height:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);touch-action:none;color:var(--muted)} .node rect{fill:var(--surface);stroke:var(--accent);stroke-width:1.5} .node{cursor:grab} .node text,.edge text,.hint{font-size:12px;fill:var(--ink);font-family:var(--body)} .edge line{stroke:var(--muted);stroke-width:1.5} .edge text{fill:var(--muted);font-style:italic}
+.node.picked rect{stroke-width:4;fill:var(--soft)} .warnmsg{color:var(--crit);font-weight:700}
+.x{font:inherit;font-size:.8rem;border:0;background:none;color:var(--crit);cursor:pointer;text-decoration:underline}
+.banklink{border:1px solid #9cc9cc;background:#f2f9f9;border-radius:8px;padding:10px 12px;margin:10px 0} .banklink .mine{margin:4px 0 0} .bankgrid .hi label{color:#0f767c} .bankgrid .hi textarea{outline:2px solid #0f767c} .bankgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px} .bankgrid label{font-weight:700}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);max-width:720px;width:calc(100% - 32px);padding:18px} dialog::backdrop{background:#0008}
+.scroll{overflow-x:auto} table.grid{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums} .grid th,.grid td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle} .grid thead th{font-size:.78rem;color:var(--muted);white-space:nowrap} .grid td.num{text-align:right;font-weight:700} .na{color:var(--muted)} .grid.entry input{width:100%;min-width:80px}
+.ttabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line)} .ttabs a{padding:8px 12px;text-decoration:none;color:var(--muted);font-weight:700;border-radius:8px 8px 0 0} .ttabs a.on{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-bottom-color:var(--surface);margin-bottom:-2px}
+#tbody{display:flex;flex-direction:column;gap:16px} .filters{margin:0} .tiles3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px} .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column} .stat b{font-family:var(--display);font-size:1.6rem}
+.live th span{display:block;font-size:.7rem;line-height:1.1;text-align:center} .live td{text-align:center;padding:3px} .cell{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:.8rem;line-height:1;color:var(--muted)} .cell.got{color:var(--good);border-color:var(--good)} .cell.partly{color:var(--warn);border-color:var(--warn)} .cell.notyet{color:var(--crit);border-color:var(--crit)} .cell.plain{color:var(--ink)} .cell.ring{box-shadow:0 0 0 2px var(--surface),0 0 0 4px currentColor} .cell.sel{background:var(--soft)} .cell.none{border-style:dashed}
+.detail{margin-top:12px;border:1.5px solid var(--accent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px} .thumbs figure{margin:0} .thumbs figcaption{font-size:.82rem} .thumbs .empty canvas{opacity:.35}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft)} .stack i{display:block;height:100%} .stack .got{background:var(--good)} .stack .partly{background:var(--warn)} .stack .notyet{background:var(--crit)} .stack .plain{background:var(--muted)}
+.resp{border-top:1px solid var(--line);padding-top:8px;margin:8px 0 0} pre.summary{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;max-height:340px;overflow:auto}
+.fib{line-height:2.3} .fib input{width:auto;min-width:5ch;padding:2px 6px;margin:0 2px} .fib input.right{border-color:var(--good);box-shadow:inset 0 -3px 0 var(--good)} .fib input.wrong{border-color:var(--warn);box-shadow:inset 0 -3px 0 var(--warn)}
+.photo img{max-width:100%;height:auto;border:1.5px solid var(--line);border-radius:10px;display:block} .photo input[type=file]{max-width:100%}
+svg.chart{width:100%;max-width:520px;height:auto;display:block;color:var(--ink)} svg.chart .zero{stroke:var(--ink);stroke-width:1.5} svg.chart .gridl{stroke:var(--line);stroke-width:1} svg.chart text{fill:var(--ink);font-family:var(--body);font-size:13px;font-variant-numeric:tabular-nums} svg.chart .ax{fill:var(--muted);font-size:12px} svg.chart .pos{fill:var(--accent)} svg.chart .neg{fill:var(--warn)}
+.mini .meter{grid-template-columns:44px 1fr auto;font-size:.82rem} .hero.slim h1{font-size:1.5rem}
+@media (max-width:480px){ body{font-size:16px} #pg{padding:14px} .meter{grid-template-columns:84px 1fr} .meter b{grid-column:1/-1;text-align:left} }
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="proto">Review prototype with fictional students. Answers save in this browser only. Nothing here reaches Schoology or Infinite Campus, and saving here is not turning work in.</div>
+<div class="top"><a class="brand" href="#">Cycle 09 · Cell Membrane &amp; Transport</a><span id="who"></span><span id="viewsw"></span></div>
+<main id="app"><p class="small" id="bootmsg">Loading your lesson…</p></main>
+<dialog id="bankdlg" aria-labelledby="bankh"><h2 id="bankh">Concept Bank</h2><p class="small">Define these in your own words. Fill each box as you meet the term.</p><div id="bankbody"></div><p><button class="btn" id="bankclose">Close</button></p></dialog>
+<script>
+(function(){ function show(m){ try{ var d = document.getElementById('hosterr'); if(!d){ d = document.createElement('div'); d.id = 'hosterr'; d.setAttribute('role','alert'); d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#fde8e8;color:#7a1010;border:2px solid #c33;border-radius:10px;padding:10px 12px;font:14px/1.4 system-ui,sans-serif;white-space:pre-wrap'; (document.body || document.documentElement).appendChild(d); } (window.__errs = window.__errs || []).push(m); d.textContent = 'The page hit a problem. Please tell your teacher: ' + window.__errs.slice(0, 6).join(' || ') + ' || Parts started: ' + (window.__start || []).join(',') + ' · finished: ' + (window.__parts || []).join(','); }catch(e){} }
+  window.addEventListener('error', function(e){ show((e.message || 'error') + (e.lineno ? ' (line ' + e.lineno + ':' + e.colno + ')' : '') + (e.error && e.error.stack ? ' | ' + String(e.error.stack).split(String.fromCharCode(10)).slice(0, 3).join(' < ') : '')); });
+  window.addEventListener('unhandledrejection', function(e){ show(String(e.reason && (e.reason.message || e.reason) || 'promise rejected')); }); })();
+</script>
+<script>(window.__start = window.__start || []).push(0);
+
+// ---------- Lesson content: Cycle 09, converted slide by slide ----------
+const T = h => ({ty:'text', h});
+const KEY = h => ({ty:'key', h});
+const STOP = (id, h) => ({ty:'stop', id, h});
+const Q = (code, prompt, o={}) => Object.assign({ty:'q', code, prompt}, o);
+const DRAW = (id, bg, prompt, pens, o) => ({ty:'draw', id, bg, prompt, pens, stamps:(o && o.stamps) || []});
+const SORT = (id, prompt, tiles, bins, key, fb) => ({ty:'sort', id, prompt, tiles, bins, key, fb});
+const CH = (id, prompt, opts, right, fb) => ({ty:'choice', id, prompt, opts, right, fb});
+const LINK = (label, url, note) => ({ty:'link', label, url, note});
+const MAP = (day, h, add) => ({ty:'map', day, h, add});
+const TABLE = (code, prompt, cols, rows, o={}) => Object.assign({ty:'table', code, prompt, cols, rows}, o);
+const IMG = (file, alt, cap) => ({ty:'img', file, alt, cap});
+const BANKB = () => ({ty:'bank'}), BANKLINK = (...terms) => ({ty:'banklink', terms});
+const FIB = (id, prompt, text, fb) => ({ty:'fib', id, prompt, text, fb});   // blanks: [[answer|other accepted]] checked, [[]] open
+const PHOTO = (id, prompt) => ({ty:'photo', id, prompt});
+
+const BANK_TERMS = ['Membrane','Selectively permeable','Lipid bilayer','Homeostasis','Concentration gradient','Hydrophilic','Hydrophobic','Phospholipid','Nonpolar','Osmosis','Simple diffusion','Facilitated diffusion','Active transport'];
+
+const I = { // idea groups used for feedback nudges and the concept auto-check
+  some:{k:['some','select','certain','choos','control'], n:'Which substances cross, and which are held back?'},
+  steady:{k:['steady','stable','homeostasis','balance','differ','condition'], n:'What stays different inside the cell, and what keeps it that way?'},
+  route:{k:['oxygen','waste','salt','glucose','route','water'], n:'Which one route can you point to as your evidence?'},
+  allin:{k:['everything','germ','poison','salt','flood'], n:'If everything got in, what would enter that the cell does not want?'},
+  nonein:{k:['nothing','oxygen','food','waste','starv','run out'], n:'If nothing crossed, what would the cell run out of, and what would build up?'},
+  carrier:{k:['carrier','glut','protein','route','door'], n:'What changed: the concentration difference, or the number of routes?'},
+  gradient:{k:['gradient','concentrat','more outside','high','down'], n:'Which way does the concentration difference move glucose?'},
+  nopump:{k:['pump','energy','without','passive'], n:'Is the glucose itself being pumped? How do you know?'},
+  both:{k:['open','sealed','neither','both'], n:'How is this different from a fully open or fully sealed boundary?'},
+  smallnp:{k:['small','nonpolar','gas','oily'], n:'What do oxygen and carbon dioxide have in common?'},
+  waterx:{k:['water','slow','channel','polar'], n:'Why does water get its own category?'},
+  tails:{k:['tail','hydrophobic','oily','middle','interior'], n:'What is in the middle of the bilayer, and how does it treat water-loving particles?'},
+  heads:{k:['head','hydrophilic','face'], n:'Which part of each phospholipid faces the water?'},
+  charged:{k:['charg','ion','salt'], n:'What happens when a charged particle meets the oily middle?'},
+  nonpolar:{k:['nonpolar','oxygen','no charge','carbon dioxide'], n:'Which kind of particle slips through the oily middle, and why?'},
+  channel:{k:['protein','channel','aquaporin','route','carrier'], n:'What does the protein add that the lipid alone does not have?'},
+  held:{k:['same','lipid','gradient','only'], n:'What was held the same in the comparison?'},
+  enzyme:{k:['enzyme','protein','speed','control','something'], n:'What inside the cell could set the pace?'},
+  whyspeed:{k:['energy','too fast','slow','need','waste','heat'], n:'What could go wrong if the food broke down all at once?'},
+  wetdry:{k:['wet','dry'], n:'What was different between the wet straw and the dry straw?'},
+  seal:{k:['close','seal','fluid','heal'], n:'What did the film do after the straw left?'},
+  limit:{k:['limit','differ','air','tails face','not show','cannot'], n:'What does the soap film get wrong about a real membrane?'},
+  energy:{k:['energy','active','atp'], n:'Which route needs the cell to spend energy?'},
+  mass:{k:['gain','lost','lose','mass','gram',' g'], n:'What do your mass numbers show for each cup?'},
+  watermove:{k:['water','into','out of','moved'], n:'Which way did the water move in each cup?'},
+  solute:{k:['solute','salt','concentrat'], n:'How does the amount of dissolved solute outside decide the direction?'},
+  pores:{k:['pore','narrow','wide','opening'], n:'What did changing the pore do?'},
+  size:{k:['small','large','size','fit','blue','green'], n:'How did particle size matter?'}
+};
+
+const REVISION_Q = {
+ 'CA1-MASTERY':'A cell is moved to a new environment. Explain why being selectively permeable, not fully open or fully sealed, helps it survive.',
+ 'CA2-MASTERY':"A small nonpolar molecule crosses lipid alone readily, but a charged ion crosses extremely slowly. Use the bilayer's structure to explain the difference.",
+ 'WHATIF':'What controls how FAST a cell breaks down its food, and why would a cell want to control that speed?'
+};
+
+const RES = [
+ LINK('For readers: CK-12 Biology, Phospholipid Bilayers','https:\/\/flexbooks.ck12.org/cbook/ck-12-biology-flexbook-2.0/section/2.3/primary/lesson/phospholipid-bilayers-bio/'),
+ LINK('For testers: Khan Academy, Passive and Active Transport','https:\/\/www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/hs-passive-and-active-transport'),
+ LINK('Bellringer game: Cell Defense (BioMan)','https:\/\/biomanbio.com/HTML5GamesandLabs/Cellgames/celldefensehtml5page.html'),
+ LINK('Membrane / Osmosis Model (Answerable Biology)','https:\/\/answerable-biology-models.netlify.app/osmosis'),
+ LINK('Cell Membrane Bubble Lab video (Point Source Science)','https:\/\/www.youtube.com/watch?v=masD8IuzN0M'),
+ LINK('PhET: Membrane Transport','https:\/\/phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_all.html'),
+ LINK('PhET: Membrane Channels','https:\/\/phet.colorado.edu/en/simulations/membrane-channels'),
+ T(`<h3>Image credits</h3><p class="small">Fish in a bag: Kamscharmog, CC BY-SA 3.0. Casting net: Timothy A. Gonsalves, CC BY-SA 4.0. Oil and water: neekoh.fi, CC BY 2.0. Salt crystals: Donald Olszewski, CC BY 4.0. Paramecium photo: MTadey, CC BY 4.0. Membrane surface (AFM): Nucturra, CC0. Capsule photos: Microscopy Australia / Monash University (2021); drying evidence: Tipton et al. (2018). Icons: Twemoji, CC BY 4.0. The photos in the decks are not shown on this page; the diagrams here are redrawn.</p>`)
+];
+
+const LESSON = { unit:'Cycle 09', title:'Cell Membrane & Transport', days:[
+{ id:'d1', n:'Day 1', title:'The membrane is choosy', ca:'Critical aspect 1: selective permeability',
+  agenda:'Map → Compare boundaries → Explain → Sort by route', pages:[
+ {t:'Fiddle sim: what crosses the membrane?', src:[3], b:[
+   T(`<p>Open the sim. Choose <b>Simple Diffusion</b>. Add <b>oxygen</b> and <b>sodium ions</b> on the same side.</p>`),
+   LINK('Open PhET Membrane Transport','https:\/\/phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_all.html','Choose Simple Diffusion. Keep the tab open. Come back here to answer, and try again later.'),
+   Q('P:D1-FIDDLE','What shows up on the other side?',{practice:true,rows:2})]},
+ {t:'Word parts: move the pieces first', src:[4], b:[
+   T(`<p>Each card is one piece of a word you will use today. Move each card beside its meaning. On the next page, the pieces are put together.</p>`),
+   SORT('P:D1-ROOTS','Move each word-part card beside its meaning.',['per','meare','lipos','bi-','homeo-','stasis'],['two','standing','through','fat','similar','pass'],{'per':2,'meare':5,'lipos':3,'bi-':0,'homeo-':4,'stasis':1},'Keep these pieces in mind. The next page shows which ones build permeable, lipid bilayer and homeostasis.')]},
+ {t:'Word roots: the membrane is choosy', src:[4], b:[
+   KEY(`<dl><dt>PERMEABLE · lets something pass through</dt><dd>Latin <i>per</i> = through + <i>meare</i> = pass. Selective permeability: some substances cross more easily than others.</dd>
+   <dt>LIPID BILAYER · two layers of lipids</dt><dd>Greek <i>lipos</i> = fat; Latin <i>bi-</i> = two. Membrane lipids form two layers, with proteins in or on them.</dd>
+   <dt>HOMEOSTASIS · keeping conditions steady</dt><dd>Greek <i>homeo-</i> = similar + <i>stasis</i> = standing. Cells keep internal conditions within a useful range, not perfectly unchanged.</dd></dl>`),
+   BANKLINK('Selectively permeable','Lipid bilayer','Homeostasis')]},
+ {t:'Our map: from habitats to cells', src:[5], b:[
+   T(`<p><b>Our Why:</b> How do cell parts help an organism live in its habitat?</p><p>Connect the pieces you know. Add a reason on each arrow: “helps because…”</p>`),
+   MAP('d1'),
+   Q('P:D1-MAP-WHATIF','What if the habitat gets drier? Which connections would change?',{practice:true,rows:2})]},
+ {t:'Why study what crosses a cell membrane?', src:[6,7], b:[
+   T(`<p>A cell in a puddle needs oxygen and food. It makes waste. The puddle also contains salt.</p>`),
+   IMG('d1-06','A cell inside pond water. Oxygen, food and salt are outside the cell; waste is inside.'),
+   STOP('d1-why',`<b>Class discussion.</b> Why can’t the cell just be open to the pond?`),
+   IMG('d1-07','Two microscope photos of Acinetobacter baumannii cells: one with a capsule coating, one without.','Photos: Microscopy Australia / Monash University (2021). Drying evidence: Tipton et al. (2018).'),
+   T(`<h3>What if a bacterium’s habitat dries out?</h3><p>Real <i>Acinetobacter baumannii</i> cells can make a capsule, an outer coating. The cell membrane lies farther inside and controls exchange. In a separate drying experiment, capsule-producing cells survived better than cells that could not make a capsule. (The deck’s photos show the coating, not that drying test.)</p>`),
+   Q('P:D1-CAPSULE','What if the habitat dried up? What would change around its cells? What if some organisms already tolerate drier conditions better: who might leave more offspring?',{practice:true,rows:3})]},
+ {t:'Bellringer', src:[8], b:[
+   Q('NOTES:C09:BELLRINGER-CELL','A cell sits in a puddle full of water, food, salt, and germs. What would go wrong if its outer layer let EVERYTHING in? What if it let NOTHING in?',{ideas:[I.allin,I.nonein],rows:4}),
+   KEY(`<p><b>Today:</b> what a cell has to control.</p><dl><dt>Membrane</dt><dd>the thin layer that wraps around a cell</dd></dl>`),
+   BANKLINK('Membrane'),
+   LINK('Short game: play 1–2 rounds of Cell Defense, stop invaders at the membrane','https:\/\/biomanbio.com/HTML5GamesandLabs/Cellgames/celldefensehtml5page.html')]},
+ {t:'What a membrane lets through', src:[9,10,11], b:[
+   KEY(`<p><b>Big idea:</b> the cell membrane controls what enters and leaves the cell, and that control is what keeps conditions inside steady.</p><p>What we’re figuring out today:</p><ol><li>What is the membrane doing when it decides what crosses, and how is that different from a wall or an open door?</li><li>What is the membrane built out of, and how does that structure decide what gets through?</li></ol>`),
+   IMG('d1-11c','Substances at the membrane, beside a microscope image of a real membrane with surface proteins.','Real membrane with surface proteins. AFM microscope image; added colors.'),
+   T(`<h3>Substances at the membrane</h3><ul><li><b>Oxygen and carbon dioxide:</b> small gases cross the lipid layer.</li><li><b>Water:</b> moves into and out of the cell.</li><li><b>Glucose:</b> cell fuel; larger than these gases.</li><li><b>Salt ions:</b> charged particles need protein routes.</li><li><b>Large proteins and viruses:</b> cannot pass freely through the lipid.</li></ul>`),
+   LINK('Explore four ways substances cross a membrane: open PhET Membrane Transport','https:\/\/phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_all.html','On page 1 you tried Simple Diffusion. This time, try the other ways substances cross.')]},
+ {t:'Two broken cells, and both of them die', src:[15], b:[
+   IMG('d1-15c','Case A: a fish in a sealed plastic bag. Case B: an open fishing net.'),
+   T(`<div class="duo"><div><b>Case A · Sealed bag</b><p>Nothing can cross. Oxygen and food stay outside. The cell runs out of supplies and dies.</p></div><div><b>Case B · Open net</b><p>Everything crosses. Water, salt, germs, and poison all flood in. The inside can’t stay stable, and the cell dies.</p></div></div>`),
+   Q('NOTES:C09:CA1-BOTH','Both cells die. What does a LIVING membrane do that neither of these can?',{ideas:[I.some,I.steady],rows:4})]},
+{t:'What can cross a boundary', src:[12,13], b:[
+   T(`<p>All three cells start the same and sit in the same pond water. Only the boundary is different. Draw in each cell.</p><ol><li><b>A Sealed:</b> draw what happens to oxygen and to waste.</li><li><b>B Open:</b> draw arrows for oxygen, waste and salt.</li><li><b>C Selective:</b> draw arrows for oxygen and waste. Salt crosses only through the protein doorways, so draw what happens to salt.</li><li>Circle the cell that gets what it needs and keeps the salt inside different from the pond.</li></ol>`),
+   DRAW('P:D1-BOUNDARY','d1-12b','Draw in each of the three cells, then circle one.',['oxygen','waste','salt']),
+   Q('NOTES:C09:CA1-MEMBRANE','Use your drawings of the three cells. How does a living membrane allow exchange while keeping conditions inside different from outside?',{ideas:[I.some,I.steady,I.route],rows:4})]},
+ {t:'Keeping conditions steady', src:[16], b:[
+   IMG('d1-16','Summary slide: selective boundary, cell requirements, gated channels and homeostasis, with a diagram of passive and active transport.'),
+   KEY(`<dl><dt>Selective boundary</dt><dd>The membrane lets some substances pass and holds others back.</dd><dt>Cell requirements</dt><dd>The cell needs oxygen and food, the right amounts of water and salt, and a way for waste to leave.</dd><dt>Gated channels</dt><dd>Protein doorways help control what crosses.</dd><dt>Key concept: homeostasis</dt><dd>Keeping conditions steady inside the cell is called homeostasis.</dd></dl>`),
+   STOP('d1-steady',`<b>Class discussion.</b> Be ready to say which of your two cases is closer to a living membrane, and why.`)]},
+ {t:'Build a rule from what you just saw', src:[17], b:[
+   Q('NOTES:C09:CA1-RULE','Make a rule: how does selective permeability allow exchange while keeping conditions inside a cell different from outside? Use one route as evidence.',{ideas:[I.some,I.steady,I.route],rows:4,evidence:true})]},
+ {t:'Back to the sim: where does glucose go?', src:[], b:[
+   T(`<p>Go back to the PhET Membrane Transport tab. Find the screen where you can add glucose.</p>`),
+   LINK('Open PhET Membrane Transport','https:\/\/phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_all.html','Add glucose on the outside only. Watch first with no proteins in the membrane. Then add a protein that moves glucose and watch again.'),
+   Q('P:D1-GLUCOSE-SIM','Where did the glucose go? What changed when you added the protein?',{practice:true,rows:2})]},
+ {t:'Pattern break: more entry without pumping', src:[18,19], b:[
+   T(`<p>After a meal, glucose is more concentrated outside a muscle cell than inside. Insulin moves more GLUT4 carriers to the surface.</p>`),
+   BANKLINK('Concentration gradient'),
+   Q('P:D1-GLUT-PREDICT','Before you draw: with the same concentration difference, what will adding carriers do to glucose entry?',{practice:true,rows:2,predict:true}),
+   DRAW('P:D1-GLUCOSE','d1-18g','In both pictures, draw more glucose dots outside the cell than inside. Then draw glucose crossing through the carriers. Compare: which picture lets more glucose in?',['glucose','carrier','label']),
+   T(`<p class="small">Glucose crosses down its gradient without being pumped; insulin signaling and carrier movement use cellular energy.</p>`),
+   Q('NOTES:C09:CA1-PATTERNBREAK','How can adding carriers increase glucose entry without pumping the glucose? Use the concentration difference and the available routes.',{ai:'deep',ideas:[I.carrier,I.gradient,I.nopump],rows:4,after:'P:D1-GLUT-PREDICT'})]},
+ {t:'Your answer: selective permeability', src:[20,21], b:[
+   FIB('P:D1-START','Getting started (practice): finish the sentence in your own words.','The membrane lets [[]] things through and stops [[]].'),
+   Q('NOTES:C09:CA1-MASTERY','A cell moves to a new environment. Why does a selective membrane help the cell survive better than a fully open or fully sealed boundary?',{ai:'deep',ideas:[I.some,I.steady,I.both],rows:5,draft:'DRAFT:C09:CA1-MASTERY',
+     tiers:['<b>Getting started:</b> The membrane lets ___ things through and stops ___.','<b>Building your explanation:</b> How does controlling entry and exit keep conditions steady inside?','<b>Mastery:</b> Why does a selective membrane help the cell survive better than a fully open or fully sealed boundary?'],
+     bank:['let in','block','homeostasis','selectively permeable','waste leaves']})]},
+ {t:'Sort the substances by route', src:[22], b:[
+   SORT('P:D1-SORT','Tap a tile, then tap its box.',['oxygen','water','carbon dioxide','a salt ion','a large protein','a virus'],['Through lipid readily','Water: lipid slowly; channels faster','Lipid blocks / needs a suitable route'],
+     {'oxygen':0,'carbon dioxide':0,'water':1,'a salt ion':2,'a large protein':2,'a virus':2},
+     'Oxygen and carbon dioxide cross lipid readily. Water crosses lipid more slowly and often uses channels. Ions and large proteins need suitable routes or stay out.'),
+   Q('NOTES:C09:CA1-ACT-SENTENCE','Your sentence: what do the freely crossing tiles share, and why does water need its own category?',{ideas:[I.smallnp,I.waterx],rows:3})]},
+ {t:'Concept Bank', src:[23], b:[
+   T(`<p>Define these in your own words, not a copied definition. Each time a new term appears, a Concept Bank link takes you here. Fill each box as you meet the term on Day 1, Day 2 and Day 3. On revision day, read this before you rewrite anything. The bank is also open from the top of every page.</p>`), BANKB()]},
+ {t:'Back to the pond cell', src:[24], b:[
+   DRAW('P:D1-FUSION','d1-24c','Trace one path for oxygen into the cell and one for waste out.',['oxygen','waste','salt']),
+   STOP('d1-fusion',`<b>Class discussion.</b> Why does the cell need a boundary that is neither a sealed bag nor an open net?`),
+   T(`<p>On our map, add what the membrane lets a cell do.</p>`), MAP('d1',null,['Cell membrane'])]},
+ {t:'Review and revision: Day 1', src:[], b:[
+   T(`<p>Check each Day 1 answer before you leave. Open any answer to read its feedback and see what the question is asking.</p>`), {ty:'revhub', day:'d1'}]},
+ {t:'Resources and credits', src:[25,26], b:RES}
+]},
+{ id:'d2', n:'Day 2', title:'How the membrane is built', ca:'Critical aspect 2: bilayer structure',
+  agenda:'Fiddle sim → Map → Compare molecules → Build a bilayer → Bubble lab', pages:[
+ {t:'Fiddle sim: what can cross?', src:[3], b:[
+   T(`<p>Choose particles and add them on either side. Try a change and watch. Come back to this page when you finish early or are waiting.</p>`),
+   IMG('d2-03c','Screenshot of the PhET Membrane Transport simulation.'),
+   LINK('Open PhET Membrane Transport, the sim from Day 1','https:\/\/phet.colorado.edu/sims/html/membrane-transport/latest/membrane-transport_all.html','Simulation: PhET, University of Colorado Boulder')]},
+ {t:'Day 1: ideas to revisit', src:[], b:[
+   STOP('d2-revisit',`<b>Class discussion.</b> We go over the Day 1 ideas the class missed most.`)]},
+ {t:'Water in scientific words', src:[4], b:[
+   SORT('P:D2-WORDPARTS','Put each word part beside its meaning.',['hydro-','-philic','-phobic'],['water','having an affinity for','avoiding'],{'hydro-':0,'-philic':1,'-phobic':2},'hydro- means water. You will reuse it in both words below.'),
+   FIB('P:D2-WORDS','Build the two words from the parts.','A head that interacts well with water is [[hydrophilic]]. Tails that avoid contact with water are [[hydrophobic]].','hydro- (water) + -philic (having an affinity for) = hydrophilic. hydro- + -phobic (avoiding) = hydrophobic.'),
+   BANKLINK('Hydrophilic','Hydrophobic')]},
+ {t:'Our map: cells in a changing habitat', src:[5], b:[
+   T(`<p><b>What:</b> how membrane structure affects crossing.<br><b>Why:</b> explain last lesson’s routes using the membrane’s parts.</p><p>Your Day 1 map is brought over. Add today’s picture and a labeled arrow.</p>`),
+   MAP('d2',null,['A pond organism: one cell','The lipid layer and crossing'])]},
+ {t:'What if: cells in a changing habitat', src:[6], b:[
+   IMG('d2-06','A pond organism made of one cell, beside the lipid-layer comparison chart.','Photo: MTadey, CC BY 4.0.'),
+   STOP('d2-whatif',`<b>Class discussion.</b> What if a pond cell could no longer control salt entry? What might change inside it?`),
+   Q('P:D2-WHATIF','What if a habitat became saltier? Which existing differences might help organisms survive?',{practice:true,rows:3})]},
+ {t:'The lipid barrier', src:[7], b:[
+   IMG('d2-07c','A lipid bilayer and a bar chart of how easily oxygen, a salt ion, water and glucose cross it. Oxygen: fast. Salt ion: tiny. Water: slow. Glucose: tiny.','Same lipid layer, concentration difference and observation time. Longer bar = crosses more easily.'),
+   CH('P:D2-LIPIDBAR','Look at size and charge. Which crosses the oily layer most easily?',['Oxygen · small; nonpolar','Salt ion · small; charged','Water · small; polar; no net charge','Glucose · larger; polar; no net charge'],0,
+     'On the chart, oxygen has the longest bar: fast. Water: slow. Salt ion and glucose: tiny.')]},
+ {t:'Bilayer structure: predict', src:[8], b:[
+   T(`<p>A phospholipid has a hydrophilic head and hydrophobic tails. With water on both sides, the heads face water and the tails face one another. On a real membrane, a microscope image shows raised features: those are proteins.</p>`),
+   BANKLINK('Phospholipid'),
+   IMG('d2-08c','A real membrane surface under an atomic-force microscope. The raised features are proteins.','Atomic-force microscope image; colors added to show height.'),
+   Q('NOTES:C09:CA2-MEMBRANE','Use the bilayer model. How could its oily middle affect what crosses? Explain your prediction.',{ideas:[I.tails,I.charged],rows:4,predict:true})]},
+ {t:'Two molecules, both tiny. Why does only one get through?', src:[9], b:[
+   IMG('d2-09c','Case A: oil droplets on water. Case B: salt crystals.'),
+   T(`<div class="duo"><div><b>Case A · Small oily molecule</b><p>It is small and nonpolar: its charge is not separated into polar regions. It enters the oily tail zone readily.</p></div><div><b>Case B · Charged salt ion</b><p>Charged ions interact strongly with water and cross lipid alone extremely slowly.</p></div></div>`),
+   BANKLINK('Nonpolar'),
+   Q('NOTES:C09:CA2-NONPOLAR','Two molecules reach the same membrane. Both are tiny, so why does only one of them get through?',{ideas:[I.nonpolar,I.charged,I.tails],rows:4})]},
+ {t:'Build a rule from what you just saw', src:[10], b:[
+   Q('NOTES:C09:CA2-RULE','Use the evidence to make a rule about crossing lipid alone. Include one small nonpolar molecule and one charged particle.',{ideas:[I.nonpolar,I.charged,I.tails],rows:4,evidence:true})]},
+ {t:'Pattern break: water and the lipid barrier', src:[11,12], b:[
+   T(`<p>Water has no net charge but is polar. It crosses lipid alone slowly. With the same lipid and water gradient, adding protein X makes crossing much faster.</p>`),
+   Q('P:D2-WATER-PREDICT','Before you draw: what route do you think protein X provides?',{practice:true,rows:2,predict:true}),
+   DRAW('P:D2-WATERROUTE','d2-11c','Compare water and the salt ion. Mark a possible protein route across the same lipid.',['water','salt','oxygen']),
+   Q('NOTES:C09:CA2-PATTERNBREAK','How can water cross when the oily middle slows polar molecules? Explain what the protein route changes.',{ai:'deep',ideas:[I.channel,I.tails,I.held],rows:4,after:'P:D2-WATER-PREDICT'})]},
+ {t:'Your answer: bilayer structure', src:[13,14,15], b:[
+   FIB('P:D2-START','Getting started (practice): fill in the two parts.','In a phospholipid bilayer, the hydrophilic [[heads|head]] face the water and the hydrophobic [[tails|tail]] face inward.','Heads are hydrophilic and face the water on both sides. Tails are hydrophobic and face each other, which makes the oily middle.'),
+   Q('NOTES:C09:CA2-MASTERY',"A small nonpolar molecule crosses lipid alone readily, but a charged ion crosses extremely slowly. Use the bilayer's structure to explain the difference.",{ai:'deep',ideas:[I.tails,I.heads,I.charged,I.nonpolar],rows:5,draft:'DRAFT:C09:CA2-MASTERY',
+     tiers:['<b>Getting started:</b> In a phospholipid bilayer, the hydrophilic ______ face the water and the hydrophobic ______ face inward.','<b>Working on it:</b> Explain why the phospholipids line up with their tails together in the middle.','<b>Mastery:</b> Use the bilayer’s structure to explain why a small nonpolar molecule crosses readily but a charged ion crosses extremely slowly.'],
+     bank:['heads','tails','oily middle','nonpolar','charged','oily interior','specific protein route']})]},
+ {t:'Activity: Build-a-Bilayer', src:[16], b:[
+   DRAW('P:D2-BUILD','blank','Build eight phospholipids. Choose head and tap to place a blue head. Choose tail and tap just below a head to hang its two tails down, or just above a head to point them up. Arrange two rows with water above and below. Then choose label and write hydrophilic heads and hydrophobic tails.',['head','tail','label'],{stamps:['head','tail']}),
+   Q('NOTES:C09:CA2-ACT-MASTERY','Use your model: explain what happens to nonpolar molecules and charged ions in lipid alone.',{ideas:[I.tails,I.charged,I.nonpolar],rows:4})]},
+ {t:'Three stations', src:[19], b:[
+   IMG('d2-19c','Three stations: Bubble Lab, Oil and water, Osmosis Lab.'),
+   KEY(`<ol><li><b>Station 01</b> · Bubble Lab (next pages)</li><li><b>Station 02</b> · Oil and water (Day 3)</li><li><b>Station 03</b> · Osmosis Lab (Day 3)</li></ol>`),
+   T(`<p class="small"><a href="#labs">Lab directions and prep for all three stations</a></p>`),
+   STOP('d2-stations',`<b>Wait for your teacher</b> to send your group to a station.`)]},
+ {t:'Station: Membrane Bubble Lab', src:[20], b:[
+   T(`<p>A soap film can model fluidity and self-sealing. Its molecular arrangement differs from a cell membrane.</p><ol><li>Pour bubble solution into a tray. Dip the string frame and lift a flat film.</li><li>Wet a straw in the solution and gently pass it through the film. Observe what happens.</li><li>Compare a dry straw. Record the actual result, even if a trial fails.</li><li>Withdraw the wet straw and look for the film closing. Keep straws away from your mouth and eyes.</li></ol><p>The straw is a rough model of an embedded object, not evidence of a real channel’s selectivity.</p>`),
+   T(`<p class="small"><a href="#labs-p2">Lab directions and prep: Bubble Lab</a> (amounts, timing and what to do ahead)</p>`),
+   KEY(`<p><b>Materials:</b> bubble solution (clear dish soap + water + a spoonful of glycerin) · straws, 2 per group: one wet, one dry · string tied in a loop for the flat-film frame · shallow tray per group · paper towels.</p><p><b>Safety:</b> soapy floors are slippery. Wipe spills right away. Wear safety glasses and wash hands.</p>`),
+   PHOTO('PH:D2-BUBBLE','Optional: add a photo of your soap film setup. Show the equipment only, no faces.'),
+   Q('NOTES:C09:CA2-MATERIALS','Record what you see as it happens: wet straw, dry straw, and what the film does. Include trials that fail.',{ideas:[I.wetdry],rows:4,observe:true})]},
+ {t:'Soap film and cell membrane', src:[21,22], b:[
+   DRAW('P:D2-SOAP','d2-21c','Trace which side of each molecule faces water in each model. Compare the actual arrangements.',['water','tail','label']),
+   Q('NOTES:C09:CA2-HAPPENED','Membrane Bubble Lab write-up',{ideas:[I.wetdry,I.seal,I.limit],parts:['1. What happened with the wet straw and the dry straw? Use your observations.','2. Did the film close after the straw left? What does that suggest about fluidity?','3. How is the straw a rough model of an object embedded in a fluid layer? What can it not show about protein channels?','4. Explain one useful feature of the soap-film model.','5. Compare the layer arrangements. What important limit does this reveal?']})]},
+ {t:'Watch: the bubble film in action', src:[23], b:[
+   LINK('Open: Cell Membrane Bubble Lab video (Point Source Science)','https:\/\/www.youtube.com/watch?v=masD8IuzN0M'),
+   Q('NOTES:C09:CA2-VIDEO','What did the video show that your own soap film did too?',{ideas:[I.seal],rows:3})]},
+ {t:'Return to the whole membrane: oxygen and the salt ion', src:[24], b:[
+   T(`<p>This model has only the lipid bilayer and water channels. Oxygen is small and nonpolar. The salt ion is charged.</p><ol><li>Choose <b>oxygen</b>. Draw an arrow for the path oxygen takes into the cell.</li><li>Choose <b>salt</b>. Draw what happens to the salt ion.</li></ol>`),
+   DRAW('P:D2-ROUTE-OS','d2-route-os','Draw oxygen’s path, then the salt ion’s.',['oxygen','salt']),
+   Q('P:D2-ROUTE-OS-WHY','Why do oxygen and the salt ion take different routes? Use the lipid-barrier bars as evidence.',{practice:true,rows:3,ideas:[I.nonpolar,I.charged,I.tails]})]},
+ {t:'Return to the whole membrane: water', src:[24], b:[
+   T(`<p>Same model. Water is small and polar.</p><ol><li>Choose <b>water</b>. Draw every path water could take into the cell.</li><li>Make the faster path thicker.</li></ol>`),
+   DRAW('P:D2-ROUTE-W','d2-route-w','Draw water’s paths into the cell.',['water']),
+   Q('P:D2-ROUTE-W-WHY','Why can water use the water channel when the salt ion cannot? Use the protein X comparison as evidence.',{practice:true,rows:3,ideas:[I.channel,I.charged]}),
+   STOP('d2-fusion',`<b>Class discussion.</b> How do the membrane’s parts explain the three different routes? After the discussion you may redraw; your first drawings are kept.`)]},
+ {t:'Redraw all three routes', src:[24], b:[
+   T(`<p>After the discussion, draw all three paths in one picture: oxygen, the salt ion and water. Change anything your thinking changed.</p>`),
+   DRAW('P:D2-ROUTE-REV','d2-route-all','Draw the paths for oxygen, the salt ion and water.',['oxygen','salt','water'])]},
+ {t:'What if the water channels stopped? Water', src:[25], b:[
+   T(`<p>Two cells are the same except for one thing: in the right-hand cell, the water channels stop working. The lipid layer, the amounts outside and the time stay the same.</p><ol><li>Choose <b>water</b>. In <b>Channels working</b>, draw every path water can take into the cell.</li><li>In <b>Water channels stopped</b>, draw the paths water can still take.</li></ol>`),
+   DRAW('P:D2-WHATIF-W','d2-whatif-w','Draw water’s paths in each cell.',['water']),
+   Q('P:D2-WHATIF-W-WHY','What changes for water when the channels stop? Why?',{practice:true,rows:3,ideas:[I.channel,I.tails]})]},
+ {t:'What if the water channels stopped? Oxygen and the salt ion', src:[25], b:[
+   T(`<p>Same two cells.</p><ol><li>Choose <b>oxygen</b>. Draw oxygen’s path into each cell.</li><li>Choose <b>salt</b>. Draw what happens to the salt ion at each cell.</li></ol>`),
+   DRAW('P:D2-WHATIF-OS','d2-whatif-os','Draw oxygen and the salt ion in each cell.',['oxygen','salt']),
+   Q('P:D2-WHATIF-EXPLAIN','What stays the same for oxygen and the salt ion when the water channels stop? Why?',{practice:true,rows:3,ideas:[I.nonpolar,I.charged,I.tails]})]},
+ {t:'Connections among the lesson words', src:[17], b:[
+   T(`<p>Make a tentative map; revise it as evidence grows. Keep definitions in your Concept Bank.</p>`),
+   MAP('words','Move the word boxes. Add connecting lines and explain the relationships.',['membrane','phospholipid','selectively permeable','homeostasis','nonpolar'])]},
+ {t:'What if? A question that opens Cycle 10', src:[18], b:[
+   T(`<p>The membrane lets glucose into your cells, but glucose is still just fuel sitting there. Something inside has to take it apart to release its energy, and the cell cannot just set it on fire.</p><p class="small">There’s no answer to look up. Think it through.</p>`),
+   Q('NOTES:C09:WHATIF','What controls how FAST a cell breaks down its food, and why would a cell want to control that speed?',{ai:'deep',ideas:[I.enzyme,I.whyspeed],rows:4,draft:'DRAFT:C09:WHATIF'})]},
+ {t:'Review and revision: Day 2', src:[], b:[
+   T(`<p>Check each Day 2 answer before you leave. Open any answer to read its feedback and see what the question is asking.</p>`), {ty:'revhub', day:'d2'}]},
+ {t:'Resources and credits', src:[26,27], b:RES}
+]},
+{ id:'d3', n:'Day 3', title:'Use evidence to explain transport', ca:'Evidence from the stations, osmosis and a pattern break',
+  agenda:'Start or check osmosis → Oil and water → Compare results → Explain', pages:[
+ {t:'Word roots: osmosis', src:[3], b:[
+   T(`<p><b>Start your osmosis soak first</b> (page 6), then come back here while it sits.</p><p>Osmosis and osmotic come from Greek <i>ōsmos</i>, meaning push. Osmosis is passive water movement. Cells do not pump the water.</p>`),
+   SORT('P:D3-ROOTS','Put each word part beside its meaning. Two of them are from Day 2.',['osmo-','hydro-','-philic'],['push (word origin)','water','having an affinity for'],{'osmo-':0,'hydro-':1,'-philic':2},'Reuse familiar parts: hydro- + -philic builds the word for a water-interacting head.'),
+   BANKLINK('Osmosis'),
+   Q('P:D3-ROOTQ','Which part of “osmosis” recalls its word origin?',{practice:true,rows:1})]},
+ {t:'Our map: cells in a changing habitat', src:[4], b:[
+   T(`<p><b>What:</b> use lab evidence to explain water movement.<br><b>Why:</b> connect cell transport with changes in an organism’s habitat.</p><p>Your Day 2 map is brought over. Add today’s picture and a labeled arrow. Add your measurements beside the osmosis evidence.</p>`),
+   MAP('d3',null,['Osmosis evidence'])]},
+ {t:'What if: cells in a changing habitat', src:[5], b:[
+   IMG('d3-05','A pond organism made of one cell, beside example osmosis data for three cups.','Example osmosis data, not our measurements. Photo: MTadey, CC BY 4.0.'),
+   Q('P:D3-WHATIF','What if the water became saltier? Predict water movement using the membrane model.',{practice:true,rows:3,predict:true}),
+   STOP('d3-whatif',`<b>Class discussion.</b> What if drought returned often? Which inherited differences might help survival?`)]},
+ {t:'Oil, water and the bilayer: set up two cups', src:[6], b:[
+   T(`<p>The thin oil layer stands in for the oily middle of the membrane. You will add one thing that loves water and one thing that loves oil, and watch which one gets into the oil.</p><ol><li>Fill two clear cups or jars about half full of water (about ½ cup, 120 mL each). Label them A and B.</li><li>Gently pour 1 tablespoon (15 mL) of vegetable oil on top of each. Keep the oil layer thin.</li><li><b>Cup A:</b> add 2 drops of food coloring onto the oil.</li><li><b>Cup B:</b> sprinkle a pinch (⅛ teaspoon) of ground turmeric onto the oil.</li><li>Watch for 2 minutes without stirring.</li></ol>`),
+   T(`<p class="small"><a href="#labs-p3">Lab directions and prep: Oil and water</a> (amounts, timing and what to do ahead)</p>`),
+   KEY(`<p><b>Materials for each group:</b> 2 clear cups or jars, water, 2 tablespoons vegetable oil, food coloring, ground turmeric, a measuring spoon, paper towels. No tasting. Turmeric stains, so wipe spills right away.</p>`),
+   Q('P:D3-JAR-PREDICT','Before you watch: which one will get into the oil layer, the food coloring or the turmeric? Why?',{practice:true,rows:2,predict:true})]},
+ {t:'Oil, water and the bilayer: what got into the oil?', src:[6], b:[
+   T(`<ol><li>Choose <b>food coloring</b> and tap where you saw the color in cup A: in the oil, at the bottom of the oil, or in the water.</li><li>Choose <b>turmeric</b> and tap where you saw the yellow in cup B.</li></ol>`),
+   DRAW('P:D3-JAR2','d3-jar','Tap to show where the color ended up in each cup.',['food coloring','turmeric','label'],{stamps:['food coloring','turmeric']}),
+   PHOTO('PH:D3-JAR','Optional: add a photo of your cups. Show the cups only, no faces.'),
+   LINK('Open the sim: PhET Membrane Channels','https:\/\/phet.colorado.edu/en/simulations/membrane-channels','Compare matching and different channels with the same starting concentrations. Come back here to write up what you saw.'),
+   Q('NOTES:C09:CA2-GETS','Your write-up: what gets through the oily middle, and what does not? Explain the lipid barrier and the specific protein routes.',{ideas:[I.nonpolar,I.charged,I.channel],rows:5})]},
+ {t:'Four transport categories in this lesson', src:[7,8], b:[
+   T(`<p>Osmosis is diffusion of water, not a separate physical principle. For ions, the relevant gradient includes both concentration and voltage. These are the four categories used here, not every possible membrane process.</p>`),
+   SORT('P:D3-ROUTES','Match each category to its route.',['Simple diffusion','Facilitated diffusion','Osmosis','Active transport'],
+     ['Through lipid · down the concentration gradient · no cellular energy input','Through a channel or carrier · down the relevant gradient · no cellular energy input','Water through lipid or channels · net water movement toward more effective solute · no cellular energy input','An energy-coupled transport route · can move against the relevant gradient · requires energy'],
+     {'Simple diffusion':0,'Facilitated diffusion':1,'Osmosis':2,'Active transport':3},'Point to the energy evidence: only active transport requires cellular energy.'),
+   BANKLINK('Simple diffusion','Facilitated diffusion','Active transport'),
+   Q('NOTES:C09:CA2-WAYS','Compare the four categories. Which routes use a protein, and which require cellular energy? Use the comparison to explain your answer.',{ideas:[I.channel,I.energy],rows:4,evidence:true}),
+   LINK('Transport reference: passive and active transport','https:\/\/www.khanacademy.org/science/high-school-biology/hs-energy-and-transport/hs-passive-and-active-transport')]},
+ {t:'Station: Osmosis Lab · egg OR potato', src:[9], b:[
+   T(`<p>Use one sample for each condition. Record the actual solutions and measurements.</p><ol><li>Label three cups. Use three similar potato strips OR three prepared eggs, one in each solution.</li><li>Add 1 drop of food coloring to the plain-water cup.</li><li>Measure each starting mass. Keep solution volumes, temperature and soaking times the same. <b>Potato:</b> soak 45 to 60 minutes. <b>Egg:</b> soak overnight, about 24 hours.</li><li>Blot consistently and measure each ending mass. Record the change. Look for color inside the sample from the water cup.</li><li>Use the changes to infer net water movement. Compare your evidence with the model, then predict a plant and an animal cell in pure water.</li></ol>`),
+   KEY(`<p><b>Materials:</b> three comparable samples, one per condition: potato strips OR vinegar-prepared eggs. Three cups, measured solutions, balance, ruler, paper towels and spoon. Food coloring. Label concentrations; do not call unspecified salt water isotonic.</p><p><b>For your teacher, eggs only:</b> start 3 class days ahead. Cover each raw egg with white vinegar in a covered cup in the refrigerator for 24 to 48 hours, until the shell is gone. Rinse gently. Then soak in the test solutions overnight before the final weighing.</p>`),
+   T(`<p class="small"><a href="#labs-p4">Lab directions and prep: Osmosis Lab</a> (amounts, timing and what to do ahead)</p>`),
+   LINK('Teacher prep: vinegar eggs (Carolina Biological)','https:\/\/knowledge.carolina.com/discipline/life-science/osmosis-eggsperiment/','Steps and timing for removing the shells and soaking the eggs.'),
+   TABLE('NOTES:C09:CA2-MATERIALS-2','Your measurements',['Cup','Solution','Starting mass (g)','Ending mass (g)','Change (g)'],[['A','','','',''],['B','','','',''],['C','','','','']],{calc:[2,3,4], graph:{col:4, title:'Change in mass for each cup', unit:'g'}}),
+   PHOTO('PH:D3-CUPS','Optional: add a photo of your labeled cups before or after soaking. Show the cups only, no faces.')]},
+ {t:'Model it: build your osmosis model in SageModeler', src:[14], b:[
+   T(`<p>Turn your osmosis lab into a model you can test. You will add to this same model at the end of today.</p><ol><li>Open SageModeler (link below). You do not need to sign in.</li><li>Add three variables. Drag the <b>New Image</b> icon at the upper left onto the canvas, then name each one: <b>Salt concentration outside the cell</b>, <b>Water moving into the cell</b>, <b>Water inside the cell</b>.</li><li>Link them in that order. Select a variable, then drag the arrow at its upper right onto the next variable.</li><li>Double-click each arrow. Choose whether the first variable makes the second one <b>increase</b> or <b>decrease</b>. Use your mass measurements to decide.</li><li>Press <b>Simulate</b> at the upper right. Move the Salt concentration slider up and down and watch Water inside the cell.</li><li><b>Keep this tab open.</b> To keep a copy, open the menu (three lines, upper left), choose <b>Save</b>, then Google Drive or Local File.</li></ol>`),
+   LINK('Open SageModeler (Concord Consortium)','https:\/\/sagemodeler.concord.org/app/','Opens a new blank model in a new tab. Come back here when your model runs.'),
+   Q('P:D1-OSMO-NOTE','Move the Salt concentration slider. What happened to Water inside the cell? Does that match your cups? Write a question you still have.',{practice:true,rows:3,ideas:[I.watermove,I.solute]})]},
+ {t:'Osmosis Lab: your write-up', src:[10,11], b:[
+   Q('P:D3-OSMO-PREDICT','1. Predict which solution will make your sample gain or lose mass.',{practice:true,rows:2,predict:true}),
+   IMG('d3-10','Example osmosis data. Cup A, 0% salt: 10.0 g before, 11.2 g after. Cup B, 1% salt: 10.0 g before and after. Cup C, 5% salt: 10.0 g before, 8.8 g after.','Example data, not our measurements. Same potato, strip size, temperature and soaking time. Salt is percent by mass.'),
+   Q('NOTES:C09:CA2-BEFORE','Osmosis Lab write-up. Use your actual measurements, not the example data.',{ideas:[I.mass,I.watermove,I.solute],after:'P:D3-OSMO-PREDICT',parts:['2. For each cup, what change did you observe?','3. For each cup, infer net water movement and cite the mass evidence.','4. State an osmosis rule for a water-permeable membrane with solute that does not freely cross.','5. Apply your rule: what could a very salty environment do to animal cells?']})]},
+ {t:'Pattern break: a cell that needs salt', src:[13,14,15], b:[
+   T(`<p>In our osmosis lab, a very salty solution caused a potato sample to lose water. But <i>Halobacterium salinarum</i> is an archaeon that grows best in extremely salty water. Ordinary cells often struggle there. <b>The rule for water movement has NOT changed.</b></p><p class="small">These three questions are a challenge. They count toward your completion only if you answer them. Skipping them never counts against you.</p>`),
+   Q('NOTES:C09:HALO-BREAK','How can very salty water harm one cell but be the normal habitat for another? What must be different about the halophile?',{ifdone:true,rows:3,ideas:[I.solute,I.watermove]}),
+   T(`<p>Imagine two cells placed in the same concentrated saltwater: <b>A.</b> an ordinary freshwater cell; <b>B.</b> a salt-loving Halobacterium cell. Keep the outside salt concentration the same. Both have a selectively permeable membrane.</p>`),
+   DRAW('P:D3-HALO-DRAW','blank','Draw your proposed differences for cell B before seeing the evidence.',['salt','water','label']),
+   Q('NOTES:C09:HALO-INFER','What might cell B need to change about (1) substances inside it, (2) ways it moves ions, and (3) proteins that work inside?',{ifdone:true,rows:3}),
+   {ty:'reveal', after:'NOTES:C09:HALO-INFER', h:`<p><b>Evidence:</b> Halobacterium keeps a great deal of potassium chloride inside. Its proteins are adapted to function in salty conditions. This helps it balance water and keep cell machinery working. A halophile does not escape osmosis. Its internal conditions are different.</p>`},
+   Q('NOTES:C09:HALO-WHATIF','WHAT IF we suddenly put this extreme halophile into freshwater? Predict water movement. Then explain why its salt-adapted proteins might also stop working well. Connect: habitat → membrane transport → cell function.',{ifdone:true,rows:4,ideas:[I.watermove,I.solute]})]},
+ {t:'Back to the puddle: a changed habitat', src:[12], b:[
+   T(`<p>Model a freshwater single-celled organism in the opening puddle. Evaporation makes the outside more concentrated than its interior in solute that cannot readily cross its water-permeable membrane.</p>`),
+   Q('P:D3-PUDDLE','Predict net water movement. Use that prediction to explain one possible effect on the organism.',{practice:true,rows:3,predict:true}),
+   STOP('d3-fusion',`<b>Class discussion.</b> Then revise one class-map connection: habitat condition → membrane transport → cell function. If time remains: suppose some organisms already have inherited differences in water balance and leave more surviving offspring here. What could change in the population over generations?`),
+   MAP('d3')]},
+ {t:'Put it all together: add the puddle to your SageModeler model', src:[12], b:[
+   T(`<p>Go back to the SageModeler model you built after the osmosis lab. Now connect it to the puddle: a habitat condition, membrane transport and the cell.</p><ol><li>Return to your SageModeler tab. If it closed, open your saved copy from the menu (<b>Open</b>), or rebuild the three variables.</li><li>Add one variable: <b>Evaporation of the puddle</b>. Put it in front of Salt concentration outside the cell.</li><li>Link Evaporation to Salt concentration outside the cell. Double-click the arrow and choose <b>increase</b> or <b>decrease</b>.</li><li>Press <b>Simulate</b>. Move the Evaporation slider up and down and watch Water inside the cell.</li><li>Share it: open the menu (three lines, upper left), choose <b>Share</b>, then <b>Get link to shared view</b>, turn on sharing and copy the link.</li></ol>`),
+   Q('P:D3-SAGE-LINK','Paste the share link to your model.',{practice:true,rows:1}),
+   PHOTO('PH:D3-SAGE','Or add a screenshot of your model with the simulation running.'),
+   Q('P:D3-SAGE-EXPLAIN','Explain your model one arrow at a time. Why did you choose increase or decrease for each link? Then compare it with your Back to the puddle prediction: does your model show the same result?',{practice:true,rows:5,ideas:[I.watermove,I.solute]})]},
+ {t:'Relates to me', src:[16], b:[
+   T(`<p>This lesson had two big ideas:</p><ol><li>Selective permeability allows exchange while limiting some substances. It does not block every harmful substance.</li><li>Size, polarity, charge and available protein routes affect crossing, rather than what a cell “wants.”</li></ol>`),
+   Q('OPTIONAL:C09:OPT-RELATES','Pick ONE. In your own words, how does it connect to you: your body, your food, your home, someone you know, or something you have wondered about? There is no right answer here. Write what is true for you.',{optional:true,rows:4})]},
+ {t:'Review and revision: the whole lesson', src:[17], b:[
+   T(`<p>Use the evidence from the investigations to strengthen your existing answers. Your first answers stay exactly as you wrote them.</p>`), {ty:'revhub'}]},
+ {t:'Resources and credits', src:[18,19], b:RES}
+]},
+{ id:'studio', n:'Challenge Studio', title:'Waiting? Finished? Try a challenge', ca:'Optional · feedback only, no points', extension:true,
+  agenda:'Investigate how pore size changes which particles cross', pages:[
+ {t:'Explore what crosses the membrane', src:[1,2,3], b:[
+   T(`<p>After learning membrane crossing, investigate how pore size changes which particles cross. Choose up to THREE responses for feedback, up to three paragraphs, in your own words. Use your observations as evidence. Submit this work instead of revision; your teacher decides any credit.</p><p>Press Play. Watch particles at the narrow pores, then pause. Widen the pores, play again and compare. The timer is model time, not a lab measurement.</p>`),
+   IMG('st-03c','Schematic of the model: small and large particles at a narrow pore and at a wide pore. Not a screenshot or a trial result.'),
+   LINK('Open the Concord simulator: Semipermeable membrane','https:\/\/lab.concord.org/embeddable.html#interactives/sam/diffusion/4-semipermeable.json','Opens in a new tab. Come back here to record what you see.')]},
+ {t:'Compare particles, then test your prediction', src:[4], b:[
+   Q('CHALLENGE:C09:SOLVENT','1. Look at the blue and green particles. Which are smaller? What separates the two sides?',{challenge:true,rows:3,ideas:[I.size]}),
+   Q('P:CH-PREDICT','2. Predict which particles can cross narrow pores and wide pores.',{practice:true,rows:2,predict:true})]},
+ {t:'Compare pores: record your observations', src:[5], b:[
+   T(`<p>Test your prediction in the simulator tab you opened on page 1. Watch both particle colors with narrow pores, then with wide pores. Use the same observation time for each setting. Write only what you actually see. “Did not see a crossing” is an observation, not proof that crossing is impossible.</p>`),
+   TABLE('CHALLENGE:C09:TRIAL-DATA','Observations',['Pores','Particle','Watch for','Crossed?','Evidence'],[['Narrow','Blue','Pore crossing','',''],['Narrow','Green','Pore crossing','',''],['Wide','Blue','Pore crossing','',''],['Wide','Green','Pore crossing','','']],{fixed:3,challenge:true})]},
+ {t:'Do particles stop after they spread?', src:[6], b:[
+   Q('CHALLENGE:C09:EQUILIBRIUM','Watch a particle color that can cross. After it spreads to both sides, does movement stop? Describe a crossing you see. Can particles cross in both directions?',{challenge:true,rows:4})]},
+ {t:'What changed when you widened the pores?', src:[7], b:[
+   Q('CHALLENGE:C09:WATER','Compare the narrow and wide settings. Which particles changed their ability to cross? Explain how the opening and particle size account for your observations.',{challenge:true,rows:4,ideas:[I.pores,I.size]})]},
+ {t:'Compare particle sizes fairly', src:[8], b:[
+   Q('CHALLENGE:C09:SIZE','At one pore setting, compare blue and green particles. What is different? What stayed the same? Explain why comparing both colors at the same setting is useful.',{challenge:true,rows:4,ideas:[I.size,I.held]})]},
+ {t:'Explain selective crossing', src:[9], b:[
+   Q('CHALLENGE:C09:OSMOSIS','Use two observations to explain why a barrier can let some particles cross but not others. This model tests size and pores. What else would you need to investigate to explain crossing in a real cell membrane?',{challenge:true,rows:5,ideas:[I.pores,I.size,I.charged]})]}
+]},
+{ id:'labs', n:'Lab directions', title:'Lab directions and prep', ca:'All three stations · what to do ahead · amounts', extension:true, ref:true,
+  agenda:'For the teacher and for lab groups checking a step', pages:[
+ {t:'What to do ahead', src:[], b:[
+   T(`<table class="grid"><thead><tr><th>When</th><th>What</th><th>Station</th></tr></thead><tbody>
+<tr><td>Friday before the cycle</td><td>Buy supplies (lists on the next pages).</td><td>All</td></tr>
+<tr><td>3 class days before the egg weighing day</td><td>Cover each raw egg with white vinegar in a covered cup in the refrigerator for 24 to 48 hours, until the shell is gone. Make spares.</td><td>Osmosis, egg option</td></tr>
+<tr><td>Night before Day 2</td><td>Mix the bubble solution.</td><td>Bubble Lab</td></tr>
+<tr><td>Lesson before the egg weighing day</td><td>Rinse the eggs gently, weigh them and put one egg in each test solution. Add 1 drop of food coloring to the plain-water cup. Soak overnight, about 24 hours.</td><td>Osmosis, egg option</td></tr>
+<tr><td>Before Day 3, once</td><td>Pilot the potato soak with the real strips, solutions and balance. Try the turmeric cup.</td><td>Osmosis; Oil and water</td></tr>
+</tbody></table>`),
+   T(`<p>Station pages: <a href="#labs-p2">Bubble Lab</a> · <a href="#labs-p3">Oil and water</a> · <a href="#labs-p4">Osmosis Lab</a></p>`)]},
+ {t:'Station 01: Membrane Bubble Lab (Day 2)', src:[], b:[
+   T(`<p><b>Per tray:</b> about 1 cup of water, 2 tablespoons of clear dish soap and 1 tablespoon of glycerin, mixed the night before. A string loop tied between two straws as the frame. Two straws per group, one wet and one dry. Paper towels. Safety glasses.</p><ol><li>Pour bubble solution into a tray. Dip the string frame and lift a flat film.</li><li>Wet a straw in the solution and gently pass it through the film. Observe what happens.</li><li>Compare a dry straw. Record the actual result, even if a trial fails.</li><li>Withdraw the wet straw and look for the film closing.</li></ol><p><b>Safety:</b> keep straws away from mouths and eyes. Soapy floors are slippery, so wipe spills right away. Wash hands afterward.</p>`),
+   T(`<p class="small"><a href="#day-2">Back to Day 2</a></p>`)]},
+ {t:'Station 02: Oil and water (Day 3)', src:[], b:[
+   T(`<p><b>Per group:</b> 2 clear cups or jars, about ½ cup (120 mL) of water in each, 1 tablespoon (15 mL) of vegetable oil in each as a thin layer, food coloring, ground turmeric (⅛ teaspoon), a measuring spoon, paper towels.</p><ol><li>Fill both cups about half full of water and label them A and B.</li><li>Gently pour 1 tablespoon of oil on top of each.</li><li>Cup A: add 2 drops of food coloring onto the oil.</li><li>Cup B: sprinkle a pinch of turmeric onto the oil.</li><li>Watch for 2 minutes without stirring.</li></ol><p><b>What students should see:</b> the food coloring does not mix into the oil. It sits in beads, sinks through the thin oil and spreads only once it reaches the water. The turmeric is expected to tint the oil yellow, because its color compound dissolves in oil. Try the turmeric cup before class.</p><p><b>Safety:</b> no tasting. Turmeric stains, so wipe spills right away.</p>`),
+   T(`<p class="small"><a href="#day-3">Back to Day 3</a></p>`)]},
+ {t:'Station 03: Osmosis Lab (Day 3)', src:[], b:[
+   T(`<p><b>Potato option, same class:</b> three equal strips from one potato, measured salt solutions in three labeled cups, a balance, a ruler, paper towels. Soak 45 to 60 minutes, after a pilot run.</p><p><b>Egg option, across two classes:</b> three vinegar-prepared eggs (see What to do ahead). Weigh, then soak overnight, about 24 hours, and weigh at the next class.</p><p><b>Both options:</b> add 1 drop of food coloring to the plain-water cup. In Penn State’s version of this lab, the blue color was found inside the egg afterward. The change in mass is the evidence for water movement; the color shows that dye molecules crossed too. Keep solution volumes, temperature and soaking times the same. Blot each sample the same way before weighing. Label each solution’s concentration; do not call unspecified salt water isotonic.</p>`),
+   LINK('Vinegar eggs: steps and timing (Carolina Biological)','https:\/\/knowledge.carolina.com/discipline/life-science/osmosis-eggsperiment/'),
+   LINK('Osmosis eggs with food coloring (Penn State MRSEC)','https:\/\/www.mrsec.psu.edu/education-outreach/public/nano-activities-kids/cells/osmosis-eggs'),
+   T(`<p class="small"><a href="#day-3">Back to Day 3</a></p>`)]},
+ {t:'Sources for these directions', src:[], b:[
+   LINK('Carolina Biological: Osmosis Eggsperiment','https:\/\/knowledge.carolina.com/discipline/life-science/osmosis-eggsperiment/'),
+   LINK('Penn State MRSEC: Osmosis Eggs','https:\/\/www.mrsec.psu.edu/education-outreach/public/nano-activities-kids/cells/osmosis-eggs'),
+   LINK('AACT: Soft Eggs','https:\/\/teachchemistry.org/classroom-resources/soft-eggs'),
+   LINK('Science Buddies: Underwater Color Bursts','https:\/\/www.sciencebuddies.org/stem-activities/underwater-color-bursts'),
+   T(`<p class="small">The same directions are in the Cycle 09 Teacher Guide.</p>`)]}
+]}
+]};
+;(window.__parts = window.__parts || []).push(0);</script>
+<script>(window.__start = window.__start || []).push(1);
+
+// Slides with no screen of their own: title and index slides become each day's home and status page.
+
+// Model answers on a different topic, plus the prompt in plain words. They show the shape of a good answer, never the biology.
+const EX = {
+'BELLRINGER-CELL':['Say what goes wrong in two cases: the outer layer lets everything in, and it lets nothing in.','A school keeps its front door open to everyone all day. What could go wrong? What if it locked every door and let no one in?','If the door let everyone in, strangers could walk in and the school could not stay safe. If it let no one in, students and lunch deliveries could not get in, so school could not run.'],
+'CA1-MEMBRANE':['Follow two arrows in picture C. Then explain how the cell trades with the outside but still stays different inside.','How does a thermos let you pour tea out but keep the tea hot?','The lid opens so tea can leave, which I see when I pour. But the walls slow heat from leaving, so the inside stays hotter than the room. It lets one thing through and slows another.'],
+'CA1-BOTH':['Both broken cells die. Say what a living membrane does that a sealed bag and an open net cannot.','A window painted shut and a window with no glass are both bad in winter. What does a good window do that neither can?','A good window opens when I want fresh air and closes to keep heat in. The painted one can never let air in, and the empty frame can never keep heat in. A good window controls what passes.'],
+'CA1-RULE':['Write one rule sentence. Then name one arrow from the picture that backs it up.','Make a rule about who gets into the gym for the game. Use one case as evidence.','Rule: only people with a ticket get in. Evidence: my cousin had a ticket and walked in, but my friend without one was stopped at the door.'],
+'CA1-PATTERNBREAK':['More glucose gets in, but nothing is pushing it. Explain how more doors can do that.','After a concert, more exit doors are opened. How can people leave faster when nobody is pushing them?','The crowd inside was already bigger than outside, so people were already heading out. Opening more doors gave them more ways through, so more left each minute. The doors did not push anyone.'],
+'CA1-MASTERY':['Explain why a membrane that picks what crosses keeps a cell alive better than one that is wide open or shut tight.','Why does a jacket with a zipper keep you more comfortable all day than a jacket sewn shut or a jacket with no front?','A zipper jacket works best because I can control it. When I zip it, heat stays in; when I get hot, I unzip and heat leaves. A sewn-shut jacket would overheat me and an open one could not keep me warm, so controlling what passes keeps me steady.'],
+'CA1-ACT-SENTENCE':['In one sentence: what is the same about the tiles that cross easily, and why is water separate?','In one sentence, say what the items allowed in a carry-on bag share, and why a water bottle is a special case.','Items allowed in a carry-on are small and safe, but a water bottle is a special case because it is only allowed when it is empty.'],
+'CA2-MEMBRANE':['Look at the two-layer picture. Guess how the oily middle changes what can get through, and say why.','A raincoat has a waxy outer layer. Predict how that layer affects what gets through.','I predict rain will bead up and roll off, because water does not soak into wax. My reason is that I have seen water sit on top of waxed paper.'],
+'CA2-NONPOLAR':['Both particles are tiny. Explain why one gets through and the other does not.','Two small keys are the same size. Why does only one open the lock?','Size is not what matters here. One key has the right pattern of cuts for the lock and the other does not. So the lock responds to the key’s pattern, not how small it is.'],
+'CA2-RULE':['Write a rule about what crosses the oily layer alone. Use one particle that crosses and one that does not.','Make a rule about what a magnet picks up. Include one thing it picks up and one it does not.','Rule: a magnet picks up things made of iron and ignores things that are not. A steel paper clip jumps to it, but a penny stays put.'],
+'CA2-PATTERNBREAK':['Water crosses the oily layer slowly. Explain how a protein makes it fast when nothing else changed.','Cars cross a mountain slowly on a winding road. A tunnel opens and crossing becomes fast, with the same cars and the same mountain. What did the tunnel change?','The mountain and the cars stayed the same. The tunnel added a new route through the part that slowed cars down. So crossing got faster because of the route, not because the cars changed.'],
+'CA2-MASTERY':['Use the parts of the bilayer (heads, tails, oily middle) to explain why one kind of particle crosses and the other almost never does.','Use the structure of a zip sandwich bag to explain why air stays out but you can still squeeze the bag flat.','The bag is a thin plastic sheet with no holes, so air cannot pass through the sheet itself. The zipper at the top is the only opening, so air leaves there when I squeeze. The structure, a solid sheet plus one opening, explains both things I see.'],
+'CA2-ACT-MASTERY':['Point to your drawing. Use it to say what happens to particles with no charge and particles with charge.','Use your sketch of a coffee filter to explain what happens to water and to coffee grounds.','In my sketch the paper has tiny gaps. Water is small enough to pass through the gaps, so it drips into the cup. The grounds are bigger than the gaps, so they stay on top.'],
+'WHATIF':['Nobody has told you this answer yet. Guess what controls the speed, and say why speed matters to a cell.','What controls how fast a campfire burns its wood, and why would campers want to control that?','I think how much air reaches the wood controls it, because a fire flares when you blow on it. Campers want it slow so the wood lasts all night instead of burning up at once.'],
+'CA2-MATERIALS':['Write what you see, trial by trial. Include trials that did not work.','Record what happens when you drop a ball three times.','Trial 1: dropped the ball from the desk, it bounced to my knee. Trial 2: it hit my shoe and rolled away, no bounce height. Trial 3: bounced to just below my knee.'],
+'CA2-HAPPENED':['Answer the five parts in order. Use what you saw, and say what the soap film can and cannot show.','You used a paper airplane to model a real plane. What did it show, and what can it not show?','The paper plane glided farther when I bent the wings up, so it shows that wing shape changes flight. It cannot show engines or passengers, because it has none. So it is useful for wing shape and limited for everything else.'],
+'CA2-VIDEO':['Name one thing that happened both in the video and in your own lab.','What did the baking video show that your own dough did too?','The video showed the dough rising in a warm spot. Ours rose too when we left it by the heater.'],
+'CA2-GETS':['Say what gets through the oily middle and what does not. Then say what the protein channels changed in the sim.','What gets through a chain-link fence and what does not? What does a gate change?','Wind and small balls go through the gaps, but a basketball and people do not. When the gate is open, people can cross at that one spot. So the fence blocks most things, and the gate is a special route.'],
+'CA2-WAYS':['Sort the four ways of crossing: which ones need a protein, and which one costs the cell energy? Say how you know.','Compare four ways to reach the second floor: stairs, ramp, escalator, elevator. Which need a machine, and which use electricity?','The escalator and elevator need a machine; the stairs and the ramp do not. Both machines use electricity. I know because they stop in a power outage and the stairs still work.'],
+'CA2-BEFORE':['Use your own numbers. Say what changed in each cup, which way water moved, and the rule that explains it.','Three sponges were weighed, soaked in different liquids, and weighed again. Write up one.','Sponge A went from 5 g to 30 g, so it gained 25 g. That means water moved into the sponge. Rule: a dry sponge takes in water until it is full.'],
+'HALO-BREAK':['Salty water hurts most cells but not this one. The water rule is the same. So what must be different about this cell?','Cold water makes most people shiver, but a seal is fine in it. The cold is the same. What must be different about the seal?','The water is just as cold for both. The seal must have something people do not, like a thick layer of fat, that keeps its inside warm. So the difference is in the animal, not the water.'],
+'HALO-INFER':['Guess three things that might be different inside cell B.','A desert plant and a garden plant sit in the same dry sand. What might the desert plant have that is different?','I think the desert plant might (1) store more water inside, (2) have fewer openings where water escapes, and (3) have parts that still work when it is very hot.'],
+'HALO-WHATIF':['Imagine moving the salt-loving cell into fresh water. Which way does water go? What might stop working?','What if we moved a deep-sea fish quickly to the surface?','At the surface the pressure outside is much lower than the fish is built for. Its body is set up for high pressure, so parts could swell and stop working. Its habitat, its body and how it works are connected.']
+};
+// ---------- Fictional roster and sample responses (no real students) ----------
+let ROSTER = [
+ ['990101','Amara','Okafor-Lind','A1',3,1,1],['990102','Beckett','Rivas','A1',2,1,0],['990103','Citlali','Monroe','A1',2,.8,1],['990104','Dov','Hartwell','A1',1,.7,0],
+ ['990105','Esme','Tanaka-Bright','A1',3,.9,1],['990106','Farid','Quince','A1',1,.35,0],['990107','Greta','Solano','A1',0,0,0],['990108','Hollis','Ngata','A1',2,.55,0],
+ ['990301','Imani','Castell','A3',3,1,1],['990302','Jonah','Pryce','A3',1,.6,0],['990303','Keiko','Vandermeer','A3',2,1,1],['990304','Lior','Abbasi','A3',2,.45,0],
+ ['990305','Maren','Oyelaran','A3',1,.25,0],['990306','Nico','Farrow','A3',0,0,0],['990307','Odalys','Brandt','A3',3,.75,1],['990308','Perrin','Holloway','A3',2,.9,0]
+].map(r=>({id:r[0],first:r[1],last:r[2],sec:r[3],lvl:r[4],reach:r[5],revises:r[6]}));
+let SECTIONS = {A1:'Biology · A-Day Period 1 (fictional)', A3:'Biology · A-Day Period 3 (fictional)'};
+// Fictional prior-unit record so growth across units is visible: [completion %, concepts %, writing level]
+const PRIOR = {unit:'Cycle 08 · Cells & Organelles', rec:{'990101':[100,78,2.4],'990102':[90,55,1.8],'990103':[80,60,1.9],'990104':[60,35,1.2],'990105':[100,82,2.6],'990106':[40,25,1],'990107':[10,0,0.5],'990108':[70,50,1.6],'990301':[100,85,2.5],'990302':[55,30,1.1],'990303':[95,62,2],'990304':[50,45,1.5],'990305':[30,20,1],'990306':[0,0,0],'990307':[85,80,2.4],'990308':[90,58,1.7]}};
+// Fictional grades already in the Schoology gradebook: these must not be overwritten.
+const EXISTING = {'990105':{notes:10},'990303':{notes:8},'990301':{notes:9,rev:10}};
+const THIN = ['it lets some stuff in','the membrane blocks it','because of the cell','it would die','idk maybe water','it moves in and out'];
+const SEED = {
+'NOTES:C09:BELLRINGER-CELL':['If everything got in the germs and salt would get in too. If nothing got in it would have no food.','If it let everything in, salt, germs and poison would flood in and the inside could not stay steady. If it let nothing in, oxygen and food could not enter and waste could not leave, so the cell would run out of supplies.'],
+'NOTES:C09:CA1-MEMBRANE':['The membrane lets oxygen in and waste out.','In boundary C oxygen comes in and waste goes out, but salt crosses much more slowly, so the inside stays different from the outside. A living membrane lets some substances cross and holds others back.'],
+'NOTES:C09:CA1-BOTH':['A living membrane picks what goes in.','A living membrane is selective: it lets oxygen and food in and waste out but holds back salt and germs, which keeps conditions inside steady. The sealed bag and the open net cannot do both.'],
+'NOTES:C09:CA1-RULE':['Rule: the membrane only lets some things cross.','Rule: a cell stays different from its surroundings when its membrane lets some substances cross easily and slows others. Evidence: in boundary C oxygen crossed but salt changed more slowly.'],
+'NOTES:C09:CA1-PATTERNBREAK':['More carriers means more glucose gets in.','The concentration difference stayed the same, with more glucose outside. Adding carriers added more routes, so more glucose moved down its gradient each second. Nothing pumped the glucose.'],
+'NOTES:C09:CA1-MASTERY':['The membrane lets good things through and stops bad things so the cell lives.','A selectively permeable membrane lets oxygen and food in and waste leave while holding back salt, so the cell keeps homeostasis in the new environment. A fully open boundary would let conditions match the outside, and a sealed one would starve the cell.'],
+'NOTES:C09:CA1-ACT-SENTENCE':['Oxygen and carbon dioxide go through. Water is different.','The freely crossing tiles, oxygen and carbon dioxide, are small and nonpolar, so they pass through lipid; water is polar, crosses lipid slowly and often uses channels, so it needs its own category.'],
+'NOTES:C09:CA2-MEMBRANE':['The oily middle might block some things.','The middle is made of hydrophobic tails, so I predict charged or polar particles will be slowed there and small nonpolar ones will pass.'],
+'NOTES:C09:CA2-NONPOLAR':['One is oily and one has a charge.','The small oily molecule is nonpolar so it mixes into the tail zone and gets through. The salt ion is charged and sticks with water, so the oily tails keep it out even though it is tiny.'],
+'NOTES:C09:CA2-RULE':['Nonpolar things cross and charged things do not.','Rule: through lipid alone, small nonpolar molecules like oxygen cross readily because the interior is oily tails, and charged particles like a salt ion cross extremely slowly.'],
+'NOTES:C09:CA2-PATTERNBREAK':['The protein helps water get through faster.','The lipid and the water difference were the same in both runs. Protein X is a channel that gives polar water a route around the oily tails, so water crosses much faster.'],
+'NOTES:C09:CA2-MASTERY':['The tails are oily so the ion cannot get in.','Heads are hydrophilic and face water; the hydrophobic tails make an oily interior. A small nonpolar molecule dissolves into that interior and crosses. A charged ion is attracted to water and cannot enter the tails, so it crosses extremely slowly without a protein route.'],
+'NOTES:C09:CA2-ACT-MASTERY':['In my model the tails are in the middle.','In my model the tails face each other, so the middle is oily. Nonpolar molecules pass through it. Charged ions stay in the water on either side.'],
+'NOTES:C09:WHATIF':['Something in the cell controls it so it does not go too fast.','Maybe a protein inside controls the speed. If the food broke down all at once the energy would be wasted as heat, so the cell needs to release it a little at a time.'],
+'NOTES:C09:CA2-MATERIALS':['Wet straw went through. Dry straw popped it.','Trial 1 wet straw passed through and the film stayed. Trial 2 dry straw popped the film. Trial 3 wet straw again, film closed after I pulled it out.'],
+'NOTES:C09:CA2-HAPPENED':['The wet straw went through and the dry one popped it. The film closed up.','The wet straw passed through and the dry straw popped the film. The film closed after the straw left, which suggests the layer is fluid. The straw is like an object sitting in a fluid layer, but it cannot show that a real channel only lets certain particles through. The soap film has water in the middle and tails facing air, the opposite of a cell membrane, so it is a limited model.'],
+'NOTES:C09:CA2-VIDEO':['The film closed in the video too.','In the video the film sealed itself after the straw came out, the same as ours.'],
+'NOTES:C09:CA2-GETS':['Oil and water do not mix. Oxygen gets through and salt does not.','Small nonpolar molecules like oxygen get through the oily middle. Charged ions do not, and in the sim the ions only crossed when the matching channel was open.'],
+'NOTES:C09:CA2-WAYS':['Facilitated diffusion and active transport use proteins.','Facilitated diffusion and active transport use a protein. Only active transport needs cellular energy because it can move against the gradient. Simple diffusion and osmosis need neither.'],
+'NOTES:C09:CA2-BEFORE':['The one in plain water got heavier and the salty one got lighter.','Cup A gained mass so water moved in. Cup C lost mass so water moved out. Rule: water moves toward the side with more solute that cannot cross. Very salty surroundings could pull water out of animal cells and shrink them.']
+};
+;(window.__parts = window.__parts || []).push(1);</script>
+<script>(window.__start = window.__start || []).push(2);
+const SEED_TABLE = [['A','0% salt','10.0','11.1','1.1'],['B','1% salt','10.2','10.2','0.0'],['C','5% salt','9.9','8.8','-1.1']];
+// ---------- State ----------
+
+// ---------- Classroom host bridge (Google Apps Script) ----------
+// On the school web app, google.script.run exists. Every read and save then goes to
+// the teacher's Sheet through the host's class* functions, chosen by the signed-in account.
+const HOST_LESSON = 'c09';
+let HOST = false; // decided in boot(): google.script.run can appear a moment after this script runs
+const onAppsScript = () => location.hostname==='' || /googleusercontent\.com$/.test(location.hostname) || /script\.google\.com/.test(document.referrer || '') || !!window.google;
+function bootStep(t){ const b = document.getElementById('bootmsg'); if(b) b.textContent = 'Loading your lesson… (' + t + ')'; }
+async function waitHost(){ const quick = !onAppsScript(); for(let i = 0; i < 80; i++){ if(window.google && google.script && google.script.run) return true; if(quick && i > 2) return false; if(i % 10 === 0) bootStep('connecting ' + (i/10) + 's · ' + (location.hostname || 'no host') + ' · google ' + (typeof window.google)); await new Promise(r => setTimeout(r, 100)); } return false; }
+const GS = (fn, ...args) => new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(e => rej(e instanceof Error ? e : new Error(String(e && e.message || e))))[fn](...args));
+async function hostApi(path, body){
+  if(path==='api/me') return GS('classMe');
+  if(path==='api/class') return GS('classAll', HOST_LESSON);
+  if(path==='api/state') return GS('classState', HOST_LESSON);
+  if(path==='api/save') return GS('classSave', HOST_LESSON, JSON.stringify(body.state || {}));
+  if(path==='api/teacher') return GS('classTeacher', HOST_LESSON, JSON.stringify(body || {}));
+  throw new Error('Not available on the class site: ' + path); }
+document.addEventListener('click', e => { if(!HOST) return; const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a || a.target) return; e.preventDefault(); const h = a.getAttribute('href').slice(1); if(location.hash.slice(1) === h) render(); else location.hash = h; });
+const HIMG = {}, HWAIT = {};
+function hostImg(name, then){ if(HIMG[name]){ then(HIMG[name]); return; } (HWAIT[name] ||= []).push(then);
+  if(HWAIT[name].length > 1) return;
+  GS('hostImage', HOST_LESSON, name).then(u => { HIMG[name] = u; (HWAIT[name] || []).forEach(f => f(u)); delete HWAIT[name]; }).catch(() => { delete HWAIT[name]; }); }
+function hostFixImgs(root){ if(!HOST) return; (root || document).querySelectorAll('img[src^="slides/"]').forEach(im => { const m = im.getAttribute('src').match(/^slides\/([a-z0-9][a-z0-9-]{0,39})\.(jpg|jpeg|png)$/); if(!m) return;
+  im.removeAttribute('src'); im.dataset.himg = m[1]; hostImg(m[1], u => { im.src = u; }); }); }
+const watchImgs = () => new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType===1){ if(n.matches && n.matches('img[src^="slides/"]')) hostFixImgs(n.parentNode); else hostFixImgs(n); } }))).observe(document.documentElement, {childList:true, subtree:true});
+const KEYS = 'c09-site-v3';
+let S = null, mem = null, API = false, ME = null, saveTimer = 0;
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){ try{ const r = localStorage.getItem(KEYS); if(r) return JSON.parse(r); }catch(e){} return mem; }
+function save(){ mem = S; if(!API){ try{ localStorage.setItem(KEYS, JSON.stringify(S)); }catch(e){} return; } setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(push, HOST ? 1500 : 400); }
+function setStatus(t){ const el = document.getElementById('savest'); if(el) el.textContent = t; }
+async function api(path, body){ if(HOST) return hostApi(path, body); const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {}); if(r.status===401){ location.href = 'login'; throw new Error('sign in'); } if(!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
+const isTeacher = () => API && ME.role==='teacher';
+async function push(){ try{ if(isTeacher()){ const marks = {}; ROSTER.forEach(r => marks[r.id] = stu(r.id).mark || {}); await api('api/teacher', {released:S.released, flags:S.flags, marks}); }
+    const d = await api('api/save', {state:S.st[ME.id]}); stampTimes(S.st[ME.id], d.state); setStatus('Saved'); }catch(e){ setStatus('Not saved. Check your connection, then change an answer to try again.'); } }
+function stampTimes(mine, srv){ if(!srv) return; ['fb','fbl','mark'].forEach(k => mine[k] = srv[k] || {}); }
+const typing = () => { const a = document.activeElement; return a && /TEXTAREA|INPUT|SELECT/.test(a.tagName); };
+async function pull(first){ try{
+    if(ME.role==='teacher'){ const d = await api('api/class'); const mine = !first && S ? S.st[ME.id] : null; const before = first ? '' : JSON.stringify([S.st, S.released]);
+      ROSTER = d.roster; SECTIONS = d.sections; S = {v:1, cur:{sid:ME.id, view:'student', preview:false}, released:d.released || {}, flags:d.flags || [], st:d.states || {}}; if(mine) S.st[ME.id] = mine; stu(ME.id);
+      if(!first && before !== JSON.stringify([S.st, S.released]) && !typing() && route.name==='teacher') render(); }
+    else { const d = await api('api/state'); if(first){ ROSTER = [ME]; SECTIONS = d.sections || {}; S = {v:1, cur:{sid:ME.id, view:'student', preview:false}, released:d.released || {}, flags:[], st:{}}; S.st[ME.id] = Object.assign(blankStu(), d.state || {}); }
+      else { const before = JSON.stringify([S.released, S.st[ME.id].fb]); S.released = d.released || {}; stampTimes(S.st[ME.id], d.state); if(before !== JSON.stringify([S.released, S.st[ME.id].fb]) && !typing()) render(); } }
+  }catch(e){ if(first) throw e; } }
+const blankStu = () => ({a:{}, rev:{}, fb:{}, dr:{}, so:{}, ch:{}, map:{}, bank:{}, mark:{}, fi:{}, ph:{}});
+const stu = id => (S.st[id] ||= blankStu());
+const me = () => stu(S.cur.sid);
+const now = () => new Date().toISOString();
+
+// ---------- Question index ----------
+const ALLQ = [];
+LESSON.days.forEach(d => d.pages.forEach((p, pi) => p.b.forEach(b => {
+  if(b.ty==='q' || b.ty==='table'){
+    const kind = b.code.startsWith('NOTES:') ? 'scored' : b.code.startsWith('CHALLENGE:') ? 'challenge' : b.code.startsWith('OPTIONAL:') ? 'optional' : 'practice';
+    ALLQ.push({code:b.code, day:d.id, pi, kind, b, short:b.code.split(':').pop()});
+  }
+})));
+const QBY = Object.fromEntries(ALLQ.map(q => [q.code, q]));
+const scored = day => ALLQ.filter(q => q.kind==='scored' && (!day || q.day===day));
+const required = day => scored(day).filter(q => !q.b.ifdone);
+
+function ansText(a){ if(!a) return ''; if(a.parts) return a.parts.filter(Boolean).join(' '); if(a.rows) return a.rows.flat().join(' '); return a.text || ''; }
+function answered(st, code){ const a = st.a[code]; return !!(a && ansText(a).trim()); }
+function latestText(st, code){ const r = st.rev[code]; return r && r.length ? r[r.length-1].text : ansText(st.a[code]); }
+function conceptAuto(q, text){ const ids = q.b.ideas; if(!ids || !text.trim()) return null; const t = text.toLowerCase(); const hit = ids.filter(i => i.k.some(k => t.includes(k))).length; return hit===ids.length ? 'got' : hit>0 ? 'partly' : 'notyet'; }
+function concept(st, q){ if(!answered(st, q.code)) return null; return st.mark[q.code] || conceptAuto(q, latestText(st, q.code)); }
+function missingIdeas(q, text){ const t = text.toLowerCase(); return (q.b.ideas||[]).filter(i => !i.k.some(k => t.includes(k))); }
+function writingLevel(text){ const t = text.toLowerCase().trim(); if(!t) return 0; const words = t.split(/\s+/).length; if(words < 6) return 1;
+  const ev = /(because|evidence|saw|observ|model|showed|data|for example|boundary|trial|cup |gained|lost|crossed|straw|film|in the sim|the same|\d)/.test(t); const re = /( so |therefore|this means|which means|since|that is why|so the)/.test(' '+t+' '); const sent = t.split(/[.!?]+/).filter(x => x.trim()).length;
+  return 1 + (ev?1:0) + (ev && re && sent>=2 ? 1 : 0); }
+function stats(st, day){ const qs = scored(day).filter(q => !q.b.ifdone || answered(st, q.code)); const done = qs.filter(q => answered(st, q.code));
+  const cq = done.filter(q => q.b.ideas); const cs = cq.reduce((s,q) => s + ({got:1, partly:.5, notyet:0}[concept(st,q)] ?? 0), 0);
+  const wl = done.filter(q => q.b.ty==='q').map(q => writingLevel(latestText(st, q.code)));
+  return {total:qs.length, done:done.length, comp: qs.length ? Math.round(100*done.length/qs.length) : 0, conc: cq.length ? Math.round(100*cs/cq.length) : null, writ: wl.length ? wl.reduce((a,b)=>a+b,0)/wl.length : null, revised: qs.filter(q => (st.rev[q.code]||[]).length).length}; }
+
+// ---------- Seed ----------
+function seed(){ S = {v:1, cur:{sid:'990104', view:'student', preview:true}, released:{}, flags:[], st:{}};
+  const order = required(); ROSTER.forEach(r => { const st = stu(r.id); const n = Math.round(order.length * r.reach);
+    order.slice(0, n).forEach((q, i) => { const sd = SEED[q.code]; const t = '2026-12-0' + (q.day==='d1'?1:q.day==='d2'?3:8) + 'T14:1' + (i%10) + ':00Z';
+      if(q.b.ty==='table'){ st.a[q.code] = {rows: r.lvl>=2 ? SEED_TABLE : [['A','water','10','11',''],['B','','','',''],['C','salt','10','9','']], t, locked:true}; return; }
+      let text = r.lvl>=3 ? sd[1] : r.lvl===2 ? sd[0] : THIN[(i + r.id.charCodeAt(5)) % THIN.length];
+      if(r.lvl===2 && i%4===3) text = sd[1];
+      st.a[q.code] = q.b.parts ? {parts:[text], t, locked:true} : {text, t, locked:true};
+      if(r.revises && q.b.draft && r.lvl<3) st.rev[q.code] = [{text: sd[1], t:'2026-12-09T14:30:00Z'}];
+      if(r.revises && q.b.draft && r.lvl===3) st.rev[q.code] = [{text: sd[1] + ' I added the evidence from the model.', t:'2026-12-09T14:30:00Z'}];
+    });
+    if(r.lvl===3 && n === order.length){ st.a['NOTES:C09:HALO-BREAK'] = {text:'The rule is the same: water moves toward more solute. The halophile must keep a lot of solute inside so water does not leave it.', t:'2026-12-08T14:40:00Z', locked:true}; }
+    if(n > 4) st.bank = {'Membrane':'the thin layer around a cell', 'Selectively permeable': r.lvl>=2 ? 'lets some things cross and slows others' : 'lets stuff in'};
+    if(n > 6) st.dr['P:D1-BOUNDARY'] = [{c:0,p:[408,182,450,184,500,182,548,183]},{c:1,p:[548,212,500,214,450,212,408,213]},{c:2,p:[420,136,606,136,608,282,420,282,420,136]}].slice(0, r.lvl>=2?3:1);
+    if(n > 10) st.dr['P:D2-ROUTE-OS'] = [{c:0,p:[147,175,150,215,152,255,154,300]},{c:1,p:[293,175,293,195,293,212]}].slice(0, r.lvl>=2?2:1);
+  });
+  S.st['990104'] = blankStu(); // the student you open as starts fresh so you can try the loop
+  save(); }
+
+// ---------- Routing ----------
+let route = {name:'home'};
+function parseHash(){ const h = location.hash.replace('#',''); let m;
+  if((m = h.match(/^(day-[123]|studio|labs)(?:-p(\d+))?$/))){ const id = (m[1]==='studio' || m[1]==='labs') ? m[1] : 'd' + m[1].slice(4); return {name:'day', day:id, p: m[2] ? +m[2] : 0}; }
+  if(h.startsWith('teacher')) return {name:'teacher', tab: h.split('-')[1] || 'live'};
+  return {name:'home'}; }
+const dayHash = (id, p) => ((id==='studio' || id==='labs') ? id : 'day-' + id.slice(1)) + (p ? '-p' + p : '');
+function go(h){ if(location.hash.replace('#','') === h) render(); else location.hash = h; }
+window.addEventListener('hashchange', render);
+
+function render(){ if(!S) return; try{ speechSynthesis.cancel(); }catch(e){} route = parseHash(); S.flags ||= [];
+  S.cur.view = route.name==='teacher' ? 'teacher' : 'student';
+  if(API && route.name==='teacher' && ME.role!=='teacher'){ location.hash = ''; return; }
+  const r = ROSTER.find(x => x.id===S.cur.sid) || ME;
+  $('#who').innerHTML = S.cur.view==='teacher' ? '<b>Teacher view</b> · all sections' : API ? `${esc(ME.first + ' ' + ME.last)} <span class="small" id="savest"></span>` : `Viewing as <select id="sidsel" aria-label="Student">${ROSTER.map(x => `<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.first+' '+x.last)} · ${x.sec}</option>`).join('')}</select>`;
+  const ss = $('#sidsel'); if(ss) ss.onchange = () => { S.cur.sid = ss.value; save(); render(); };
+  $('#viewsw').innerHTML = S.cur.view==='teacher' ? '<a class="btn ghost" href="#">Student view</a>' : '<button class="btn ghost" id="bankbtn">Concept Bank</button>' + (!API || ME.role==='teacher' ? ' <a class="btn ghost" href="#teacher">Teacher view</a>' : '') + (API && !HOST ? ' <a class="btn ghost" href="logout">Sign out</a>' : '');
+  const bb = $('#bankbtn'); if(bb) bb.onclick = openBank;
+  const app = $('#app'); app.innerHTML = '';
+  if(route.name==='home') renderHome(app); else if(route.name==='day') renderDay(app); else renderTeacher(app);
+  window.scrollTo(0,0); }
+
+// ---------- Student home ----------
+function meter(label, pct, txt){ return `<div class="meter"><span>${label}</span><div class="bar"><i style="width:${pct ?? 0}%"></i></div><b>${txt}</b></div>`; }
+const WL = ['none yet','claim','claim + evidence','claim + evidence + reasoning'];
+function threeMeters(s){ return meter('Completion', s.comp, `${s.done} of ${s.total}`) + meter('Concepts', s.conc, s.conc==null ? 'no answers yet' : s.conc + '%') + meter('Writing', s.writ==null ? 0 : s.writ/3*100, s.writ==null ? 'no answers yet' : WL[Math.round(s.writ)]); }
+function renderHome(app){ const st = me(), r = ROSTER.find(x => x.id===S.cur.sid) || ME;
+  let h = `<header class="hero"><p class="eyebrow">${LESSON.unit} · ${esc(SECTIONS[r.sec] || '')}</p><h1>${LESSON.title}</h1><p>Three class days and an optional challenge. Your answers save as you go, and you can always see your first answer next to your revision.</p></header><div class="cards">`;
+  LESSON.days.forEach(d => { const s = stats(st, d.id); const n = d.pages.length;
+    h += `<a class="card daycard ${d.extension?'ext':''}" href="#${dayHash(d.id)}"><p class="eyebrow">${d.n}</p><h2>${d.title}</h2><p class="small">${d.ca}</p><p class="small">${d.agenda}</p>${d.ref ? `<p class="small">${n} pages · directions only</p>` : d.extension ? `<p class="small">${n} pages · feedback only</p>` : `<div class="mini">${meter('Done', s.comp, `${s.done} of ${s.total}`)}</div>`}</a>`; });
+  h += `</div><section class="card"><h2>My progress across the lesson</h2><p class="small">Three separate measures. Concepts and writing are first estimates; your teacher can change them.</p>${threeMeters(stats(st))}
+  <table class="grid"><thead><tr><th>Day</th><th>Completion</th><th>Concepts</th><th>Writing</th><th>Revised</th></tr></thead><tbody>${LESSON.days.filter(d=>!d.extension).map(d => { const s = stats(st, d.id); return `<tr><td>${d.n}</td><td>${s.done} of ${s.total}</td><td>${s.conc==null?'—':s.conc+'%'}</td><td>${s.writ==null?'—':WL[Math.round(s.writ)]}</td><td>${s.revised}</td></tr>`; }).join('')}</tbody></table></section>`;
+  app.innerHTML = h; }
+
+// ---------- Day and page ----------
+function renderDay(app){ const d = LESSON.days.find(x => x.id===route.day), st = me(); const n = d.pages.length; let p = Math.min(route.p, n+1);
+  const tabs = `<nav class="pager" aria-label="Pages"><a href="#${dayHash(d.id, Math.max(0,p-1))}" aria-label="Previous">‹</a><a href="#${dayHash(d.id)}" class="${p===0?'on':''}" aria-label="Day home">⌂</a>${d.pages.map((pg,i) => `<a href="#${dayHash(d.id,i+1)}" class="${p===i+1?'on':''} ${pageDone(st,pg)?'done':''}" title="${esc(pg.t)}">${i+1}</a>`).join('')}<a href="#${dayHash(d.id,n+1)}" class="${p===n+1?'on':''}" aria-label="Status">✓</a><a id="nextlink" href="#${dayHash(d.id, Math.min(n+1,p+1))}" aria-label="Next">›</a></nav>`;
+  const wrap = document.createElement('div'); wrap.className = 'day';
+  wrap.innerHTML = `<p class="crumb"><a href="#">${LESSON.title}</a> · ${d.n}: ${d.title}</p>${tabs}<article id="pg"></article>${tabs}`;
+  app.appendChild(wrap); const pg = $('#pg');
+  if(p===0){ pg.innerHTML = `<h1>${d.n}: ${d.title}</h1><p class="eyebrow">${d.ca}</p><div class="callout"><b>Agenda</b><p>${d.agenda}</p></div>${d.ref ? '' : `<h2>${d.extension?'Choose your next step':'Questions to answer'}</h2>` + statusList(d, st)}` + `<p><a class="btn" href="#${dayHash(d.id,1)}">Start ${d.n}</a></p>`; return; }
+  if(p===n+1){ const s = stats(st, d.id); pg.innerHTML = `<h1>${d.n} status</h1>` + (d.extension ? '' : threeMeters(s)) + statusList(d, st) + `<p class="small">Your answers are saved here. Saving is not turning in your work: use the Turn It In route your teacher gives you.</p><p><a class="btn" href="#">Back to all days</a></p>`; return; }
+  const page = d.pages[p-1]; pg.innerHTML = `<div class="ptitle"><h1>${esc(page.t)}</h1>${'speechSynthesis' in window ? '<button class="btn ghost" id="listen">Listen to this page</button>' : ''}</div>`;
+  const lb = $('#listen'); if(lb) lb.onclick = () => { try{ if(speechSynthesis.speaking){ speechSynthesis.cancel(); lb.textContent = 'Listen to this page'; return; } const txt = [...pg.querySelectorAll('h1,.b-text,.b-key,.b-stop,.qhead,.part,.tiers,details[open]')].map(n => n.innerText).join('. '); const u = new SpeechSynthesisUtterance(txt); u.rate = .95; u.onend = () => lb.textContent = 'Listen to this page'; speechSynthesis.speak(u); lb.textContent = 'Stop listening'; }catch(e){ lb.hidden = true; } };
+  let blocked = false;
+  page.b.forEach(b => { if(blocked) return; const node = document.createElement('section'); node.className = 'blk b-' + b.ty; pg.appendChild(node); renderBlock(node, b, d, st);
+    if(b.ty==='stop' && !S.released[b.id]) blocked = true; });
+  if(blocked){ document.querySelectorAll('#nextlink').forEach(a => { a.classList.add('off'); a.removeAttribute('href'); }); } }
+;(window.__parts = window.__parts || []).push(2);</script>
+<script>(window.__start = window.__start || []).push(3);
+function pageDone(st, pg){ const qs = pg.b.filter(b => (b.ty==='q'||b.ty==='table') && b.code.startsWith('NOTES:') && !b.ifdone); return qs.length>0 && qs.every(b => answered(st, b.code)); }
+function statusList(d, st){ const qs = ALLQ.filter(q => q.day===d.id && q.kind!=='practice');
+  return `<ul class="status">${qs.map(q => { const a = answered(st, q.code), rv = (st.rev[q.code]||[]).length; return `<li><a href="#${dayHash(d.id, q.pi+1)}"><span class="pill ${a ? (rv?'rev':'ok') : 'todo'}">${a ? (rv?'revised':'answered') : (q.kind==='scored' && !q.b.ifdone ? 'to do' : q.b.ifdone ? 'challenge · counts only if done' : 'optional')}</span> ${q.pi+1}. ${esc(d.pages[q.pi].t)}</a></li>`; }).join('')}</ul>`; }
+
+function renderBlock(node, b, d, st){
+  if(b.ty==='text'){ node.innerHTML = b.h; }
+  else if(b.ty==='key'){ node.innerHTML = b.h; }
+  else if(b.ty==='link'){ node.innerHTML = `<a class="ext" href="${b.url}" target="_blank" rel="noopener">${esc(b.label)} ↗</a>${b.note ? `<p class="small">${esc(b.note)}</p>` : ''}`; }
+  else if(b.ty==='stop'){ const rel = S.released[b.id]; node.classList.toggle('open', !!rel);
+    node.innerHTML = `<p class="eyebrow">Teacher-led stop</p><p>${b.h}</p>` + (rel ? '<p class="small">Released by your teacher. Keep going.</p>' : `<p class="small">Wait here. The rest of this page opens when your teacher releases it.</p>${S.cur.preview || isTeacher() ? `<button class="btn ghost" data-rel="${b.id}">${isTeacher() ? 'Release this stop for the class' : 'Preview only: release this stop as the teacher'}</button>` : ''}`);
+    const rb = node.querySelector('[data-rel]'); if(rb) rb.onclick = () => { S.released[b.id] = now(); save(); render(); }; }
+  else if(b.ty==='q') renderQ(node, b, st);
+  else if(b.ty==='table') renderTable(node, b, st);
+  else if(b.ty==='draw') renderDraw(node, b, st);
+  else if(b.ty==='img'){ node.innerHTML = `<figure><img src="slides/${b.file}.jpg" alt="${esc(b.alt)}" loading="lazy">${b.cap ? `<figcaption class="small">${esc(b.cap)}</figcaption>` : ''}</figure>`; }
+  else if(b.ty==='sort') renderSort(node, b, st);
+  else if(b.ty==='choice') renderChoice(node, b, st);
+  else if(b.ty==='map') renderMap(node, b, st);
+  else if(b.ty==='bank') renderBank(node, st);
+  else if(b.ty==='banklink') renderBankLink(node, b, st);
+  else if(b.ty==='reveal'){ node.innerHTML = answered(st, b.after) ? b.h : '<p class="small">The evidence appears after you save your own proposal above.</p>'; }
+  else if(b.ty==='revhub') renderRevHub(node, st, b);
+  else if(b.ty==='fib') renderFib(node, b, st);
+  else if(b.ty==='photo') renderPhoto(node, b, st);
+}
+
+// ---------- Questions, feedback, revision ----------
+function renderQ(node, b, st){ const a = st.a[b.code], q = QBY[b.code]; const gate = b.after && !answered(st, b.after);
+  const tag = q.kind==='scored' ? (b.ifdone ? '<span class="pill soft">challenge · counts only if you answer</span>' : '') : `<span class="pill soft">${q.kind==='practice' ? (b.predict ? 'prediction' : 'practice · not scored') : q.kind==='optional' ? 'optional' : 'challenge · feedback only'}</span>`;
+  let h = `<div class="qhead"><label for="i-${b.code}">${esc(b.prompt)}</label>${tag}</div>`;
+  const ex = EX[q.short]; if(ex) h += `<details class="model"><summary>See a model answer on a different topic</summary><p><b>In plain words:</b> ${esc(ex[0])}</p><p class="eyebrow">Example question (not about cells)</p><p>${esc(ex[1])}</p><p class="eyebrow">A good answer looks like this</p><p class="exans">${esc(ex[2])}</p><p class="small">Your answer will be about the cell. Use this for the shape, not the words.</p></details>`;
+  if(b.tiers) h += `<div class="tiers">${b.tiers.map(t => `<p>${t}</p>`).join('')}<p class="small"><b>Word bank</b> (use any, change any, or use none): ${b.bank.join(' · ')}</p></div>`;
+  if(gate){ node.innerHTML = h + '<p class="small locknote">Lock your prediction above first. Then this opens.</p>'; return; }
+  if(!a){
+    if(b.parts) h += b.parts.map((p,i) => `<p class="part">${esc(p)}</p><textarea id="i-${b.code}-${i}" rows="3" data-part="${i}"></textarea>`).join('');
+    else h += `<textarea id="i-${b.code}" rows="${b.rows||3}" placeholder="${b.evidence ? 'Your rule, and the evidence it rests on' : b.observe ? 'Write only what you actually see' : 'Type your answer here'}"></textarea>`;
+    h += `<div class="row"><button class="btn" data-save>${b.predict ? 'Lock my prediction' : 'Save my answer'}</button><span class="small">${b.predict ? 'A locked prediction cannot be edited. That is the point: you compare it with what you find.' : 'Your first answer is kept as written. When you get your revision, it’s 10 summative points.'}</span></div>`;
+    node.innerHTML = h;
+    node.querySelector('[data-save]').onclick = () => { let rec;
+      if(b.parts){ const parts = [...node.querySelectorAll('textarea')].map(t => t.value.trim()); if(!parts.some(Boolean)) return; rec = {parts}; }
+      else { const text = node.querySelector('textarea').value.trim(); if(!text) return; rec = {text}; }
+      st.a[b.code] = Object.assign(rec, {t:now(), locked:true}); save(); render(); };
+    return; }
+  h += `<div class="ans"><p class="eyebrow">${b.predict ? 'Your locked prediction' : 'Your first answer'} · saved ${new Date(a.t).toLocaleDateString()}</p>` + (a.parts ? a.parts.map((p,i) => `<p class="part">${esc(b.parts[i]||'')}</p><p>${esc(p) || '<i>blank</i>'}</p>`).join('') : `<p>${esc(a.text)}</p>`) + '</div>';
+  if(b.exact){ const ok = a.text.toLowerCase().replace(/[^a-z]/g,'')===b.exact; h += `<p class="fbline ${ok?'good':'warn'}">${ok ? 'Yes: ' + b.exact + '.' : 'Check the parts again: hydro- plus one more part.'}</p>`; }
+  const revs = st.rev[b.code] || [];
+  revs.forEach((r,i) => { h += `<div class="ans rev"><p class="eyebrow">Revision ${i+1}${b.draft ? ' · your revised answer' : ''} · ${new Date(r.t).toLocaleDateString()}</p><p>${esc(r.text)}</p></div>`; });
+  if(!b.predict && !b.exact && !b.observe){
+    if(st.fb[b.code]) h += `<div class="fb"><p class="eyebrow">Feedback on your answer</p>${API ? esc(st.fb[b.code]).replace(/\n/g,'<br>') : st.fb[b.code]}</div>`;
+    else if(API && b.ai) h += '<p class="small locknote">Feedback on this answer comes after your teacher sends it. You can still revise now.</p>';
+    h += `<div class="row">${API ? '' : `<button class="btn ghost" data-fb>${st.fb[b.code] ? 'Get feedback again' : 'Get feedback'}</button>`}<button class="btn" data-rev>Write a revision</button></div><div data-revbox hidden><label for="r-${b.code}">Your revised answer, in your own words</label><textarea id="r-${b.code}" rows="${b.rows||4}"></textarea><div class="row"><button class="btn" data-revsave>Save revision</button><span class="small">Your first answer stays above, unchanged.</span></div></div>`; }
+  node.innerHTML = h;
+  const fbb = node.querySelector('[data-fb]'); if(fbb) fbb.onclick = () => giveFeedback(b, st, fbb);
+  const rvb = node.querySelector('[data-rev]'); if(rvb) rvb.onclick = () => { node.querySelector('[data-revbox]').hidden = false; node.querySelector('[data-revbox] textarea').focus(); };
+  const rs = node.querySelector('[data-revsave]'); if(rs) rs.onclick = () => { const t = node.querySelector('[data-revbox] textarea').value.trim(); if(!t) return; (st.rev[b.code] ||= []).push({text:t, t:now()}); if(!API) delete st.fb[b.code]; save(); render(); };
+}
+function localFeedback(b, text){ const q = QBY[b.code]; const first = text.split(/[.!?]/)[0].split(/\s+/).slice(0,14).join(' ');
+  const lvl = writingLevel(text); const kind = lvl>=3 ? 'reasoning' : lvl===2 ? 'evidence' : 'claim';
+  const miss = missingIdeas(q, text); const qs = miss.slice(0,2).map(i => i.n);
+  if(qs.length < 2) qs.push(lvl < 2 ? 'What did you see in a model, drawing or lab that supports this?' : 'Which step connects your evidence to your claim?');
+  if(qs.length < 2) qs.push('Could a classmate who missed class follow each step?');
+  const dist = b.code.includes('CA1') ? 'letting things cross versus controlling which things cross' : b.code.includes('CA2') ? 'being small versus being charged' : 'what you observed versus what you infer from it';
+  const used = BANK_TERMS.find(t => text.toLowerCase().includes(t.toLowerCase())); const loose = BANK_TERMS.find(t => !text.toLowerCase().includes(t.toLowerCase()));
+  return `<ol><li>You wrote: “${esc(first)}…”. That is your <b>${kind}</b>.</li><li>Look again: ${qs.map(esc).join(' ')}</li><li>One distinction worth thinking about: ${dist}.</li><li>${lvl>=2 ? 'A classmate who missed the lesson could follow most of this.' : 'A classmate who missed the lesson would need more than this to follow the science.'} ${used ? `You used “${used.toLowerCase()}”. ` : ''}${loose ? `Check “${loose.toLowerCase()}” in your Concept Bank before you revise.` : ''}</li></ol><p class="small">This feedback does not give you the answer. Write your revision in your own words.</p>`; }
+const REV_PROMPT = `I am a high school student. Below is a science question and my answer. Do NOT rewrite my answer and do NOT give me the answer or fill in what I left out. Instead:
+1. Tell me one thing I got right, and quote my own words back to me. Say whether it was my claim, my evidence, or my reasoning.
+2. Ask me two questions that make me look again at one part I might have wrong or left out. Make them questions I can start answering from what I already know.
+3. Name one distinction worth thinking about, or one everyday example that could help me connect my evidence to my claim.
+4. Say whether a classmate who missed the lesson could understand the science from my answer alone. Then name one science word I used correctly, and one science word I used loosely. Do not define it for me; tell me to check it in my Concept Bank.
+Keep it short and in plain language, in four numbered points, then stop so I can write my own revised answer.`;
+function logFb(st, code, html){ st.fbl ||= {}; (st.fbl[code] ||= []).push({on:(st.rev[code]||[]).length, t:now(), text:html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}); }
+async function giveFeedback(b, st, btn){ const text = latestText(st, b.code); st.fb[b.code] = localFeedback(b, text); logFb(st, b.code, st.fb[b.code]); save(); render();
+  try{ if(!(window.claude && claude.use)) return; const sample = await claude.use('sample'); if(!sample) return;
+    const r = await sample(`${REV_PROMPT}\n\nQUESTION: ${b.prompt}\nMY ANSWER: ${text}`, {modelTier:'quick'});
+    if(r && r.text){ st.fb[b.code] = '<div class="aifb">' + esc(r.text).replace(/\n/g,'<br>') + '</div><p class="small">This feedback does not give you the answer. Write your revision in your own words.</p>'; st.fbl[b.code].pop(); logFb(st, b.code, r.text); save(); if(route.name==='day') render(); }
+  }catch(e){} }
+
+function renderTable(node, b, st){ const a = st.a[b.code]; const rows = a ? a.rows : b.rows; const fixed = b.fixed || 1;
+  let h = `<div class="qhead"><b>${esc(b.prompt)}</b>${b.challenge ? '<span class="pill soft">challenge · feedback only</span>' : ''}</div><div class="scroll"><table class="grid entry"><thead><tr>${b.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+  rows.forEach((r,i) => { h += '<tr>' + r.map((c,j) => j < fixed ? `<th>${esc(c)}</th>` : `<td><input id="t-${b.code}-${i}-${j}" aria-label="${esc(b.cols[j])} row ${i+1}" value="${esc(c)}" data-r="${i}" data-c="${j}"></td>`).join('') + '</tr>'; });
+  h += `</tbody></table></div>${b.graph ? (a ? barChart(a.rows, b) : '<p class="small">Save your measurements to draw your graph.</p>') : ''}<div class="row"><button class="btn" data-save>Save measurements</button><span class="small">${a ? 'Saved ' + new Date(a.t).toLocaleDateString() + '. You can correct a number and save again.' : 'Leave a cell blank if you did not measure it. Blank is not zero.'}</span></div>`;
+  node.innerHTML = h;
+  node.querySelector('[data-save]').onclick = () => { const out = rows.map(r => r.slice()); node.querySelectorAll('input').forEach(i => out[+i.dataset.r][+i.dataset.c] = i.value.trim());
+    if(b.calc) out.forEach(r => { const s = parseFloat(r[b.calc[0]]), e = parseFloat(r[b.calc[1]]); if(!isNaN(s) && !isNaN(e) && !r[b.calc[2]]) r[b.calc[2]] = (e - s).toFixed(1); });
+    if(!out.some(r => r.slice(fixed).some(Boolean))) return; st.a[b.code] = {rows:out, t:now(), locked:false}; save(); render(); }; }
+
+// ---------- Graph drawn from the student's own measurements ----------
+function barChart(rows, b){ const g = b.graph; const pts = rows.map(r => ({lab: r[0] + (r[1] ? ' · ' + r[1] : ''), v: parseFloat(r[g.col])})).filter(p => !isNaN(p.v));
+  if(!pts.length) return '<p class="small">No change values yet. Fill in starting and ending mass, then save.</p>';
+  const top = Math.max(.5, ...pts.map(p => Math.abs(p.v))); const step = top <= 1 ? .5 : top <= 2.5 ? 1 : top <= 5 ? 2 : 5; const lim = Math.ceil(top / step) * step;
+  const W = 360, H = 250, L = 40, R = 8, T = 30, B = 44, ph = H - T - B, y = v => T + ph/2 - (v / lim) * (ph/2), bw = Math.min(90, (W - L - R) / pts.length * .62);
+  const ticks = []; for(let v = -lim; v <= lim + 1e-9; v += step) ticks.push(+v.toFixed(2));
+  return `<figure><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.title)}: ${pts.map(p => esc(p.lab) + ' ' + p.v + ' ' + g.unit).join('; ')}">
+   <text x="${L}" y="18" font-weight="700">${esc(g.title)}</text>
+   ${ticks.map(v => `<line class="${v===0?'zero':'gridl'}" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v>0?'+':''}${v}</text>`).join('')}
+   <text class="ax" transform="translate(14 ${T+ph/2}) rotate(-90)" text-anchor="middle">${g.unit}</text>
+   ${pts.map((p,i) => { const cx = L + (W - L - R) * (i + .5) / pts.length; const y0 = y(0), y1 = y(p.v); return `<rect class="${p.v>=0?'pos':'neg'}" x="${cx-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" rx="3"/><text x="${cx}" y="${p.v>=0 ? y1-6 : y1+16}" text-anchor="middle" font-weight="700">${p.v>0?'+':''}${p.v} ${g.unit}</text><text class="ax" x="${cx}" y="${H-B+22}" text-anchor="middle">${esc(p.lab.length>16 ? p.lab.slice(0,15)+'…' : p.lab)}</text>`; }).join('')}
+  </svg><figcaption class="small">Drawn from your saved numbers. Bars above the line gained mass; bars below lost mass.</figcaption></figure>`; }
+
+// ---------- Fill in the blank ----------
+function renderFib(node, b, st){ st.fi ||= {}; const cur = st.fi[b.id] ||= {v:[], checked:false};
+  const segs = b.text.split(/\[\[(.*?)\]\]/); const keys = segs.filter((_,i) => i%2).map(k => k ? k.split('|').map(x => x.trim().toLowerCase()) : null); const checked = keys.some(Boolean);
+  const norm = s => (s||'').trim().toLowerCase().replace(/[^a-z0-9 ]/g,'');
+  const ok = i => keys[i] && keys[i].some(k => norm(k)===norm(cur.v[i]));
+  let n = -1; const body = segs.map((s,i) => { if(!(i%2)) return esc(s); n++; const k = keys[n]; const w = Math.max(6, k ? Math.max(...k.map(x => x.length)) + 2 : 14);
+    return `<input id="f-${b.id}-${n}" data-i="${n}" aria-label="Blank ${n+1}" style="width:${w}ch" value="${esc(cur.v[n]||'')}" class="${cur.checked && k ? (ok(n)?'right':'wrong') : ''}">`; }).join('');
+  const all = keys.every((k,i) => !k || ok(i));
+  node.innerHTML = `<div class="qhead"><b>${esc(b.prompt)}</b><span class="pill soft">practice · not scored</span></div><p class="fib">${body}</p>
+   <div class="row"><button class="btn" data-fchk>${checked ? 'Check my words' : 'Save'}</button></div>
+   ${cur.checked ? `<p class="fbline">${checked ? (all ? 'Yes. ' + esc(b.fb||'') : 'Blanks outlined in amber need another look. Change them and check again.') : 'Saved. Use this sentence to start your answer below.'}</p>` : ''}`;
+  node.querySelectorAll('input').forEach(x => x.oninput = () => { cur.v[+x.dataset.i] = x.value; cur.checked = false; save(); });
+  node.querySelector('[data-fchk]').onclick = () => { node.querySelectorAll('input').forEach(x => cur.v[+x.dataset.i] = x.value); cur.checked = true; save(); renderFib(node, b, st); }; }
+;(window.__parts = window.__parts || []).push(3);</script>
+<script>(window.__start = window.__start || []).push(4);
+
+// ---------- Photo of a hands-on station ----------
+function shrinkImage(file, cb){ const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 800 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width*s); c.height = Math.round(im.height*s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', .7)); }; im.onerror = () => cb(null); im.src = fr.result; }; fr.onerror = () => cb(null); fr.readAsDataURL(file); }
+function renderPhoto(node, b, st){ st.ph ||= {}; const p = st.ph[b.id];
+  node.classList.add('photo');
+  node.innerHTML = `<div class="qhead"><label for="ph-${b.id}">${esc(b.prompt)}</label><span class="pill soft">photo · not scored</span></div>
+   ${p ? `<img src="${p.src}" alt="Your photo for this station"><p class="small">Saved ${new Date(p.t).toLocaleDateString()}.</p>` : ''}
+   <div class="row wrap"><input type="file" id="ph-${b.id}" accept="image/jpeg,image/png,image/heic,image/webp" capture="environment">${p ? '<button class="btn ghost" data-phdel>Remove photo</button>' : ''}</div><p class="small" data-phmsg>The photo is made smaller before it is saved.</p>`;
+  node.querySelector('input').onchange = e => { const f = e.target.files[0]; if(!f) return; const msg = node.querySelector('[data-phmsg]'); msg.textContent = 'Saving…';
+    shrinkImage(f, src => { if(!src){ msg.textContent = 'That file could not be read as a picture. Try a JPG or PNG photo.'; return; } st.ph[b.id] = {src, t:now()}; save(); renderPhoto(node, b, st); }); };
+  const del = node.querySelector('[data-phdel]'); if(del) del.onclick = () => { delete st.ph[b.id]; save(); renderPhoto(node, b, st); }; }
+
+function renderSort(node, b, st){ const cur = st.so[b.id] ||= {place:{}, checked:false}; let pick = null;
+  const draw = () => { const loose = b.tiles.filter(t => cur.place[t]==null);
+    node.innerHTML = `<div class="qhead"><b>${esc(b.prompt)}</b><span class="pill soft">practice · not scored</span></div><div class="tiles">${loose.map(t => `<button class="tile ${pick===t?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('') || '<span class="small">All tiles placed.</span>'}</div><div class="bins">${b.bins.map((n,i) => `<div class="bin" data-b="${i}" tabindex="0" role="button" aria-label="Box: ${esc(n)}"><p>${esc(n)}</p>${b.tiles.filter(t => cur.place[t]===i).map(t => `<button class="tile placed ${cur.checked ? (b.key[t]===i ? 'right':'wrong') : ''}" data-u="${esc(t)}">${esc(t)}</button>`).join('')}</div>`).join('')}</div><div class="row"><button class="btn" data-check ${loose.length?'disabled':''}>Check my sort</button><button class="btn ghost" data-reset>Start over</button></div>${cur.checked ? `<p class="fbline">${b.tiles.every(t => b.key[t]===cur.place[t]) ? 'All placed where the evidence puts them. ' : 'Tiles outlined in amber belong in a different box. Move them and check again. '}${esc(b.fb)}</p>` : ''}`;
+    node.querySelectorAll('[data-t]').forEach(x => x.onclick = () => { pick = x.dataset.t; draw(); });
+    node.querySelectorAll('[data-b]').forEach(x => { const put = () => { if(pick==null) return; cur.place[pick] = +x.dataset.b; pick = null; cur.checked = false; save(); draw(); }; x.onclick = put; x.onkeydown = e => { if(e.key==='Enter') put(); }; });
+    node.querySelectorAll('[data-u]').forEach(x => x.onclick = e => { e.stopPropagation(); delete cur.place[x.dataset.u]; cur.checked = false; save(); draw(); });
+    node.querySelector('[data-check]').onclick = () => { cur.checked = true; save(); draw(); };
+    node.querySelector('[data-reset]').onclick = () => { cur.place = {}; cur.checked = false; save(); draw(); }; };
+  draw(); }
+
+function renderChoice(node, b, st){ const pickd = st.ch[b.id];
+  node.innerHTML = `<fieldset><legend>${esc(b.prompt)} <span class="pill soft">prediction</span></legend>${b.opts.map((o,i) => `<label class="opt"><input type="radio" name="c-${b.id}" id="c-${b.id}-${i}" value="${i}" ${pickd===i?'checked':''} ${pickd!=null?'disabled':''}> ${esc(o)}</label>`).join('')}</fieldset>` + (pickd==null ? '<button class="btn" data-go>Lock my choice</button>' : `<div class="fb"><p><b>${pickd===b.right ? 'Your choice matches the evidence.' : 'Compare your choice with the evidence.'}</b> ${esc(b.fb)}</p></div>`);
+  const g = node.querySelector('[data-go]'); if(g) g.onclick = () => { const c = node.querySelector('input:checked'); if(!c) return; st.ch[b.id] = +c.value; save(); render(); }; }
+
+// ---------- Concept Bank ----------
+function renderBank(node, st, hi){ hi = hi || []; node.innerHTML = `<div class="bankgrid">${BANK_TERMS.map((t,i) => `<div${hi.includes(t) ? ' class="hi"' : ''}><label for="bk-${i}">${t}</label><textarea id="bk-${i}" rows="2" data-term="${t}" placeholder="In your own words">${esc(st.bank[t]||'')}</textarea></div>`).join('')}</div><p class="small" data-saved>Saves as you type.</p>`;
+  node.querySelectorAll('textarea').forEach(t => t.oninput = () => { st.bank[t.dataset.term] = t.value; save(); }); }
+function openBank(hi){ hi = Array.isArray(hi) ? hi : []; const d = $('#bankdlg'); renderBank($('#bankbody'), me(), hi); d.showModal(); const f = hi.length && $('#bankbody .hi textarea'); if(f){ f.scrollIntoView({block:'center'}); f.focus(); } }
+const BLBY = {}; let BLN = 0;
+function renderBankLink(node, b, st){ if(!node.dataset.banklink){ node.dataset.banklink = String(++BLN); BLBY[BLN] = b; } const mine = b.terms.filter(t => (st.bank[t]||'').trim());
+  node.innerHTML = `<div class="banklink"><p><b>New ${b.terms.length > 1 ? 'terms' : 'term'} for your Concept Bank:</b> ${b.terms.map(esc).join(', ')}</p><p><button class="btn ghost" data-bank>Write ${b.terms.length > 1 ? 'them' : 'it'} in your own words</button></p>${mine.map(t => `<p class="small mine"><b>${esc(t)}</b>, in your words: ${esc(st.bank[t])}</p>`).join('')}</div>`;
+  node.querySelector('[data-bank]').onclick = () => openBank(b.terms); }
+
+// ---------- Revision hub (Day 3) ----------
+function renderRevHub(node, st, b){ const qs = scored().filter(q => q.b.ty==='q' && (!b || !b.day || q.day===b.day));
+  node.innerHTML = qs.map(q => { const a = answered(st, q.code), rv = (st.rev[q.code]||[]).length; const d = LESSON.days.find(x => x.id===q.day);
+    return `<div class="revrow"><span class="pill ${a ? (rv?'rev':'ok') : 'todo'}">${a ? (rv ? rv + ' revision' + (rv>1?'s':'') : 'first answer only') : 'not answered'}</span><a href="#${dayHash(q.day, q.pi+1)}">${d.n} · ${esc(d.pages[q.pi].t)}</a>${q.b.draft ? '<span class="pill soft">revision expected</span>' : ''}</div>`; }).join('') + '<p class="small">Open any answer to read its feedback. When you get your revision, it’s 10 summative points.</p>'; }
+
+// ---------- Drawing on the deck's own slide ----------
+const PEN = {oxygen:'#2e8b57', waste:'#8a4f9e', salt:'#b7791f', water:'#2b7bbb', head:'#2b7bbb', tail:'#8a5a2b', label:'#12303a', oil:'#b7791f', glucose:'#c2410c', carrier:'#8457a8', 'food coloring':'#2563eb', turmeric:'#d4a017'};
+const DW = 640, DH = 480, IMGS = {};
+function slideImg(name, cb){ if(name==='blank') return null; let im = IMGS[name]; if(!im){ im = IMGS[name] = new Image(); if(HOST) hostImg(name, u => { im.src = u; }); else im.src = 'slides/' + name + '.jpg'; } if(!im.complete || !im.naturalWidth) im.addEventListener('load', cb, {once:true}); return im; }
+function paintBg(ctx, bg, cb){ ctx.fillStyle = '#fff'; ctx.fillRect(0,0,DW,DH); const im = slideImg(bg, cb); if(im && im.complete && im.naturalWidth) ctx.drawImage(im, 0, 0, DW, DH); }
+function paintStamp(ctx, s, name){ ctx.lineWidth = 2.5; if(name==='head'){ ctx.beginPath(); ctx.arc(s.x, s.y, 11, 0, 2*Math.PI); ctx.fillStyle = '#4a9fe0'; ctx.fill(); ctx.strokeStyle = '#1d5f91'; ctx.stroke(); return; }
+  if(name==='turmeric'){ ctx.fillStyle = PEN.turmeric; [[0,0],[-7,-4],[6,-5],[-4,6],[7,5]].forEach(([a,c]) => { ctx.beginPath(); ctx.arc(s.x+a, s.y+c, 3, 0, 2*Math.PI); ctx.fill(); }); return; }
+  if(name!=='tail'){ ctx.beginPath(); ctx.arc(s.x, s.y, 8, 0, 2*Math.PI); ctx.fillStyle = PEN[name] || '#12303a'; ctx.fill(); return; }
+  ctx.strokeStyle = PEN.tail; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; [-5,5].forEach(ox => { ctx.beginPath(); ctx.moveTo(s.x+ox, s.y); for(let k=1;k<=4;k++) ctx.lineTo(s.x+ox+(k%2 ? 3 : -3), s.y + s.d*k*11); ctx.stroke(); }); }
+function paintStrokes(ctx, strokes, pens){ (strokes||[]).forEach(s => { if(s.s){ paintStamp(ctx, s, pens[s.c]); return; } ctx.strokeStyle = PEN[pens[s.c]] || '#12303a'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); for(let i=0;i<s.p.length;i+=2){ i ? ctx.lineTo(s.p[i], s.p[i+1]) : ctx.moveTo(s.p[i], s.p[i+1]); } ctx.stroke(); }); }
+function renderDraw(node, b, st){ const pens = b.pens || ['label']; let pen = 0; const strokes = st.dr[b.id] ||= [];
+  node.innerHTML = `<div class="qhead"><b>${esc(b.prompt)}</b><span class="pill soft">drawing · saved for your teacher</span></div><div class="pens">${pens.map((p,i) => `<button class="pen ${i===0?'on':''}" data-p="${i}"><i style="background:${PEN[p]}"></i>${p}${(b.stamps||[]).includes(p) ? ' (tap)' : ''}</button>`).join('')}<button class="btn ghost" data-undo>Undo</button><button class="btn ghost" data-clear>Clear</button></div><canvas class="draw" width="${DW}" height="${DH}" aria-label="Drawing area on the slide"></canvas>`;
+  const c = node.querySelector('canvas'), ctx = c.getContext('2d'); const paint = () => { paintBg(ctx, b.bg, paint); paintStrokes(ctx, strokes, pens); }; paint();
+  let cur = null; const pos = e => { const r = c.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * DW / r.width), Math.round((e.clientY - r.top) * DH / r.height)]; };
+  const stamp = ([x,y]) => { const name = pens[pen]; if(name!=='tail') return {c:pen, s:1, x, y, d:1};
+    const heads = strokes.filter(t => t.s && pens[t.c]==='head'); let best = null, bd = 40; heads.forEach(h => { const dd = Math.hypot(h.x-x, h.y-y); if(dd < bd){ bd = dd; best = h; } });
+    if(best){ const d = y >= best.y ? 1 : -1; return {c:pen, s:1, x:best.x, y:best.y + d*11, d}; } return {c:pen, s:1, x, y, d:1}; };
+  c.onpointerdown = e => { if((b.stamps||[]).includes(pens[pen])){ strokes.push(stamp(pos(e))); save(); paint(); return; } c.setPointerCapture(e.pointerId); cur = {c:pen, p:pos(e)}; strokes.push(cur); };
+  c.onpointermove = e => { if(!cur) return; cur.p.push(...pos(e)); paint(); };
+  c.onpointerup = c.onpointercancel = () => { if(cur){ if(cur.p.length < 4) cur.p.push(cur.p[0]+1, cur.p[1]+1); cur = null; save(); paint(); } };
+  node.querySelectorAll('[data-p]').forEach(x => x.onclick = () => { pen = +x.dataset.p; node.querySelectorAll('.pen').forEach(y => y.classList.toggle('on', y===x)); });
+  node.querySelector('[data-undo]').onclick = () => { strokes.pop(); save(); paint(); };
+  node.querySelector('[data-clear]').onclick = () => { strokes.length = 0; save(); paint(); }; }
+
+// ---------- Concept map ----------
+const MAP_BASE = ['Biome','Food web','Plant / autotroph','Consumer','Glucose','Photosynthesis','Respiration','Mitochondrion','Chloroplast','Plant cell','Vacuole','Cytoskeleton','Animal cell'];
+function renderMap(node, b, st){ const prev = {d2:'d1', d3:'d2'}[b.day];
+  if(!st.map[b.day]){ st.map[b.day] = prev && st.map[prev] ? JSON.parse(JSON.stringify(st.map[prev])) : {nodes:[], edges:[]}; }
+  const m = st.map[b.day]; const pieces = b.day==='words' ? (b.add||[]) : [...MAP_BASE, 'Cell membrane', ...(b.day==='d1' ? [] : ['A pond organism: one cell','The lipid layer and crossing']), ...(b.day==='d3' ? ['Osmosis evidence'] : [])];
+  let tapFirst = null; const clip = (a,z) => { const dx = z.x-a.x, dy = z.y-a.y; const t = Math.min(1, dx ? 66/Math.abs(dx) : 1, dy ? 20/Math.abs(dy) : 1); return [Math.round(z.x - dx*t), Math.round(z.y - dy*t)]; };
+  const draw = () => { const avail = pieces.filter(p => !m.nodes.some(n => n.label===p));
+    node.innerHTML = `${b.h ? `<p>${esc(b.h)}</p>` : ''}<div class="tiles">${avail.map(p => `<button class="tile ${(b.add||[]).includes(p)?'new':''}" data-add="${esc(p)}">+ ${esc(p)}</button>`).join('') || '<span class="small">All pieces are on the map.</span>'}</div>
+      <svg class="map" viewBox="0 0 640 340" role="img" aria-label="Concept map"><defs><marker id="ah" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="currentColor"/></marker></defs>
+      ${m.edges.map(e => { const a = m.nodes.find(n => n.id===e.a), z = m.nodes.find(n => n.id===e.b); if(!a||!z) return ''; const [x1,y1] = clip(z,a), [x2,y2] = clip(a,z); return `<g class="edge"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/><text x="${(a.x+z.x)/2}" y="${(a.y+z.y)/2-6}" text-anchor="middle">${esc(e.why)}</text></g>`; }).join('')}
+      ${m.nodes.map(n => `<g class="node" data-n="${n.id}" transform="translate(${n.x},${n.y})"><rect x="-62" y="-16" width="124" height="32" rx="8"/><text text-anchor="middle" y="5">${esc(n.label.length>20 ? n.label.slice(0,19)+'…' : n.label)}</text></g>`).join('')}
+      ${m.nodes.length ? '' : '<text x="320" y="170" text-anchor="middle" class="hint">Tap a piece above to put it on the map. Then drag it.</text>'}</svg>
+      <div class="row wrap"><label>From <select data-a aria-label="Arrow from">${m.nodes.map(n => `<option value="${n.id}">${esc(n.label)}</option>`).join('')}</select></label><label>to <select data-z aria-label="Arrow to">${m.nodes.map(n => `<option value="${n.id}">${esc(n.label)}</option>`).join('')}</select></label><label class="grow">helps because… <input data-why aria-label="Reason on the arrow" placeholder="reason on the arrow"></label><button class="btn" data-edge>Add arrow</button></div><p class="small" data-msg role="status" aria-live="polite">${m.nodes.length < 2 ? 'Put at least two pieces on the map first. Then tap one piece and then another to connect them.' : 'Tap one piece, then the piece the arrow goes to. Or pick them in the From and to boxes.'}</p>
+      ${m.edges.length ? `<ul class="edges">${m.edges.map((e,i) => `<li>${esc((m.nodes.find(n=>n.id===e.a)||{}).label)} → ${esc((m.nodes.find(n=>n.id===e.b)||{}).label)}: <i>${esc(e.why)}</i> <button class="x" data-del="${i}" aria-label="Remove arrow">remove</button></li>`).join('')}</ul>` : ''}
+      <p class="small">${prev ? 'Brought over from your last map. Changes here do not alter the earlier day’s version.' : 'Saved for your teacher. Each day keeps its own version.'}</p>`;
+    node.querySelectorAll('[data-add]').forEach(x => x.onclick = () => { const k = m.nodes.length; m.nodes.push({id:'n'+Date.now()+k, label:x.dataset.add, x:80 + (k%4)*150, y:40 + (Math.floor(k/4)%6)*52}); save(); draw(); });
+    const svg = node.querySelector('svg'); let drag = null, dragStart = null, moved = false;
+    const pt = e => { const r = svg.getBoundingClientRect(); return [(e.clientX-r.left)*640/r.width, (e.clientY-r.top)*340/r.height]; };
+    svg.querySelectorAll('.node').forEach(g => g.onpointerdown = e => { drag = m.nodes.find(n => n.id===g.dataset.n); dragStart = [e.clientX, e.clientY]; moved = false; svg.setPointerCapture(e.pointerId); });
+    svg.onpointermove = e => { if(!drag) return; if(Math.abs(e.clientX-dragStart[0]) + Math.abs(e.clientY-dragStart[1]) > 6) moved = true; if(!moved) return; const [x,y] = pt(e); drag.x = Math.max(62, Math.min(578, Math.round(x))); drag.y = Math.max(16, Math.min(324, Math.round(y))); const g = svg.querySelector(`[data-n="${drag.id}"]`); g.setAttribute('transform', `translate(${drag.x},${drag.y})`); };
+    svg.onpointerup = () => { if(!drag) return; const n = drag; drag = null; if(moved){ save(); draw(); return; } tapNode(n); };
+    const selA = node.querySelector('[data-a]'), selZ = node.querySelector('[data-z]'), msg = node.querySelector('[data-msg]'), whyIn = node.querySelector('[data-why]');
+    if(m.nodes.length > 1 && selA.value===selZ.value) selZ.selectedIndex = 1;
+    const say = (t, warn) => { msg.textContent = t; msg.classList.toggle('warnmsg', !!warn); };
+    const tapNode = n => { svg.querySelectorAll('.node').forEach(g => g.classList.remove('picked'));
+      if(!tapFirst || tapFirst===n.id){ tapFirst = n.id; selA.value = n.id; svg.querySelector(`[data-n="${n.id}"]`).classList.add('picked'); say(`From “${n.label}”. Now tap the piece the arrow goes to.`); return; }
+      const from = m.nodes.find(x => x.id===tapFirst); selA.value = tapFirst; selZ.value = n.id; tapFirst = null; say(`Arrow from “${from.label}” to “${n.label}”. Type the reason, then press Add arrow.`); whyIn.focus(); };
+    node.querySelector('[data-edge]').onclick = () => { const a = selA.value, z = selZ.value, why = whyIn.value.trim();
+      if(m.nodes.length < 2) return say('Put at least two pieces on the map first: tap the pieces above the map.', true);
+      if(a===z) return say('Pick two different pieces for From and to.', true);
+      if(!why){ whyIn.focus(); return say('Type the reason on the arrow first, in the “helps because…” box.', true); }
+      m.edges.push({a, b:z, why}); save(); draw(); };
+    node.querySelectorAll('[data-del]').forEach(x => x.onclick = () => { m.edges.splice(+x.dataset.del,1); save(); draw(); }); };
+  draw(); }
+
+// ---------- Teacher view ----------
+let T_FBMSG = '';
+let T_SEC = 'all', T_DAY = 'd1', T_OPEN = null, T_DRAW = '', T_WALL = '', T_NAMES = false;
+const TAGS = {mis:'Misunderstanding to work on', int:'Interesting idea'};
+const flagOf = (sid, code) => S.flags.find(f => f.sid===sid && f.code===code);
+;(window.__parts = window.__parts || []).push(4);</script>
+<script>(window.__start = window.__start || []).push(5);
+function setFlag(sid, code, tag){ S.flags = S.flags.filter(f => !(f.sid===sid && f.code===code)); if(tag) S.flags.push({sid, code, tag, t:now()}); save(); }
+const flagBtns = (sid, code) => { const f = flagOf(sid, code); return `<span class="flagrow">${Object.entries(TAGS).map(([k,v]) => `<button class="btn ghost sm ${f && f.tag===k ? 'onflag':''}" data-flag="${sid}|${code}|${k}">${f && f.tag===k ? '✓ ' : ''}${v}</button>`).join('')}</span>`; };
+function wireFlags(el){ el.querySelectorAll('[data-flag]').forEach(b => b.onclick = () => { const [sid, code, tag] = b.dataset.flag.split('|'); const f = flagOf(sid, code); setFlag(sid, code, f && f.tag===tag ? null : tag); render(); }); }
+const secRoster = () => ROSTER.filter(r => T_SEC==='all' || r.sec===T_SEC);
+const nm = r => esc(r.first + ' ' + r.last);
+const PLACEMENT = [
+ ['Marking Period 2','Agenda Wk 15 · Cell Membrane','Meeting 1','Day 1: The membrane is choosy','day-1'],
+ ['Marking Period 2','Agenda Wk 15 · Cell Membrane','Meeting 2','Day 2: How the membrane is built','day-2'],
+ ['Marking Period 2','Agenda Wk 16 · Cell Transport','Meeting 1','Day 3: Use evidence to explain transport','day-3'],
+ ['Marking Period 2','Agenda Wk 15–16','Any meeting','Challenge Studio (optional)','studio']];
+function renderTeacher(app){ const tab = route.tab;
+  const tabs = [['live','During class'],['wall','Whole class'],['discuss','Discuss'],['question','By question'],['next','Next class'],['growth','Growth and records'],['records','Spreadsheet export'],['schoology','Schoology']];
+  app.innerHTML = `<header class="hero slim"><p class="eyebrow">Teacher view · ${LESSON.unit} ${LESSON.title}${API ? '' : ' · fictional students'}</p><h1>${tabs.find(t => t[0]===tab)?.[1] || 'During class'}</h1></header>
+   <nav class="ttabs">${tabs.map(t => `<a href="#teacher-${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</a>`).join('')}</nav>
+   <div class="row wrap filters"><label>Section <select id="tsec"><option value="all">All sections (whole record)</option>${Object.entries(SECTIONS).map(([k,v]) => `<option value="${k}" ${T_SEC===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label>
+   ${tab==='live'||tab==='question'||tab==='wall' ? `<label>Day <select id="tday">${LESSON.days.filter(d=>!d.extension).map(d => `<option value="${d.id}" ${T_DAY===d.id?'selected':''}>${d.n}: ${esc(d.title)}</option>`).join('')}</select></label>` : ''}
+   ${API ? '<span class="small" id="savest"></span>' : '<button class="btn ghost" id="treset">Reset sample data</button>'}</div><div id="tbody"></div>`;
+  $('#tsec').onchange = e => { T_SEC = e.target.value; render(); }; const td = $('#tday'); if(td) td.onchange = e => { T_DAY = e.target.value; T_OPEN = null; render(); };
+  const trs = $('#treset'); if(trs) trs.onclick = () => { seed(); render(); };
+  ({live:tLive, wall:tWall, discuss:tDiscuss, question:tQuestion, next:tNext, growth:tGrowth, records:tRecords, schoology:tSchoology}[tab] || tLive)($('#tbody')); }
+
+function tLive(el){ const R = secRoster(), qs = scored(T_DAY), d = LESSON.days.find(x => x.id===T_DAY);
+  const stops = d.pages.flatMap((p,pi) => p.b.filter(b => b.ty==='stop').map(b => ({b, pi})));
+  const started = R.filter(r => qs.some(q => answered(stu(r.id), q.code))).length; const reqN = required(T_DAY).length;
+  const draws = d.pages.flatMap(p => p.b.filter(b => b.ty==='draw' || b.ty==='photo'));
+  if(!draws.some(x => x.id===T_DRAW)) T_DRAW = draws[0]?.id || '';
+  let h = `<div class="tiles3"><div class="stat"><b>${started} of ${R.length}</b><span>students have started ${d.n} (whole roster)</span></div><div class="stat"><b>${R.length - started}</b><span>not started</span></div><div class="stat"><b>${R.reduce((s,r) => s + stats(stu(r.id), T_DAY).revised, 0)}</b><span>revisions written</span></div></div>
+  <section class="card"><h2>Class discussion stops</h2><ul class="stops">${stops.map(s => `<li><span class="pill ${S.released[s.b.id]?'ok':'todo'}">${S.released[s.b.id]?'released':'holding'}</span> Page ${s.pi+1} · ${s.b.h.replace(/<[^>]+>/g,'').slice(0,90)} <button class="btn ghost" data-stop="${s.b.id}">${S.released[s.b.id]?'Hold again':'Release'}</button></li>`).join('')}</ul></section>
+  ${API && !HOST ? `<section class="card"><h2>AI feedback</h2><p class="small">Sends each student’s latest answer on the designated questions for ${d.n} to the model set for that question. Answers that already have feedback on their latest version are skipped.</p><div class="row wrap"><button class="btn" id="runfb">Send ${d.n} answers for feedback</button><span class="small" id="fbstat">${T_FBMSG || scored(T_DAY).filter(q => q.b.ai).length + ' designated questions on this day.'}</span></div></section>` : ''}
+  <section class="card"><h2>Answers as they come in</h2><p class="small">Dot = first answer. Ring = revised. Color = concept check (green got it, amber partly, red not yet). Empty = not started, never zero. Select a cell to read the answer.</p><div class="scroll"><table class="grid live"><thead><tr><th>Student</th>${qs.map(q => `<th title="${esc(q.b.prompt)}"><span>${q.pi+1}<br>${esc(q.short.replace('CA','').slice(0,9))}${q.b.ifdone ? '<br>challenge' : ''}</span></th>`).join('')}<th>Done</th></tr></thead><tbody>
+  ${R.map(r => { const st = stu(r.id); return `<tr><th>${nm(r)} <span class="small">${r.sec}</span></th>${qs.map(q => { const a = answered(st, q.code), c = concept(st, q), rv = (st.rev[q.code]||[]).length; return `<td><button class="cell ${a ? (c||'plain') : 'none'} ${rv?'ring':''} ${T_OPEN && T_OPEN[0]===r.id && T_OPEN[1]===q.code ? 'sel':''}" data-open="${r.id}|${q.code}" aria-label="${nm(r)}, ${esc(q.short)}: ${a ? (c||'answered') : 'not started'}">${a ? '●' : ''}</button></td>`; }).join('')}<td>${stats(st, T_DAY).done}/${stats(st, T_DAY).total}</td></tr>`; }).join('')}</tbody></table></div><div id="tdetail"></div></section>
+  <section class="card"><h2>Drawings, models and photos</h2><label>Show <select id="tdraw">${draws.map(x => `<option value="${esc(x.id)}" ${x.id===T_DRAW?'selected':''}>${esc(x.prompt.slice(0,70))}</option>`).join('')}</select></label><div class="thumbs" id="thumbs"></div></section>`;
+  el.innerHTML = h;
+  el.querySelectorAll('[data-stop]').forEach(b => b.onclick = () => { const id = b.dataset.stop; if(S.released[id]) delete S.released[id]; else S.released[id] = now(); save(); render(); });
+  el.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { T_OPEN = b.dataset.open.split('|'); render(); });
+  $('#tdraw').onchange = e => { T_DRAW = e.target.value; render(); };
+  const rf = $('#runfb'); if(rf) rf.onclick = async () => { rf.disabled = true; const stat = $('#fbstat'); let done = 0; try{ for(;;){ const d2 = await api('api/feedback/run', {day:T_DAY, limit:3}); done += d2.done; stat.textContent = `${done} sent, ${d2.remaining} to go…`; if(!d2.remaining || !d2.done) { T_FBMSG = d2.error ? `Stopped after ${done}: ${d2.error}. Nothing was half-written; fix the cause and send again.` : `${done} feedback responses written. Nothing left to send.`; stat.textContent = T_FBMSG; break; } } await pull(false); }catch(e){ stat.textContent = 'The feedback run stopped: ' + e.message; } rf.disabled = false; };
+  if(T_OPEN) detail($('#tdetail'));
+  const db = draws.find(x => x.id===T_DRAW); if(db && db.ty==='photo'){ const box = $('#thumbs'); R.forEach(r => { const p = (stu(r.id).ph||{})[db.id]; const f = document.createElement('figure'); if(p){ const im = document.createElement('img'); im.src = p.src; im.alt = 'Photo from ' + r.first + ' ' + r.last; f.appendChild(im); } else f.className = 'empty'; const cap = document.createElement('figcaption'); cap.textContent = r.first + ' ' + r.last + (p ? '' : ' · no photo'); f.appendChild(cap); box.appendChild(f); }); }
+  else if(db){ const box = $('#thumbs'); R.forEach(r => { const st = stu(r.id), sk = st.dr[db.id]; const f = document.createElement('figure'); const c = document.createElement('canvas'); c.width = DW; c.height = DH; f.appendChild(c); const cap = document.createElement('figcaption'); cap.textContent = r.first + ' ' + r.last + (sk && sk.length ? '' : ' · not started'); f.appendChild(cap); if(!sk || !sk.length) f.className = 'empty'; box.appendChild(f); const ctx = c.getContext('2d'); const paint = () => { paintBg(ctx, db.bg, paint); paintStrokes(ctx, sk, db.pens || ['label']); }; paint(); }); } }
+
+function detail(el){ const [sid, code] = T_OPEN; const r = ROSTER.find(x => x.id===sid), st = stu(sid), q = QBY[code]; const a = st.a[code];
+  if(!a){ el.innerHTML = `<div class="detail"><h3>${nm(r)} · ${esc(q.short)}</h3><p>Not started. Nothing has been recorded for this question.</p></div>`; return; }
+  const auto = conceptAuto(q, latestText(st, code)), mark = st.mark[code];
+  el.innerHTML = `<div class="detail"><h3>${nm(r)} · ${esc(code)}</h3><p class="small">${esc(q.b.prompt)}</p><div class="ans"><p class="eyebrow">First answer</p>${a.rows ? `<table class="grid"><tbody>${a.rows.map(x => `<tr>${x.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : `<p>${esc(ansText(a))}</p>`}</div>
+   ${(st.rev[code]||[]).map((v,i) => `<div class="ans rev"><p class="eyebrow">Revision ${i+1}</p><p>${esc(v.text)}</p></div>`).join('')}
+   ${q.b.ideas ? `<p><b>Concept check:</b> auto-check says <span class="pill ${auto}">${{got:'got it',partly:'partly',notyet:'not yet'}[auto]}</span>${mark ? ` · you marked <span class="pill ${mark}">${{got:'got it',partly:'partly',notyet:'not yet'}[mark]}</span>` : ''}. Ideas not found in the wording: ${missingIdeas(q, latestText(st, code)).map(i => esc(i.n)).join(' ') || 'none'}</p>
+   <div class="row wrap">${[['got','Got it'],['partly','Partly'],['notyet','Not yet']].map(m => `<button class="btn ghost" data-mark="${m[0]}">${m[1]}</button>`).join('')}<button class="btn ghost" data-mark="">Use auto-check</button></div>` : ''}
+   ${a.rows ? '' : `<p><b>Writing:</b> ${WL[writingLevel(latestText(st, code))]} (estimate from the latest wording)</p><p><b>Save for class discussion, without the name:</b> ${flagBtns(sid, code)}</p>`}</div>`; wireFlags(el);
+  el.querySelectorAll('[data-mark]').forEach(b => b.onclick = () => { if(b.dataset.mark) st.mark[code] = b.dataset.mark; else delete st.mark[code]; save(); render(); }); }
+
+function qSummary(q, R){ const out = {q, n:R.length, ans:0, got:0, partly:0, notyet:0, miss:{}};
+  R.forEach(r => { const st = stu(r.id); if(!answered(st, q.code)) return; out.ans++; const c = concept(st, q); if(c) out[c]++; missingIdeas(q, latestText(st, q.code)).forEach(i => out.miss[i.n] = (out.miss[i.n]||0) + 1); });
+  out.top = Object.entries(out.miss).sort((a,b) => b[1]-a[1])[0]; return out; }
+function tQuestion(el){ const R = secRoster(), d = LESSON.days.find(x => x.id===T_DAY);
+  el.innerHTML = scored(T_DAY).map(q => { const s = qSummary(q, R); const w = v => (100*v/s.n).toFixed(1);
+    return `<section class="card qsum"><h3>Page ${q.pi+1} · ${esc(d.pages[q.pi].t)} <span class="small">${esc(q.code)}</span></h3><p>${esc(q.b.prompt)}</p>
+    <div class="stack" role="img" aria-label="${s.got} got it, ${s.partly} partly, ${s.notyet} not yet, ${s.n - s.ans} not started"><i class="got" style="width:${w(s.got)}%"></i><i class="partly" style="width:${w(s.partly)}%"></i><i class="notyet" style="width:${w(s.notyet)}%"></i><i class="plain" style="width:${w(s.ans - s.got - s.partly - s.notyet)}%"></i></div>
+    <p class="small"><b>${s.ans} of ${s.n}</b> answered (whole roster) · got it ${s.got} · partly ${s.partly} · not yet ${s.notyet} · not started ${s.n - s.ans}</p>
+    ${s.top ? `<p><b>Most often missing (${s.top[1]} students):</b> ${esc(s.top[0])}</p>` : ''}
+    <details><summary>Read the ${s.ans} answers</summary>${R.filter(r => answered(stu(r.id), q.code)).map(r => { const st = stu(r.id); return `<p class="resp"><b>${nm(r)}</b> <span class="pill ${concept(st,q)||'plain'}">${{got:'got it',partly:'partly',notyet:'not yet'}[concept(st,q)] || 'answered'}</span><br>${esc(latestText(st, q.code))}</p>`; }).join('')}</details></section>`; }).join(''); }
+
+function nextText(){ const R = secRoster(); const lines = []; const secName = T_SEC==='all' ? 'All sections' : SECTIONS[T_SEC];
+  lines.push(`${LESSON.unit} ${LESSON.title} · summary for next class · ${secName} · ${R.length} students on the roster`);
+  LESSON.days.filter(d => !d.extension).forEach(d => { const qs = scored(d.id); const started = R.filter(r => qs.some(q => answered(stu(r.id), q.code)));
+    if(!started.length){ lines.push(`\n${d.n}: not started by anyone yet.`); return; }
+    lines.push(`\n${d.n}: ${started.length} of ${R.length} started.`);
+    const ranked = qs.map(q => qSummary(q, R)).filter(s => s.ans > 0 && s.q.b.ideas && s.got/s.ans < .6).sort((a,b) => (a.got/a.ans) - (b.got/b.ans)).slice(0,2);
+    ranked.forEach(s => lines.push(`  Reteach: page ${s.q.pi+1} (${s.q.short}). ${s.got} of ${s.ans} answers show the idea.${s.top ? ' Missing most: ' + s.top[0] : ''}`));
+    const part = qs.filter(q => !q.b.ifdone).map(q => qSummary(q, R)).sort((a,b) => a.ans - b.ans)[0]; lines.push(`  Fewest answers: page ${part.q.pi+1} (${part.q.short}), ${part.ans} of ${R.length}.`); });
+  const fl = S.flags.filter(f => R.some(r => r.id===f.sid)); lines.push(`\nSaved for discussion: ${fl.filter(f => f.tag==='mis').length} misunderstandings, ${fl.filter(f => f.tag==='int').length} interesting ideas (see the Discuss tab).`);
+  const none = R.filter(r => !scored().some(q => answered(stu(r.id), q.code))); lines.push(`\nNot started on any day (${none.length}): ${none.map(r => r.first + ' ' + r.last).join(', ') || 'none'}. These are blanks, not zeros.`);
+  const rev = R.filter(r => stats(stu(r.id)).revised > 0); lines.push(`Revised at least one answer (${rev.length}): ${rev.map(r => r.first + ' ' + r.last).join(', ') || 'none'}.`);
+  const wl = R.map(r => stats(stu(r.id)).writ).filter(v => v != null); lines.push(`Writing: ${wl.filter(v => v < 1.5).length} students are mostly writing a claim with no evidence; ${wl.filter(v => v >= 2).length} usually give evidence with their claim.`);
+  return lines.join('\n'); }
+function tNext(el){ const t = nextText(); el.innerHTML = `<section class="card"><p class="small">Built from what students have saved so far. Concept counts use your marks where you made them and the auto-check everywhere else.</p><pre class="summary" id="nexttxt">${esc(t)}</pre><button class="btn" id="copynext">Copy summary</button> <span class="small" id="copied"></span></section>`;
+  $('#copynext').onclick = () => copyText(t, $('#copied')); }
+function copyText(t, note){ const done = ok => { note.textContent = ok ? 'Copied.' : 'Copy did not work here. Select the text and copy it.'; }; try{ navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); }catch(e){ done(false); } }
+
+function tGrowth(el){ const R = secRoster(); const days = LESSON.days.filter(d => !d.extension);
+  const cellBar = v => v==null ? '<td class="na">—</td>' : `<td><div class="bar sm"><i style="width:${v}%"></i></div>${Math.round(v)}%</td>`;
+  const block = (title, f, note) => `<section class="card"><h2>${title}</h2><p class="small">${note}</p><div class="scroll"><table class="grid"><thead><tr><th>Student</th><th>${esc(PRIOR.unit)}</th>${days.map(d => `<th>${d.n}</th>`).join('')}<th>${LESSON.unit} overall</th></tr></thead><tbody>${R.map(r => { const st = stu(r.id); return `<tr><th>${nm(r)} <span class="small">${r.sec}</span></th>${f(r, st)}</tr>`; }).join('')}</tbody></table></div></section>`;
+  el.innerHTML = `<p class="small">Three measures, kept separate. ${API ? 'The prior-unit column fills in once an earlier unit has run on this site.' : 'The first column is a fictional prior unit, shown so you can see a record carry across units.'}</p>` +
+   block('Completion', (r,st) => cellBar((PRIOR.rec[r.id]||[])[0]) + days.map(d => cellBar(stats(st,d.id).comp)).join('') + cellBar(stats(st).comp), 'Scored first answers saved, out of those assigned. Practice and optional work never count against a student.') +
+   block('Concepts', (r,st) => cellBar((PRIOR.rec[r.id]||[])[1]) + days.map(d => cellBar(stats(st,d.id).conc)).join('') + cellBar(stats(st).conc), 'Share of answered questions that show the critical aspect. A dash means no answers yet, not zero.') +
+   block('Writing', (r,st) => { const f = v => v==null ? '<td class="na">—</td>' : `<td><div class="bar sm"><i style="width:${v/3*100}%"></i></div>${WL[Math.round(v)]}</td>`; return f((PRIOR.rec[r.id]||[])[2]) + days.map(d => f(stats(st,d.id).writ)).join('') + f(stats(st).writ); }, 'Claim, claim + evidence, or claim + evidence + reasoning, estimated from each latest answer.'); }
+;(window.__parts = window.__parts || []).push(5);</script>
+<script>(window.__start = window.__start || []).push(6);
+
+const csvCell = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g,'""') + '"' : String(v);
+const NOTES_COL = 'Cell Membrane & Transport — Notes', REV_COL = 'Cell Membrane & Transport — Summative Revisions';
+function csvRows(R){ const qs = scored(); const drafts = qs.filter(q => q.b.draft); return R.map(r => { const st = stu(r.id); const s = stats(st); const dr = drafts.filter(q => (st.rev[q.code]||[]).length).length; const ex = EXISTING[r.id] || {};
+  const notes = ex.notes != null ? {v:'', why:`skipped: Schoology already has ${ex.notes}`} : s.done ? {v:(10*s.done/s.total).toFixed(1), why:`${s.done} of ${s.total} first answers`} : {v:'', why:'blank: not started'};
+  const rev = ex.rev != null ? {v:'', why:`skipped: Schoology already has ${ex.rev}`} : dr ? {v:(10*dr/drafts.length).toFixed(1), why:`${dr} of ${drafts.length} revisions`} : {v:'', why:'blank: no revision yet'};
+  return {r, notes, rev}; }); }
+function tSchoology(el){ const R = secRoster(), rows = csvRows(R); const base = location.href.split('#')[0];
+  const csv = [['Unique User ID','First Name','Last Name',NOTES_COL].map(csvCell).join(','), ...rows.map(x => [x.r.id, x.r.first, x.r.last, x.notes.v].map(csvCell).join(','))].join('\n');
+  el.innerHTML = `<section class="card"><h2>Placement list</h2><p class="small">Where each student page goes in Schoology. Schoology is where students find the work. Due dates stay in the teacher-reviewed Agenda, which controls Infinite Campus; none are set here.</p><div class="scroll"><table class="grid"><thead><tr><th>Marking period</th><th>Week</th><th>Day</th><th>Student page</th><th>Link to review</th></tr></thead><tbody>${PLACEMENT.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td><a href="#${p[4]}">${esc(base)}#${p[4]}</a></td></tr>`).join('')}</tbody></table></div><p class="small">Schoology folder: Marking Period 2 → Cycle 09 · Cell Membrane & Transport. A page inside a day links as #day-2-p9 (Day 2, page 9).</p></section>
+  <section class="card"><h2>Completion-grade CSV preview</h2><p class="small">One row per student in ${T_SEC==='all' ? 'both sections; pick one section above before you copy, because Schoology imports one section at a time' : esc(SECTIONS[T_SEC])}. Points are out of 10. Revisions go into Infinite Campus separately, so this file has no revisions column. Blank cells stay blank: no zeros are invented, and a grade already in Schoology is never replaced.</p><div class="scroll"><table class="grid"><thead><tr><th>Unique User ID</th><th>Student</th><th>${NOTES_COL}</th><th>Why</th></tr></thead><tbody>${rows.map(x => `<tr><td>${x.r.id}</td><th>${nm(x.r)}</th><td class="num">${x.notes.v===''?'<span class="na">blank</span>':x.notes.v}</td><td class="small">${esc(x.notes.why)}</td></tr>`).join('')}</tbody></table></div>
+  <pre class="summary" id="csvtxt">${esc(csv)}</pre><button class="btn" id="copycsv">Copy CSV</button> <span class="small" id="copied2"></span></section>`;
+  $('#copycsv').onclick = () => copyText(csv, $('#copied2')); }
+
+function tWall(el){ const R = secRoster(), qs = scored(T_DAY).filter(q => q.b.ty==='q'); if(!qs.some(q => q.code===T_WALL)) T_WALL = qs[0].code; const q = QBY[T_WALL]; const ans = R.filter(r => answered(stu(r.id), q.code));
+  el.innerHTML = `<div class="row wrap"><label>Question <select id="twall">${qs.map(x => `<option value="${x.code}" ${x.code===T_WALL?'selected':''}>Page ${x.pi+1} · ${esc(x.short)}</option>`).join('')}</select></label><label class="tog"><input type="checkbox" id="tnames" ${T_NAMES?'checked':''}> Show names</label><span class="small">${ans.length} of ${R.length} answered. Names are hidden unless you turn them on.</span></div>
+  <section class="wall"><h2>${esc(q.b.prompt)}</h2><div class="wallgrid">${ans.map(r => { const st = stu(r.id), f = flagOf(r.id, q.code); return `<div class="wcard ${f ? 'f-'+f.tag : ''}">${T_NAMES ? `<p class="eyebrow">${nm(r)}</p>` : ''}<p>${esc(latestText(st, q.code))}</p>${flagBtns(r.id, q.code)}</div>`; }).join('') || '<p>No answers yet.</p>'}</div></section>`;
+  $('#twall').onchange = e => { T_WALL = e.target.value; render(); }; $('#tnames').onchange = e => { T_NAMES = e.target.checked; render(); }; wireFlags(el); }
+function tDiscuss(el){ const R = secRoster(); const fl = S.flags.filter(f => R.some(r => r.id===f.sid));
+  el.innerHTML = `<p class="small">Answers you saved for discussion, shown without names. Put this tab on the board for the wrap-up. Save an answer from During class or Whole class.</p>` + (fl.length ? '' : '<section class="card"><p>Nothing saved yet.</p></section>') +
+   Object.entries(TAGS).map(([k,v]) => { const items = fl.filter(f => f.tag===k); if(!items.length) return ''; return `<section class="wall"><h2>${v}</h2><div class="wallgrid">${items.map(f => { const q = QBY[f.code], d = LESSON.days.find(x => x.id===q.day); return `<div class="wcard f-${k}"><p class="eyebrow">${d.n} · ${esc(d.pages[q.pi].t)}</p><p>${esc(latestText(stu(f.sid), f.code))}</p><button class="x" data-unflag="${f.sid}|${f.code}">remove from this page</button></div>`; }).join('')}</div></section>`; }).join('');
+  el.querySelectorAll('[data-unflag]').forEach(b => b.onclick = () => { const [sid, code] = b.dataset.unflag.split('|'); setFlag(sid, code, null); render(); }); }
+
+function recordRows(R){ const out = []; R.forEach(r => { const st = stu(r.id); ALLQ.forEach(q => { const a = st.a[q.code]; if(!a || !ansText(a).trim()) return; const d = LESSON.days.find(x => x.id===q.day); const fl = flagOf(r.id, q.code);
+    const base = ['2026-27', LESSON.unit, r.sec, r.id, r.last, r.first, d.n, q.pi+1, q.code, q.kind + (q.b.ifdone ? ' (challenge)' : '')];
+    const fbs = (st.fbl && st.fbl[q.code]) || []; const fbFor = n => fbs.filter(f => f.on===n).map(f => f.text).join(' | ');
+    const versions = [{label:'first answer', t:a.t, text: a.rows ? a.rows.map(x => x.join(' / ')).join(' ; ') : ansText(a)}, ...(st.rev[q.code]||[]).map((v,i) => ({label:'revision ' + (i+1), t:v.t, text:v.text}))];
+    versions.forEach((v,i) => { const last = i===versions.length-1; out.push([...base, v.label, v.t, v.text, fbFor(i), q.b.ideas ? (conceptAuto(q, v.text) || '') : '', last ? (st.mark[q.code] || '') : '', q.b.ty==='q' ? writingLevel(v.text) : '', last && fl ? TAGS[fl.tag] : '']); }); }); });
+  return out; }
+const REC_HEAD = ['School year','Unit','Section','Unique User ID','Last name','First name','Day','Page','Response code','Kind','Version','Saved at','Answer text','Feedback shown after this version','Concept (auto-check)','Concept (teacher mark)','Writing level 0-3','Saved for discussion'];
+function tRecords(el){ const R = secRoster(), rows = recordRows(R); const csv = [REC_HEAD, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
+  el.innerHTML = `<section class="card"><h2>One row per saved version</h2><p class="small">${rows.length} rows for ${R.length} students. A first answer and each revision get their own row, so nothing is overwritten. Students with no answers have no rows. Paste into a Google Sheet: the columns stay the same for every unit, so each new cycle adds rows to the same year workbook.</p><div class="scroll" style="max-height:420px;overflow:auto"><table class="grid"><thead><tr>${REC_HEAD.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,40).map(r => `<tr>${r.map(c => `<td>${esc(String(c).slice(0,90))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="small">Showing the first ${Math.min(40, rows.length)} rows. The copy button takes all of them.</p><button class="btn" id="copyrec">Copy all rows as CSV</button> <span class="small" id="copied3"></span></section>`;
+  $('#copyrec').onclick = () => copyText(csv, $('#copied3')); }
+
+// ---------- Start ----------
+async function boot(){ $('#bankclose').onclick = () => { $('#bankdlg').close(); document.querySelectorAll('[data-banklink]').forEach(n => { const b = BLBY[n.dataset.banklink]; if(b) renderBankLink(n, b, me()); }); };
+  HOST = await waitHost(); if(HOST) watchImgs(); else if(onAppsScript()){ document.querySelector('.proto').hidden = true; $('#app').innerHTML = '<section class="card"><h2>The class site could not connect</h2><p>Reload the page. If this keeps happening, tell your teacher.</p><p class="small">Details: ' + esc((location.hostname || 'no host') + ' · google ' + typeof window.google + (window.google ? ' · script ' + typeof google.script : '')) + '</p></section>'; return; }
+  if(HOST){ bootStep('signing in'); try{ ME = await GS('classMe'); API = true; }catch(e){ $('#app').innerHTML = '<section class="card"><h2>You can’t open this lesson yet</h2><p>' + esc(e.message) + '</p></section>'; document.querySelector('.proto').hidden = true; return; } }
+  else try{ const ac = new AbortController(); setTimeout(() => ac.abort(), 5000); const r = await fetch('api/me', {signal: ac.signal}); if(r.status===401){ location.href = 'login'; return; } if(r.ok && (r.headers.get('content-type') || '').includes('json')){ ME = await r.json(); API = true; } }catch(e){}
+  if(API){ document.querySelector('.proto').hidden = true; try{ await pull(true); }catch(e){ $('#app').innerHTML = '<section class="card"><h2>The lesson could not load</h2><p>Check your connection and reload the page.</p></section>'; return; } setInterval(() => pull(false), HOST && ME.role!=='teacher' ? 30000 : 15000); }
+  else { S = load(); if(!S || S.v !== 1) seed(); S.flags ||= []; }
+  if(HOST && !location.hash) await new Promise(res => { setTimeout(res, 1500); try{ google.script.url.getLocation(loc => { const d = String((loc && loc.parameter && loc.parameter.day) || ''); if(/^(day-[1-9]|studio|labs)$/.test(d)) history.replaceState(null, '', '#' + d); res(); }); }catch(e){ res(); } });
+  render(); }
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+
+;(window.__parts = window.__parts || []).push(6);</script>
+<script>if((window.__parts || []).length !== 7){ var b = document.getElementById("bootmsg"); if(b) b.textContent = "Part of the lesson did not load (" + (window.__parts || []).length + " of 7 parts). Reload the page."; }</script>
+<script>(function(){ try{ var errs = window.__errs || []; if(!errs.length) return; var started = window.__start || [];
+  var sc = Array.prototype.slice.call(document.scripts).filter(function(x){ return /window\.__start = window\.__start \|\| \[\]\)\.push\(/.test(x.text.slice(0, 80)); });
+  var out = [];
+  sc.forEach(function(x, i){ var m = x.text.slice(0, 80).match(/push\((\d+)\)/); var n = m ? +m[1] : i; if(started.indexOf(n) >= 0) return;
+    try{ new Function(x.text); out.push('part ' + n + ' parses here'); }catch(e){ var L = x.text.split(String.fromCharCode(10)); out.push('part ' + n + ' ' + e.message + ' lines ' + L.length);
+      for(var k = 0; k < L.length; k++){ var t = L.slice(0, k + 1).join(String.fromCharCode(10)); }
+      var lo = 0, hi = L.length; // find first line after which the text cannot be completed: test each line alone for odd characters
+      for(var j = 0; j < L.length; j++){ var bad = L[j].replace(/[\x20-\x7e -‧‪-￿\t]/g, ''); if(bad) out.push('line ' + (j+1) + ' odd chars ' + bad.split('').map(function(c){ return c.charCodeAt(0); }).join(',')); }
+      out.push('around: ' + L.slice(18, 24).map(function(l){ return l.slice(0, 160); }).join(' ¶ ')); } });
+  var d = document.getElementById('hosterr'); if(d) d.textContent += ' || DEBUG: ' + out.join(' || '); }catch(e){} })();</script></body>
+</html>

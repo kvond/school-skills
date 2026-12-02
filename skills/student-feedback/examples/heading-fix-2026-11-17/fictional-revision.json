@@ -1,0 +1,21 @@
+{
+ "type": "revision",
+ "layout": "lesson_onepage",
+ "kicker": "BIOLOGY / REVISION",
+ "name": "Avery Q.",
+ "lesson": "Fictional lesson: Cycles of Matter",
+ "date": "2026-11-16",
+ "aspects": [
+  {
+   "name": "Carbon moves from the air into living things",
+   "level": "Developing"
+  },
+  {
+   "name": "Matter cycles, energy does not",
+   "level": "Evidence unavailable"
+  }
+ ],
+ "how_you_did": "Fictional example text. You trace carbon dioxide into the sugars a plant builds. The second question was left blank, so there is no evidence yet about energy.",
+ "question": "Synthetic example: if the carbon atoms in burning wood do not disappear, where do they go?",
+ "footer": "Conceptual feedback is not a grade."
+}
