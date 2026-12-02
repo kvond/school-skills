@@ -5,6 +5,8 @@ this page, then `SKILL.md` and `next-cycles.md` in this folder, then the repo's
 `ai-ops/NAMES.md` and `ai-ops/privacy-rules/`. Write only the canonical names in
 NAMES.md.
 
+Lesson Host files moved 2026-12-02: `lesson-site-backups/`, `tools/lesson-host/`, `release/` and `scripts/lesson_host_live_check.py` are in the private repo `kvond/lesson-host` (the live check script once lesson-host PR #1 merges). Paths below are relative to that repo.
+
 ## What the skill is
 
 `vt-lesson-site` builds, checks and stages one Variation Theory (VT) cycle's

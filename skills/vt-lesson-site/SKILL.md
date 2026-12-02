@@ -465,7 +465,7 @@ Run all of them on every day, including the Challenge Studio.
 14. **Question details (2026-12-01):** every bundle that will be staged or
     imported, including a one-lesson or incremental bundle that reuses
     pictures from an earlier version, goes through
-    `tools/lesson-host/add-question-details.cjs` first. The tool makes each
+    `tools/lesson-host/add-question-details.cjs` (in `kvond/lesson-host`) first. The tool makes each
     lesson page send its question details (Day, Page, Kind, Question) when a
     student saves, and adds `questions/<lesson>.json` from the page itself, so
     the private Biology answers sheet never gets blank Day, Page, Kind or
