@@ -20,6 +20,22 @@ the finished deck. vt-skill §20 sets the opening sequence and §19 sets how act
 are found. simplify-teaching-materials (formerly make-teaching-materials) sets the
 document layout.
 
+## Short and spaced (Katherine, 2026-12-02)
+
+Her words: "stop handing me this overly bloated text."
+
+- **Short headings.** A few words each.
+
+- **A few bullets per section.** One line each, two at most.
+
+- **White space.** A blank line between sections.
+
+- **No dense paragraphs.** Turn any paragraph into bullets.
+
+- **Only what she needs while teaching.** Cut background and process notes.
+
+The parts in §2 stay. Each gets a line or two, not a paragraph.
+
 ## Katherine's own VT decks: the guide replaces the teaching notes (2026-11-23)
 
 Katherine, 2026-11-23: the VT teaching notes are the same thing as the teacher guide.
@@ -159,6 +175,8 @@ stopped.
 - Every critical aspect has its activity choices, with one or two marked **Pick**.
 - For her own decks: the last-checked lines are at the top and unchanged, and every stale
   file moved under §7 is listed with its reason.
+- Short and spaced: short headings, a few one-line bullets per section, a blank line between
+  sections, no dense paragraphs.
 - Layout follows simplify-teaching-materials unless Katherine asks for another format.
 
 ## 5. Format and delivery
