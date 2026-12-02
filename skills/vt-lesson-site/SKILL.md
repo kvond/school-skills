@@ -227,7 +227,8 @@ then offer a revision box there and save the revision separately. If earlier
 feedback or a revision cannot be matched, hold it; do not say it was posted or
 offer a revision box. Do not require this for mechanical tasks, such as recall,
 links, or raw measurements. This exception changes no grading rules or other
-courses' feedback and revisions.
+courses' feedback and revisions. From Cycle 09 Day 2, each follow-up run also
+codes the answer by critical aspect (§4.22).
 
 ### 4.16 SageModeler: build the model after the lab, extend it at the close (2026-11-20)
 Her words: "we want a Sage modeler option. If you could put one at the end of
@@ -415,6 +416,33 @@ Pages also carry pictures inside a section's text, on sort tiles
 (`tile_assets`), in sections labelled with another slide, and cropped
 differently from the deck. The 2026-11-24 check missed all four and listed 24
 pictures as missing when none were.
+
+### 4.22 Code Lesson Host answers by critical aspect (2026-12-02)
+Her words: "It would be interesting to code by critical aspect ... a list of
+critical aspects would be informative. How could this update the lesson host and
+feedbacking skills so that this coding is put in starting with day 2 of 09."
+Do:
+- **One tag file per lesson** in `kvond/lesson-host`, `critical-aspects/<unit>.json`:
+  the lesson's critical aspects (names exactly from the deck's "Critical aspect"
+  labels, as in student-feedback, plus any she names: Cycle 09 has CA3 Osmosis,
+  her words "osmosis is clearly a third aspect") and one tag per response code: `aspect`,
+  `focus`, `code`. Key tags by response code, never page number. A code's name is
+  not its tag. Run `node critical-aspects/check.cjs` after every change. Cycle 09
+  (from Day 2) and Cycle 10 are done; tag each later lesson before it is taught.
+- **Tags never touch the page.** No visible change, no new saved code, question
+  text unchanged. The served question list is rebuilt from the page at each
+  release, so tags are not kept there.
+- **The AI feedback service codes as it gives feedback** (§4.19): each tagged
+  answer with `code: true`, newest version, from the lesson's `coding_starts` day.
+  Codes: `discerned`, `partly`, `not yet`. Rate the relationship the aspect names,
+  not vocabulary or length. A blank answer gets no code, never `not yet`. Codes
+  are for her and the Hub; the student sees the feedback, not the code.
+- **Where codes go:** the private Biology answers spreadsheet in the Red Clay
+  Drive, tabs `Critical aspects` and `Critical aspect codes`. Exact columns:
+  `critical-aspects/sheet-columns.json`. Append only. `Teacher code`, when she
+  fills it, wins. Student words never go to GitHub.
+- **Same scale as paper:** not yet = Beginning, partly = Developing, discerned =
+  Proficient or Extending (student-feedback levels).
 
 ## 5. Checks before staging
 
