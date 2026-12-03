@@ -7,7 +7,8 @@ A&P. They apply to **all teacher-owned lesson masters, including previously taug
 not ready until §17.6 passes. When Katherine adds a specification, record it in the private central Skills
 section's VT Decks Page with its date, source and acceptance check, then mirror
 that text/version here. Read the Working Agreements (Project Manager skill, private repo
-`kvond/ai-operations`), Schedule and assigned skill Page first. Slack is discussion/provenance, not the current skill home.
+`kvond/ai-operations`), Schedule and assigned skill Page first. Slack is
+discussion/provenance, not the current skill home.
 vt-skill (job B, C or G, `renewal.md`) reads this matching backup; GitHub is not a separate hidden
 rule source. This October 27, 16:46 policy supersedes earlier Slack-first wording.
 See §17.12 for retained historical consolidation and provenance.
