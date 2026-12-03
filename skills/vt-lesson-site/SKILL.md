@@ -308,6 +308,10 @@ deployment, never a `googleusercontent.com` preview address, so Schoology makes
 the grade column. The old assignment pages it replaces are unpublished. Posting
 and unpublishing in Schoology still need her yes for that lesson. Canonical
 record: the Grading and Roster Page, November 23 entry.
+Update (2026-12-03): the teacher view's Schoology tab counts days not yet taught and
+can't see Schoology, so grades now go in by [Lesson Host grades into
+Schoology](../scheduled-school-work/lesson-host-to-schoology.md), built from the
+same answers the teacher view shows. The tab stays for looking.
 
 ### 4.19 Three revision grades, and feedback without an approval step (2026-11-23)
 Her words: "They could type it into their answers for extra credit, and then they

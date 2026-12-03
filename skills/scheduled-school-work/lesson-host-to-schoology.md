@@ -1,0 +1,73 @@
+# Lesson Host grades into Schoology
+
+The one route for Biology Lesson Host notes grades, Cycle 09 and every cycle after it. It is part of the [intake and CSV staging](SKILL.md#schoology-submission-intake-and-csv-staging) section, step 2. Everything in that section still holds.
+
+Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in accurately at all yesterday" and "make sure that the biology lesson host hands over what the teacher page holds for any cycle ... however we agree to get it from the lesson host into Schoology."
+
+## The rules
+
+- **Score only days already taught.** A day the Agenda has not reached yet counts for nothing.
+- **Not started stays blank, never 0.** A student with no saved notes answer for the day gets no score.
+- **Never lower a score already in Schoology.** Keep the higher one.
+- **Every import writes a Posted log row.** No grade goes into Schoology any other way, including typed by hand.
+- **Change no scores while reading.** Reading the teacher page, the answers sheet or Schoology changes nothing.
+
+## Schoology columns
+
+**Open: waiting on Katherine's choice.** Fill in one of these before this route runs:
+
+- **One column per day:** `Cycle NN · <title> (Day 1)`, `(Day 2)`, `(Day 3)`. Each day scores on its own.
+- **One Notes column per cycle:** `Cycle NN · <title> (review)_F`. The score covers all days taught so far.
+
+Points possible always come from the Schoology assignment itself, never from this page.
+
+## The steps
+
+1. **Students answer on Lesson Host.**
+   - Who: students. Owner: biology-lesson-host.
+   - Where: every save writes one row to the `Biology answers` sheet, tab `answers`, in Red Clay Drive. It is the same data the teacher page shows.
+   - When: during and after class.
+
+2. **Lesson Host keeps the list of scored questions per day.**
+   - Who: biology-lesson-host, once per cycle, before that cycle is taught.
+   - Where: the cycle's lesson page. Each scored notes question has a response code that starts `NOTES:` and a day.
+   - When: before the cycle's first class. Until a cycle has this list, its Lesson Host grades are held.
+
+3. **The 2:15 p.m. sweep counts answers.**
+   - Who: the sweep. Owner: school-system-map.
+   - Where: reads `Biology answers`. Reads the Agenda for which days of the cycle have been taught.
+   - How: for each student, count first answers to scored `NOTES:` questions, one per question, for taught days only. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
+   - Score = points possible × answered ÷ scored questions taught. Day 3 challenge questions count only if answered.
+   - When: the one weekday sweep at 2:15 p.m.
+
+4. **The higher score is kept.**
+   - Who: the sweep, then Claude Duet at import. Owner: school-system-map.
+   - Where: the sweep compares with the value already in that `Schoology CSV Upload` column. At import, Preview shows Schoology's current score.
+   - How: keep the higher one, and leave out any row that would lower a score. An existing 0 is a placeholder and gets replaced. If the scales differ and it can't tell which is higher, hold that score.
+
+5. **The sweep stages a Ready batch.**
+   - Who: the sweep. Owner: school-system-map.
+   - Where: one column in the `Schoology CSV Upload` sheet per Schoology assignment, titled with its exact name. One batch per section on the **Ready batches** tab of the Grading Checklist.
+   - When: same 2:15 p.m. run. It writes the **Sweep receipts** row and updates **Last run date**.
+
+6. **Claude in Chrome imports it.**
+   - Who: Claude Duet. Owner: school-system-map.
+   - Where: Katherine's UD Chrome on her Windows computer, signed in to Schoology.
+   - How: Gradebook → Import, map Unique User ID and the exact assignment, check Preview, Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
+   - When: after Katherine taps Go on the 2:15 p.m. sweep alert ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
+
+7. **Katherine looks it over.**
+   - Who: Katherine, on the teacher page. The Hub's GROWTH page reads the same answers sheet. Owners: biology-lesson-host and school-hub-work.
+   - When: any time after the import.
+
+## Why not a snapshot of the teacher page
+
+The teacher page's Schoology tab is for looking, not importing. As of December 3, 2026:
+
+- It counts all of a cycle's days, so after Day 2 a student who did everything gets 8.1 of 10.
+- Its "already in Schoology" check uses test IDs, so it never keeps a higher score.
+- Cycles 11 to 20 make no grade there.
+
+On December 2, scores from that tab went into Schoology by hand, outside this route. 13 students who had not started got 0, and no Posted log row was written. This route replaces that.
+
+When biology-lesson-host releases a teacher page that counts only taught days and reads Schoology, this page can be updated to use it.
