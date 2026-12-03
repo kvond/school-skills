@@ -19,6 +19,7 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 - Names: `Cycle NN · <title> (Day 1)`, `(Day 2)`, `(Day 3)`, one for each day the cycle has.
 - Each day scores on its own: that day's scored notes questions only.
 - A day gets a score only once it has been taught.
+- **No day columns yet: wait.** If a cycle's Schoology gradebook has no day columns, hold its Lesson Host scores until the day columns exist. Never put them in the cycle's single `_F` or `_S` column instead (Katherine, December 3, 2026, on Cycle 10, which had only `Enzymes_F` and `_S`: "Wait for day columns").
 
 Points possible always come from the Schoology assignment itself, never from this page.
 
