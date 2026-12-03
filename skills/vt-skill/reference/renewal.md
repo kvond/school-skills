@@ -57,6 +57,10 @@ Skills Page is authoritative when accessible; GitHub updates require sync verifi
 - **Order within a course:** forthcoming and current lessons first, then
   systematically revisit and update the older teacher-owned curriculum.
   Use verified VT notes, source IDs and the actual teaching calendar.
+- **Cadence (Katherine, 2026-12-03):** two lessons ahead and one from the beginning,
+  run inside Two Week Lesson Preparation ([`scheduled-school-work`](../../scheduled-school-work/SKILL.md#two-week-lesson-preparation)
+  step 1 and its past-lesson revision). Each of those decks gets a catch-up through
+  the newest What's new row.
 - **A&P** preserves original-source coverage for current, historical and new lesson construction;
   work on its verified native current deck, not an obsolete PowerPoint or draft. Coordinate with the open Anatomy release tasks so the same deck is never
   written twice.

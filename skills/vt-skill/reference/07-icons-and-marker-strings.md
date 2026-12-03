@@ -37,6 +37,12 @@ that type, and nowhere else.
 | `What if?` | What if | 1 |
 | `Getting Started` | 3-Tier Question | 2, one for each aspect |
 
+**The two December 3 additions carry no slide-type marker** ([authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03)).
+The generalisation-cases picture slide, when one is used, and the "Always,
+sometimes or never?" check carry `Critical aspect: <name>` and none of the strings
+in the table above or in §7.1. Adding them leaves every slide-type marker count
+unchanged; the `Critical aspect:` count rises by one for each added slide.
+
 Do not put a slide-type marker on a slide of a different type. That fault makes
 the prompt count the slide two times. It is the same fault as the extra
 navigation-slide count that `extract_and_grade.py` fixed on 2026-07-06.

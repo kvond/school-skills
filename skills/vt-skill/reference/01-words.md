@@ -12,10 +12,19 @@ Use this order, one time for each critical aspect.
 
 1. **Critical Aspect question.** The question that opens the aspect.
 2. **Contrast Set.** Case A against Case B. All conditions stay the same except one.
-3. **Build a Rule.** The student completes a sentence that states a general rule.
+3. **Build a Rule.** The student first meets two or three new cases where the
+   critical aspect stays the same and the surface details change, then completes
+   a sentence that states a general rule (added 2026-12-03,
+   [authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03)).
 4. **Pattern Break.** The case that strains the rule the student just made.
 5. **3-Tier Question.** Getting Started, Working On It, and Mastery. Add a word
    bank. Offer the word bank as "use any, modify any, or use none".
+
+**The quick check (added 2026-12-03).** Right after each Pattern Break, one
+unscored "Always, sometimes or never?" slide checks whether students discerned the
+aspect ([authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03)).
+It is a check inside the aspect's block, not a sixth core question, and it carries
+no slide-type marker.
 
 ### The 4 conditional slide types
 

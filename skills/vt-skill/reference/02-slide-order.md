@@ -156,12 +156,17 @@ person who does not know she needs it.]
 2. Stock-and-flow model (conditional)
 3. Contrast Set
 4. Explanation (optional). Put it after the Contrast Set. Never put it before.
-5. Build a Rule
+5. Build a Rule, opening with two or three generalisation cases: the critical
+   aspect held, the surface details changed. If they will not fit legibly, put
+   them on one picture slide immediately before Build a Rule (added 2026-12-03,
+   [authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03)).
 6. Pattern Break
-7. Continuity question (conditional)
-8. 3-Tier Question
-9. **Response slide** for that aspect. See section 3.
-10. Activity for that aspect
+7. Always, sometimes or never? The unscored quick check (added 2026-12-03,
+   [authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03)).
+8. Continuity question (conditional)
+9. 3-Tier Question
+10. **Response slide** for that aspect. See section 3.
+11. Activity for that aspect
 
 [Moves 8 and 9 — the compensatory pair and the conflict case — are not in this
 block. They coordinate two aspects, so they cannot sit inside the block for one of
