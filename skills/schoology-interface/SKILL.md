@@ -174,6 +174,12 @@ with the due-date and turned-in counts in the Notes of the first row, and post o
 batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
 Course, section and lesson only; no student names, work or grades.
 
+A run started from Katherine's message in place of Go is this same run. If any run scores work, it
+first writes each score to the CSV Upload and a Ready batches row, then imports it; it never types a
+score into a gradebook cell, and it notes the posting in the Posted log, today's Last run date row
+and the Posted tab ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging),
+"Every score goes to two places", Katherine, December 3, 2026).
+
 Models: Opus for the import checks, matching turned-in work and the due-date comparison; Haiku
 for the Posted log and Submission audit rows.
 
