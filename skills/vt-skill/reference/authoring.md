@@ -159,7 +159,10 @@ contrast before the 3-Tier Question, not more practice.
 Use only where the content calls for them. Forcing one on every cycle is the
 commonest way this design gets flattened.
 
-6. **Continuity question.** A question with no answer to look up.
+6. **Continuity question.** If this change to this critical aspect happened, how
+   would that look in the future, in the organism's ecology or in its evolution?
+   Not a carry-over to the next lesson (Katherine, 2026-12-03; see
+   [§1 words](01-words.md#the-4-conditional-slide-types)).
 7. **Stock-and-flow model.** Only where the aspect turns on a quantity that fills
    and drains.
 8. **Compensatory pair.** Two aspects vary inversely while the outcome stays the
@@ -188,7 +191,7 @@ Nine moves, each with a cognitive purpose and a source. The lineage runs
 | 3 | Build a Rule | Generalization: the aspect held while surface details vary, then the student states the pattern in her own words | Marton (generalization) | Generalisation cases first (§2a, 2026-12-03); then sentence completion, so the rule is hers and is *written*, which makes it available to strain |
 | 4 | Pattern Break | Separation: the case the rule cannot hold | Marton (separation) | Positioned immediately after her own rule, so the strain is on something she authored |
 | 5 | 3-Tier Question | Graduated demand without tracking | von Duyke | Getting Started / Working On It / Mastery, word bank offered as "use any, modify any, or use none" |
-| 6 | Continuity question | A question with no answer to look up | von Duyke | Bakhtinian: a question that cannot be received as authoritative |
+| 6 | Continuity question | A change to this aspect carried into the future: how would it look later in the organism's ecology or in its evolution? (Katherine, 2026-12-03) | von Duyke | Bakhtinian: a question that cannot be received as authoritative |
 | 7 | Stock-and-flow model | Coordinates rate against amount | Moore-Anderson | Conditional, with a decision rule for when not to use it |
 | 8 | Compensatory pair | Fusion: two aspects vary inversely, outcome invariant | von Duyke | Extends fusion to content that does not accumulate |
 | 9 | Conflict case | Fusion: opposing pulls in one case, unresolvable from one aspect | von Duyke | Aimed at teleology, biology's central obstacle |

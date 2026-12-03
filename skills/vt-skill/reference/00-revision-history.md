@@ -78,3 +78,10 @@ requiring a deck rewrite; source dates and later indexing dates are kept distinc
 reference build (§0, §14) are history; work in the native Google Slides file. `vt-post-import` remains a compatibility redirect; its historical procedure is retained in
 `reference/post-import-history.md`, without treating August state as current readiness.
 
+
+Revised 2026-12-03, by Katherine's correction. The Continuity question is a change to one
+critical aspect carried into the future, in the organism's ecology or in its evolution; her
+words: "Continuity question asks, if this change to this critical aspect happened, how would
+that look in the future in ecology for the organism or for evolution? Not continuity the way
+you think of it." The older "no answer to look up" and "opens a problem for the next lesson"
+wording is replaced in §1, §2, §18 and authoring. She kept the name ("Keep that name").

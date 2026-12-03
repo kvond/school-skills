@@ -437,12 +437,25 @@ update notes."
   Credit every picture under it: the author or site, a link to its page, and the
   license. Don't show a result students are about to discover (for example, use
   empty axes before a model that draws the curve).
-- **Ideas first before a revamp (2026-12-02).** Before revamping a page, send
-  Katherine the card, concept-map and drawing ideas and wait for her pick. Her
+- **Ideas go on the pages, with Accept or Reject (2026-12-03).** This replaces
+  "ideas first" from 2026-12-02. Her words: "Instead of ideas coming to me first,
+  could you put the ideas you have on the lesson host with an accept or reject
+  option?" Build each idea (card, concept map, drawing, reorder, new page) into a
+  private preview of the day's pages, with Accept and Reject on each change. She
+  picked the private preview over the live Teacher View (2026-12-03): students
+  never see it, and nothing goes live until she has picked and a release is
+  approved. Don't send the ideas to her in chat first. Build only the accepted
+  ones into the release.
+- **The pattern for concept maps (2026-12-02).** Her
   Cycle 09 Day 1 map is the pattern she chose: five big cards in a row (the last a
   dashed "?" for the open question), a small sketch box under each card, a few
   side words to drop onto the cards, and a "(draw)" box at the bottom. A simple
   concept map, not drag-everything.
+- **Keep each day's pages separate (2026-12-03).** Page numbers she gives belong
+  to the day she names. Her words, on Cycle 09: "please make sure that you are
+  working all in day 2 on the pages that I told you. I shouldn't have told you
+  anything about day 1." Change nothing in another day, and report back by that
+  day's page range.
 - **Don't break a day being taught tomorrow.** Change a page in a way that could
   break it only after that day is taught. Saved codes and question text stay the
   same unless she says so.

@@ -242,6 +242,10 @@ and set both tuples to `("continuity question", "relates to me", "concept bank")
 lowercase, no colons. Retitling is then the only per-deck work, and the exclusion
 list starts doing the job it was written for. I have changed nothing.]
 
+**Name settled, 2026-12-03.** Katherine kept the name **Continuity question**
+("Keep that name"). Retitling the `Keep going` slides and changing the two script
+tuples are still separate edits; neither is done here.
+
 **This is a deliberate edit to two scripts, not a step in a deck build.** Section
 11 says never to write the linter again, and that rule stands. Adding a slide type
 to an exclusion list is a named change to one named tuple in each of the two files,
