@@ -92,8 +92,11 @@ remain captured requirements, not proof that any deck has been enhanced.
 
 Run it on the merged deck. The rules already in this skill hold: the enhance pass skips
 answer slides; enhanced textboxes get no gray; answer textbox colours stay unchanged;
-marker strings stay intact (§3c, §7). After the pass, run the post-enhancement check
-(`docs/curriculum/post_enhancement_check.md`) and `deck_lint.py`. When the
+marker strings stay intact (§3c, §7). After the pass, run the post-enhancement check: the live check
+([`scripts/live_deck_check.py`](../../../scripts/live_deck_check.py)), then
+[`scripts/deck_lint.py`](../../../scripts/deck_lint.py) on an export (§11). The
+September write-up of that check, `docs/curriculum/post_enhancement_check.md`, stays in
+`kvond/optimized-system` as history; its account and connector details are out of date. When the
 marker layer and the deck disagree, fix the deck, never the prompt.
 
 ### 16.3 Embedded codes, including new student textboxes

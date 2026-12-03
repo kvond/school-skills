@@ -14,11 +14,11 @@
   of those two links one time on the links slide, not two times.
   `deck_link_check.py` reports both occurrences. That is not a defect.
 
-**Link test.** Run `deck_link_check.py` on the finished deck for every build. The
+**Link test.** Run [`deck_link_check.py`](../../../scripts/deck_link_check.py) (this repository's `scripts/`) on the finished deck for every build. The
 script walks each hyperlink and reports the HTTP status.
 
 ```bash
-python3 deck_link_check.py deck.pptx
+python3 scripts/deck_link_check.py deck.pptx
 ```
 
 Read the output with judgment. A `429` from YouTube is a rate limit, not a dead

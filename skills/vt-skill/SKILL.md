@@ -68,6 +68,8 @@ reread the whole standard on every bounded catch-up.
 4. **Native Google Slides.** Work in the native Google Slides file. No PowerPoint round trip and
    no re-upload: it drops codes and links and changes the file ID. Scripts that take a `.pptx`
    (`deck_lint.py`, `deck_link_check.py`, `validate.py`) run on an export of the native deck.
+   [`deck_lint.py`](../../scripts/deck_lint.py) and [`deck_link_check.py`](../../scripts/deck_link_check.py)
+   are in this repository's `scripts/` (moved from `kvond/optimized-system` 2026-12-03).
    The `.pptx`-only and build-from-the-reference-deck rules in §0 and §14 are history
    (Katherine, 2026-11-23).
 5. **Revision guard.** Re-read the slide's revision immediately before each write. If it
@@ -85,7 +87,7 @@ reread the whole standard on every bounded catch-up.
    deck catch-up. No step moves, renames or trashes a current lesson deck, and a name without
    `LIVE` does not make a deck old ([§4c item 7](reference/04-organization.md), Katherine,
    2026-11-30).
-7. **Read back.** Save before/after slide and object evidence. Read back and render every changed slide. `deck_lint.py`, fetched from this
+7. **Read back.** Save before/after slide and object evidence. Read back and render every changed slide. [`deck_lint.py`](../../scripts/deck_lint.py), fetched from this
    repository's `scripts/`, stays the last gate. Report exactly what was checked; a partial look
    is not a whole-deck pass. A Drive modified date or a successful API request never proves an
    update passed. Keep reviewed-deck, native Enhance, extraction and classroom-release evidence

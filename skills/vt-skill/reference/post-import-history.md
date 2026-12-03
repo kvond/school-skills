@@ -162,7 +162,7 @@ for the deck being finished.
 Katherine, 30 August: "On slide 1 write Objectives (Critical aspects on each
 one)", and, choosing a placement, "Their own block, verbatim."
 
-`scripts/critical_aspects_slide1.py` does this in the `.pptx`, so any deck
+[`scripts/critical_aspects_slide1.py`](https://github.com/kvond/optimized-system/blob/main/scripts/critical_aspects_slide1.py) (in `kvond/optimized-system`) does this in the `.pptx`, so any deck
 imported after 30 August carries it already. This section is the retrofit for
 a deck that was imported before that.
 

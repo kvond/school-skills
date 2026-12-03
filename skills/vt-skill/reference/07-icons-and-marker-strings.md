@@ -102,7 +102,7 @@ The tuple names differ across the two files in both cases:
 
 ### 7.1a Each script exists twice in Drive (found 2026-08-18)
 
-[Superseded 2026-09-03: the four Drive copies are stale and no longer edited. The exclusion list is edited once, in `scripts/extract_and_grade.py` and `scripts/deck_lint.py` in the repository. The paragraphs below are kept as history.]
+[Superseded 2026-09-03: the four Drive copies are stale and no longer edited. The exclusion list is edited once, in [`scripts/deck_lint.py`](../../../scripts/deck_lint.py) in `kvond/school-skills` (moved from `kvond/optimized-system` 2026-12-03). `extract_and_grade.py` was retired on 2026-10-15 and is not a synchronization target; it stays in `kvond/optimized-system`. The paragraphs below are kept as history.]
 
 [Correction, 2026-08-29. Every claim in this section was tested against Drive today
 and most of it no longer holds. What is actually there:

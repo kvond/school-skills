@@ -13,13 +13,17 @@
    that touch, images over a writing box, and text that a border cuts.
 6. Compare the slide count to the page count of the render. The two must be equal.
 7. Run `validate.py out.pptx --original src.pptx`.
-8. Run `deck_link_check.py out.pptx`.
+8. Run `python3 scripts/deck_link_check.py out.pptx`.
    Also complete the learning-design, pacing and release checks in §17.6–17.9;
    marker and link scripts cannot establish those outcomes.
-9. Run `scripts/deck_lint.py` from the repository clone. It is the last gate: zero HARD
+9. Run [`scripts/deck_lint.py`](../../../scripts/deck_lint.py) from a `kvond/school-skills`
+   clone. It is the last gate: zero HARD
    findings or the deck does not ship; read the ADVISORY block and the `markers present:`
-   line either way (§3c). `deck_link_check.py` is beside it at `scripts/deck_link_check.py`
+   line either way (§3c). `deck_link_check.py` is beside it at
+   [`scripts/deck_link_check.py`](../../../scripts/deck_link_check.py)
    and needs network access; `deck_lint.py` does not. Never write the linter again.
+   (Both moved from `kvond/optimized-system` to this repository on 2026-12-03; run
+   these copies, not the old ones.)
    (Rewritten 2026-09-03. The Drive IDs formerly listed here — `1-TenYZr2…`,
    `1eh8cG3J…`, `1PR5_74Xi…` — do resolve from the answerableteaching Drive, which is
    why a stale copy was run that morning; they are not to be used. The old note about

@@ -35,7 +35,10 @@
     from Slides so every cycle ends with a `.pptx` source of truth.
 - **Build a new deck from the reference build. Do not restyle the old deck.**
   See section 14. The old deck is a content source only.
-- Get the scripts from the repository at run time: `kvond/answerable-skills`, folder
+- Get the scripts from the repository at run time. [Updated 2026-12-03: the deck scripts
+  are in `kvond/school-skills` `scripts/` (`deck_lint.py`, `deck_link_check.py`,
+  `drive_tidy_guard.py`, `live_deck_check.py`); that is the only copy. The rest of this
+  bullet is history.] `kvond/answerable-skills`, folder
   `scripts/`, read on every machine through the `~/.claude/skills` symlink. That is the
   only copy. Do not fetch a script from Drive: the two Drive folders named
   `scripts (Do NOT Delete)` hold stale copies (their `deck_lint.py` is the 7 KB
