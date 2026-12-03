@@ -527,6 +527,23 @@ Opus, Sonnet, Haiku):
    rows into the `Critical aspects` tab and append codes to `Critical aspect
    codes`, exact columns from `sheet-columns.json`. Copying only; no judging.
 
+### 4.23 Page 1 is a demo; one phenomenon, whiteboarded, before the doing (2026-12-02)
+From her Cycle 09 Day 1 reflection. Her words: "I did a demo of the membrane on the
+bubble lab, just as it's written on day 1, and they really like those demos. So
+that's something to think about for slide 1 in these lessons ... Slide 1 could be
+a demo of some sort."
+
+On the why, her words: "So the why, an interesting phenomenon ... there's something
+implicitly interesting about building something with the drawing." Her correction
+the same day: it is one phenomenon that she whiteboards before the doing, not a
+phenomenon page before every doing page.
+
+- **Page 1:** suggest a demo she can run, like the Bubble Lab membrane demo.
+- **The why:** one interesting phenomenon, whiteboarded, before the doing.
+- **Balance:** enough doing with enough discussion. Too much of either bored them.
+- **Ask first:** bring her the demo and phenomenon ideas before changing a lesson.
+- This does not change §4.20 or any other rule here.
+
 ## 5. Checks before staging
 
 Run all of them on every day, including the Challenge Studio.

@@ -80,6 +80,15 @@ Decks and Lesson Host pages use **two different sets**. Use the set for what you
 
 - Essentials only. Her words: "stop handing me this overly bloated text."
 
+- A TLDR at the top: critical aspect, what you're teaching, what you're teaching it with (Dec 2).
+
+
+## Lessons
+
+- **Page 1:** a demo, like the Bubble Lab membrane demo (Dec 2).
+
+- **The why:** one phenomenon, whiteboarded, before the doing (Dec 2).
+
 
 ## VT decks
 
