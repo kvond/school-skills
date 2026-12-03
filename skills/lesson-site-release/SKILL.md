@@ -1,6 +1,6 @@
 ---
 name: lesson-site-release
-description: "For School Claude (the Claude in Chrome extension in Katherine's Red Clay Chrome profile). Three jobs on the Biology class lesson web app (Apps Script project 'Lesson Host', named 'biology Lessons Class HTMLs' before 2026-11-23). (1) Go-live: put a staged lesson release live, only when a release prompt with Katherine's yes for that one release is handed over; covers finding which web app deployment the Schoology link uses, the stop checks, new code on the existing deployment, importing the bundle, checking the pages, and rollback. (2) Daily check: a read-only look at the contents page and every day link, with a short report of problems. (3) Live-version reading: a read-only exact source snapshot of the numbered Schoology-serving deployment, with per-file hashes; editor HEAD alone cannot verify the deployed version. Triggers - \"go live\", \"make the lesson live\", \"release the lesson bundle\", \"importBundle\", \"daily lesson site check\", \"check the class site\", \"which deployment does Schoology use\", \"several deployments\", \"live-version reading\", \"is the backup the live script\"."
+description: "For Claude Duet, run in Claude in Chrome in Katherine's UD Chrome on her Windows computer, signed in to her Red Clay account, started by her message. Three jobs on the Biology class lesson web app (Apps Script project 'Lesson Host', named 'biology Lessons Class HTMLs' before 2026-11-23). (1) Go-live: put a staged lesson release live, only when a release prompt with Katherine's yes for that one release is handed over; covers finding which web app deployment the Schoology link uses, the stop checks, new code on the existing deployment, importing the bundle, checking the pages, and rollback. (2) Daily check: a read-only look at the contents page and every day link, with a short report of problems. (3) Live-version reading: a read-only exact source snapshot of the numbered Schoology-serving deployment, with per-file hashes; editor HEAD alone cannot verify the deployed version. Triggers - \"go live\", \"make the lesson live\", \"release the lesson bundle\", \"importBundle\", \"daily lesson site check\", \"check the class site\", \"which deployment does Schoology use\", \"several deployments\", \"live-version reading\", \"is the backup the live script\"."
 ---
 
 # lesson-site-release: go-lives and the daily check for the class lesson site
@@ -11,10 +11,14 @@ skill written up and handed to me and posted to git hub." It was written the
 same night, after School Claude stopped a go-live safely because the project had
 three active web app deployments instead of one.
 
-This skill is for **School Claude**, the Claude in Chrome extension signed in to
-Katherine's Red Clay Google account in her Red Clay Chrome profile. That profile
-is the only place the Apps Script editor and the class site open for her account.
-School Claude reads this skill only from `kvond/school-skills` on GitHub
+This skill is for **Claude Duet**, working in Claude in Chrome in Katherine's UD
+(udel) Chrome on her Windows computer (Katherine, 2026-12-03: School Claude is
+retired). The Apps Script editor and the class site open only for her Red Clay
+Google account, so that Chrome must be signed in to it. If the editor or the
+class site shows a sign-in page or a "no access" page there, stop and tell her
+which; never type a password and never switch to another profile. A scheduled
+run cannot drive her Chrome, so every job here starts from her message or tap.
+Read this skill only from `kvond/school-skills` on GitHub
 `main` at `skills/lesson-site-release/SKILL.md` (Katherine, 2026-11-28). Building and staging pages is a different skill, `skills/vt-lesson-site/`. This
 skill only releases what was staged there and checks what is live.
 
@@ -30,7 +34,7 @@ Lesson Host files moved 2026-12-02: `lesson-site-backups/`, `tools/lesson-host/`
 | Bundle | A zip of lesson pages, pictures and `manifest.json`, staged in Katherine's Drive. `importBundle(zipId, sha256)` checks the zip's SHA-256 checksum, unpacks it into a new version folder, and switches the live pointer to it. |
 | Live pointer | The script properties that name the version folder being served and the one before it. Code up to the 2026-11-22 go-live script uses `CURRENT` and `PREVIOUS`. The script in `tools/lesson-host/Code.gs` (from PR #116 on) uses one property, `VERSION_POINTERS`, and never writes `CURRENT` or `PREVIOUS`. The live code pasted 2026-11-26 (`lesson-site-backups/2026-11-26-live-code/`) uses `CURRENT_V2` and `PREVIOUS_V2` instead, and never writes `CURRENT`, `PREVIOUS` or `VERSION_POINTERS`. `rollback()` swaps the two names in whichever pointer the running code uses. |
 | Contents page | What the address shows with no `?lesson=` on the end: the list of lessons with their Day links. |
-| Release prompt | A message written for one release, which hands School Claude the Drive file IDs, the checksum, the expected `Now serving` line and the page checks for that release. It is Katherine's yes for that one release and for nothing else. |
+| Release prompt | A message written for one release, which hands the Chrome session the Drive file IDs, the checksum, the expected `Now serving` line and the page checks for that release. It is Katherine's yes for that one release and for nothing else. |
 
 ### Which deployments one import changes
 
@@ -275,7 +279,7 @@ In this order:
 
 ## 6. Daily check (read only, no yes needed)
 
-Katherine wants this to run every day from School Claude. It changes nothing,
+Katherine wanted this to run every day (2026-11-22). It runs when she asks or taps, in her UD Chrome, because a scheduled run cannot drive her Chrome. It changes nothing,
 so it needs no yes. It never opens the editor's script properties, the data
 sheet, the roster sheet or any student record.
 
@@ -317,7 +321,7 @@ Do not roll back from a daily check. A rollback needs Katherine's yes.
 
 ## 7. Release prompt checklist (for the session that writes one)
 
-A release prompt handed to School Claude must contain:
+A release prompt handed to the Chrome session must contain:
 
 - Katherine's yes for this one release, in her words and with the date.
 - The new code file's Drive id, its line count and its marker functions, if
@@ -392,8 +396,8 @@ Name decisions are recorded in `ai-ops/DECISIONS.md`; until one is recorded ther
 ## 9. Live-version reading (exact deployed version, read only)
 
 Use this before a go-live, after a deployment change, during the Monday check,
-or when a test is meant to represent the live host. School Claude uses only the
-authorized Red Clay session. No code edits, release, student work, or properties
+or when a test is meant to represent the live host. The Chrome session uses only
+her UD Chrome, signed in to her Red Clay account. No code edits, release, student work, or properties
 are part of this reading.
 
 1. Use §3 to identify the exact Schoology-serving deployment from its actual

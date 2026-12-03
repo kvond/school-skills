@@ -219,7 +219,7 @@ added on the site.
 
 Replace the paper-only direction for eligible Cycle 09 conceptual writing. Every
 saved conceptual written response gets its own question-specific follow-up from
-the Lesson Host's own dismissal timer (an Apps Script trigger, not School Claude)
+the Lesson Host's own dismissal timer (an Apps Script trigger, not a Claude run)
 around 2:15 p.m. Eastern on school days. This is not a Schoology grade import.
 For a qualified shared [run receipt](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job),
 use job `lesson_host_dismissal_feedback`; keep counts only. Until shared delivery and readback are
@@ -429,7 +429,7 @@ update notes."
   break it only after that day is taught. Saved codes and question text stay the
   same unless she says so.
 - **These rules go in each release's HTML update notes** (the README of the
-  release folder), so School Claude sees them when it releases.
+  release folder), so the release session sees them when it releases.
 
 ### 4.21 Deck pictures always go into the page (2026-11-28)
 Her words, when asked whether to put missing deck pictures back into the lesson
@@ -492,8 +492,8 @@ Do:
 it (tags, descriptions, writing level on the page). Cycle 11 was done 2026-12-02
 in `kvond/lesson-host` PR 6; her answer on its two aspects was "yes for now", so
 they may change. Do these as one pull request in `kvond/lesson-host`;
-never merge your own, and nothing goes live until School Claude releases on her
-yes. Model for each step, per her rule (Fable for the hardest thinking, then
+never merge your own, and nothing goes live until it is released on her
+yes (`skills/lesson-site-release/`). Model for each step, per her rule (Fable for the hardest thinking, then
 Opus, Sonnet, Haiku):
 
 1. **Pick the aspects (Fable).** Start from the page's own day labels (`"ca":`
@@ -608,10 +608,10 @@ Katherine's own wording are suggestions in brackets, not edits.
 - Release needs her yes each time, in order: (1) paste Code.gs and give the
   existing deployment that Schoology uses a new version, when code changed
   (never a new deployment, which makes a new address); (2) import the new
-  bundle that passed check 14 of §5. Both need a Chrome profile signed in to
-  the Red Clay account, or
-  School Claude. School Claude follows `skills/lesson-site-release/` for the
-  release itself and for the daily check (Katherine, 2026-11-22).
+  bundle that passed check 14 of §5. Both run in Claude in Chrome in her UD
+  Chrome on Windows, signed in to her Red Clay account, started by her message,
+  following `skills/lesson-site-release/` for the release itself and for the
+  daily check (School Claude retired, Katherine, 2026-12-03).
 - No sharing changes, no Schoology publishing, no writes to student-facing
   locations without her yes. Exception: AI feedback under §4.19 goes straight
   to the student's page; she reviews it afterward. Possible shared/copied-language

@@ -1,5 +1,7 @@
 # Schoology: Import CSV
 
+> **Retired 2026-12-03. Kept as history; do not run.** This prompt was written for School Claude, which no longer runs school jobs (Katherine, 2026-12-03). The import now runs in the afternoon Chrome run that her tap starts after the 1:57 p.m. sweep, in her UD Chrome on Windows: see [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) and [scheduled-school-work](../../skills/scheduled-school-work/SKILL.md) intake steps 6 and 7. Hub receipts are retired too; receipts live only in the Grading Checklist.
+
 School Claude's daily grade-posting handoff, drafted December 1, 2026.
 
 School Claude posts automatically after the access, batch, grade, and import preview checks pass. It reloads the gradebook to verify the saved scores and reports any held rows with the reason.

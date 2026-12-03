@@ -58,7 +58,7 @@ hard-deleted.
 
 Katherine, 2026-11-29: "change where chatgpt saves." That day 134 lesson and test
 files had piled up in the school Drive's `ChatGPT` folder and 16 copies at the top of
-My Drive, and they were filed by hand. Every worker (Dot, School Claude, Claude Code)
+My Drive, and they were filed by hand. Every worker (Claude Duet, Claude Code, and earlier Dot and School Claude)
 now saves new school files this way:
 
 1. **Lesson files go straight into the lesson's folder in the school account**
@@ -75,8 +75,9 @@ now saves new school files this way:
    Briefs and system notes that belong to no lesson follow their saved task.
 4. **Another account is not a fallback.** If your Drive connection is a different account
    (Claude's Google Drive connector is her UD account), do not save school files there.
-   Use a route that writes to the school account, such as School Claude in the Red Clay
-   Chrome profile, or report that the save is blocked.
+   Use a route that writes to the school account, such as Claude in Chrome in her UD Chrome
+   on Windows when it is signed in to her Red Clay account and she started the run, or report
+   that the save is blocked.
 5. **Student work is not filed by this rule.** It follows the existing intake filing
    (shortcut in the student's folder, original kept in place).
 6. **Stale and superseded files move only by the drive-tidy skill**

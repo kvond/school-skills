@@ -10,8 +10,8 @@ One skill for every job on a VT lesson deck. Katherine merged the deck skills in
 **Pick the job in §1 before reading anything else.**
 
 Current skills live on GitHub main (Katherine's November 23 source-home decision). Read the
-current private Current Working Agreements and School Operations Schedule as applicable;
-those private agreements remain separate. Use this skill as the consolidated deck entry
+Working Agreements in the Project Manager skill (private repo `kvond/ai-operations`,
+`skills/project-manager/`) and the private School Operations Schedule as applicable. Use this skill as the consolidated deck entry
 point. Current explicit teacher instructions and their scope govern older procedural copies. The latest retained
 snapshot of the earlier VT Decks Page is
 [`reference/pages/2026-11-21/vt-decks.md`](../../reference/pages/2026-11-21/vt-decks.md). Its
@@ -31,7 +31,7 @@ Katherine established this skill on 2026-08-06, on Cycle 2. Its dated revision h
 | doesn't exist yet | **A. New deck** | §2; [`authoring.md`](reference/authoring.md); the standard (§5); the applicable current baseline and every What's new row; write the checkpoint (§3) | authorized agent |
 | exists, with a verified checkpoint bound to this exact deck | **B. Catch up** | §2; §3: only the What's new rows after that line, plus rows it lists as open | authorized agent; native Gemini follows its assigned school-browser owner |
 | exists, with no verified baseline/checkpoint, or Katherine asks for a full audit | **C. Full check** | §2; §3; the applicable current baseline (§5), the Page's *Full checklist audit*, and [`renewal.md`](reference/renewal.md) | same as B |
-| was only partly updated: no Gemini enhancement, plain white writing boxes, missing or unpaired codes | **D. Complete** | §2; [`completion.md`](reference/completion.md) | native Gemini: assigned School Claude owner; other bounded checks: authorized agent |
+| was only partly updated: no Gemini enhancement, plain white writing boxes, missing or unpaired codes | **D. Complete** | §2; [`completion.md`](reference/completion.md) | native Gemini: Claude in Chrome in her UD Chrome on Windows, signed in to her Red Clay account, on her message; other bounded checks: authorized agent |
 | was just taught, with slides added or moved, so slide numbers are off | **E. Repaginate** | §2; [`repaginate.md`](reference/repaginate.md) | authorized agent |
 | needs a fusion slide or a teacher note slide diagnosed | **F. Fusion diagnosis** | [`fusion-retrofit.md`](reference/fusion-retrofit.md); §18 | diagnosis alone proposes; insert only within existing task authorization |
 | is one of many decks in a sweep | **G. Batch** | [`renewal.md`](reference/renewal.md) *Batch*; then B or C for each deck | one writer per deck |

@@ -27,8 +27,8 @@ them. This section is the standard each pass is held to.
 | Pass | Slash name (Katherine's) | Runs in |
 |---|---|---|
 | 16.1 Restore | `/restore-vt-slides` | School ChatGPT (Katherine) |
-| 16.2 Enhance | `/vt-gemini-enhance` | School Claude Ext |
-| 16.3 Codes | part of `/vt-gemini-enhance` | School Claude Ext |
+| 16.2 Enhance | `/vt-gemini-enhance` | Claude in Chrome, UD Chrome (Windows), Red Clay sign-in |
+| 16.3 Codes | part of `/vt-gemini-enhance` | Claude in Chrome, UD Chrome (Windows), Red Clay sign-in |
 | 16.4 VT note/resource links; old Agenda compatibility only | after the deck and activities exist | the agent that built them |
 | 16.5 Archive original | last, after all checks and relinks | the agent that ran 16.1 |
 
@@ -83,7 +83,7 @@ uses the school Chrome workflow: choose **Ask Gemini** (the Gemini star) at the
 top right of Google Slides. [Google's current instructions](https://support.google.com/docs/answer/16961475?hl=en)
 describe prompting an edit to the current slide, reviewing its preview, then
 choosing Replace or Insert. `/vt-gemini-enhance` is the internal workflow name,
-not Google's product/button name. Retain the existing School Claude Ext owner;
+not Google's product/button name. The owner is Claude in Chrome in her UD Chrome on Windows, signed in to her Red Clay account and started by her message (School Claude retired 2026-12-03);
 this is not generic image generation or proof of live access or a completed pass.
 Retain the exclusions and verification checks below. The
 [original enhancement instruction](https://slack.example/private-thread)
