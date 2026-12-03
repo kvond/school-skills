@@ -98,15 +98,15 @@ Katherine, December 2, 2026: "every time you prepare two weeks ahead prepare 1 w
 
 Use this section for intake and staging, with the currently approved scoring rules for the exact assignment. It does not replace an assignment-specific scoring rule.
 
-**Every score goes to two places the moment it is graded** (Katherine, December 3, 2026: "as soon as something's graded, it should go in those two places"). This holds for every run that scores anything: the 2:15 p.m. sweep, the afternoon Chrome run, a run started from her message in place of Go, and any thread. In the same run that grades, before anything touches Schoology:
+**Every score goes to two places the moment it is graded** (Katherine, December 3, 2026: "as soon as something's graded, it should go in those two places"). This holds for every run that scores anything: the 2:15 p.m. sweep, a run started from her message in place of Go, any thread, and the afternoon Chrome run if it ever scores. In the same run that grades, before anything touches Schoology:
 
 1. **CSV Upload.** Write the score in the canonical Schoology CSV Upload, on the student's row, in the column titled with the exact Schoology assignment name (add the column if it is missing, as **Points** below says). Read the cell back.
-2. **Grading Checklist.** Add the batch to **Ready batches**: Batch ID, Created (the time it was graded), Course, Assignment, Row count, CSV Upload rows, Status `Ready` (or `Held: <reason>`), Checked by. Read the row back.
+2. **Grading Checklist.** Add the batch to **Ready batches**: Batch ID, Created (the time it was graded), Course, Assignment, Row count, CSV Upload rows, Status, Checked by. Set Status to `Ready` once the section CSV passes the step 4 check in the same run, otherwise `Held: <reason>`. Read the row back.
 
 Then, when it goes into Schoology:
 
 3. **Into Schoology by import only.** The CSV Upload is the one quick way into Schoology (Katherine, December 3, 2026: "the upload to Schoology, that's just necessary to have one quick way to get it all into Schoology"). Import it as step 6 says. Never type a score into a gradebook cell, even one score. If the import can't run, leave the batch `Ready` and say which step stopped it.
-4. **Note when it was posted.** Write the **Posted log** row and set the batch Status (step 7), update today's **Last run date** row (step 5), and refresh the **Posted** tab's counts and posting list from the Posted log and Ready batches. Read each back.
+4. **Note when it was posted.** Write the **Posted log** row and set the batch Status (step 7), update today's **Last run date** row (step 5), and refresh the **Posted** tab's counts and posting list from the Posted log and Ready batches. The Posted tab already exists in the Grading Checklist: a per-class summary (Class, Newest posting, Posted, Ready to post, Held) above a list of postings (Class, Posted at, Batch, Assignment, Rows posted, Posted by, Notes). Update it; never make a new tab. Read each back.
 
 A run that skips step 1 or 2 has not finished grading; fix it in the same run. Models: Opus grades; Haiku writes the cells and rows.
 
