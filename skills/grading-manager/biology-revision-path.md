@@ -46,11 +46,11 @@ What the Grading Manager does with them:
 
 1. **Typed revisions score per lesson day.** Each lesson day gets its own extra credit typed-revision column beside its first-answer column. Score = points possible × that day's conceptual questions the student revised ÷ that day's conceptual questions, counting a challenge question only if the student answered it, and each question once. No typed revision yet stays blank, never 0.
 2. **A day later.** A lesson day's typed-revision score is staged on the 2:15 p.m. sweep the next school day after that day's first-answer scores were staged. It is its own batch, its own import and its own gradebook readback, and it never changes the first-answer score. A later revision may raise the score under the higher-score rule, never lower it.
-3. **Revision Papers are extra credit.** A returned Revision Paper scores in the lesson's own extra credit column by the completion rule: estimate the share of the revision the student completed and multiply by the points possible, rounded. Completion, not correctness; a returned page with nothing written earns nothing. This follows the Biology writing report's existing label, "10 pts summative extra credit".
+3. **Revision Papers are extra credit.** A returned Revision Paper scores in the lesson's own extra credit column by the completion rule: estimate the share of the revision the student completed and multiply by the points possible, rounded. Completion, not correctness; a returned page with nothing written scores 0, and a scan that cannot be read is held. This follows the Biology writing report's existing label, "10 pts summative extra credit".
 
 Defaults chosen where her words did not say, each of which she can change:
 
-- **Column titles:** `Cycle NN · <title> (Day N) · Typed revisions` beside each day column, and `<lesson> · Revision Paper` for the paper.
+- **Column titles:** `Cycle NN · <title> (Day N) · Typed revisions` beside each day column, and `<lesson> · Revision Paper` for the paper. These are the names to give new assignments. Once an assignment exists, its exact Schoology title is the mapping, whatever it is called, as [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) says.
 - **Points:** always read from the Schoology assignment. When the assignment is created, set it as extra credit worth 10 points, mirroring Notes completion out of 10 and the paper revision's 10 points in her November 20 and 23 words.
 - **Missing column:** if the Schoology assignment does not exist yet, the batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column` and the run says which day or lesson. Nothing is invented in its place.
 

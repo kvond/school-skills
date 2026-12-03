@@ -38,6 +38,13 @@ None are open. Her December 3, 2026 answers on typed revisions and Revision Pape
 - **Owner:** an AI with write access to kvond/ai-operations.
 - **Closed when:** that pull request merges.
 
+### The student line about Revision Paper points
+
+- **Open:** [vt-lesson-site 4.15](../vt-lesson-site/SKILL.md#415-a-review-and-revision-page-ends-every-day-2026-11-20) has Lesson Host pages tell students, under each answer box and on each Review and revision page, "When you get your revision, it's 10 summative points". Whether each live page carries that line was not checked. Since December 3, 2026 the returned Revision Paper posts as extra credit. The Biology writing report's label, "10 pts summative extra credit", already says both.
+- **Next action:** with the next Lesson Host release, change the line to match the writing report's label, and change 4.15 in the same kvond/school-skills pull request.
+- **Owner:** an authorized AI prepares it in kvond/lesson-host; Katherine's yes releases it under [lesson-site-release](../lesson-site-release/SKILL.md#5-go-live-only-with-a-release-prompt).
+- **Closed when:** the live line and 4.15 say the revision is extra credit.
+
 ### Retrying a batch marked `Not posted`
 
 - **Open:** intake step 7 allows a retry after the gradebook is read, and also says a settled batch is never set back to `Ready`. No skill says whether the retry keeps the batch's ID or makes a new batch.

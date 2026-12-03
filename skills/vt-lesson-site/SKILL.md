@@ -213,7 +213,8 @@ revision: Day N" with `{ty:'revhub', day:'dN'}`, which lists that day's answers
 and their status. The last teaching day's page covers the whole lesson. Under each
 answer box and on the review page, the line reads "When you get your revision,
 it's 10 summative points." Revisions are written on the printed feedback, not
-added on the site.
+added on the site. Since 2026-12-03 the returned Revision Paper posts to
+Schoology as extra credit; see the dated update at the end of 4.19.
 
 #### Cycle 09 Biology Lesson Host: feedback and inline revision
 
