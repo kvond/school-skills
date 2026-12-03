@@ -14,6 +14,9 @@ This skill sits downstream of `vt-skill` (deck finishing). The deck is the
 source. Finish the deck to the `vt-skill` standard first; this skill decides how
 that deck becomes pages students click through. It does not change the deck.
 
+Tier colors, fonts, pictures and concept-map layout for pages are on the one-page
+[`lesson-style`](../lesson-style/SKILL.md) (2026-12-03). Read it before building a page.
+
 ## 1. The system
 
 | Part | What it is |
