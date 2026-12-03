@@ -6,8 +6,9 @@ Katherine's specifications of October 16–20 for every lesson deck in Biology, 
 A&P. They apply to **all teacher-owned lesson masters, including previously taught/older lessons**, as well as current and new lessons. Katherine's later November 3 direction explicitly reinstates the retrospective full-deck update sweep. §17.14 overrides the earlier stop in §17.13. Historical student work and original instructional substance remain protected. A deck is
 not ready until §17.6 passes. When Katherine adds a specification, record it in the private central Skills
 section's VT Decks Page with its date, source and acceptance check, then mirror
-that text/version here. Read Current Working Agreements, Schedule and assigned
-skill Page first. Slack is discussion/provenance, not the current skill home.
+that text/version here. Read the Working Agreements (Project Manager skill, private repo
+`kvond/ai-operations`), Schedule and assigned skill Page first. Slack is
+discussion/provenance, not the current skill home.
 vt-skill (job B, C or G, `renewal.md`) reads this matching backup; GitHub is not a separate hidden
 rule source. This October 27, 16:46 policy supersedes earlier Slack-first wording.
 See §17.12 for retained historical consolidation and provenance.

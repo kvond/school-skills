@@ -10,8 +10,8 @@ One skill for every job on a VT lesson deck. Katherine merged the deck skills in
 **Pick the job in §1 before reading anything else.**
 
 Current skills live on GitHub main (Katherine's November 23 source-home decision). Read the
-current private Current Working Agreements and School Operations Schedule as applicable;
-those private agreements remain separate. Use this skill as the consolidated deck entry
+Working Agreements in the Project Manager skill (private repo `kvond/ai-operations`,
+`skills/project-manager/`) and the private School Operations Schedule as applicable. Use this skill as the consolidated deck entry
 point. Current explicit teacher instructions and their scope govern older procedural copies. The latest retained
 snapshot of the earlier VT Decks Page is
 [`reference/pages/2026-11-21/vt-decks.md`](../../reference/pages/2026-11-21/vt-decks.md). Its
