@@ -1,5 +1,7 @@
 # Pilot 1: Schoology CSV preview in one Biology section
 
+> **Retired 2026-12-03. Kept as history; do not run.** This prompt was written for School Claude, which no longer runs school jobs (Katherine, 2026-12-03). Schoology imports now run in the afternoon Chrome run in her UD Chrome on Windows: see [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run).
+
 Setup sheet row 1 of the School AI Workflow Plan 2026-27.
 
 **Goes to:** School Claude, the Claude extension in your Red Clay Chrome profile.

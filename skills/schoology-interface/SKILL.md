@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. For School Claude, the only AI that writes the Agenda, in the Red Clay Chrome profile. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the afternoon Chrome run that Katherine starts with a tap in her UD Chrome on her Windows computer. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -17,11 +17,13 @@ submit-and-grade loop:
 And on the nightly run: "the nightly check on Schoology to just go through. If there's a mistake,
 students will tell me and I'll change it."
 
-**Where it runs.** School Claude (the Claude in Chrome extension) in Katherine's Red Clay Chrome
-profile. School Claude is the only AI that writes the Agenda (Katherine, 2026-12-01: "School
-Claude might be the best agenda writer because I can connect it right to the agenda"); Dot reads
-it. On the home laptop, Dot opens School Claude through Desktop Commander; at school, Katherine
-uses it directly. One browser worker at a time. Never from a home account.
+**Where it runs.** Claude Duet runs this skill (Katherine, 2026-12-02: "Everything should be done
+on my main Claude account"). Every step that reads or changes Schoology runs in the **afternoon
+Chrome run** (§6): Claude in Chrome in Katherine's UD (udel) Chrome on her Windows computer,
+signed in to Schoology, started by her tap after the 1:57 p.m. sweep. A scheduled run cannot
+drive her Chrome, so these steps always start from her tap or message. Claude Duet is the only AI
+that writes the Agenda (§1). One browser worker at a time. School Claude and Dot no longer run
+any part of this skill (Katherine, 2026-12-03).
 
 ## 0. Sources, and the older rules this replaces
 
@@ -63,9 +65,7 @@ it moves to Week 11", update the Agenda when she tells you, before the next dail
 
 ## 2. The daily check: apply the changes
 
-The existing Dot task runs weekdays at 3 p.m. Eastern for explicitly approved student due-date changes only. It runs with no Ready grade batch; its saved scope controls and does not include assignment creation. Keep it enabled until the morning replacement passes the checks in §6.
-
-For the proposed morning School Claude route, reconcile the Agenda once each school day, independently of grade pickup. Run it even when there is no Ready grade batch or the grade import stops early. Agenda reconciliation does not import grades. Use the following steps only within the saved task's authorization:
+The check runs once each school day in the afternoon Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes, and the Hub records scores until two weeks after that due date.
 
 1. **Read the Agenda** for every current Biology, A&P and Forensics section: each lesson's week,
    teaching dates and first-assigned date.
@@ -84,9 +84,9 @@ For the proposed morning School Claude route, reconcile the Agenda once each sch
    the same day returns Keep for everything it just did.
 6. **Report** one short list: what was added, what was updated, what is on hold and why. Course,
    section and lesson only; no student names, work or grades.
-7. **Run receipt.** The weekday 3:00 p.m. due-date check hands in one receipt for each run as job
-   `agenda_reconcile`, including a run with nothing to change, under
-   [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job).
+7. **Record it.** Put the counts (added, updated, on hold) in the Notes of the run's first Posted
+   log row in the Grading Checklist, including a run with nothing to change
+   ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 7). Counts only.
 
 ## 3. Create a lesson's assignment
 
@@ -137,14 +137,39 @@ Change scores, grades or submissions; delete or re-create an assignment that has
 change sharing beyond the copy the Google Drive Assignments app makes; message students or
 families; edit the deck itself (that is `vt-skill`).
 
-## 6. Daily prompt for School Claude
+## 6. The afternoon Chrome run
 
-For the proposed morning route, Dot gives School Claude this prompt separately from the grade-import prompt. A no-batch result or an early grade-import stop cannot skip this prompt. Before switching, verify a normal run with no Ready batch, an exact signed-in readback for the date handoff, and no second date writer. Until then, leave the existing weekday 3 p.m. Dot task enabled for its due-dates-only scope. A merged skill is not a running job.
+One run, started by Katherine's tap after the 1:57 p.m. sweep, in Claude in Chrome in her UD
+(udel) Chrome on her Windows computer, signed in to Schoology. If Chrome is not connected or
+Schoology shows a sign-in page, stop and say which; never type a password. It does three things,
+in this order:
+
+1. **Import.** Import each Ready CSV and read it back
+   ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake steps 6 and 7).
+2. **Read turned-in work.** Starting from the last verified cutoff, open
+   [Schoology Notifications](https://redclayschools.schoology.com/home/notifications?from_popup),
+   which shows turned-in work by date. Open each notification and verify the exact course section,
+   assignment, student, submitted version and submission time. A detail page for one student does
+   not show the whole assignment, so also check the submissions list of every in-scope native
+   assignment, including any not in Notifications. Write one turned-in row on the **Submission
+   audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
+   with the exact assignment name and its points possible as Schoology shows them, so the next
+   sweep stages it. Score nothing here.
+   Note the new cutoff.
+3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
+
+Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
+with the due-date and turned-in counts in the Notes of the first row, and post one short report:
+batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
+Course, section and lesson only; no student names, work or grades.
+
+Models: Opus for the import checks, matching turned-in work and the due-date comparison; Haiku
+for the Posted log and Submission audit rows.
 
 ```
-Daily Schoology check. Read skills/schoology-interface/SKILL.md in kvond/school-skills
-and do §2 for every current Biology, A&P and Forensics section, using §3 for new assignments and
-§4 for due dates. Apply every Add and Update without waiting for approval; read each change back.
-Then post one short list: added, updated, on hold with the reason. Course, section and lesson
-only; no student names, work or grades.
+Afternoon Chrome run. In my UD Chrome on Windows, read skills/schoology-interface/SKILL.md §6 in
+kvond/school-skills and do its three steps in order: import each Ready CSV and read it back,
+record turned-in work from Schoology Notifications on the Submission audit tab, then do §2 for
+every current Biology, A&P and Forensics section. Write the Posted log row and post one short
+list. Course, section and lesson only; no student names, work or grades.
 ```

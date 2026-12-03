@@ -172,7 +172,8 @@ every lesson is built like it (rule 4.11).
   the shared folder is fine. Skill changes go on a `claude/...` or `codex/...`
   branch with a draft pull request; never push to main.
 - **Going live** needs Katherine's yes for each release and a session signed in to
-  her Red Clay account (her Red Clay Chrome profile or School Claude): paste the
+  her Red Clay account (Claude in Chrome in her UD Chrome on Windows, signed in
+  to her Red Clay account; School Claude retired 2026-12-03): paste the
   script, make a new deployment, import the bundle.
 
 ## Boundaries

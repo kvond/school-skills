@@ -10,20 +10,21 @@ that account is what actually runs.
 
 | Setup row | Prompt | Goes to | When |
 |---|---|---|---|
-| 1 | [Pilot 1: Schoology CSV preview in one Biology section](01-pilot-1-schoology-preview.md) | School Claude | Once, when you start it |
-| 3 | [Pilot 2: a small authorized upload with readback](03-pilot-2-small-upload-readback.md) | School Claude | Once, after you authorize it; waits on Pilot 1 |
-| 4 | [Build or update Biology Schoology assignments from the full lesson](04-biology-schoology-assignments.md) | School Claude | After each approved change list; waits on Pilot 1 |
-| 5 | [Pilot 3: scheduled 1:45 p.m. preview](05-pilot-3-scheduled-preview.md) | School Claude | Superseded 2026-12-01: no School Claude schedule; Dot opens School Claude through Desktop Commander |
+| 1 | [Pilot 1: Schoology CSV preview in one Biology section](01-pilot-1-schoology-preview.md) | Retired 2026-12-03 | History only |
+| 3 | [Pilot 2: a small authorized upload with readback](03-pilot-2-small-upload-readback.md) | Retired 2026-12-03 | History only |
+| 4 | [Build or update Biology Schoology assignments from the full lesson](04-biology-schoology-assignments.md) | Retired 2026-12-03 | History only; now schoology-interface §2–§3 |
+| 5 | [Pilot 3: scheduled 1:45 p.m. preview](05-pilot-3-scheduled-preview.md) | Retired 2026-12-03 | History only |
 | 13 | [Dot's Monday, Wednesday and Thursday overnight runs](13-dot-overnight-runs.md) | Dot | As Dot reports; unverified |
 | 16 | [Image set for one VT deck](16-gemini-deck-images.md) | School Gemini | When a deck job needs images |
 | 17 | [Video notes with a timestamp for each point](17-gemini-video-notes.md) | School Gemini | When a guide or deck draws on a video |
 | 18 | [NotebookLM notebook for one unit](18-gemini-notebooklm-unit.md) | School Gemini | Before the unit's first Teacher Guide |
-| — | [Schoology: Import CSV](schoology-import-csv.md) (daily grade posting, drafted December 1, 2026) | School Claude | Each school morning after Dot's 4:00 a.m. FILES sweep; Dot opens School Claude through Desktop Commander |
+| — | [Schoology: Import CSV](schoology-import-csv.md) (drafted December 1, 2026) | Retired 2026-12-03 | History only; now the afternoon Chrome run, [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) |
 
 Limits every prompt keeps:
 
-- One writer per live destination per batch. School Claude is the only Schoology writer and the
-  only AI Agenda writer (Katherine, 2026-12-01), and no AI writes to Infinite Campus, which fills from the Schoology sync.
+- One writer per live destination per batch. Claude Duet is the only Schoology writer, through the
+  afternoon Chrome run in Katherine's UD Chrome on Windows, and the only AI Agenda writer
+  (Katherine, 2026-12-03). No AI writes to Infinite Campus, which fills from the Schoology sync.
   If the writer is blocked, the batch waits; no second writer starts.
 - Student and family records stay in approved school tools, never in Slack, GitHub or personal AI
   accounts. Reports use batch row numbers, never student names.
