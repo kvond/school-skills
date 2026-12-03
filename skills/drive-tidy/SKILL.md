@@ -33,7 +33,7 @@ Leave them alone.
 
 | Folder | ID | Use |
 |---|---|---|
-| `~delete` | `PRIVATE-ID` | School account, top of My Drive. The holding folder. Inside it, each file goes under its original course and week or cycle path, for example `~delete/02 BIOLOGY/Cycle 09 — Cell Membrane & Transport`. No `~delete` folder is made inside a week or cycle folder. |
+| `~delete` | `PRIVATE-ID`; its ID is in the `~delete` row of `ai-ops/NAMES.md` (private `kvond/ai-operations`) | School account, top of My Drive. The holding folder. Inside it, each file goes under its original course and week or cycle path, for example `~delete/02 BIOLOGY/Cycle 09 — Cell Membrane & Transport`. No `~delete` folder is made inside a week or cycle folder. |
 | A named archive folder | its ID in `ai-ops/NAMES.md` | Only a folder Katherine has named as an archive and that has its own row in `ai-ops/NAMES.md`. None is named yet. |
 | `Drive tidy log` | ID recorded in `ai-ops/NAMES.md` after the first run creates it | The dated log of every run (step 4). |
 
@@ -120,11 +120,14 @@ Check each row and refuse it if any of these is true:
 - the step is anything but a move. Never rename a file, and never trash or delete one.
 
 Run the guard on the list before any move, with one `--live` file per source from step 1.
+The guard is [`scripts/drive_tidy_guard.py`](../../scripts/drive_tidy_guard.py) in this
+repository (moved from `kvond/optimized-system` 2026-12-03). Pass the `~delete` folder ID
+from `ai-ops/NAMES.md` with `--delete-folder`; the guard will not run without it.
 It applies these refusals, refuses a target outside `~delete` or a named archive folder, and
 stops without a result if any one `--live` file holds no ID:
 
 ```bash
-python3 scripts/drive_tidy_guard.py --live agenda_ids.txt --live lesson_host_ids.txt --live schoology_ids.txt --live current_deck_ids.txt --live teacher_guide_ids.txt --live start_here_ids.txt --live docs/decks_live_ids.csv --moves proposed_moves.csv --out checked_moves.csv
+python3 scripts/drive_tidy_guard.py --delete-folder DELETE_FOLDER_ID --live agenda_ids.txt --live lesson_host_ids.txt --live schoology_ids.txt --live current_deck_ids.txt --live teacher_guide_ids.txt --live start_here_ids.txt --live decks_live_ids.csv --moves proposed_moves.csv --out checked_moves.csv
 ```
 
 For an archive folder named in `ai-ops/NAMES.md`, add `--archive` with its ID and path:

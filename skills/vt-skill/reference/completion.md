@@ -100,8 +100,11 @@ Before each write, re-read the slide's revision; stop that write if it changed.
   object; NOTES/DRAFT pair by question ID; inventory counts and object mappings match.
   Unscored practice remains unscored and personal-connection Notes remain bound to
   their response areas.
-- Run the post-enhancement check (`docs/curriculum/post_enhancement_check.md`): live
-  check, then `deck_lint.py` on an export. Same file ID before and after.
+- Run the post-enhancement check: the live check
+  ([`scripts/live_deck_check.py`](../../../scripts/live_deck_check.py)), then
+  [`scripts/deck_lint.py`](../../../scripts/deck_lint.py) on an export (§11). Same file ID
+  before and after. (The September write-up, `docs/curriculum/post_enhancement_check.md`,
+  stays in `kvond/optimized-system` as history.)
 
 ## 5. Report
 

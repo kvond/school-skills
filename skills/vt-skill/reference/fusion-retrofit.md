@@ -108,7 +108,7 @@ script cannot find them and the slide index cannot name them. The suggestion is
 the kickers `COMPENSATORY PAIR` and `CONFLICT CASE`, matching the `CONCEPT BANK`
 pattern, with `CASE A` / `CASE B` — already named in the section 13.4 type scale
 — as a fallback for the pair, since a pair carries two cases and a conflict case
-carries one. `vt_standard_sweep.py` detects on those strings as of 2026-08-30.
+carries one. [`vt_standard_sweep.py`](https://github.com/kvond/optimized-system/blob/main/scripts/vt_standard_sweep.py) (`.pptx`-era; still in `kvond/optimized-system`) detects on those strings as of 2026-08-30.
 If you want different strings, change them there and here together, or the index
 will silently stop naming the slides again.]
 
