@@ -108,7 +108,14 @@ Then, when it goes into Schoology:
 3. **Into Schoology by import only.** The CSV Upload is the one quick way into Schoology (Katherine, December 3, 2026: "the upload to Schoology, that's just necessary to have one quick way to get it all into Schoology"). Import it as step 6 says. Never type a score into a gradebook cell, even one score. If the import can't run, leave the batch `Ready` and say which step stopped it.
 4. **Note when it was posted.** Write the **Posted log** row and set the batch Status (step 7), update today's **Last run date** row (step 5), and refresh the **Posted** tab's counts and posting list from the Posted log and Ready batches. The Posted tab already exists in the Grading Checklist: a per-class summary (Class, Newest posting, Posted, Ready to post, Held) above a list of postings (Class, Posted at, Batch, Assignment, Rows posted, Posted by, Notes). Update it; never make a new tab. Read each back.
 
-A run that skips step 1 or 2 has not finished grading; fix it in the same run. Models: Opus grades; Haiku writes the cells and rows.
+A run that skips step 1 or 2 has not finished grading; fix it in the same run.
+
+Why (December 3, 2026): a run started from her message typed two scores straight into a gradebook cell, and only sweeps updated the Last run date row; no run kept the Posted tab current. This rule closes that path.
+
+Models for each part (Katherine, December 3, 2026):
+- **Opus:** grading, matching each turn-in to the right student and assignment, the step 4 CSV check, and the import Preview check (higher score kept, held rows left out).
+- **Haiku:** writing the CSV Upload cells, the Ready batches row, the Posted log row, today's Last run date row and the Posted tab, and reading each back.
+- **Sonnet:** enough for edits to this rule. **Fable:** not needed here.
 
 **Everything that is not Lesson Host or notes is a completion score** (Katherine, December 3, 2026: "anything not the lesson host or notes is a completion score"). Biology Lesson Host lessons are scored under step 2. Notes are the weekly lesson assignments, the ones whose names end in `_F` or `_S` (for example `Wk 13 · Blood Evidence (Part 1)_F`); they keep their own Notes and Revision scoring. Every other assignment, in every course, is scored by how much of the work was done: worksheets, case studies, labs, webquests, review activities and other written work. Never leave such work at 0 or blank because no rule names it.
 
