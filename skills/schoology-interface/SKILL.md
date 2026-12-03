@@ -155,8 +155,16 @@ in this order:
    assignment, including any not in Notifications. Write one turned-in row on the **Submission
    audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
    with the exact assignment name and its points possible as Schoology shows them, so the next
-   sweep stages it. Score nothing here.
+   sweep stages it. Score nothing here. Several notifications for the same student and
+   assignment are one item: log it once with the latest submission time, and say how many in Notes.
    Note the new cutoff.
+
+   The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
+   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
+   Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
+   at (NY), Source, Score in Schoology when logged, Status (for example `Waiting for sweep` or
+   `Already scored in Schoology`), Notes. Student names and IDs stay on this tab and never go into
+   receipts, posts or this repository.
 3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
