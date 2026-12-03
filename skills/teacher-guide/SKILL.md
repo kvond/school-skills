@@ -39,6 +39,19 @@ The parts in §2 stay. Each gets a line or two, not a paragraph.
 The same rules, with pictures and prep lists, are on the one-page
 [`lesson-style`](../lesson-style/SKILL.md) (2026-12-03).
 
+## TLDR at the top (Katherine, 2026-12-02)
+
+Her words: "It's really good to have a TLDR on teacher notes where I can just see
+what's the critical aspect, what am I trying to teach, what am I trying to teach it with."
+
+Three lines, first thing under the title:
+
+- **Critical aspect:** the one she wants students to see.
+
+- **Teaching:** what she is trying to teach.
+
+- **With:** the phenomenon, demo, activity or sim she teaches it with.
+
 ## Katherine's own VT decks: the guide replaces the teaching notes (2026-11-23)
 
 Katherine, 2026-11-23: the VT teaching notes are the same thing as the teacher guide.
