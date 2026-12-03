@@ -230,6 +230,33 @@ links, or raw measurements. This exception changes no grading rules or other
 courses' feedback and revisions. From Cycle 09 Day 2, each follow-up run also
 codes the answer by critical aspect (§4.22).
 
+**Where to count it (checked 2026-12-03).** Both files are in Katherine's Red
+Clay Drive and open only in her Red Clay account. Find each by its exact name.
+If more than one file has the name, or the tab or header differs from below,
+treat that file as unverified.
+- **Saved answers:** spreadsheet `Biology answers`, tab `answers` (its only
+  tab). Rows are only added, one per saved first answer and per page revision;
+  only the Concept (teacher mark) and Saved for discussion cells change later.
+  Version says which: `first answer`, `first answer, saved again` or
+  `revision N`. Match on Unit, Section, Unique User ID, Response code, Version
+  and Saved at. The column `Feedback shown after this version` holds the
+  page's own hints shown at save time, not the 2:15 follow-ups, so never count
+  it as posted feedback.
+- **Posted 2:15 follow-ups:** spreadsheet `Cycle 09 feedback and revisions
+  (private)`, tab `C09 Feedback`, columns Receipt key, Student index and
+  Protected JSON. Each row under the header is one follow-up posted and read
+  back. Count rows only. Never open or copy Protected JSON, and never share
+  this file: the timer stops posting if anyone else can open it.
+- **Inline revisions:** a revision written in the box under a follow-up is
+  saved only inside that follow-up's Protected JSON, not in `Biology answers`.
+  Don't look for it there, and don't count it.
+- **No access, no count.** The Google Sheets connector in cloud runs can't open
+  either file. If `Biology answers` can't be opened or verified, hold Lesson
+  Host. If only the follow-up file can't, leave its count blank. Either way,
+  the receipt's Result is `partial` and Notes names the unchecked file, as
+  [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
+  steps 2 and 5 say.
+
 ### 4.16 SageModeler: build the model after the lab, extend it at the close (2026-11-20)
 Her words: "we want a Sage modeler option. If you could put one at the end of
 their day 3, that would be pretty great. So that the regular ed students have a
