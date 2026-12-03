@@ -134,7 +134,7 @@ Google's separate Assignments LTI is a different tool; do not switch to it witho
 
 ## 5. Never
 
-Change scores, grades or submissions; delete or re-create an assignment that has student work;
+Change scores, grades or submissions, apart from the end-of-day zeros in §6 step 3; delete or re-create an assignment that has student work;
 change sharing beyond the copy the Google Drive Assignments app makes; message students or
 families; edit the deck itself (that is `vt-skill`).
 
@@ -144,7 +144,7 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 One run, started when Katherine taps Go on the 2:15 p.m. sweep alert, in Claude in Chrome in her UD
 (udel) Chrome on her Windows computer, signed in to Schoology. If Chrome is not connected or
-Schoology shows a sign-in page, stop and say which; never type a password. It does three things,
+Schoology shows a sign-in page, stop and say which; never type a password. It does four things,
 in this order:
 
 1. **Import.** Import each Ready CSV and read it back
@@ -169,7 +169,20 @@ in this order:
    (sheet and cell, with the bypass used) and any receipt write failure; leave the student columns
    blank. Student names and IDs stay on this tab and never go into
    receipts, posts or this repository.
-3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
+3. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
+   and not done by the end of the day put 0s in right away all classes - remove missing and add 0
+   otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
+   section, take each native assignment the Agenda gave that section today or earlier in the
+   current grading period. Skip the Lesson Host `(Day N)` columns; the 2:15 sweep stages those.
+   Every student with no turn-in (in Schoology from step 2, on the Submission audit tab, or a
+   paper return in SCANS) and no score gets 0: write it in that column of the CSV
+   Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
+   Missing mark is still on a cell that now shows 0, remove the mark. Leave alone any score, a
+   turn-in waiting to be scored, Excused or Incomplete, and the other cases in
+   [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
+   ("Not done by the end of the day it was assigned"). Put the counts (zeros entered, Missing
+   marks removed) in the Notes of the first Posted log row and in the report; no student names.
+4. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
 with the due-date and turned-in counts in the Notes of the first row, and post one short report:
@@ -181,8 +194,9 @@ for the Posted log and Submission audit rows.
 
 ```
 Afternoon Chrome run. In my UD Chrome on Windows, read skills/schoology-interface/SKILL.md §6 in
-kvond/school-skills and do its three steps in order: import each Ready CSV and read it back,
-record turned-in work from Schoology Notifications on the Submission audit tab, then do §2 for
+kvond/school-skills and do its four steps in order: import each Ready CSV and read it back,
+record turned-in work from Schoology Notifications on the Submission audit tab, enter 0 and
+remove Missing for work given out and not turned in (step 3), then do §2 for
 every current Biology, A&P and Forensics section. Write the Posted log row and post one short
 list. Course, section and lesson only; no student names, work or grades.
 ```

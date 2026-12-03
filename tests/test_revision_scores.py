@@ -61,12 +61,14 @@ class FirstAnswerDayScores(unittest.TestCase):
         for table in (result["first"], result["revision"]):
             self.assertFalse([r for r in table if r["Day"] == "Day 3"])
 
-    def test_not_started_stays_blank(self):
+    def test_not_started_gets_zero(self):
+        # Katherine, 2026-12-03: assigned and not done by the end of the day gets 0.
         result = run()
         practice_only = cell(result["first"], "FAKE-0004", "Day 1")
-        self.assertEqual((practice_only["Day score"], practice_only["Status"]), ("", "blank: not started"))
-        self.assertEqual(cell(result["first"], "FAKE-0003", "Day 2")["Day score"], "")
-        self.assertNotIn("0", [r["Day score"] for r in result["first"]])
+        self.assertEqual((practice_only["Day score"], practice_only["Status"]),
+                         ("0", rs.NOT_STARTED))
+        self.assertEqual(cell(result["first"], "FAKE-0003", "Day 2")["Day score"], "0")
+        self.assertNotIn("", [r["Day score"] for r in result["first"]])
 
     def test_challenge_counts_only_if_answered(self):
         result = run()

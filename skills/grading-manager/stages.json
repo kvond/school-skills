@@ -132,7 +132,7 @@
             "where": "Schoology CSV Upload, the section's tab, the column `Cycle NN · <title> (Day N)`; Grading Checklist, Ready batches tab",
             "proves": "this student's day score, read back, and a Ready batches row for its batch"
           },
-          "next_action": "Read `Biology answers`, tab `answers`, and the Agenda. For each taught day, count this student's first answers to that day's scored `NOTES:` questions and score the day as the route's step 3 says. Revisions and follow-ups never count here, and first-answer credit never waits for them. Not started stays blank, never 0. Keep the higher score. If the cycle has no scored-question list or no Schoology day columns, hold it and say which.",
+          "next_action": "Read `Biology answers`, tab `answers`, and the Agenda. For each taught day, count this student's first answers to that day's scored `NOTES:` questions and score the day as the route's step 3 says. Revisions and follow-ups never count here, and first-answer credit never waits for them. Not started by the end of a taught day gets 0, and a later answer replaces it (Katherine, 2026-12-03). Keep the higher score. If the cycle has no scored-question list or no Schoology day columns, hold it and say which.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",

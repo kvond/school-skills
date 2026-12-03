@@ -7,7 +7,7 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 ## The rules
 
 - **Score only days already taught.** A day the Agenda has not reached yet counts for nothing.
-- **Not started stays blank, never 0.** A student with no saved notes answer for the day gets no score.
+- **Not started by the end of the day it was taught gets 0** (Katherine, December 3, 2026: "if something was assigned and not done by the end of the day put 0s in right away all classes"). A student with no saved notes answer for a taught day gets 0, and a later answer replaces it. This replaces the earlier "not started stays blank" rule ([intake section](SKILL.md#schoology-submission-intake-and-csv-staging)).
 - **Never lower a score already in Schoology.** Keep the higher one.
 - **Every import writes a Posted log row.** No grade goes into Schoology any other way, including typed by hand.
 - **Change no scores while reading.** Reading the teacher page, the answers sheet or Schoology changes nothing.
@@ -40,6 +40,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - Where: reads `Biology answers`. Reads the Agenda for which days of the cycle have been taught.
    - How: for each student and each taught day, count first answers to that day's scored `NOTES:` questions, one per question. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
    - Day score = that day's points possible × answered ÷ that day's scored questions. Challenge questions count only if answered: an unanswered one is left out of that day's total.
+   - The 2:15 p.m. sweep counts a day taught today as ended. A student with no first answer to any of that day's scored questions gets 0 for the day, including a student with no row in the sheet at all (taken from the section's roster in the CSV Upload). If the answers sheet can't be read, stage no zeros.
    - When: the one weekday sweep at 2:15 p.m.
 
 4. **The higher score is kept.**
@@ -70,6 +71,6 @@ The teacher page's Schoology tab is for looking, not importing. As of December 3
 - Its "already in Schoology" check uses test IDs, so it never keeps a higher score.
 - Cycles 11 to 20 make no grade there.
 
-On December 2, scores from that tab went into Schoology by hand, outside this route. 13 students who had not started got 0, and no Posted log row was written. This route replaces that.
+On December 2, scores from that tab went into Schoology by hand, outside this route. 13 students who had not started got 0 typed by hand, and no Posted log row was written. Those zeros now come through this route. This route replaces that.
 
 When biology-lesson-host releases a teacher page that counts only taught days and reads Schoology, this page can be updated to use it.
