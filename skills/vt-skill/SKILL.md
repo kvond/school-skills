@@ -72,7 +72,13 @@ reread the whole standard on every bounded catch-up.
    (Katherine, 2026-11-23).
 5. **Revision guard.** Re-read the slide's revision immediately before each write. If it
    changed, drop that write, re-read and recompute.
-6. **Preserve.** Keep originals, media, student copies, codes unrelated to the change, response
+6. **Preserve.** Every VT build, renewal or catch-up keeps every original slide of the
+   teacher's deck, in its order and with its own text and pictures: fill in around it and
+   delineate the critical aspects with added slides and labels. Never delete, merge or replace
+   an original slide to make room for VT work; if an original seems wrong, propose the change
+   instead (Katherine, 2026-12-02: "do not take out a single original slide. Fill in around
+   it, delineate the critical aspects" ... "That's always going to be true for everyone
+   moving forward."). Keep originals, media, student copies, codes unrelated to the change, response
    bindings and grades unchanged. Remove only fields or duplicates covered by the exact existing
    authorization; the paper default alone does not identify obsolete inherited DRAFT fields.
    Source retirement remains separately governed by §16.5 and §17.13 and is not implied by a

@@ -49,6 +49,7 @@ Rules for teacher guides, worksheets, lab sheets and Schoology are not deck rows
 | 24 | Original date not recorded; indexed 2026-11-23 | All | Verify actual writing regions, readable top-left typing, established bindings and current extraction behavior, including unscored/non-answer negative probes. Preserve source task/reveal behavior and inherited DRAFT fields until their exact authorized paper migration and feedback mapping are established. No new grading policy. | Page: *Markers, assessment and access* and *Ready is evidence, not announcement* | any; downstream owner for unsupported extraction |
 | 25 | 2026-11-29 | Forensics: Blood Evidence Part 1 | Use the assigned ordinary response mode; do not apply the paired-revision default. | [§3 response mode](03-response-slides.md#follow-the-lessons-response-mode); §16.3 | any |
 | 26 | 2026-11-29 | All, when adding a lab or activity | Use the lab or activity source for useful images and place them with the steps or evidence they explain. | [§17.7](17-lesson-renewal.md#177-visual-reasoning-response-mode-and-titles) | any |
+| 27 | 2026-12-02 | All | Every original slide of the teacher's deck is still present, in its original order, with its own text and pictures; VT slides and critical-aspect labels are added around it. Nothing original was deleted, merged or replaced. | SKILL.md §2 step 6 (Katherine, 2026-12-02) | any |
 
 ## Adding a row
 
