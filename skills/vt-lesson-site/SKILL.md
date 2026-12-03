@@ -230,6 +230,28 @@ links, or raw measurements. This exception changes no grading rules or other
 courses' feedback and revisions. From Cycle 09 Day 2, each follow-up run also
 codes the answer by critical aspect (§4.22).
 
+**Where to count it (checked 2026-12-03).** Both files are in Katherine's Red
+Clay Drive and open only in her Red Clay account. Find each by its exact name;
+each name matches one file.
+- **Saved answers:** spreadsheet `Biology answers`, tab `answers` (its only
+  tab). One row per saved first answer and per revision, never overwritten.
+  Version says which: `first answer`, `first answer, saved again` or
+  `revision N`. Match on Unit, Section, Unique User ID, Response code, Version
+  and Saved at. Day, Page and Kind are blank on some rows saved Nov 30 to Dec 1.
+  The column `Feedback shown after this version` holds the page's own hints
+  shown at save time, not the 2:15 follow-ups, so never count it as posted
+  feedback.
+- **Posted 2:15 follow-ups:** spreadsheet `Cycle 09 feedback and revisions
+  (private)`, tab `C09 Feedback`, columns Receipt key, Student index and
+  Protected JSON. Each row under the header is one follow-up posted and read
+  back; a student's revision is saved inside that row. Count rows only. Never
+  open or copy Protected JSON, and never share this file: the timer stops
+  posting if anyone else can open it.
+- **No access, no count.** The Google Sheets connector in cloud runs can't open
+  either file. A run without her Red Clay account holds Lesson Host and says so
+  in its receipt, as intake step 2 in
+  [scheduled-school-work](../scheduled-school-work/SKILL.md) says.
+
 ### 4.16 SageModeler: build the model after the lab, extend it at the close (2026-11-20)
 Her words: "we want a Sage modeler option. If you could put one at the end of
 their day 3, that would be pretty great. So that the regular ed students have a
