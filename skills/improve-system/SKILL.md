@@ -81,7 +81,7 @@ Use this section for a failure found in the requested review or an existing scho
   - get an independent review and run the checks;
   - merge only after that. Never push to main.
 - Sanitized documentation backups follow `ai-ops/review-and-merge.md`: an agent may merge after a second agent's independent review and passing checks (Katherine, 2026-12-01, `ai-ops/DECISIONS.md`).
-- Use existing scoped approval for bounded follow-through, including approved skill upkeep under Working Agreement 14. Ask only if the change falls outside that scope or requires separate confirmation. Do not assume permission to change schedules, access, spending, or grading policy, or to delete anything.
+- Use existing scoped approval for bounded follow-through, including approved skill upkeep under Working Agreement 22. Ask only if the change falls outside that scope or requires separate confirmation. Do not assume permission to change schedules, access, spending, or grading policy, or to delete anything.
 - Slack gets no student names, grades or feedback text.
 
 ## 6. Re-check, then report
