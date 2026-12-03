@@ -10,7 +10,7 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 - **Open:** no skill gives typed Lesson Host revisions their points or their Schoology column, so stages `lh_revision.staged` through `lh_revision.posted` stop the router.
 - **Evidence and options:** [Decision for Katherine: typed-revision points and column](biology-revision-path.md#decision-for-katherine-typed-revision-points-and-column). The recommendation there is one extra credit column per cycle, 10 points.
-- **Owner:** Katherine decides. Then she or the afternoon Chrome run creates the Schoology assignment, and an AI records her words in `ai-ops/DECISIONS.md` in kvond/ai-operations and updates [stages.json](stages.json) and vt-lesson-site 4.19 in one pull request.
+- **Owner:** Katherine decides. Then she or the afternoon Chrome run creates the Schoology assignment, and an AI records her words in `ai-ops/DECISIONS.md` in kvond/ai-operations and updates [stages.json](stages.json) and vt-lesson-site 4.19 in one pull request. `scripts/revision_scores.py` already scores a typed revision the way the recommended option does, so that same pull request changes the script too if she picks another option.
 - **Closed when:** the Schoology assignment exists and the four `lh_revision` stages are marked established.
 
 ### Paper revision scores
