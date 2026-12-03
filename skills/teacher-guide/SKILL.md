@@ -44,7 +44,7 @@ The same rules, with pictures and prep lists, are on the one-page
 Her words: "It's really good to have a TLDR on teacher notes where I can just see
 what's the critical aspect, what am I trying to teach, what am I trying to teach it with."
 
-- **Three lines, first thing under the title:**
+Three lines, first thing under the title:
 
 - **Critical aspect:** the one she wants students to see.
 

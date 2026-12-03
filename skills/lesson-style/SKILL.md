@@ -85,7 +85,7 @@ Decks and Lesson Host pages use **two different sets**. Use the set for what you
 
 ## Lessons
 
-- **Page 1:** a demo, like the Bubble Lab membrane demo (Dec 2).
+- **Page 1:** suggest a demo, like the Bubble Lab membrane demo, with the main points (Dec 2).
 
 - **The why:** one phenomenon, whiteboarded, before the doing (Dec 2).
 
