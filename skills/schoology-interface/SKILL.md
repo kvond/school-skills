@@ -84,8 +84,8 @@ The check runs once each school day in the afternoon Chrome run (§6), after the
    the same day returns Keep for everything it just did.
 6. **Report** one short list: what was added, what was updated, what is on hold and why. Course,
    section and lesson only; no student names, work or grades.
-7. **Record it.** Put the counts (added, updated, on hold) in the Notes of the run's Posted log
-   row in the Grading Checklist, including a run with nothing to change
+7. **Record it.** Put the counts (added, updated, on hold) in the Notes of the run's first Posted
+   log row in the Grading Checklist, including a run with nothing to change
    ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 7). Counts only.
 
 ## 3. Create a lesson's assignment
@@ -151,12 +151,15 @@ in this order:
    which shows turned-in work by date. Open each notification and verify the exact course section,
    assignment, student, submitted version and submission time. A detail page for one student does
    not show the whole assignment, so also check the submissions list of every in-scope native
-   assignment, including any not in Notifications. Write one **Submission audit** row in the
-   Grading Checklist for each verified item, so the next sweep stages it. Score nothing here.
+   assignment, including any not in Notifications. Write one turned-in row on the **Submission
+   audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
+   with the exact assignment name and its points possible as Schoology shows them, so the next
+   sweep stages it. Score nothing here.
    Note the new cutoff.
 3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 
-Then write the run's Posted log row (one per batch, or one `none` row) and post one short report:
+Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
+with the due-date and turned-in counts in the Notes of the first row, and post one short report:
 batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
 Course, section and lesson only; no student names, work or grades.
 
