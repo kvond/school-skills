@@ -140,6 +140,8 @@ families; edit the deck itself (that is `vt-skill`).
 
 ## 6. The afternoon Chrome run
 
+Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
+
 One run, started when Katherine taps Go on the 2:15 p.m. sweep alert, in Claude in Chrome in her UD
 (udel) Chrome on her Windows computer, signed in to Schoology. If Chrome is not connected or
 Schoology shows a sign-in page, stop and say which; never type a password. It does four things,

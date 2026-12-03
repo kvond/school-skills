@@ -10,10 +10,13 @@ Skills and prompts for Dr. V's high school science classes (Biology, Anatomy & P
 
 ## Skills
 
+For Loop 2 grading (turned-in work, feedback, revisions and scores), start with [grading-manager](skills/grading-manager/SKILL.md).
+
 | Skill | What it is for | Link |
 |---|---|---|
 | drive-tidy | The one way any file in Katherine's school Drive moves into ~delete or an archive folder. | [SKILL.md](skills/drive-tidy/SKILL.md) |
 | github-maintenance | Review the monthly upkeep of the kvond GitHub account. | [SKILL.md](skills/github-maintenance/SKILL.md) |
+| grading-manager | The Loop 2 entry point: for a piece of student work at a given stage, what happens next, who owns it, and how to verify it happened. | [SKILL.md](skills/grading-manager/SKILL.md) |
 | improve-system | Run the School Operations Weekly Review on demand. | [SKILL.md](skills/improve-system/SKILL.md) |
 | lesson-site-release | Go-lives and the daily check for the Biology Lesson Host, run in Claude in Chrome in Katherine's UD Chrome on Windows. | [SKILL.md](skills/lesson-site-release/SKILL.md) |
 | lesson-style | One short page of visual rules for lessons: tier colors, fonts, pictures, concept maps, guides, prep lists. | [SKILL.md](skills/lesson-style/SKILL.md) |

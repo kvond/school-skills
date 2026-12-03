@@ -31,7 +31,10 @@ no slide-type marker.
 Use these four slide types only when the content needs them. They are moves 6
 through 9; the 5 core questions are moves 1 through 5.
 
-- **6. Continuity question.** The question that has no answer to look up.
+- **6. Continuity question.** A change to this critical aspect, carried into the
+  future: if this change happened, how would it look later in the organism's
+  ecology, or in its evolution? Katherine, 2026-12-03: "Continuity question asks, if this change to this critical aspect happened, how would that look in the future in ecology for the organism or for evolution? Not continuity the way you think of it." It is not a
+  carry-over to the next lesson. She kept the name (2026-12-03: "Keep that name").
 - **7. Stock-and-flow model.** Use it only when the aspect turns on a quantity
   that fills and drains.
 - **8. Compensatory pair.** Two aspects vary inversely while the outcome is held

@@ -1,0 +1,241 @@
+{
+  "purpose": "Fictional Loop 2 work items for the Grading Manager walk-through test. No real students, sections, assignments or scores. Each visible entry names where the evidence was seen, what it showed, and which stage it proves, or null when it proves none.",
+  "items": [
+    {
+      "id": "notes-notification-only",
+      "kind": "notes",
+      "course": "Forensics",
+      "section": "Fictional Section F1",
+      "assignment": "Wk 99 · Fictional Evidence_F",
+      "student": "Fictional Student A",
+      "unique_user_id": "FAKE-0001",
+      "visible": [
+        {"where": "the Schoology Notifications page", "shows": "a turned-in notification for this student and assignment", "proves_stage": null},
+        {"where": "the Schoology assignment's submissions list", "shows": "the submission and its time", "proves_stage": null}
+      ],
+      "expected_next_stage": "notes.go_read",
+      "expected_owner_kind": "katherine",
+      "expected_exit": 0
+    },
+    {
+      "id": "notes-go-tapped-not-recorded",
+      "kind": "notes",
+      "course": "Forensics",
+      "section": "Fictional Section F1",
+      "assignment": "Wk 99 · Fictional Evidence_F",
+      "student": "Fictional Student B",
+      "unique_user_id": "FAKE-0002",
+      "visible": [
+        {"where": "the Schoology Notifications page", "shows": "a turned-in notification", "proves_stage": null},
+        {"where": "the 2:15 p.m. sweep alert", "shows": "Katherine's Go tap the same day", "proves_stage": "notes.go_read"}
+      ],
+      "expected_next_stage": "notes.turned_in",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "notes-recorded-waiting-for-sweep",
+      "kind": "notes",
+      "course": "Anatomy and Physiology",
+      "section": "Fictional Section B9",
+      "assignment": "Wk 99 · Fictional Tissues_S",
+      "student": "Fictional Student C",
+      "unique_user_id": "FAKE-0003",
+      "visible": [
+        {"where": "the 2:15 p.m. sweep alert", "shows": "Katherine's Go tap", "proves_stage": "notes.go_read"},
+        {"where": "Grading Checklist, Submission audit tab", "shows": "a `Turned in` row, Status `Waiting for sweep`", "proves_stage": "notes.turned_in"}
+      ],
+      "expected_next_stage": "notes.staged",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "notes-ready-not-posted",
+      "kind": "notes",
+      "course": "Forensics",
+      "section": "Fictional Section F2",
+      "assignment": "Wk 99 · Fictional Evidence_F",
+      "student": "Fictional Student D",
+      "unique_user_id": "FAKE-0004",
+      "visible": [
+        {"where": "Grading Checklist, Submission audit tab", "shows": "a `Turned in` row", "proves_stage": "notes.turned_in"},
+        {"where": "Schoology CSV Upload", "shows": "this student's score in the exact column, and a Ready batches row", "proves_stage": "notes.staged"},
+        {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "notes.ready"}
+      ],
+      "expected_next_stage": "notes.go_import",
+      "expected_owner_kind": "katherine",
+      "expected_exit": 0
+    },
+    {
+      "id": "notes-gradebook-shows-score-without-posted-log",
+      "kind": "notes",
+      "course": "Forensics",
+      "section": "Fictional Section F2",
+      "assignment": "Wk 99 · Fictional Evidence_F",
+      "student": "Fictional Student E",
+      "unique_user_id": "FAKE-0005",
+      "visible": [
+        {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "notes.ready"},
+        {"where": "the 2:15 p.m. sweep alert", "shows": "Katherine's Go tap after the batch was marked Ready", "proves_stage": "notes.go_import"},
+        {"where": "the Schoology gradebook", "shows": "the intended score, but no Posted log row for the batch, so it is not a verified posting", "proves_stage": null}
+      ],
+      "expected_next_stage": "notes.posted",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "notes-posted",
+      "kind": "notes",
+      "course": "Forensics",
+      "section": "Fictional Section F1",
+      "assignment": "Wk 99 · Fictional Evidence_F",
+      "student": "Fictional Student F",
+      "unique_user_id": "FAKE-0006",
+      "visible": [
+        {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status `Posted <date time>`, a settled Status", "proves_stage": null},
+        {"where": "the Schoology gradebook", "shows": "the intended score, read back, and a Posted log row for the batch", "proves_stage": "notes.posted"}
+      ],
+      "expected_next_stage": "done",
+      "expected_owner_kind": null,
+      "expected_exit": 0
+    },
+    {
+      "id": "lesson-host-answers-saved",
+      "kind": "lesson_host_first_answers",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells (Day 1)",
+      "student": "Fictional Student G",
+      "unique_user_id": "FAKE-0007",
+      "visible": [
+        {"where": "`Biology answers`, tab `answers`", "shows": "first answer rows for Day 1 scored questions", "proves_stage": null}
+      ],
+      "expected_next_stage": "lh_first.staged",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "lesson-host-day-score-ready",
+      "kind": "lesson_host_first_answers",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells (Day 2)",
+      "student": "Fictional Student H",
+      "unique_user_id": "FAKE-0008",
+      "visible": [
+        {"where": "Schoology CSV Upload", "shows": "this student's Day 2 score in the day column", "proves_stage": "lh_first.staged"},
+        {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "lh_first.ready"}
+      ],
+      "expected_next_stage": "lh_first.go_import",
+      "expected_owner_kind": "katherine",
+      "expected_exit": 0
+    },
+    {
+      "id": "inline-revision-after-follow-up",
+      "kind": "lesson_host_inline_revisions",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells (Day 1)",
+      "student": "Fictional Student I",
+      "unique_user_id": "FAKE-0009",
+      "visible": [
+        {"where": "`C09 Feedback`", "shows": "the follow-up row count went up after the 2:15 p.m. timer", "proves_stage": "lh_revision.feedback_posted"}
+      ],
+      "expected_next_stage": "lh_revision.saved",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "typed-revision-saved-on-page",
+      "kind": "lesson_host_inline_revisions",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells (Day 1)",
+      "student": "Fictional Student Z",
+      "unique_user_id": "FAKE-0099",
+      "visible": [
+        {"where": "`C09 Feedback`", "shows": "the follow-up row count went up after the 2:15 p.m. timer", "proves_stage": "lh_revision.feedback_posted"},
+        {"where": "`Biology answers`", "shows": "a `revision 1` row for the same response code with Answer text", "proves_stage": "lh_revision.saved"}
+      ],
+      "expected_next_stage": "lh_revision.staged",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "paper-written-not-handed-out",
+      "kind": "paper_revisions",
+      "course": "Forensics",
+      "section": "Fictional Section F1",
+      "assignment": "Wk 99 · Fictional Evidence_F",
+      "student": "Fictional Student J",
+      "unique_user_id": "FAKE-0010",
+      "visible": [
+        {"where": "the student's private folder", "shows": "the saved Feedback PDF inside the verified new-only packet", "proves_stage": "paper.written"}
+      ],
+      "expected_next_stage": "paper.handed_out",
+      "expected_owner_kind": "katherine",
+      "expected_exit": 0
+    },
+    {
+      "id": "paper-scanned-not-filed",
+      "kind": "paper_revisions",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells",
+      "student": "Fictional Student K",
+      "unique_user_id": "FAKE-0011",
+      "visible": [
+        {"where": "Grading Checklist, Last run date tab, Handed out column", "shows": "Katherine's entry for the packet's date", "proves_stage": "paper.handed_out"},
+        {"where": "the SCANS folder", "shows": "a scan of the returned Revision Paper", "proves_stage": "paper.scanned"}
+      ],
+      "expected_next_stage": "paper.filed",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "paper-filed-not-scored",
+      "kind": "paper_revisions",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells",
+      "student": "Fictional Student L",
+      "unique_user_id": "FAKE-0012",
+      "visible": [
+        {"where": "Grading Checklist, Submission audit tab", "shows": "one row for the scan naming SCANS as its Source", "proves_stage": "paper.filed"}
+      ],
+      "expected_next_stage": "paper.staged",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "completion-recorded",
+      "kind": "completion",
+      "course": "Anatomy and Physiology",
+      "section": "Fictional Section B9",
+      "assignment": "Fictional Worksheet 7",
+      "student": "Fictional Student M",
+      "unique_user_id": "FAKE-0013",
+      "visible": [
+        {"where": "Grading Checklist, Submission audit tab", "shows": "a `Turned in` row with points possible", "proves_stage": "completion.turned_in"}
+      ],
+      "expected_next_stage": "completion.staged",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "completion-ready",
+      "kind": "completion",
+      "course": "Forensics",
+      "section": "Fictional Section F2",
+      "assignment": "Fictional Case Study 3",
+      "student": "Fictional Student N",
+      "unique_user_id": "FAKE-0014",
+      "visible": [
+        {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "completion.ready"}
+      ],
+      "expected_next_stage": "completion.go_import",
+      "expected_owner_kind": "katherine",
+      "expected_exit": 0
+    }
+  ]
+}

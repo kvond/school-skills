@@ -213,7 +213,8 @@ revision: Day N" with `{ty:'revhub', day:'dN'}`, which lists that day's answers
 and their status. The last teaching day's page covers the whole lesson. Under each
 answer box and on the review page, the line reads "When you get your revision,
 it's 10 summative points." Revisions are written on the printed feedback, not
-added on the site.
+added on the site. Since 2026-12-03 the returned Revision Paper posts to
+Schoology as extra credit; see the dated update at the end of 4.19.
 
 #### Cycle 09 Biology Lesson Host: feedback and inline revision
 
@@ -329,6 +330,19 @@ This updates 4.15: the site now takes typed revisions, for extra credit only; th
 printed revision stays the summative one. AI feedback is written straight onto
 the student's page with no teacher approval step; she reviews it afterward.
 
+Update (2026-12-03): Katherine set how the two extra credit revision grades
+post. Her words: "lets grade per day for lesson host", "then paper extra credits
+as discussed" and "revisions would be a day later". Do: typed revisions score
+per lesson day, in an extra credit column beside each day column titled
+`Cycle NN · <title> (Day N) · Typed revisions`, staged on the sweep a day after
+that day's first-answer scores, in their own batch, never changing the
+first-answer score. A returned Revision Paper scores as extra credit by the
+completion rule in the lesson's own `<lesson> · Revision Paper` column. Points
+are read from each Schoology assignment; 10 when the column is created unless
+she sets otherwise. The route, owners and proof are in the
+[Grading Manager](../grading-manager/SKILL.md); the evidence and defaults are in
+[Katherine's decision](../grading-manager/biology-revision-path.md#katherines-decision-december-3-2026).
+
 ### 4.20 Visual explanations between activities (2026-11-30)
 Katherine's classroom feedback: "there is too much doing and not enough explanation"
 and "in between should be more like normal slides image and text." She asked for
@@ -423,12 +437,25 @@ update notes."
   Credit every picture under it: the author or site, a link to its page, and the
   license. Don't show a result students are about to discover (for example, use
   empty axes before a model that draws the curve).
-- **Ideas first before a revamp (2026-12-02).** Before revamping a page, send
-  Katherine the card, concept-map and drawing ideas and wait for her pick. Her
+- **Ideas go on the pages, with Accept or Reject (2026-12-03).** This replaces
+  "ideas first" from 2026-12-02. Her words: "Instead of ideas coming to me first,
+  could you put the ideas you have on the lesson host with an accept or reject
+  option?" Build each idea (card, concept map, drawing, reorder, new page) into a
+  private preview of the day's pages, with Accept and Reject on each change. She
+  picked the private preview over the live Teacher View (2026-12-03): students
+  never see it, and nothing goes live until she has picked and a release is
+  approved. Don't send the ideas to her in chat first. Build only the accepted
+  ones into the release.
+- **The pattern for concept maps (2026-12-02).** Her
   Cycle 09 Day 1 map is the pattern she chose: five big cards in a row (the last a
   dashed "?" for the open question), a small sketch box under each card, a few
   side words to drop onto the cards, and a "(draw)" box at the bottom. A simple
   concept map, not drag-everything.
+- **Keep each day's pages separate (2026-12-03).** Page numbers she gives belong
+  to the day she names. Her words, on Cycle 09: "please make sure that you are
+  working all in day 2 on the pages that I told you. I shouldn't have told you
+  anything about day 1." Change nothing in another day, and report back by that
+  day's page range.
 - **Don't break a day being taught tomorrow.** Change a page in a way that could
   break it only after that day is taught. Saved codes and question text stay the
   same unless she says so.

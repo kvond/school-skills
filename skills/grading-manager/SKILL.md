@@ -1,0 +1,108 @@
+---
+name: grading-manager
+description: The Loop 2 entry point for Dot, Claude Duet or any authorized AI. It answers "I have this piece of student work at this stage. What happens next, who owns it, and how do I know it happened?" for Schoology slide Notes, Biology Lesson Host first answers and inline revisions, paper revisions and completion work, and links each stage to the rule that governs it.
+---
+
+# Grading Manager
+
+Use this skill whenever you hold a piece of student work and need its next step in Loop 2: take in work, give feedback, revise, grade. The School System Map stays Katherine's overview of the whole system; this skill is the routing guide. It restates no rule. Each stage links to the skill that governs it.
+
+The stages live in one data file, [stages.json](stages.json). [STAGES.md](STAGES.md) is the readable copy, generated from it. The script [grading_manager.py](scripts/grading_manager.py) answers from the same file:
+
+```sh
+python3 skills/grading-manager/scripts/grading_manager.py next notes --verified notes.ready
+python3 skills/grading-manager/scripts/grading_manager.py waiting-on-katherine
+python3 skills/grading-manager/scripts/grading_manager.py check
+python3 skills/grading-manager/scripts/grading_manager.py render
+```
+
+`next` prints the next stage's owner, action, destination, evidence and what to reopen. With `--verified none` it gives the first stage. It exits `3` on a stage that is not established, so no AI proceeds on it, and `2` on an unknown kind or stage.
+
+## Run Loop 2 for a course, section and assignment
+
+Katherine starts a grading run with this prompt (December 3, 2026):
+
+> Run Loop 2 for [course, section, assignment]. Start from the GitHub school skills. Use Grading Manager if it's on main; otherwise use intake and CSV staging. Start at the last verified step and follow the route for this type of work. Don't ask me to upload a CSV or switch grade writers. If you can prepare but can't post, hand off the batch to the authorized Schoology writer. Call it posted only after gradebook readback. Tell me what landed, link to it, and tell me if anything actually needs me.
+
+Do it in five steps.
+
+1. **Decide the kind of work** from the course and the assignment name, using each kind's `matches` line in [STAGES.md](STAGES.md). Check in this order. A Biology cycle from Cycle 09 on is `lesson_host_first_answers`, scored into its `Cycle NN · <title> (Day N)` columns, even when its Schoology name ends `_F` or `_S`; with no day columns yet, it waits. Any other name ending `_F` or `_S` is `notes`. A typed revision on the Lesson Host, on the page or under a follow-up, is `lesson_host_inline_revisions`. A returned Revision Paper is `paper_revisions`. Everything else is `completion`, as [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) says.
+
+2. **Find the latest stage whose evidence you can see** for that exact section, assignment and student. Reopen from the end and stop at the first one that shows it: the Schoology gradebook cell, the Posted log row and the batch's Status in Ready batches, the Schoology CSV Upload column, the Submission audit row, the Schoology assignment's submissions list, the Schoology Notifications page. For Lesson Host work, read `Biology answers`, tab `answers`, in place of the last two; for paper work, read SCANS and the student's folder. A notification or a submission alone verifies no stage yet: use `--verified none`. Never take a stage as done from memory, a chat message or another run's report.
+
+3. **Act only on a stage you own.** Run `next` with the stage you found. If the owner is you, do the action and nothing past it. If it is another worker, prepare what you are allowed to and hand it over. A Ready batch goes to the authorized Schoology writer: Claude Duet's afternoon Chrome run in Katherine's UD Chrome on Windows, started by her Go tap on the 2:15 p.m. sweep alert ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)). If she started this run with her own message in that Chrome, her message is the Go. Never ask her to upload, attach or map a CSV, approve a preview or switch grade writers, and never type a score into a gradebook cell. A stage owned by the Lesson Host timer needs nothing from you but a count.
+
+4. **Write the receipt the stage names, then read it back.** Each stage lists its receipt: a Submission audit row, a Ready batches row, a Sweep receipts row, today's Last run date row or a Posted log row. Call a score posted only after you reopen the Schoology gradebook and read back every intended cell.
+
+5. **Report once:** what landed, by course, section and assignment, with counts; a link to the section gradebook; and only what actually needs Katherine. A stage of hers goes in the Morning School Brief as `waiting-on-katherine` words it, and only when a live record shows it is due. No student names, IDs or scores in shared places.
+
+## What counts as proof
+
+Katherine's words: a Schoology notification points to work; the assignment confirms the submission; the gradebook confirms the score. A CSV marked Ready is not a posted grade.
+
+In the same way, a staged score is not a posted score, a receipt row is not a posting, and a feedback suggestion is not a student revision. First-answer credit never waits for a revision. Typed Lesson Host revisions and paper revisions are separate kinds with separate scores.
+
+## Resume after an interruption
+
+A run starts at the last step whose result it can read back at the destination, never from its own memory or a report. Before any retry, check the key the rules already use for that step.
+
+- **Turn-in:** the Submission audit `Turned in` row for that section, student and exact assignment. Several notifications for one student and assignment are one row ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
+- **Staging:** the CSV Upload cell for that student and exact column, and the batch's Batch ID in Ready batches. Keep the higher score. A batch with a settled Status is never set back to `Ready`, and only rows whose Status is exactly `Ready` are waiting ([intake steps 4 to 7](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
+- **Sweep:** one Sweep receipts row per run and one Last run date row per date; a later run the same day updates that row. Do not rerun a sweep to produce a receipt ([run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job)).
+- **Posting:** read the gradebook before any retry and never upload twice. Import only rows the gradebook does not already show. If it already shows every intended change, do not import: set the Status to `Already in Schoology (checked <date time>)` and write the Posted log row with Rows posted `0` and that reason (intake step 7).
+- **Lesson Host feedback:** one follow-up per saved answer, keyed by its Receipt key in `C09 Feedback`. Never write a second feedback for a response that already has a posted follow-up, and never open Protected JSON ([Cycle 09 section](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision)).
+- **Paper feedback:** reuse a matching verified report version before writing another, and resume a failed filing from the saved file, not a new assessment ([student-feedback](../student-feedback/SKILL.md), section 5 of 6).
+- **Scans:** one receipt per scan file and version. A scan already registered is never processed or credited again.
+
+When saved evidence conflicts with a report, use [Failure diagnosis and recovery](../improve-system/SKILL.md#failure-diagnosis-and-recovery) before any rerun.
+
+## What starts a Grading Manager run
+
+Open this skill whenever one of these happens. Each starts at the item's last verified stage.
+
+1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to Dot, Claude Duet or any authorized AI.
+2. **The 2:15 p.m. weekday sweep** of Claude Duet from the cloud, under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds.
+3. **Katherine's Go tap on the sweep alert,** or her own message in her UD Chrome, which starts the [afternoon Chrome run](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run): each Ready batch it imports and each turned-in item it records.
+4. **The Morning School Brief,** which runs `waiting-on-katherine` and lists a stage of hers only when a live record shows it is due.
+5. **Any authorized AI holding a piece of student work** that needs to know what happens next, who owns it, or whether a step really happened, including a run resuming after an interruption.
+
+## Where an individual problem goes
+
+A problem with one student's work is recorded in a private record that already exists. Write it there, read it back, and go on with the rest of the batch. Make no new tab, sheet, file or tracker for problems. Student names and IDs go only on the **Submission audit** tab; **Sweep receipts** hold counts, assignment names and column letters only; nothing about a student goes in GitHub or a post. All tabs named here are in the private Grading Checklist. A reusable fix, with no student details, goes on [known-fixes.md](known-fixes.md) instead.
+
+- **A held score,** meaning one that is not a number, is far over the points possible, is a duplicate, or sits on a scale that can't be compared: the batch's **Ready batches** Status reads `Held: <reason>`, the student's **Submission audit** row says why, and the **Sweep receipts** row counts it ([intake](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) steps 4, 5 and 7).
+- **A file that can't be opened, or a submission with no file, link or text:** the student's **Submission audit** row names the hold and **Sweep receipts** counts it. If a whole source can't be opened, the receipt's Result is `partial` and its Notes name the source. Never guess at work you can't open.
+- **A student, section, assignment or version that can't be verified:** hold the item, say on its **Submission audit** row what did not match, count it on **Sweep receipts**, and go on with the verified matches (intake steps 1 and 2).
+- **A missing column in the Schoology CSV Upload:** not a hold. Add the column at the end of that section's tab, titled with the exact Schoology assignment name, and name it in the **Sweep receipts** Notes.
+- **A Lesson Host cycle with no Schoology day column:** the cycle's **Ready batches** row reads `Held: <reason>` naming the missing column. Never move day scores into the single `_F` or `_S` column.
+- **A failed import, or one that stopped before Confirm:** a **Posted log** row with Rows posted `0` and the reason, and the batch's Status `Not posted: <reason>` or `Partly posted`. Read the gradebook before any retry and never upload a row twice (intake step 7).
+- **An import that could not start,** because Chrome is not connected or Schoology shows a sign-in page: the batch stays `Ready`, the run's report says which, and the `exception.schoology_sign_in` handoff goes to Katherine.
+- **A receipt that could not be written:** say so in the sweep's `Sweep run` row on **Submission audit** and in the run report. Do not rerun the sweep to make one.
+- **A scan page that can't be matched to a student, lesson or original response:** hold the page in SCANS, do not file or score it, note it on its **Submission audit** row and count it on **Sweep receipts**. Only a page that can't be matched to a student goes to Katherine, as `exception.unmatched_scan_page`; record her answer in that row's Notes with its date and source.
+- **A Lesson Host follow-up that can't be matched to its answer:** nothing to record. The Lesson Host posts nothing for that answer and offers no revision box; the sweep counts only rows in `C09 Feedback` ([Cycle 09 section](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision)).
+- **Paper or Slides feedback that can't be matched,** because of an unclear identity, a missing or misplaced revision, or a file or version problem: the reason goes privately in the Teacher Notes of the teacher-only Growth record for that class and lesson, and no student page is printed for it ([student-feedback](../student-feedback/SKILL.md), parts 1 and 4).
+
+## Where a teacher handoff is sent
+
+A teacher handoff is a stage Katherine owns. It exists only when she has something to do that no AI can do or verify for her. [STAGES.md](STAGES.md) lists each one with its action, when it is needed and the private file to open, named but never linked in GitHub; the live link is added from private records when the handoff is sent. The exceptions under "Only when it comes up" there arise only when something goes wrong.
+
+1. **The Morning School Brief, by default.** Every waiting stage of hers goes in the brief, listed by `waiting-on-katherine`, and only when a live record shows it is due ([Morning School Brief](../scheduled-school-work/SKILL.md#morning-school-brief)).
+2. **A decision only she can make** is asked once, in Executive, her Claude Duet main chat, one decision at a time, with the exact item, a direct link and multiple-choice options with a recommendation (Working Agreement 11 in the [Project Manager skill](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/working-agreements.md)). The brief lists it as waiting; it is not asked again there.
+3. **A text only when all three are true:** the action is time-sensitive, texting is authorized, and texting is enabled. Texting is not enabled: Katherine agreed on December 2, 2026 to drop the school-day texts (`ai-ops/DECISIONS.md` in kvond/ai-operations), so no handoff goes by text. Do not turn texts back on and do not make a schedule for any handoff.
+
+These never go to her as a handoff: anything an AI can do or verify itself; a staged CSV or a `Ready` batch, since her Go tap starts the import and she never exports, uploads, maps or approves a preview; pre-review of routine feedback, which is finished and print-ready without her ([vt-lesson-site 4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23)); a receipt or a missing receipt, which the job's owner looks into; a routine merge; and reviewing posted grades, which she does when she chooses.
+
+## Open work and gaps
+
+A stage marked not established stops the router until Katherine or the owning skill settles it. None is marked so since her December 3, 2026 answers on typed revisions and Revision Papers. Biology's typed revision path is in [biology-revision-path.md](biology-revision-path.md). Everything else still open, with its owner, is in [OPEN-WORK.md](OPEN-WORK.md).
+
+## Related
+
+- School System Map: Katherine's overview of the three loops, times and owners.
+- [Project Manager skill](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md) in the private kvond/ai-operations: the method this skill was built with, and its Working Agreements.
+- [scheduled-school-work](../scheduled-school-work/SKILL.md): intake, CSV staging, import, receipts.
+- [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md): the Lesson Host day-column route.
+- [schoology-interface](../schoology-interface/SKILL.md): the afternoon Chrome run.
+- [vt-lesson-site](../vt-lesson-site/SKILL.md): Lesson Host feedback, inline revision and the three revision grades in [4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23).
+- [student-feedback](../student-feedback/SKILL.md): feedback PDFs and Revision Papers.
+- [improve-system](../improve-system/SKILL.md): failure diagnosis and the weekly review.

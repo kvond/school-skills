@@ -20,7 +20,7 @@ In Biology the closing question applies a critical aspect to **organism function
 | Opening concept map and separate what-if | Reconnect prior learning and make the need for the next conceptual piece visible: why this lesson? |
 | Guided closing return | Bring the aspects encountered separately into an explanation of the functioning whole. |
 | Closing what-if | Use that coordinated account to explain a changed condition at a supported biological scale. |
-| Continuity question | Open an unresolved problem that makes the next lesson necessary. It may take what-if form, but it does not replace completing the current explanation. |
+| Continuity question | Carry a change to one critical aspect into the future: if this change happened, how would that look later in the organism's ecology or in its evolution? Her words (2026-12-03): "Not continuity the way you think of it." It is not a bridge to the next lesson, and it does not replace completing the current explanation. |
 
 Stock-and-flow, compensatory pair and conflict case remain conditional choices. A coordinated account of a functioning system is another available route. Do not force every question type into every lesson. Preserve the current bellringer and simulation choices; revisiting a simulation can support fusion when students explain the causal relations, not merely operate controls.
 
