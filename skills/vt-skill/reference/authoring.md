@@ -56,7 +56,9 @@ In this order, once for each critical aspect.
 
 1. **Critical Aspect question.** Opens the aspect.
 2. **Contrast Set.** Case A against Case B. Everything the same except one thing.
-3. **Build a Rule.** The student completes a sentence stating a general rule.
+3. **Build a Rule.** The student first meets two or three new cases where the
+   critical aspect stays the same while the surface details change, then
+   completes a sentence stating a general rule (§2a, added 2026-12-03).
 4. **Pattern Break.** The case that strains the rule she just made.
 5. **3-Tier Question.** Getting Started, Working On It, Mastery. With a word
    bank, offered as "use any, modify any, or use none."
@@ -87,6 +89,68 @@ its subject, and the room will go quiet before the contrast arrives.
 Narrow first, then widen. This inverts the common failure, where a teacher asks
 open, meets silence, and collapses into gap-fill — at which point the chance to
 explore is gone.
+
+---
+
+## 2a. Two additions to each aspect's block (2026-12-03)
+
+Katherine, 2026-12-03: "add the gap to my skills and the quick test." Both come
+from comparing this skill with the Claude Education Skills Library's
+`variation-theory-task-designer`. Neither is a sixth core question, and neither
+replaces or removes a slide.
+
+### Generalisation cases, before the rule
+
+**The gap.** The Contrast Set varies the aspect and holds everything else. Nothing
+then shows the reverse: the aspect held while everything else varies. Without that,
+a student can tie the rule to the one organism, object or setting she saw, and the
+rule she writes on Build a Rule is narrower than it looks.
+
+**The fix.** Just before she finishes the rule sentence, show two or three new
+cases that:
+
+- keep the critical aspect the same (the same side of the contrast);
+- change the surface details that do not matter: a different organism, tissue,
+  object, scale or setting;
+- stay within taught content, and do not state the rule for her.
+
+She sees the pattern still holds, then writes the rule. Put the cases on the
+Build a Rule slide. If they will not fit legibly, put them on one picture slide
+immediately before it, after any Explanation slide. Student-facing wording follows
+[§17.10](17-lesson-renewal.md#1710-clear-student-facing-wording-on-every-slide):
+a title such as "Same pattern, new cases?", never a theory term.
+
+**Older decks.** Add the cases to the existing Build a Rule slide, or add the
+picture slide before it. Keep the rule sentence, its marker string and its
+response binding exactly as they are.
+
+**What breaks if a case is substituted.** A case that also changes the critical
+aspect turns this back into a contrast and teaches nothing new. Say so in the
+teacher note's declaration 3.
+
+### The quick check: always, sometimes or never?
+
+**What it is.** One unscored slide per aspect, right after its Pattern Break,
+titled "Always, sometimes or never?". Two or three short statements about the
+critical aspect. For each, the student picks always true, sometimes true or never
+true, and gives one example or counterexample for her choice. Usually one
+statement is "sometimes", and which way it goes depends on the critical aspect.
+
+**What it tells you.** Whether she discerned the aspect, which is the first row of
+the §4 diagnostic. A wrong choice, or no example she can give, means another
+contrast before the 3-Tier Question, not more practice.
+
+**How it is built.**
+
+- Students answer by moving a check mark onto Always, Sometimes or Never, then
+  give the example to a partner or aloud, at the room's visibility rung (§7c).
+- No writing box, no response code and no slide-type marker. It carries the
+  `Critical aspect: <name>` label like every slide in the block (§7).
+- The intended answer and its reason go in the lesson's teacher guide, not on the
+  slide.
+- Keep it quick: a few minutes, inside the 90-minute plan (§17.8).
+- Wording follows §17.10. Statements are plain claims about the science, with no
+  theory terms.
 
 ---
 
@@ -121,7 +185,7 @@ Nine moves, each with a cognitive purpose and a source. The lineage runs
 |---|---|---|---|---|
 | 1 | Critical Aspect question | Opens the aspect as a thing that can vary | Marton (aspect); Moore-Anderson (form) | The difference has to be inside the question — see §2 |
 | 2 | Contrast Set | Discernment: one dimension differs, everything else held | Marton (contrast) | A fixed slot in a fixed order, once per aspect |
-| 3 | Build a Rule | Generalization: the student states the pattern in her own words | Marton (generalization) | Sentence completion, so the rule is hers and is *written*, which makes it available to strain |
+| 3 | Build a Rule | Generalization: the aspect held while surface details vary, then the student states the pattern in her own words | Marton (generalization) | Generalisation cases first (§2a, 2026-12-03); then sentence completion, so the rule is hers and is *written*, which makes it available to strain |
 | 4 | Pattern Break | Separation: the case the rule cannot hold | Marton (separation) | Positioned immediately after her own rule, so the strain is on something she authored |
 | 5 | 3-Tier Question | Graduated demand without tracking | von Duyke | Getting Started / Working On It / Mastery, word bank offered as "use any, modify any, or use none" |
 | 6 | Continuity question | A question with no answer to look up | von Duyke | Bakhtinian: a question that cannot be received as authoritative |
@@ -181,6 +245,9 @@ it.
 |---|---|---|
 | Did she discern the aspects? | Separation | Another contrast |
 | Did she coordinate them when the case required both? | Fusion | A case that will not resolve on one aspect |
+
+The always / sometimes / never check (§2a) is the quick evidence for the first
+row, taken right after each Pattern Break.
 
 Same observed performance. Opposite instruction. A student who has not separated
 the aspects needs another contrast and will be wasted on a fusion case; a student
@@ -435,6 +502,7 @@ across the year. Operate at or below the ceiling, depending on where the room is
 | 2. Contrast Set | Read aloud unattributed, or a vote | The cheapest place to be wrong, and the most productive |
 | 3. Build a Rule | A partner | She authored it; it is hers in a way a choice is not |
 | 4. Pattern Break | Written and private | Her own rule fails here. Do not do that publicly |
+| Always / sometimes / never check (§2a) | A partner | Statements, not her own rule, so a wrong pick costs little |
 | 5. 3-Tier Question | Written and private | The tier she picks reveals her self-assessment |
 | 6. Continuity question | A partner, or aloud | No right answer exists, so wrongness is not at stake |
 | 7. Stock-and-flow | A partner, or a group | Building a model is collaborative work |
@@ -543,7 +611,12 @@ positions, so a deck built this way cannot drift.
   comparison, named alternatives, or a stated change condition.
 - Every VT comparison has useful case pictures showing the intended difference;
   missing pictures have been added and visually checked (§2).
+- Before each Build a Rule, two or three generalisation cases keep the critical
+  aspect the same and change only surface details (§2a).
 - The Pattern Break actually strains the rule the Build a Rule slide produces.
+- After each Pattern Break, an unscored "Always, sometimes or never?" check with
+  two or three statements about the aspect, its answers in the teacher guide, and
+  no writing box, code or slide-type marker (§2a).
 - The fusion case cannot be answered from one aspect.
 - The what-if is individual and written, and it names what changes and what is
   held.

@@ -506,7 +506,9 @@ Reviewed deck readiness is separate from classroom release. Within existing auth
 
 
 
-Schedule: the existing renewal scope is two lessons ahead and one behind. A separate two-week preparation horizon belongs in #lesson-preflight. The consolidated timed tasks are under review; do not claim a new Thursday run is active yet.
+**Cadence, December 3, 2026 (replaces "one behind"):** deck updates run two lessons ahead and one from the beginning (Katherine: "updating decks as you are working 2 lessons ahead and one from the beginning"). Both run inside Two Week Lesson Preparation; see [`scheduled-school-work`](../../scheduled-school-work/SKILL.md#two-week-lesson-preparation) step 1 and its past-lesson revision.
+
+Schedule (historical): the existing renewal scope is two lessons ahead and one behind. A separate two-week preparation horizon belongs in #lesson-preflight. The consolidated timed tasks are under review; do not claim a new Thursday run is active yet.
 
 Current instructions for Anatomy and Forensics are consolidated here. Preserve the old course-channel history. GitHub synchronization is pending; this post does not claim that backup has been updated.
 
