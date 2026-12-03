@@ -163,7 +163,9 @@ in this order:
    Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
    Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
    at (NY), Source, Score in Schoology when logged, Status (for example `Waiting for sweep` or
-   `Already scored in Schoology`), Notes. Student names and IDs stay on this tab and never go into
+   `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
+   (sheet and cell, with the bypass used) and any receipt write failure; leave the student columns
+   blank. Student names and IDs stay on this tab and never go into
    receipts, posts or this repository.
 3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 
