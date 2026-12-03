@@ -1,0 +1,11 @@
+{
+ "P:C99:D1-WARM": {"day": "Day 1", "page": 1, "kind": "practice", "q": "Fictional warm-up question."},
+ "NOTES:C99:D1-A": {"day": "Day 1", "page": 2, "kind": "scored", "q": "Fictional scored question 1A."},
+ "NOTES:C99:D1-B": {"day": "Day 1", "page": 3, "kind": "scored", "q": "Fictional scored question 1B."},
+ "NOTES:C99:D1-C": {"day": "Day 1", "page": 4, "kind": "scored", "q": "Fictional recall question 1C."},
+ "NOTES:C99:D2-A": {"day": "Day 2", "page": 1, "kind": "scored", "q": "Fictional scored question 2A."},
+ "NOTES:C99:D2-B": {"day": "Day 2", "page": 2, "kind": "scored", "q": "Fictional recall question 2B."},
+ "NOTES:C99:D2-CH": {"day": "Day 2", "page": 3, "kind": "scored (challenge)", "q": "Fictional challenge question."},
+ "NOTES:C99:D3-A": {"day": "Day 3", "page": 1, "kind": "scored", "q": "Fictional scored question 3A."},
+ "NOTES:C99:D3-B": {"day": "Day 3", "page": 2, "kind": "scored", "q": "Fictional scored question 3B."}
+}
