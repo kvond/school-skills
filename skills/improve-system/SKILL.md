@@ -29,7 +29,7 @@ Do this in order, and check each source for a newer revision:
    - The schedule is Katherine's private Page. Use the authorized Pages connector when available; use Katherine’s signed-in browser only if needed and authorized.
    - Its binding is kept outside this repo (`ai-ops/HANDOFF.md`).
    - If the agreements or the Page can't be opened, say so and stop that part. Don't guess their contents.
-2. In this repo: `CLAUDE.md`, `ai-ops/NAMES.md`, `ai-ops/HANDOFF.md`, `ai-ops/worker-registry/roles-and-schedules.md`, `ai-ops/review-and-merge.md`, and `SYSTEM_INDEX.md`. Treat old schedule and ownership records as historical until checked against the current schedule and actual run. Current Working Agreements and the canonical skill control.
+2. In the private `kvond/ai-operations`: `ai-ops/NAMES.md`, `ai-ops/HANDOFF.md`, `ai-ops/DECISIONS.md`, `ai-ops/worker-registry/roles-and-schedules.md`, `ai-ops/review-and-merge.md`, and `SYSTEM_INDEX.md` (moved from `kvond/optimized-system` 2026-12-03). Treat old schedule and ownership records as historical until checked against the current schedule and actual run. Current Working Agreements and the canonical skill control.
    - Read `ai-ops/privacy-rules/` too before going near student data.
 3. Commits and open PRs from the last 7 days, including `codex/` branches.
 4. Existing private Weekly Review records and authorized Slack history only as needed for evidence. The applicable GitHub skills govern procedures.

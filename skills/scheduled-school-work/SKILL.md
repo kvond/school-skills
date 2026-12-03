@@ -72,6 +72,7 @@ Katherine, December 2, 2026: "every time you prepare two weeks ahead prepare 1 w
 - Keep the existing Anatomy and Physiology coverage check, and apply the Forensics standard below.
 - Reuse the existing Dot Projects "Lesson preparation and early deck review" record and the exact current draft. Never edit a reviewer copy, start a competing writer, or move the Concord Modeling links.
 - Keep the Drive copy safeguard below.
+- Biology lessons from Cycle 09 on are Lesson Host web pages, built with [vt-lesson-site](../vt-lesson-site/SKILL.md) and released with [lesson-site-release](../lesson-site-release/SKILL.md). The November 17 cancellation of the HTML lesson project is out of date (Katherine, December 3, 2026: "Yes, out of date"). If an older prompt still says not to make HTML previews, this skill wins.
 
 ### Drive copy prevention
 

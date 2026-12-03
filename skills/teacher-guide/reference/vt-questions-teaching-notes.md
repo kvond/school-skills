@@ -45,7 +45,7 @@ from the approved clearer questions; use the current vt-skill §17.10 wording ru
   Never match on week number alone (A&P folders can run behind the historical
   Agenda; Forensics can run ahead). An unresolved conflicting link is a hold,
   not permission to guess.
-- Biology deck IDs: `docs/decks_live_ids.csv`. A&P from Week 8 on: the original-first
+- Biology deck IDs: [`docs/decks_live_ids.csv`](https://github.com/kvond/ai-operations/blob/main/docs/decks_live_ids.csv) in the private `kvond/ai-operations`. A&P from Week 8 on: the original-first
   merged deck (vt-skill §16.1), not the old VT-only deck.
 - One doc per lesson. Two lessons in one week folder get two docs.
 

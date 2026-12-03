@@ -14,7 +14,7 @@ Working Agreements in the Project Manager skill (private repo `kvond/ai-operatio
 `skills/project-manager/`) and the private School Operations Schedule as applicable. Use this skill as the consolidated deck entry
 point. Current explicit teacher instructions and their scope govern older procedural copies. The latest retained
 snapshot of the earlier VT Decks Page is
-[`reference/pages/2026-11-21/vt-decks.md`](../../reference/pages/2026-11-21/vt-decks.md). Its
+[`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md) (private `kvond/ai-operations`). Its
 **Always read**, **Degrees of freedom** and **Reasoning and instructional acceptance** sections
 supply the shared safeguards below. Historical source-home statements do not require a new
 Slack post or rewriting a retired Page. Record dated improvements in this skill and its

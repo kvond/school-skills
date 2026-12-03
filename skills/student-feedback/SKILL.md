@@ -217,6 +217,6 @@ Agenda Feedback Prompts A1:B15: source/discovery/version rows, Forensics coachin
 GitHub backups read:
 [student-feedback skill](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/SKILL.md)
 [Prompt2v4](https://github.com/kvond/school-skills/blob/main/skills/student-feedback/reference/prompt-2-feedback-for-students.md)
-[Spreadsheet reports/packets](https://github.com/kvond/optimized-system/blob/main/prompts/school-spreadsheet-feedback.md)
+[Spreadsheet reports/packets](https://github.com/kvond/ai-operations/blob/main/prompts/school-spreadsheet-feedback.md)
 
 **Captured, not implemented:** requirements are consolidated here. GitHub hierarchy/override synchronization is pending the existing documentation batch. Historical graph/exemplar and AI-probability methodological issues are identified above, not silently “resolved.” Retired-source binding and unverified live colour/link/status integrations remain specific independent issues. No new report, grade, packet, parent publication, deployment or full backlog completion is claimed by writing this skill.
