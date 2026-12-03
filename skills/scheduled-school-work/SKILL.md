@@ -9,6 +9,8 @@ Read the Working Agreements in the Project Manager skill (private repo `kvond/ai
 
 When a batch fails or its reported status conflicts with saved evidence, use only [Failure diagnosis and recovery](../improve-system/SKILL.md#failure-diagnosis-and-recovery) from the existing review skill. Start with read-only evidence and competing explanations, then propose a bounded correction under the saved task's authority. This does not start the weekly review or authorize a rerun, live write or additional approval gate. Reuse the existing run record and preserve unknown or uncertain outcomes until reconciled. Check the previous improvement against this batch's outcome; record changed, tested and live-verified separately, with the owner and next actual-use check.
 
+For Loop 2 grading, start with [Grading Manager](../grading-manager/SKILL.md). For a piece of turned-in work at a given stage it says what happens next, who owns it, where the result goes and what to reopen to verify it. The 2:15 p.m. sweep and the afternoon Chrome run both pick up each item at its last verified stage there, and the Morning School Brief lists the stages waiting on Katherine from its `waiting-on-katherine` command, only when a live record shows one is due. It links back to the rules in this file; it does not replace them.
+
 ## Morning School Brief
 
 - Make one short school-only brief for the current Eastern date in the existing brief chat and dated private Page entry. Keep historical entries. Include six established quick links and the established printable reference footer on instructional days, using the private bindings in the task. Reuse the existing print copies. Do not create a daily Doc.
