@@ -1,9 +1,9 @@
 # School skills
 
-Skills and School Claude prompts for Dr. V's high school science classes (Biology, Anatomy & Physiology, Forensics).
+Skills and prompts for Dr. V's high school science classes (Biology, Anatomy & Physiology, Forensics).
 
 - Each skill is one folder under `skills/` with a `SKILL.md`.
-- School Claude prompts are in `prompts/school-ai-workflow/`.
+- Older prompts are in `prompts/school-ai-workflow/`. The School Claude ones are retired (2026-12-03) and kept as history. Steps that need a browser now run in Claude in Chrome in Katherine's UD Chrome on her Windows computer, started by her tap or message.
 - No student information is kept here. Private file IDs and links were removed; open those files by name in the school Drive.
 - Some links point to files in a private repository. Those stay private.
 
@@ -14,7 +14,7 @@ Skills and School Claude prompts for Dr. V's high school science classes (Biolog
 | drive-tidy | The one way any file in Katherine's school Drive moves into ~delete or an archive folder. | [SKILL.md](skills/drive-tidy/SKILL.md) |
 | github-maintenance | Review the monthly upkeep of the kvond GitHub account. | [SKILL.md](skills/github-maintenance/SKILL.md) |
 | improve-system | Run the School Operations Weekly Review on demand. | [SKILL.md](skills/improve-system/SKILL.md) |
-| lesson-site-release | For School Claude (the Claude in Chrome extension in Katherine's Red Clay Chrome profile). | [SKILL.md](skills/lesson-site-release/SKILL.md) |
+| lesson-site-release | Go-lives and the daily check for the Biology Lesson Host, run in Claude in Chrome in Katherine's UD Chrome on Windows. | [SKILL.md](skills/lesson-site-release/SKILL.md) |
 | make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
 | parent-notes | Biology parent notes in I-Tracker: daily after Biology and Friday weekly, each approved by Katherine. | [SKILL.md](skills/parent-notes/SKILL.md) |
 | renew-lesson-slides | Compatibility alias for the consolidated vt-skill; load vt-skill and select its B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |

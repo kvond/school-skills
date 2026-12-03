@@ -2,7 +2,7 @@
 
 > **Job D in vt-skill.** Do the shared steps in `../SKILL.md` §2 first. Where this file and SKILL.md disagree, SKILL.md and the What's new list are later. This file keeps its own section numbers; cite it as "completion §N".
 
-# VT deck completion (school Claude, on trigger)
+# VT deck completion (Claude in Chrome, on trigger)
 
 **Current consolidated routing, November 23, 2026.** The October account/machine description
 below records the earlier environment. Verify actual signed-in feature availability. Native
@@ -14,7 +14,8 @@ Slack report unless the current task separately authorizes it.
 Katherine, 2026-10-20 (#vt-decks): an updated VT deck she found was only partly done:
 no Gemini enhancement, white text boxes, and possibly no embedded codes. Gemini in
 Slides and the school Drive are reachable only from the school computer, not her home
-Mac. So this skill runs in **school Claude**, when triggered: from the existing manual
+Mac. So this skill ran in **School Claude**; since 2026-12-03 it runs in Claude in
+Chrome in her UD Chrome on Windows, signed in to her Red Clay account, when triggered: from the existing manual
 school task (`ai-ops/workflow-contracts/school-lesson-review-and-code-repair.md`,
 task `PRIVATE-ID`), or when Katherine asks on the deck she has open.
 It adds no schedule of its own.
@@ -41,7 +42,7 @@ or classroom release; report unmet renewal checks separately.
   An older lesson master is eligible for this pass under §17.14. An obsolete
   duplicate with an already verified native successor is not the edit target.
 - Confirm the account is `her Red Clay school account`.
-- Reconcile the current School Claude handoff and exact deck writer claim before
+- Reconcile the current Chrome-session handoff and exact deck writer claim before
   writing. Check saved receipts so earlier completed edits are not repeated; an
   unresolved overlapping claim stays on hold.
 - If Katherine is editing the deck right now (revision changed in the last minutes),

@@ -57,7 +57,7 @@ if Katherine asked for a refresh, including the October 20 clearer-question refr
 Preserve Katherine's additions and revise only the affected question explanations
 and references; do not replace her document wholesale. If her edits and the proposed
 correction conflict, retain her text and identify the specific decision needed.
-Reconcile the current School Claude handoff and exact document writer claim before
+Reconcile the current Chrome-session handoff and exact document writer claim before
 writing; an unresolved overlapping claim stays on hold.
 
 ## 3. Read the deck

@@ -235,7 +235,7 @@ and Forms even when they share a week or folder.
 
 Verify final destinations from the school account. Do not change dates, pacing,
 grades or assignment settings during the link pass. Respect Katherine's current
-School Claude handoff for Schoology; prepare the exact reviewed targets and report
+Schoology handoff (the afternoon Chrome run, `schoology-interface` §6); prepare the exact reviewed targets and report
 the remaining owner action rather than starting a competing writer. Pilot acceptance
 and bulk-dispatch gates remain in `renewal.md` (formerly `renew-lesson-slides`) and
 [issue #33](https://github.com/kvond/optimized-system/issues/33). A reviewed
