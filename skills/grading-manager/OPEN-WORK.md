@@ -82,13 +82,6 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 - **Owner:** an AI with write access to kvond/ai-operations.
 - **Closed when:** that pull request merges.
 
-### A check in GitHub Actions
-
-- **Open:** this repository has no GitHub Actions workflow, so `grading_manager.py check` and the tests run only when an AI runs them.
-- **Next action:** add a workflow that runs `python3 skills/grading-manager/scripts/grading_manager.py check` and `python3 -m pytest -q` on every pull request. The pull request that added this page tried to; if the workflow file is not in the repository, the push was refused for lack of workflow permission.
-- **Owner:** an AI whose GitHub access can write workflow files, or Katherine if only her account can.
-- **Closed when:** the workflow runs on a pull request and passes.
-
 ## Smaller gaps the stages already work around
 
 - **Notes scoring arithmetic.** The `_F` and `_S` Notes completion arithmetic is kept in a private prompt; this skill only points to it through [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
