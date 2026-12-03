@@ -54,7 +54,7 @@ Katherine, December 2, 2026: "every time you prepare two weeks ahead prepare 1 w
   - the `Critical aspect: <name>` label on every slide in that aspect's block, as the [VT skill's marker rules](../vt-skill/reference/07-icons-and-marker-strings.md) say;
   - the CRITICAL ASPECTS block on slide 1, read off those labels ([post-import history §3](../vt-skill/reference/post-import-history.md));
   - the cycle's row in [`critical-aspects-by-cycle.md`](critical-aspects-by-cycle.md): course, cycle or unit, and its aspects in order, named exactly as the guide names them.
-- **Match the Lesson Host format.** The biology-lesson-host work is adding critical-aspect tags and coding to Lesson Host and the feedback skill from Cycle 09 Day 2 on. Before tagging, check [vt-lesson-site](../vt-lesson-site/SKILL.md) and [student-feedback](../student-feedback/SKILL.md) for that tag format and use it if it is there. As of December 2, 2026 it was not published; until it is, use the deck conventions above and say so in the run's handoff.
+- **Match the Lesson Host format.** The biology-lesson-host work is adding critical-aspect tags and coding to Lesson Host and the feedback skill from Cycle 09 Day 2 on. The tag format is published (December 2, 2026): `critical-aspects/<unit>.json` in `kvond/lesson-host`, with the rules in [vt-lesson-site](../vt-lesson-site/SKILL.md) §4.22. Use it for any Lesson Host cycle, and the deck conventions above for decks.
 - **Add, never remove.** Keep every original slide (Katherine, December 2, 2026: "do not take out a single original slide"). Edit in place so Drive IDs and Schoology links stay the same. Do not touch student work, scores or grades; coding the student work itself belongs to [student-feedback](../student-feedback/SKILL.md).
 - **Report.** One line in the run's handoff and receipt `result`: the week revised, guides rewritten, lessons tagged, and any lesson blocked.
 
@@ -67,6 +67,7 @@ Katherine, December 2, 2026: "every time you prepare two weeks ahead prepare 1 w
 ### Biology continuation
 
 - Keep Biology classroom materials two lessons ahead on the actual Agenda, then work forward from the existing teacher-owned drafts in course order.
+- **Lesson Host aspects and writing level.** When either of the next two Biology lessons is a Lesson Host cycle with no `critical-aspects/<unit>.json` in `kvond/lesson-host`, or with its writing level not yet on, do the "Each later lesson, before it is taught" steps in [vt-lesson-site](../vt-lesson-site/SKILL.md) §4.22 as one pull request, with the model it names for each step. Propose the aspect names in the handoff unless the page and deck disagree; then ask her. Never merge it or release it; release goes through School Claude on her yes. Cycle 11 was done December 2, 2026.
 - Keep the existing Anatomy and Physiology coverage check, and apply the Forensics standard below.
 - Reuse the existing Dot Projects "Lesson preparation and early deck review" record and the exact current draft. Never edit a reviewer copy, start a competing writer, or move the Concord Modeling links.
 - Keep the Drive copy safeguard below.
