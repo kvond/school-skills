@@ -200,14 +200,6 @@ separation, fusion — and the intended, enacted and lived objects of learning.
 Space of Learning* (Marton and Tsui, 2004); *Necessary Conditions of Learning*
 (2015).
 
-[Proposed 2026-12-03, not adopted; the table above is unchanged until Katherine
-decides. As Marton and Pang (2006) and Marton (2015) define the patterns,
-*separation* is varying one aspect while the others stay the same, and *contrast*
-is meeting what the thing is not. Read that way, the Contrast Set does separation
-work and the Pattern Break does contrast work. Before §2a, Build a Rule was
-labelled generalization without a slide that held the aspect while the rest
-varied; §2a supplies that slide.]
-
 **Moore-Anderson** supplies two things: that the question must contain the
 variation, and stock-and-flow as a question form for rate against amount.
 *Teaching Meaning: What Works When Telling Isn't Enough*; *Difference Maker*.
