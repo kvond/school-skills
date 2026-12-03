@@ -226,10 +226,10 @@
             "where": "`Biology answers`, tab `answers`: a row with Version `revision N` and Answer text that is not blank, for a question the same student has a first answer to",
             "proves": "the student's own typed revision on the page, kept apart from the follow-up, which is a feedback suggestion and never a revision. A typed revision under a Cycle 09 follow-up, called an inline revision, is saved only inside Protected JSON and does not show here yet."
           },
-          "next_action": "Count each revised question once with `scripts/revision_scores.py`, writing only to approved private school storage. The typed-revision table stays held until the points and column are settled. First-answer day scores go ahead without it.",
+          "next_action": "Count each revised conceptual question once, per lesson day, with `scripts/revision_scores.py`, writing only to approved private school storage. First-answer day scores go ahead without it.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
-          "destination": "the typed-revision completion table, held, in approved private school storage",
+          "destination": "the typed-revision completion table in approved private school storage",
           "verify": "Reopen `Biology answers`, tab `answers`, and find the row by Unit, Unique User ID, Response code and Version. It never changes the first-answer day score. Say in the run report that Cycle 09 inline revisions were not counted.",
           "receipt": null,
           "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
@@ -237,77 +237,73 @@
         },
         {
           "id": "lh_revision.staged",
-          "name": "Revision completion score staged",
+          "name": "Day's typed-revision score staged",
           "evidence": {
-            "where": "Not established: no Schoology assignment for typed revisions exists, so the Schoology CSV Upload has no column for it",
-            "proves": "this student's typed-revision completion score, from the saved revision rows, in its own column apart from every first-answer day score"
+            "where": "Schoology CSV Upload, the section's tab, the lesson day's typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`; Grading Checklist, Ready batches tab",
+            "proves": "this student's typed-revision score for that lesson day, read back, in its own column and its own batch, apart from the same day's first-answer score"
           },
-          "next_action": "Not established. Do not stage a typed-revision score until the points and the Schoology column are settled.",
+          "next_action": "A day later: on the 2:15 p.m. sweep the next school day after a lesson day's first-answer scores were staged, score that day's typed revisions with `scripts/revision_scores.py`, passing the day's typed-revision column and its points possible read from that Schoology assignment. Score = points possible × that day's conceptual questions the student revised ÷ that day's conceptual questions, counting a challenge question only if the student answered it. No typed revision yet stays blank, never 0. Stage it in a batch of its own, never in the first-answer batch, and never change the first-answer score. A later revision may raise a staged or posted score under the higher-score rule, never lower it. If the day's typed-revision assignment is not in Schoology yet, hold the batch as `Held: no typed-revision column` and say which day. Say in the run report that Cycle 09 inline revisions were not counted until the Lesson Host change is released.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
-          "destination": "Not established: the Schoology CSV Upload column for typed-revision credit has no exact name",
-          "verify": "Not established.",
-          "receipt": null,
-          "rule_link": "biology-revision-path.md#what-is-not-established",
-          "established": false,
-          "not_established_note": "Rule 4.19 gives typed revisions their own extra-credit completion column, but no skill names that Schoology assignment or its points. Page revision rows can be counted today with `scripts/revision_scores.py`; an inline revision under a Cycle 09 follow-up is saved only inside Protected JSON, which no AI opens, so it can be counted only after the Lesson Host change in biology-revision-path.md is released. Needed: Katherine's choice of the column and points."
+          "destination": "Schoology CSV Upload, the lesson day's typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`; Grading Checklist, Ready batches tab",
+          "verify": "Reopen the CSV Upload cells for the day's typed-revision column and the Ready batches row. The same day's first-answer column is unchanged.",
+          "receipt": "a Ready batches row for the typed-revision batch",
+          "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
+          "established": true
         },
         {
           "id": "lh_revision.ready",
           "name": "Batch checked and marked Ready",
           "evidence": {
             "where": "Grading Checklist, Ready batches tab, Status column",
-            "proves": "Status exactly `Ready` for a revision batch, and that run's Sweep receipts row"
+            "proves": "Status exactly `Ready` for the typed-revision batch, and that run's Sweep receipts row"
           },
-          "next_action": "Not established. Waits on the revision column and points.",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the day's typed-revision column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
           "receipt": "the run's Sweep receipts row and today's Last run date row",
-          "rule_link": "biology-revision-path.md#what-is-not-established",
-          "established": false,
-          "not_established_note": "Waits on lh_revision.staged: no exact Schoology column or points for typed revision credit."
+          "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+          "established": true
         },
         {
           "id": "lh_revision.go_import",
           "name": "Go starts the import",
           "evidence": {
             "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the batch was marked Ready"
+            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the typed-revision batch was marked Ready"
           },
-          "next_action": "Not established. Waits on the revision column and points.",
+          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
           "owner": "Katherine",
           "owner_kind": "katherine",
           "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab for that day's afternoon Chrome run row.",
+          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
           "receipt": null,
-          "rule_link": "biology-revision-path.md#what-is-not-established",
-          "established": false,
-          "not_established_note": "Waits on lh_revision.staged: no exact Schoology column or points for typed revision credit.",
+          "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
+          "established": true,
           "handoff": {
             "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a revision batch's Status in Ready batches is exactly `Ready`",
+            "when": "A school day when a typed-revision batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
             "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
             "channel": "Morning School Brief"
           }
         },
         {
           "id": "lh_revision.posted",
-          "name": "Revision score posted and read back",
+          "name": "Day's typed-revision score posted and read back",
           "evidence": {
-            "where": "the Schoology gradebook for the exact section and revision column; Grading Checklist, Posted log tab",
-            "proves": "the intended revision score in the student's gradebook cell, separate from the day score, and a Posted log row for the batch"
+            "where": "the Schoology gradebook for the exact section and the day's typed-revision column; Grading Checklist, Posted log tab",
+            "proves": "the intended typed-revision score in the student's gradebook cell, separate from the day's first-answer score, and a Posted log row for the batch"
           },
-          "next_action": "Not established. Waits on the revision column and points.",
+          "next_action": "Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact typed-revision column, check Preview, then Confirm. Reopen the gradebook and read back every intended change. This is its own posting, apart from the first-answer import.",
           "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
-          "destination": "the Schoology gradebook; Grading Checklist, Posted log tab",
-          "verify": "Reopen the exact section gradebook and read back every intended revision cell. The gradebook confirms the score.",
-          "receipt": "a Posted log row, then the batch's Status in Ready batches",
-          "rule_link": "biology-revision-path.md#what-is-not-established",
-          "established": false,
-          "not_established_note": "Waits on lh_revision.staged: no exact Schoology column or points for typed revision credit."
+          "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
+          "verify": "Reopen the exact section gradebook and read back every intended typed-revision cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
+          "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
+          "established": true
         }
       ]
     },
@@ -397,75 +393,71 @@
           "id": "paper.staged",
           "name": "Paper revision score staged",
           "evidence": {
-            "where": "Schoology CSV Upload, the column for the paper revision's Schoology assignment; Grading Checklist, Ready batches tab",
-            "proves": "this student's paper revision score in that column, read back, separate from the Notes or day score"
+            "where": "Schoology CSV Upload, the section's tab, the lesson's Revision Paper column, `<lesson> · Revision Paper`; Grading Checklist, Ready batches tab",
+            "proves": "this student's Revision Paper score, read back, in its own extra credit column, apart from the lesson's Notes or day scores"
           },
-          "next_action": "Not established. Do not score a returned Revision Paper until the gap below is settled.",
+          "next_action": "Open the filed scan and estimate the share of the Revision Paper's revision the student completed, multiply by the points possible read from the Schoology assignment and round, as the completion rule says. This is completion, not correctness, and a returned page with nothing written earns nothing. Keep the higher score. Stage it in a batch of its own. If the lesson's Revision Paper assignment is not in Schoology yet, hold the batch as `Held: no Revision Paper column` and say which lesson.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
-          "destination": "Not established: no skill names the Schoology assignment a paper revision score goes to",
-          "verify": "Not established.",
-          "receipt": null,
-          "rule_link": "OPEN-WORK.md#paper-revision-scores",
-          "established": false,
-          "not_established_note": "Katherine's words give the printed revision 10 summative points, entered separately (vt-lesson-site 4.15 and 4.19), but the Biology writing report labels the same page 10 pts summative extra credit and says the label does not authorize posting points (student-feedback 3/6). No skill names the Schoology assignment the score goes to, and a title suffix alone cannot map it. Needed: Katherine names the Schoology assignment for paper revision scores in each course and confirms summative or extra credit. The CSV Upload column then follows from that exact name, as intake already allows."
+          "destination": "Schoology CSV Upload, the lesson's Revision Paper column, `<lesson> · Revision Paper`; Grading Checklist, Ready batches tab",
+          "verify": "Reopen the CSV Upload cell and the Ready batches row.",
+          "receipt": "a Ready batches row for the batch",
+          "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
+          "established": true
         },
         {
           "id": "paper.ready",
           "name": "Batch checked and marked Ready",
           "evidence": {
             "where": "Grading Checklist, Ready batches tab, Status column",
-            "proves": "Status exactly `Ready` for a paper revision batch, and that run's Sweep receipts row"
+            "proves": "Status exactly `Ready` for the Revision Paper batch, and that run's Sweep receipts row"
           },
-          "next_action": "Not established. Waits on the paper revision column.",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the lesson's Revision Paper column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
           "receipt": "the run's Sweep receipts row and today's Last run date row",
-          "rule_link": "OPEN-WORK.md#paper-revision-scores",
-          "established": false,
-          "not_established_note": "Waits on paper.staged: no Schoology assignment named for paper revision scores."
+          "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+          "established": true
         },
         {
           "id": "paper.go_import",
           "name": "Go starts the import",
           "evidence": {
             "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the batch was marked Ready"
+            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the Revision Paper batch was marked Ready"
           },
-          "next_action": "Not established. Waits on the paper revision column.",
+          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
           "owner": "Katherine",
           "owner_kind": "katherine",
           "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab for that day's afternoon Chrome run row.",
+          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
           "receipt": null,
-          "rule_link": "OPEN-WORK.md#paper-revision-scores",
-          "established": false,
-          "not_established_note": "Waits on paper.staged: no Schoology assignment named for paper revision scores.",
+          "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+          "established": true,
           "handoff": {
             "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a paper revision batch's Status in Ready batches is exactly `Ready`",
+            "when": "A school day when a Revision Paper batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
             "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
             "channel": "Morning School Brief"
           }
         },
         {
           "id": "paper.posted",
-          "name": "Paper revision score posted and read back",
+          "name": "Revision Paper score posted and read back",
           "evidence": {
-            "where": "the Schoology gradebook for the exact section and paper revision assignment; Grading Checklist, Posted log tab",
-            "proves": "the intended paper revision score in the student's gradebook cell, and a Posted log row for the batch"
+            "where": "the Schoology gradebook for the exact section and the lesson's Revision Paper column; Grading Checklist, Posted log tab",
+            "proves": "the intended Revision Paper score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "Not established. Waits on the paper revision column.",
+          "next_action": "Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact Revision Paper column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
           "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
-          "destination": "the Schoology gradebook; Grading Checklist, Posted log tab",
-          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score.",
-          "receipt": "a Posted log row, then the batch's Status in Ready batches",
-          "rule_link": "OPEN-WORK.md#paper-revision-scores",
-          "established": false,
-          "not_established_note": "Waits on paper.staged: no Schoology assignment named for paper revision scores."
+          "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
+          "verify": "Reopen the exact section gradebook and read back every intended Revision Paper cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
+          "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
+          "established": true
         }
       ]
     },

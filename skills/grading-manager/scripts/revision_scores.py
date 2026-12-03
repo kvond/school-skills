@@ -18,11 +18,15 @@ tab `answers`:
    student's own saved text: a `revision N` row in `Biology answers`, or a
    count of inline revisions (saved under a Cycle 09 follow-up) supplied by an
    authorized reader. A follow-up or feedback text is never a revision, and
-   paper or summative revisions (Revision Papers scanned into SCANS) are never
-   read here. Revision points and the revision Schoology column are not
-   established (see ../biology-revision-path.md), so this table carries
-   counts only and is marked held unless BOTH --revision-points and
-   --revision-column are given.
+   paper revisions (Revision Papers scanned into SCANS) are never read here.
+   Typed revisions score in one extra credit Schoology column per lesson day,
+   a day after that day's first answers (Katherine, December 3, 2026; see
+   ../biology-revision-path.md). A day is scored only when BOTH
+   --revision-points and --revision-column name it, as DAY=VALUE read from
+   that day's typed-revision Schoology assignment. Revision score = revision
+   points x revised conceptual questions / that day's conceptual questions,
+   counting a challenge question only if the student answered it. Every
+   other taught day carries counts only and is marked held.
 
 Where the column names come from: the Lesson Host writes the answers sheet
 with the header ANSWERS_HEAD in kvond/lesson-host
@@ -47,7 +51,11 @@ Example (fictional paths):
     --unit c09 --taught-day "Day 1" --taught-day "Day 2" \
     --points "Day 1=10" --points "Day 2=10" \
     --conceptual rubric.json --inline-revisions inline-counts.csv \
+    --revision-points "Day 1=10" \
+    --revision-column "Day 1=Cycle 99 · Fictional Cells (Day 1) · Typed revisions" \
     --out-dir /private/school/storage/run-2026-12-03
+  Day 1's typed revisions are scored a day after its first answers; Day 2
+  stays held until the next run names it.
 """
 import argparse
 import csv
@@ -67,8 +75,7 @@ INLINE_COLUMNS = ("Unique User ID", "Response code", "Inline revisions")
 FIRST_RE = re.compile(r"^first answer(, saved again)?$")
 REVISION_RE = re.compile(r"^revision [1-9][0-9]*$")
 
-HELD_REVISION = "held: revision points and column not established"
-CYCLE = "All taught days"
+HELD_REVISION = "held: no typed-revision column given for this day"
 
 FIRST_HEADER = ["Unique User ID", "Section", "Unit", "Day", "Answered",
                 "Scored questions", "Points possible", "Day score", "Status"]
@@ -231,8 +238,9 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
     """Return {'first': [...], 'revision': [...], 'summary': {...}, 'checks': [...]}.
 
     `points` maps each taught day to its Schoology points possible (required).
-    `revision_points` and `revision_column` are both None (held), or both a
-    single value (one column for the cycle), or both a {day: value} mapping.
+    `revision_points` and `revision_column` are both None (every day held), or
+    both a {day: value} mapping naming the same taught days. Days they do not
+    name stay held.
     """
     checks = list(question_checks)
     taught = list(dict.fromkeys(d.strip() for d in taught_days if d and d.strip()))
@@ -256,25 +264,23 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
 
     # Revision points: both or neither.
     if (revision_points is None) != (revision_column is None):
-        raise InputError("Give both --revision-points and --revision-column, or neither. Neither is "
-                         "established yet, so the revision table stays held without both.")
-    revision_mode = None
+        raise InputError("Give both --revision-points and --revision-column, or neither. "
+                         "Without both, every typed-revision day stays held.")
+    rev_points, rev_column = {}, {}
     if revision_points is not None:
-        if isinstance(revision_points, dict) != isinstance(revision_column, dict):
-            raise InputError("--revision-points and --revision-column must both be per day (DAY=VALUE) "
-                             "or both be one value for the whole cycle.")
-        if isinstance(revision_points, dict):
-            if sorted(revision_points) != sorted(taught) or sorted(revision_column) != sorted(taught):
-                raise InputError("Per-day revision points and columns must name every taught day and no other.")
-            revision_mode = "day"
-            rev_points = {d: _positive(revision_points[d], "Revision points for %s" % d) for d in taught}
-            rev_column = {d: revision_column[d].strip() for d in taught}
-        else:
-            revision_mode = "cycle"
-            rev_points = _positive(revision_points, "Revision points")
-            rev_column = str(revision_column).strip()
-            if not rev_column:
-                raise InputError("The revision column name is blank.")
+        if not isinstance(revision_points, dict) or not isinstance(revision_column, dict):
+            raise InputError("Typed revisions score one column per lesson day (Katherine, December 3, "
+                             "2026). Give DAY=VALUE for each day to score.")
+        if sorted(revision_points) != sorted(revision_column):
+            raise InputError("Revision points and revision columns must name the same days.")
+        untaught = [d for d in revision_points if d not in taught]
+        if untaught:
+            raise InputError("Revision points were given for day(s) not taught: %s" % ", ".join(untaught))
+        for day in revision_points:
+            rev_points[day] = _positive(revision_points[day], "Revision points for %s" % day)
+            rev_column[day] = str(revision_column[day]).strip()
+            if not rev_column[day]:
+                raise InputError("The typed-revision column for %s is blank." % day)
 
     # Rows for this unit and school year.
     unit_rows = [r for r in answers if r["Unit"].strip() == unit]
@@ -352,7 +358,6 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             checks.append("a revision with no saved first answer for its question; not counted")
 
     first_table, revision_table = [], []
-    totals = {"rev_questions": {}, "answered": {}, "page": {}, "inline": {}, "revised": {}}
     for sid in sorted(students, key=lambda s: (_natural(students[s]), _natural(s))):
         sec = students[sid]
         for day in taught:
@@ -380,33 +385,16 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             on_page = {c for c in rev_answered if (sid, c) in page_revised}
             inline_codes = {c for c in rev_answered if (sid, c) in inline_revised}
             revised = on_page | inline_codes
-            key = (sid, sec)
-            for name, value in (("rev_questions", rev_questions), ("answered", len(rev_answered)),
-                                ("page", len(on_page)), ("inline", len(inline_codes)),
-                                ("revised", len(revised))):
-                totals[name][key] = totals[name].get(key, 0) + value
-            if revision_mode == "cycle":
-                continue
             row = {"Unique User ID": sid, "Section": sec, "Unit": unit, "Day": day,
                    "Conceptual questions": rev_questions, "Conceptual answered": len(rev_answered),
                    "Revised on page": len(on_page), "Revised inline": len(inline_codes),
                    "Revised": len(revised)}
-            if revision_mode == "day":
+            if day in rev_points:
                 row.update(_revision_score(len(revised), rev_questions, rev_points[day],
                                            rev_column[day], decimals))
             else:
                 row.update({"Revision column": "", "Revision points possible": "",
                             "Revision score": "", "Status": HELD_REVISION})
-            revision_table.append(row)
-        if revision_mode == "cycle":
-            key = (sid, sec)
-            row = {"Unique User ID": sid, "Section": sec, "Unit": unit, "Day": CYCLE,
-                   "Conceptual questions": totals["rev_questions"][key],
-                   "Conceptual answered": totals["answered"][key],
-                   "Revised on page": totals["page"][key], "Revised inline": totals["inline"][key],
-                   "Revised": totals["revised"][key]}
-            row.update(_revision_score(totals["revised"][key], totals["rev_questions"][key],
-                                       rev_points, rev_column, decimals))
             revision_table.append(row)
 
     summary = {
@@ -414,7 +402,8 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
         "taught_days": taught, "students": len(students),
         "first_answer_scores": sum(1 for r in first_table if r["Day score"] != ""),
         "first_answer_blank_not_started": sum(1 for r in first_table if r["Day score"] == ""),
-        "revision_table": "held" if revision_mode is None else "scored (%s column)" % revision_mode,
+        "revision_days_scored": [d for d in taught if d in rev_points],
+        "revision_days_held": [d for d in taught if d not in rev_points],
         "revision_scope": scope_note,
         "page_revisions_counted": len({p for p in page_revised if p in first_answered and p[1] in scope}),
         "inline_revisions_counted": len(inline_revised & first_answered),
@@ -477,9 +466,9 @@ def main(argv=None):
     p.add_argument("--conceptual", help="JSON object keyed by conceptual response code, or a JSON list")
     p.add_argument("--inline-revisions", help="CSV with exactly: Unique User ID, Response code, Inline revisions")
     p.add_argument("--revision-points", action="append",
-                   help="NOT ESTABLISHED. One value for one cycle column, or DAY=VALUE per day")
+                   help='"DAY=POINTS" from that day\'s typed-revision Schoology assignment; repeat per day to score')
     p.add_argument("--revision-column", action="append",
-                   help="NOT ESTABLISHED. The exact Schoology column, or DAY=NAME per day")
+                   help='"DAY=COLUMN", the exact typed-revision Schoology column for that day; repeat per day')
     p.add_argument("--school-year", help="default: the newest school year in the export for this unit")
     p.add_argument("--section", help="one Section value; default: every section")
     p.add_argument("--cutoff", help="count only rows saved at or before this ISO time")
@@ -512,9 +501,8 @@ def _revision_arg(values, name):
         return None
     if all("=" in v for v in values):
         return _pairs(values, name)
-    if len(values) == 1 and "=" not in values[0]:
-        return values[0]
-    raise InputError("%s takes one value for one cycle column, or DAY=VALUE for every taught day." % name)
+    raise InputError("%s takes DAY=VALUE for each lesson day to score: typed revisions score one column "
+                     "per lesson day (Katherine, December 3, 2026)." % name)
 
 
 if __name__ == "__main__":

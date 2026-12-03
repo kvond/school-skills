@@ -159,7 +159,7 @@
       ],
       "expected_next_stage": "lh_revision.staged",
       "expected_owner_kind": "ai",
-      "expected_exit": 3
+      "expected_exit": 0
     },
     {
       "id": "paper-written-not-handed-out",
@@ -193,7 +193,7 @@
       "expected_exit": 0
     },
     {
-      "id": "paper-filed-score-not-established",
+      "id": "paper-filed-not-scored",
       "kind": "paper_revisions",
       "course": "Biology",
       "section": "Fictional Section A9",
@@ -205,7 +205,7 @@
       ],
       "expected_next_stage": "paper.staged",
       "expected_owner_kind": "ai",
-      "expected_exit": 3
+      "expected_exit": 0
     },
     {
       "id": "completion-recorded",
