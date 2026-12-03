@@ -6,23 +6,7 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 ## Decisions only Katherine can make
 
-### Typed revision points and column
-
-- **Open:** no skill gives typed Lesson Host revisions their points or their Schoology column, so stages `lh_revision.staged` through `lh_revision.posted` stop the router.
-- **Evidence and options:** [Decision for Katherine: typed-revision points and column](biology-revision-path.md#decision-for-katherine-typed-revision-points-and-column). The recommendation there is one extra credit column per cycle, 10 points.
-- **Owner:** Katherine decides. Then she or the afternoon Chrome run creates the Schoology assignment, and an AI records her words in `ai-ops/DECISIONS.md` in kvond/ai-operations and updates [stages.json](stages.json) and vt-lesson-site 4.19 in one pull request. `scripts/revision_scores.py` already scores a typed revision the way the recommended option does, so that same pull request changes the script too if she picks another option.
-- **Closed when:** the Schoology assignment exists and the four `lh_revision` stages are marked established.
-
-### Paper revision scores
-
-- **Open:** no skill names the Schoology assignment a returned Revision Paper's score goes to, so stages `paper.staged` through `paper.posted` stop the router.
-- **Evidence:** her November 20 and 23, 2026 words give the printed revision "10 summative points", entered separately ([vt-lesson-site 4.15](../vt-lesson-site/SKILL.md#415-a-review-and-revision-page-ends-every-day-2026-11-20) and [4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23)). The Biology writing report in [student-feedback](../student-feedback/SKILL.md) labels the same page "10 pts summative extra credit" and says the label does not authorize posting points. The Hub's grading rules say `_S` marks the summative version of a lesson, that a title suffix alone cannot map a Revision, and that a Revision is a separate summative record when the assignment is set up that way ([GRADING_RULES.md](https://github.com/kvond/school-workflow-hub/blob/main/docs/prompts/GRADING_RULES.md)).
-- **Options:**
-  1. One separate summative Schoology assignment per lesson for the paper revision, 10 points, titled by her. Recommended: it matches "entered separately", keeps the Notes `_S` score untouched, and follows the Hub rule that a Revision is its own summative record.
-  2. Put the paper revision into the lesson's existing `_S` assignment. Fewer columns, but it mixes the Notes summative score with the revision score, and the higher-score rule could then hide one of them.
-  3. Keep paper revision scores out of the AI route and enter them herself. Nothing new in Schoology, but it leaves her a typing job.
-- **Owner:** Katherine decides; an AI records it and updates the four `paper` stages and the writing report label in one pull request.
-- **Closed when:** the assignment is named for each course and the four `paper` stages are marked established.
+None are open. Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026), and every stage in [stages.json](stages.json) is now established. Recording her words in `ai-ops/DECISIONS.md` in kvond/ai-operations is tracked below.
 
 ## Work other owners can do now
 
@@ -40,12 +24,19 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 - **Owner:** Claude Duet.
 - **Closed when:** a Sweep receipts row counts `Biology answers` rows from a verified read.
 
-### Who makes a cycle's Schoology day columns
+### Who makes a cycle's Schoology columns
 
-- **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist (open [PR #25](https://github.com/kvond/school-skills/pull/25)), but no skill names who creates them. Cycle 10 has only its `_F` and `_S` columns.
-- **Next action:** name the owner in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md) once PR 25 merges. The afternoon Chrome run already creates assignments for scheduled decks ([schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes)), so it is the likely owner.
+- **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist (open [PR #25](https://github.com/kvond/school-skills/pull/25)), but no skill names who creates them. Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
+- **Next action:** name the owner in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md) once PR 25 merges, for all three kinds of column. The afternoon Chrome run already creates assignments for scheduled decks ([schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes)), so it is the likely owner.
 - **Owner:** the next AI that edits that page; ask Katherine only if she has said otherwise.
-- **Closed when:** the page names the owner and Cycle 10's day columns exist.
+- **Closed when:** the page names the owner and Cycle 10's day, typed-revision and Revision Paper columns exist.
+
+### Record the December 3 revision decision in the decisions log
+
+- **Open:** Katherine's three December 3, 2026 messages on typed revisions and Revision Papers are recorded in this skill, in [vt-lesson-site 4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23) and in the Grading Manager pull request, but not yet in `ai-ops/DECISIONS.md` in kvond/ai-operations.
+- **Next action:** add one dated entry with her exact words and a link to [her decision](biology-revision-path.md#katherines-decision-december-3-2026), through a pull request there.
+- **Owner:** an AI with write access to kvond/ai-operations.
+- **Closed when:** that pull request merges.
 
 ### Retrying a batch marked `Not posted`
 

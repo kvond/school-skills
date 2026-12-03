@@ -94,7 +94,7 @@ These never go to her as a handoff: anything an AI can do or verify itself; a st
 
 ## Open work and gaps
 
-Stages marked not established stop the router until Katherine or the owning skill settles them. Biology's typed revision path is in [biology-revision-path.md](biology-revision-path.md). Everything else still open, with its owner, is in [OPEN-WORK.md](OPEN-WORK.md).
+A stage marked not established stops the router until Katherine or the owning skill settles it. None is marked so since her December 3, 2026 answers on typed revisions and Revision Papers. Biology's typed revision path is in [biology-revision-path.md](biology-revision-path.md). Everything else still open, with its owner, is in [OPEN-WORK.md](OPEN-WORK.md).
 
 ## Related
 

@@ -135,16 +135,35 @@ class TypedRevisionCompletion(unittest.TestCase):
             with self.assertRaises(rs.InputError):
                 rs.read_inline(FIX / name)
 
-    def test_scores_only_when_points_and_column_are_both_given(self):
-        cycle = run(revision_points="10", revision_column="Fictional cycle column (Typed revisions)")
-        row = cell(cycle["revision"], "FAKE-0002", rs.CYCLE)
-        self.assertEqual((row["Conceptual questions"], row["Revised"], row["Revision score"]), (3, 1, "3.33"))
-        self.assertEqual(cell(cycle["revision"], "FAKE-0001", rs.CYCLE)["Revision score"], "")
+    def test_scores_one_column_per_lesson_day(self):
+        # Katherine, December 3, 2026: typed revisions score per lesson day, a day later.
         per_day = run(revision_points={"Day 1": "4", "Day 2": "4"},
                       revision_column={"Day 1": "Fictional Day 1 column", "Day 2": "Fictional Day 2 column"})
         self.assertEqual(cell(per_day["revision"], "FAKE-0002", "Day 1")["Revision score"], "2")
+        self.assertEqual(cell(per_day["revision"], "FAKE-0002", "Day 1")["Revision column"],
+                         "Fictional Day 1 column")
+        self.assertEqual(cell(per_day["revision"], "FAKE-0001", "Day 1")["Revision score"], "")
         # First-answer scores are the same whichever way revisions are set.
-        self.assertEqual(cycle["first"], run()["first"])
+        self.assertEqual(per_day["first"], run()["first"])
+
+    def test_a_day_not_named_stays_held(self):
+        # Day 1 is scored a day later; Day 2 was taught today, so it is not named yet.
+        result = run(revision_points={"Day 1": "10"}, revision_column={"Day 1": "Fictional Day 1 column"})
+        self.assertEqual(cell(result["revision"], "FAKE-0002", "Day 1")["Status"], "scored")
+        held = cell(result["revision"], "FAKE-0002", "Day 2")
+        self.assertEqual((held["Revision score"], held["Status"]), ("", rs.HELD_REVISION))
+        self.assertEqual(result["summary"]["revision_days_scored"], ["Day 1"])
+        self.assertEqual(result["summary"]["revision_days_held"], ["Day 2"])
+
+    def test_one_column_for_the_whole_cycle_is_refused(self):
+        with self.assertRaises(rs.InputError):
+            run(revision_points="10", revision_column="Fictional cycle column")
+        with self.assertRaises(rs.InputError):
+            rs._revision_arg(["10"], "--revision-points")
+        with self.assertRaises(rs.InputError):
+            run(revision_points={"Day 1": "10"}, revision_column={"Day 2": "Fictional Day 2 column"})
+        with self.assertRaises(rs.InputError):
+            run(revision_points={"Day 9": "10"}, revision_column={"Day 9": "Fictional Day 9 column"})
 
 
 class CommandLine(unittest.TestCase):
@@ -159,7 +178,7 @@ class CommandLine(unittest.TestCase):
                                 "--out-dir", tmp])
             self.assertEqual(code, 0)
             self.assertNotIn("FAKE-", out.getvalue())
-            self.assertEqual(json.loads(out.getvalue())["revision_table"], "held")
+            self.assertEqual(json.loads(out.getvalue())["revision_days_held"], ["Day 1", "Day 2"])
             with open(os.path.join(tmp, "first-answer-day-scores.csv"), newline="") as f:
                 self.assertEqual(next(csv.reader(f)), rs.FIRST_HEADER)
             with open(os.path.join(tmp, "typed-revision-completion.csv"), newline="") as f:

@@ -329,6 +329,19 @@ This updates 4.15: the site now takes typed revisions, for extra credit only; th
 printed revision stays the summative one. AI feedback is written straight onto
 the student's page with no teacher approval step; she reviews it afterward.
 
+Update (2026-12-03): Katherine set how the two extra credit revision grades
+post. Her words: "lets grade per day for lesson host", "then paper extra credits
+as discussed" and "revisions would be a day later". Do: typed revisions score
+per lesson day, in an extra credit column beside each day column titled
+`Cycle NN · <title> (Day N) · Typed revisions`, staged on the sweep a day after
+that day's first-answer scores, in their own batch, never changing the
+first-answer score. A returned Revision Paper scores as extra credit by the
+completion rule in the lesson's own `<lesson> · Revision Paper` column. Points
+are read from each Schoology assignment; 10 when the column is created unless
+she sets otherwise. The route, owners and proof are in the
+[Grading Manager](../grading-manager/SKILL.md); the evidence and defaults are in
+[Katherine's decision](../grading-manager/biology-revision-path.md#katherines-decision-december-3-2026).
+
 ### 4.20 Visual explanations between activities (2026-11-30)
 Katherine's classroom feedback: "there is too much doing and not enough explanation"
 and "in between should be more like normal slides image and text." She asked for

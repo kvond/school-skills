@@ -77,13 +77,29 @@ class StageTableTest(unittest.TestCase):
         self.assertEqual(run("next", "no_such_kind", "--verified", "none").returncode, gm.EXIT_UNKNOWN)
 
     def test_not_established_exits_3(self):
-        result = run("next", "lesson_host_inline_revisions", "--verified", "lh_revision.saved")
-        self.assertEqual(result.returncode, gm.EXIT_NOT_ESTABLISHED)
-        self.assertIn("Not established", result.stdout)
-        self.assertIn("biology-revision-path.md", result.stdout)
+        # Every stage is established since Katherine's December 3, 2026 revision choices,
+        # so mark one not established in a copy to prove the router still stops on it.
+        data = copy.deepcopy(self.data)
+        stage = next(s for k in data["kinds"] for s in k["stages"] if s["id"] == "paper.staged")
+        stage["established"] = False
+        stage["not_established_note"] = "Fictional gap for this test."
+        kind, nxt = gm.next_stage(data, "paper_revisions", "paper.filed")
+        text = gm.describe(kind, nxt, data)
+        self.assertIn("Not established", text)
+        self.assertIn("No AI proceeds on this stage.", text)
         # A stage that is not established can never be the verified step either.
-        self.assertEqual(run("next", "paper_revisions", "--verified", "paper.staged").returncode,
-                         gm.EXIT_NOT_ESTABLISHED)
+        with self.assertRaises(gm.RouteError) as caught:
+            gm.next_stage(data, "paper_revisions", "paper.staged")
+        self.assertEqual(caught.exception.code, gm.EXIT_NOT_ESTABLISHED)
+
+    def test_revisions_route_to_their_own_columns(self):
+        result = run("next", "lesson_host_inline_revisions", "--verified", "lh_revision.saved")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Typed revisions", result.stdout)
+        self.assertIn("A day later", result.stdout)
+        result = run("next", "paper_revisions", "--verified", "paper.filed")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Revision Paper", result.stdout)
 
     def test_waiting_on_katherine_lists_only_her_established_stages(self):
         result = run("waiting-on-katherine")
