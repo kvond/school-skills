@@ -15,6 +15,7 @@ Skills and prompts for Dr. V's high school science classes (Biology, Anatomy & P
 | github-maintenance | Review the monthly upkeep of the kvond GitHub account. | [SKILL.md](skills/github-maintenance/SKILL.md) |
 | improve-system | Run the School Operations Weekly Review on demand. | [SKILL.md](skills/improve-system/SKILL.md) |
 | lesson-site-release | Go-lives and the daily check for the Biology Lesson Host, run in Claude in Chrome in Katherine's UD Chrome on Windows. | [SKILL.md](skills/lesson-site-release/SKILL.md) |
+| lesson-style | One short page of visual rules for lessons: tier colors, fonts, pictures, concept maps, guides, prep lists. | [SKILL.md](skills/lesson-style/SKILL.md) |
 | make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
 | parent-notes | Biology parent notes in I-Tracker: daily after Biology and Friday weekly, each approved by Katherine. | [SKILL.md](skills/parent-notes/SKILL.md) |
 | renew-lesson-slides | Compatibility alias for the consolidated vt-skill; load vt-skill and select its B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |

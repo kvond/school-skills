@@ -159,6 +159,9 @@ shortened-rebuild or Cycle 02 4:3 defaults. Concept maps are Biology only (row 1
 Open only the file a step needs. Section numbers are unchanged from before the split, so every
 `§N` reference elsewhere still points to the right file.
 
+The one-page visual rules (tier colors, fonts, pictures, concept maps) are in
+[`lesson-style`](../lesson-style/SKILL.md) (2026-12-03). §13 keeps the full deck token table.
+
 | § | File | What it holds |
 |---|---|---|
 | 0 | [`00-prerequisites.md`](reference/00-prerequisites.md) | Scripts, before/after comparison (the `.pptx` rules there are history) |

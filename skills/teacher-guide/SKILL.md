@@ -36,6 +36,9 @@ Her words: "stop handing me this overly bloated text."
 
 The parts in §2 stay. Each gets a line or two, not a paragraph.
 
+The same rules, with pictures and prep lists, are on the one-page
+[`lesson-style`](../lesson-style/SKILL.md) (2026-12-03).
+
 ## Katherine's own VT decks: the guide replaces the teaching notes (2026-11-23)
 
 Katherine, 2026-11-23: the VT teaching notes are the same thing as the teacher guide.
