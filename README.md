@@ -3,6 +3,7 @@
 Skills and prompts for Dr. V's high school science classes (Biology, Anatomy & Physiology, Forensics).
 
 - Each skill is one folder under `skills/` with a `SKILL.md`.
+- `scripts/` holds the Thursday prep's [two-week prep check](scripts/two_week_prep_check.py) and the live deck check it reuses; their tests are in `tests/` (moved from `kvond/optimized-system` 2026-12-03). The deck ID list they can read stays in the private `kvond/ai-operations`.
 - Older prompts are in `prompts/school-ai-workflow/`. The School Claude ones are retired (2026-12-03) and kept as history. Steps that need a browser now run in Claude in Chrome in Katherine's UD Chrome on her Windows computer, started by her tap or message.
 - No student information is kept here. Private file IDs and links were removed; open those files by name in the school Drive.
 - Some links point to files in a private repository. Those stay private.

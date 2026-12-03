@@ -33,7 +33,7 @@ API connection is **kvond12**, which has editing rights on them. In Composio the
 account slug is `googleslides_katha-rusine`. The school account itself is not
 connected, and the `answerableteaching` account cannot see these files.
 
-Deck IDs come from `docs/decks_live_ids.csv` in this repo — `key`, `doc_id`,
+Deck IDs come from [`docs/decks_live_ids.csv`](https://github.com/kvond/ai-operations/blob/main/docs/decks_live_ids.csv) in the private `kvond/ai-operations` (moved from `kvond/optimized-system` 2026-12-03) — `key`, `doc_id`,
 `import_file`, `new_slides`. Never work from deck names.
 
 ## How to tell an imported deck from one that has not been done
@@ -234,7 +234,7 @@ they were left to the re-import and Cycles 05 through 10 were edited live.
 checks it against the shipping standard. `deck_lint` cannot do this - it reads
 the built `.pptx` files and is blind to anything done in Google Slides.
 
-`docs/live_baseline.json` is the fingerprint of all 24 decks at the moment they
+[`docs/live_baseline.json`](https://github.com/kvond/ai-operations/blob/main/docs/live_baseline.json) (private `kvond/ai-operations`) is the fingerprint of all 24 decks at the moment they
 came back clean, 30 August 2026: slide count, every font, every font size, and
 how many slides of each type are still detectable. A later run compares against
 it, so a change neither of us anticipated still shows up.
