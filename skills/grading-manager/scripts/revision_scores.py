@@ -8,7 +8,11 @@ tab `answers`:
    for each student and each taught day, count first answers to that day's
    scored NOTES: questions, one per question. Revisions never count. A day the
    Agenda has not reached counts for nothing. A student with no first answer
-   for the day stays blank, never 0. A challenge question counts only if the
+   for a taught day gets 0 (Katherine, December 3, 2026: "if something was
+   assigned and not done by the end of the day put 0s in right away"); a later
+   answer replaces it under the higher-score rule. A student with no row at
+   all in the export is not in these tables: the sweep gives that student 0
+   from the section's roster in the CSV Upload. A challenge question counts only if the
    student answered it. Day score = points possible x answered / questions.
    Points possible are passed in from the Schoology assignment; there is no
    default. These scores never wait for a revision.
@@ -72,6 +76,7 @@ ANSWER_COLUMNS = ("School year", "Unit", "Section", "Unique User ID", "Day",
 # The only columns an inline revision count file may have.
 INLINE_COLUMNS = ("Unique User ID", "Response code", "Inline revisions")
 
+NOT_STARTED = "0: not started by the end of the taught day"
 FIRST_RE = re.compile(r"^first answer(, saved again)?$")
 REVISION_RE = re.compile(r"^revision [1-9][0-9]*$")
 
@@ -369,7 +374,7 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             answered = len(answered_core) + len(answered_challenge)
             total = len(core) + len(answered_challenge)
             if answered == 0:
-                score, status = "", "blank: not started"
+                score, status = fmt(0, decimals), NOT_STARTED
             else:
                 score, status = fmt(day_points[day] * answered / total, decimals), "scored"
             first_table.append({"Unique User ID": sid, "Section": sec, "Unit": unit, "Day": day,
@@ -400,8 +405,8 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
     summary = {
         "unit": unit, "school_year": year, "section": section or "all",
         "taught_days": taught, "students": len(students),
-        "first_answer_scores": sum(1 for r in first_table if r["Day score"] != ""),
-        "first_answer_blank_not_started": sum(1 for r in first_table if r["Day score"] == ""),
+        "first_answer_scores": sum(1 for r in first_table if r["Status"] == "scored"),
+        "first_answer_zero_not_started": sum(1 for r in first_table if r["Status"] == NOT_STARTED),
         "revision_days_scored": [d for d in taught if d in rev_points],
         "revision_days_held": [d for d in taught if d not in rev_points],
         "revision_scope": scope_note,

@@ -172,8 +172,10 @@ in this order:
 3. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
    and not done by the end of the day put 0s in right away all classes - remove missing and add 0
    otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
-   section, take each native assignment the Agenda gave that section today or earlier. Every
-   student with no turn-in (step 2) and no score gets 0: write it in that column of the CSV
+   section, take each native assignment the Agenda gave that section today or earlier in the
+   current grading period. Skip the Lesson Host `(Day N)` columns; the 2:15 sweep stages those.
+   Every student with no turn-in (in Schoology from step 2, on the Submission audit tab, or a
+   paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
    Missing mark is still on a cell that now shows 0, remove the mark. Leave alone any score, a
    turn-in waiting to be scored, Excused or Incomplete, and the other cases in

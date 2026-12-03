@@ -40,7 +40,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - Where: reads `Biology answers`. Reads the Agenda for which days of the cycle have been taught.
    - How: for each student and each taught day, count first answers to that day's scored `NOTES:` questions, one per question. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
    - Day score = that day's points possible × answered ÷ that day's scored questions. Challenge questions count only if answered: an unanswered one is left out of that day's total.
-   - The 2:15 p.m. sweep counts a day taught today as ended. A student with no first answer to any of that day's scored questions gets 0 for the day.
+   - The 2:15 p.m. sweep counts a day taught today as ended. A student with no first answer to any of that day's scored questions gets 0 for the day, including a student with no row in the sheet at all (taken from the section's roster in the CSV Upload). If the answers sheet can't be read, stage no zeros.
    - When: the one weekday sweep at 2:15 p.m.
 
 4. **The higher score is kept.**
