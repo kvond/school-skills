@@ -14,10 +14,11 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 
 ## Schoology columns
 
-**Open: waiting on Katherine's choice.** Fill in one of these before this route runs:
+**One Schoology column per lesson day, from Cycle 09 on** (Katherine, December 3, 2026: "one column per day - I started this with cycle 9").
 
-- **One column per day:** `Cycle NN · <title> (Day 1)`, `(Day 2)`, `(Day 3)`. Each day scores on its own.
-- **One Notes column per cycle:** `Cycle NN · <title> (review)_F`. The score covers all days taught so far.
+- Names: `Cycle NN · <title> (Day 1)`, `(Day 2)`, `(Day 3)`, one for each day the cycle has.
+- Each day scores on its own: that day's scored notes questions only.
+- A day gets a score only once it has been taught.
 
 Points possible always come from the Schoology assignment itself, never from this page.
 
@@ -36,8 +37,8 @@ Points possible always come from the Schoology assignment itself, never from thi
 3. **The 2:15 p.m. sweep counts answers.**
    - Who: the sweep. Owner: school-system-map.
    - Where: reads `Biology answers`. Reads the Agenda for which days of the cycle have been taught.
-   - How: for each student, count first answers to scored `NOTES:` questions, one per question, for taught days only. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
-   - Score = points possible × answered ÷ scored questions taught. Day 3 challenge questions count only if answered.
+   - How: for each student and each taught day, count first answers to that day's scored `NOTES:` questions, one per question. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
+   - Day score = that day's points possible × answered ÷ that day's scored questions. Challenge questions count only if answered: an unanswered one is left out of that day's total.
    - When: the one weekday sweep at 2:15 p.m.
 
 4. **The higher score is kept.**
