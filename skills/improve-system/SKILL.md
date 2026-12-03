@@ -25,10 +25,10 @@ For an unattended run, follow only the scope and notification rules already save
 ## 1. Read the rules BEFORE starting
 
 Do this in order, and check each source for a newer revision:
-1. **Current Working Agreements**, then the **School Operations Schedule**, then applicable skills under `skills/` on GitHub `main`.
-   - The agreements and schedule are Katherine's private Pages. Use the authorized Pages connector when available; use Katherine’s signed-in browser only if needed and authorized.
-   - Their bindings are kept outside this repo (`ai-ops/HANDOFF.md`).
-   - If a Page can't be opened, say so and stop that part. Don't guess its contents.
+1. **Working Agreements** in the Project Manager skill (private repo `kvond/ai-operations`, [`skills/project-manager/SKILL.md`](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md)), then the **School Operations Schedule**, then applicable skills under `skills/` on GitHub `main`.
+   - The schedule is Katherine's private Page. Use the authorized Pages connector when available; use Katherine’s signed-in browser only if needed and authorized.
+   - Its binding is kept outside this repo (`ai-ops/HANDOFF.md`).
+   - If the agreements or the Page can't be opened, say so and stop that part. Don't guess its contents.
 2. In this repo: `CLAUDE.md`, `ai-ops/NAMES.md`, `ai-ops/HANDOFF.md`, `ai-ops/worker-registry/roles-and-schedules.md`, `ai-ops/review-and-merge.md`, and `SYSTEM_INDEX.md`. Treat old schedule and ownership records as historical until checked against the current schedule and actual run. Current Working Agreements and the canonical skill control.
    - Read `ai-ops/privacy-rules/` too before going near student data.
 3. Commits and open PRs from the last 7 days, including `codex/` branches.
