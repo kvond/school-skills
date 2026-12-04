@@ -1,0 +1,446 @@
+"""Write Revision Paper text through the Anthropic Message Batches API (half price).
+
+Candidate only (2026-12-04). Not part of any scheduled run until Katherine says yes.
+
+Three commands:
+
+  estimate MANIFEST                     offline token and cost estimate, sends nothing
+  submit   MANIFEST --state STATE       sends one batch, saves its id in STATE
+  collect  MANIFEST --state STATE --out DIR [--wait SECONDS]
+                                        reads the batch, checks every paper, writes
+                                        render-ready report JSON for the ones that pass,
+                                        sends the failures to the next model, and writes
+                                        DIR/summary.json with counts and the real cost
+
+MANIFEST is private (it holds names). It lives outside any Git checkout, like
+everything this script writes. One entry per paper:
+
+  {"papers": [{
+     "paper_id": "any private id", "course": "Biology", "lesson": "Cycle 05 Cells",
+     "date": "YYYY-MM-DD", "display_name": "Sam R.", "kicker": "BIOLOGY / REVISION",
+     "aspects": ["exact aspect name", ...],
+     "answers": [{"code": "NOTES:05:CA1", "aspect": "exact aspect name",
+                  "question": "the slide's question", "answer": "the student's text"}]}]}
+
+What is sent to the API: course, lesson, aspect names, questions, codes and the
+answers, with the student's first name blanked out of the answers. Never the
+name, date, paper_id, section or any ID; requests are numbered p0001, p0002...
+
+Papers use the lesson_onepage layout (Biology, Forensics). A&P's lessons_grouped
+papers stay on the existing route.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SYSTEM_PROMPT = (HERE.parent / "reference" / "batch-feedback-system.md").read_text(encoding="utf-8")
+
+LEVELS = ["Beginning", "Developing", "Proficient", "Extending", "Evidence unavailable"]
+DEFAULT_MODELS = ["claude-sonnet-5-5"]
+# USD per million tokens, standard price (claude-api skill, cached 2026-11-03).
+# Batches are half price. Cache writes cost 1.25x input; cache reads are listed.
+PRICES = {
+    "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "cache_read": 0.01},
+    "claude-sonnet-5-5": {"in": 2.00, "out": 10.00, "cache_read": 0.10},
+    "claude-opus-5-5": {"in": 4.00, "out": 20.00, "cache_read": 0.20},
+}
+BATCH_DISCOUNT = 0.5
+BANNED = ["genuine", "genuinely", "crucial", "delve", "dive", "unpack", "journey",
+          "great job", "awesome", "amazing"]
+STUDENT_TEXT_FORBIDDEN = ["ai", "artificial intelligence", "chatgpt", "copied", "copying",
+                          "cheat", "cheating", "grade", "graded", "score"]
+DASHES = re.compile(r"[‒–—―]| -- | - ")
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "aspects": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"name": {"type": "string"}, "level": {"type": "string", "enum": LEVELS},
+                           "evidence": {"type": "string"}},
+            "required": ["name", "level", "evidence"], "additionalProperties": False}},
+        "how_you_did": {"type": "string"},
+        "question": {"type": "string"},
+        "revision_questions": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"code": {"type": "string"}, "question": {"type": "string"}},
+            "required": ["code", "question"], "additionalProperties": False}},
+        "possible_ai": {"type": "string", "enum": ["no", "maybe", "likely"]},
+        "ai_reason": {"type": "string"},
+        "teacher_notes": {"type": "string"},
+    },
+    "required": ["aspects", "how_you_did", "question", "revision_questions",
+                 "possible_ai", "ai_reason", "teacher_notes"],
+    "additionalProperties": False,
+}
+
+
+class Refused(Exception):
+    pass
+
+
+# ---------- privacy and paths ----------
+
+def inside_git_checkout(path):
+    folder = Path(path).resolve()
+    folder = folder if folder.is_dir() else folder.parent
+    for f in [folder, *folder.parents]:
+        if (f / ".git").exists():
+            return True
+    return False
+
+
+def private_path(path, what):
+    if inside_git_checkout(path):
+        raise Refused("%s %s is inside a Git checkout; keep student work in private storage." % (what, path))
+    return Path(path)
+
+
+def first_name(display_name):
+    return (display_name or "").strip().split(" ")[0]
+
+
+def blank_name(text, name):
+    if not name or len(name) < 2:
+        return text
+    return re.sub(r"(?i)\b%s\b" % re.escape(name), "[name]", text)
+
+
+def norm(text):
+    return re.sub(r"\s+", " ", (text or "").replace("’", "'").replace("“", '"')
+                  .replace("”", '"')).strip().lower()
+
+
+def is_blank(answer):
+    return not norm(answer) or norm(answer) in {"(blank)", "idk", "i don't know", "n/a", "."}
+
+
+# ---------- requests ----------
+
+def load_manifest(path):
+    data = json.loads(private_path(path, "Manifest").read_text(encoding="utf-8"))
+    papers = data["papers"]
+    for i, p in enumerate(papers):
+        for key in ("paper_id", "course", "lesson", "date", "display_name", "aspects", "answers"):
+            if key not in p:
+                raise Refused("Paper %d is missing %s." % (i + 1, key))
+        for a in p["answers"]:
+            if a.get("aspect") not in p["aspects"]:
+                raise Refused("Paper %d: answer %s names an aspect not in its aspect list."
+                              % (i + 1, a.get("code")))
+    return papers
+
+
+def custom_ids(papers):
+    return {"p%04d" % (i + 1): p for i, p in enumerate(papers)}
+
+
+def lesson_block(p):
+    lines = ["COURSE: %s" % p["course"], "LESSON: %s" % p["lesson"], "CRITICAL ASPECTS, in order:"]
+    lines += ["- %s" % a for a in p["aspects"]]
+    lines.append("RESPONSE QUESTIONS:")
+    for a in p["answers"]:
+        lines.append("[%s] aspect: %s | question: %s" % (a["code"], a["aspect"], a.get("question", "")))
+    return "\n".join(lines)
+
+
+def student_block(p):
+    name = first_name(p["display_name"])
+    lines = ["THIS STUDENT'S ANSWERS:"]
+    for a in p["answers"]:
+        text = blank_name(a.get("answer") or "", name).strip()
+        lines.append("[%s] %s" % (a["code"], text if not is_blank(text) else "(blank)"))
+    return "\n".join(lines)
+
+
+def request_params(p, model):
+    return {
+        "model": model,
+        "max_tokens": 6000,
+        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+        "system": [
+            {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}},
+            {"type": "text", "text": lesson_block(p), "cache_control": {"type": "ephemeral"}},
+        ],
+        "messages": [{"role": "user", "content": student_block(p)}],
+    }
+
+
+def build_requests(id_map, model, only=None):
+    # Same-lesson papers sit next to each other so the lesson block is read from cache.
+    ids = sorted((only or id_map.keys()), key=lambda c: (id_map[c]["course"], id_map[c]["lesson"], c))
+    return [{"custom_id": c, "params": request_params(id_map[c], model)} for c in ids]
+
+
+# ---------- checks ----------
+
+def words(text):
+    return len(re.findall(r"\b[\w']+\b", text or ""))
+
+
+def check_paper(p, out):
+    """Return a list of problems; an empty list means the paper can be rendered."""
+    problems = []
+    name = first_name(p["display_name"])
+    by_aspect = {a: [blank_name(x.get("answer") or "", name) for x in p["answers"] if x["aspect"] == a]
+                 for a in p["aspects"]}
+    got = [a["name"] for a in out.get("aspects", [])]
+    if got != list(p["aspects"]):
+        problems.append("aspect names or order differ from the deck")
+    for a in out.get("aspects", []):
+        answers = by_aspect.get(a["name"], [])
+        all_blank = all(is_blank(x) for x in answers)
+        if a["level"] not in LEVELS:
+            problems.append("level outside the scale")
+        elif all_blank and a["level"] != "Evidence unavailable":
+            problems.append("blank aspect rated %s" % a["level"])
+        elif not all_blank and a["level"] == "Evidence unavailable":
+            problems.append("answered aspect marked Evidence unavailable")
+        if a["level"] != "Evidence unavailable":
+            if not a.get("evidence") or not any(norm(a["evidence"]) in norm(x) for x in answers):
+                problems.append("evidence is not the student's own words")
+            elif words(a["evidence"]) > 25:
+                problems.append("evidence over 25 words")
+    if words(out.get("how_you_did")) > 60:
+        problems.append("how_you_did over 60 words")
+    q = (out.get("question") or "").strip()
+    if not q.endswith("?") or words(q) > 35:
+        problems.append("question must be one question under 35 words")
+    answered = [x["code"] for x in p["answers"] if not is_blank(x.get("answer"))]
+    rq = out.get("revision_questions", [])
+    if [r["code"] for r in rq] != answered:
+        problems.append("revision questions do not match the answered slides")
+    for r in rq:
+        if not r["question"].strip().endswith("?") or words(r["question"]) > 30:
+            problems.append("revision question for %s must be one question under 30 words" % r["code"])
+    student_text = " ".join([out.get("how_you_did", ""), q] + [r["question"] for r in rq])
+    if DASHES.search(student_text):
+        problems.append("dash in student text")
+    low = norm(student_text)
+    for w in BANNED + STUDENT_TEXT_FORBIDDEN:
+        if re.search(r"\b%s\b" % re.escape(w), low):
+            problems.append("student text uses %r" % w)
+    if name and re.search(r"(?i)\b%s\b" % re.escape(name), student_text):
+        problems.append("student text names the student")
+    return sorted(set(problems))
+
+
+def render_ready(p, out):
+    """The report JSON render.py takes, plus the extra parts it ignores."""
+    return {
+        "type": "revision",
+        "layout": "lesson_onepage",
+        "kicker": p.get("kicker") or "%s / REVISION" % p["course"].upper(),
+        "name": p["display_name"],
+        "lesson": p["lesson"],
+        "date": p["date"],
+        "aspects": [{"name": a["name"], "level": a["level"]} for a in out["aspects"]],
+        "how_you_did": out["how_you_did"],
+        "question": out["question"],
+        "footer": "Conceptual feedback is not a grade.",
+        "revision_questions": out["revision_questions"],
+        "teacher_only": {"evidence": {a["name"]: a["evidence"] for a in out["aspects"]},
+                         "possible_ai": out["possible_ai"], "ai_reason": out["ai_reason"],
+                         "teacher_notes": out["teacher_notes"]},
+    }
+
+
+# ---------- cost ----------
+
+def cost_of(model, usage, batch=True):
+    pr = PRICES[model]
+    m = BATCH_DISCOUNT if batch else 1.0
+    return m * (usage.get("input_tokens", 0) * pr["in"]
+                + usage.get("cache_creation_input_tokens", 0) * pr["in"] * 1.25
+                + usage.get("cache_read_input_tokens", 0) * pr["cache_read"]
+                + usage.get("output_tokens", 0) * pr["out"]) / 1e6
+
+
+def estimate(papers, model, output_tokens=1500):
+    """Rough, offline: about 4 characters a token. Real usage comes from collect."""
+    system_tokens = len(SYSTEM_PROMPT) // 4
+    lessons = {}
+    total = {"input_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0,
+             "output_tokens": 0}
+    first_system = True
+    for p in sorted(papers, key=lambda p: (p["course"], p["lesson"])):
+        key = (p["course"], p["lesson"])
+        lesson_tokens = len(lesson_block(p)) // 4
+        if first_system:
+            total["cache_creation_input_tokens"] += system_tokens
+            first_system = False
+        else:
+            total["cache_read_input_tokens"] += system_tokens
+        if key in lessons:
+            total["cache_read_input_tokens"] += lesson_tokens
+        else:
+            lessons[key] = True
+            total["cache_creation_input_tokens"] += lesson_tokens
+        total["input_tokens"] += len(student_block(p)) // 4
+        total["output_tokens"] += output_tokens
+    return total, cost_of(model, total)
+
+
+# ---------- API ----------
+
+def client():
+    import anthropic  # imported here so the tests and estimate need no SDK or key
+    return anthropic.Anthropic()
+
+
+def submit(api, id_map, model, only=None):
+    reqs = build_requests(id_map, model, only)
+    batch = api.messages.batches.create(requests=reqs)
+    return {"batch_id": batch.id, "model": model, "custom_ids": [r["custom_id"] for r in reqs],
+            "submitted": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+
+def as_dict(usage):
+    if usage is None:
+        return {}
+    if isinstance(usage, dict):
+        return usage
+    return {k: getattr(usage, k, 0) or 0 for k in
+            ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")}
+
+
+def text_of(message):
+    for b in message.content:
+        if getattr(b, "type", None) == "text":
+            return b.text
+    return ""
+
+
+def manifest_digest(papers):
+    return hashlib.sha256(json.dumps(papers, sort_keys=True).encode()).hexdigest()
+
+
+def collect(api, id_map, state, out_dir, models, wait=0, poll=30):
+    """Read every ended batch in STATE. Returns True when nothing is left running."""
+    deadline = time.time() + wait
+    results = state.setdefault("results", {})
+    for b in state["batches"]:
+        if b.get("read"):
+            continue
+        while True:
+            status = api.messages.batches.retrieve(b["batch_id"]).processing_status
+            if status == "ended" or time.time() >= deadline:
+                break
+            time.sleep(poll)
+        if status != "ended":
+            return False
+        for r in api.messages.batches.results(b["batch_id"]):
+            cid, res = r.custom_id, r.result
+            p = id_map[cid]
+            entry = {"model": b["model"], "usage": {}, "problems": []}
+            if res.type == "succeeded":
+                msg = res.message
+                entry["usage"] = as_dict(msg.usage)
+                if getattr(msg, "stop_reason", None) == "refusal":
+                    entry["problems"] = ["model declined"]
+                else:
+                    try:
+                        out = json.loads(text_of(msg))
+                        entry["problems"] = check_paper(p, out)
+                    except (ValueError, KeyError, TypeError):
+                        entry["problems"] = ["reply was not valid JSON"]
+                        out = None
+                    if not entry["problems"]:
+                        (out_dir / ("%s.json" % cid)).write_text(
+                            json.dumps(render_ready(p, out), ensure_ascii=False, indent=1), encoding="utf-8")
+            else:
+                entry["problems"] = ["batch request %s" % res.type]
+            results.setdefault(cid, []).append(entry)
+        b["read"] = True
+    # Failures go to the next model, once each.
+    retry = {}
+    for cid, tries in results.items():
+        last = tries[-1]
+        if last["problems"]:
+            i = models.index(last["model"]) if last["model"] in models else len(models)
+            if i + 1 < len(models):
+                retry.setdefault(models[i + 1], []).append(cid)
+    for model, cids in retry.items():
+        state["batches"].append(submit(api, id_map, model, cids))
+    if retry:
+        return collect(api, id_map, state, out_dir, models, max(0, deadline - time.time()), poll)
+    return True
+
+
+def summary(id_map, state):
+    rows, cost = [], 0.0
+    for cid, p in id_map.items():
+        tries = state.get("results", {}).get(cid, [])
+        for t in tries:
+            cost += cost_of(t["model"], t["usage"])
+        last = tries[-1] if tries else None
+        rows.append({"custom_id": cid, "paper_id": p["paper_id"],
+                     "status": "not read" if not last else ("ready" if not last["problems"] else "needs you"),
+                     "model": last and last["model"], "problems": last["problems"] if last else []})
+    counts = {}
+    for r in rows:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    return {"counts": counts, "cost_usd": round(cost, 4),
+            "cost_per_paper_usd": round(cost / max(1, len(rows)), 5), "papers": rows}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["estimate", "submit", "collect"])
+    ap.add_argument("manifest")
+    ap.add_argument("--state")
+    ap.add_argument("--out")
+    ap.add_argument("--models", default=",".join(DEFAULT_MODELS),
+                    help="first model, then the models a failed paper goes to, comma separated")
+    ap.add_argument("--wait", type=int, default=0, help="seconds collect may wait for the batch")
+    a = ap.parse_args(argv)
+    models = [m.strip() for m in a.models.split(",") if m.strip()]
+    for m in models:
+        if m not in PRICES:
+            raise Refused("Unknown model %s." % m)
+    papers = load_manifest(a.manifest)
+    id_map = custom_ids(papers)
+    if a.command == "estimate":
+        usage, cost = estimate(papers, models[0])
+        print(json.dumps({"papers": len(papers), "model": models[0], "estimated_tokens": usage,
+                          "estimated_cost_usd": round(cost, 4),
+                          "per_paper_usd": round(cost / max(1, len(papers)), 5)}, indent=1))
+        return 0
+    if not a.state:
+        raise Refused("--state is required.")
+    state_path = private_path(a.state, "State file")
+    if a.command == "submit":
+        if state_path.exists():
+            raise Refused("State file already exists; collect it or choose a new one. Nothing sent twice.")
+        state = {"manifest_sha256": manifest_digest(papers), "models": models,
+                 "batches": [submit(client(), id_map, models[0])]}
+        state_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
+        print("Submitted batch %s for %d papers." % (state["batches"][0]["batch_id"], len(papers)))
+        return 0
+    if not a.out:
+        raise Refused("--out is required.")
+    out_dir = private_path(a.out, "Output folder")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    if state["manifest_sha256"] != manifest_digest(papers):
+        raise Refused("The manifest changed since submit; the numbering would not match.")
+    done = collect(client(), id_map, state, out_dir, state["models"], a.wait)
+    state_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    s = summary(id_map, state)
+    (out_dir / "summary.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
+    print(json.dumps({"finished": done, "counts": s["counts"], "cost_usd": s["cost_usd"]}))
+    return 0 if done else 3
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Refused as e:
+        print("Refused: %s" % e, file=sys.stderr)
+        sys.exit(2)
