@@ -485,16 +485,18 @@ function sftFitEvidence_(ev, answers) {
 // "How the drop..."); why, where or when followed by a helping verb or "not" ("When the stain
 // dries, ..." is not a question); or a helping verb followed by a subject. The part after a
 // sentence's last comma counts only when it opens with a wh-word and a helping verb, with at most
-// one word between them, or "how many/much/long/far/often" ("..., what would change." is a question;
-// "..., where the line stops." and "..., which shows the print." are not).
+// one word between them (exactly one after which, who or whose), or "how many/much/long/far/often"
+// ("..., what would change." and "..., which drop is larger." are questions; "..., where the line
+// stops.", "..., which shows the print." and "..., which is darker." are not).
 var SFT_AUX_ = 'can|could|do|does|did|is|are|was|were|would|should|will|might|may|must|has|have|had|shall';
 var SFT_SUBJ_ = 'you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those|the|a|an|there';
 var SFT_HELPS_ = '|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\\s+(?:you|your|it|its|this|that|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\\b' +
   '|(?:do|have)\\s+(?:you|it|this|that|these|those|they|there|we|he|she)\\b)';
 var SFT_ASKS_ = new RegExp('^["\'“‘(]*(?:(?:what|how|which|who|whose)\\b(?!\\s+(?:' + SFT_SUBJ_ + ')\\b)' +
   '|(?:why|where|when)\\s+(?:' + SFT_AUX_ + '|not)\\b' + SFT_HELPS_, 'i');
-var SFT_ASK_CLAUSE_ = new RegExp('^["\'“‘(]*(?:(?:what|why|how|which|where|when|who|whose)\\s+' +
+var SFT_ASK_CLAUSE_ = new RegExp('^["\'“‘(]*(?:(?:what|why|how|where|when)\\s+' +
   '(?:(?!(?:' + SFT_SUBJ_ + ')\\b)[a-z\']+\\s+)?(?:' + SFT_AUX_ + ')\\b' +
+  '|(?:which|who|whose)\\s+(?!(?:' + SFT_SUBJ_ + '|' + SFT_AUX_ + ')\\b)[a-z\']+\\s+(?:' + SFT_AUX_ + ')\\b' +
   '|how\\s+(?:many|much|long|far|often)\\b' + SFT_HELPS_, 'i');
 var SFT_QEND_ = /\?["'”’)]*$/;
 function sftFixAsk_(q) {
@@ -666,19 +668,20 @@ function sftDeckFiles_() {
   });
   return { files: files, folderName: folderName };
 }
+// True when every part of NAME is a word in FILENAME.
+function sftNameIn_(name, fileName) {
+  var parts = String(name || '').split(/\s+/).filter(String);
+  return parts.length > 0 && parts.every(function (w) { return sftWordRe_(sftEsc_(w), 'i').test(String(fileName || '')); });
+}
 // The student's full name: the person the deck is shared with (owner, editor, commenter or viewer)
 // whose every name part is in the deck's file name, since Schoology names each turned-in copy for
 // its student and leaves the student as an editor or commenter on a copy you own; else the deck's
-// owner when that is not a teacher account. TEACHERS (an email or a list) are never taken for the
-// student. '' when no one fits.
-function sftPickStudent_(fileName, owner, people, teachers) {
-  teachers = [].concat(teachers || []);
-  var inName = function (u) {
-    var parts = String(u.name || '').split(/\s+/).filter(String);
-    return parts.length > 0 && parts.every(function (w) { return sftWordRe_(sftEsc_(w), 'i').test(String(fileName || '')); });
-  };
+// owner when that is not a teacher account. ME (the account running the script) and TEACHERS are
+// never taken for the student. '' when no one fits.
+function sftPickStudent_(fileName, owner, people, me, teachers) {
+  teachers = [].concat(me || [], teachers || []);
   var all = [owner].concat(people || []).filter(function (u) { return u && u.name && teachers.indexOf(u.email) < 0; });
-  var hit = all.filter(inName)[0];
+  var hit = all.filter(function (u) { return sftNameIn_(u.name, fileName); })[0];
   if (hit) return hit.name;
   return owner && owner.name && teachers.indexOf(owner.email) < 0 ? owner.name : '';
 }
@@ -704,8 +707,26 @@ function sftSharers_(file) {
   try { people = file.getEditors().concat(file.getViewers()).map(u); } catch (e) { people = []; }
   return { owner: owner, people: people };
 }
-function sftStudent_(file, sharers, teachers) {
-  var full = sftPickStudent_(file.getName(), sharers.owner, sharers.people, teachers), parts = full.split(/\s+/).filter(String);
+// Each deck's student name for one lesson: DECKS is one {fileName, owner, people} per deck. An
+// account on most decks is a teacher account, except one whose name is in exactly one deck's file
+// name and that owns at most one deck: a lab partner who shared their copy with the others. Your
+// own accounts own every copy, or have a name that is in no file name or in many.
+function sftPickAll_(decks, me) {
+  var named = {}, owns = {};
+  decks.forEach(function (d) {
+    if (d.owner && d.owner.email) owns[d.owner.email] = (owns[d.owner.email] || 0) + 1;
+    var seen = {};
+    [d.owner].concat(d.people || []).forEach(function (u) {
+      if (u && u.email && !seen[u.email] && sftNameIn_(u.name, d.fileName)) { seen[u.email] = 1; named[u.email] = (named[u.email] || 0) + 1; }
+    });
+  });
+  var teachers = sftTeachers_(decks, me).filter(function (e) {
+    return e === me || !(named[e] === 1 && (owns[e] || 0) <= 1);
+  });
+  return decks.map(function (d) { return sftPickStudent_(d.fileName, d.owner, d.people, me, teachers); });
+}
+function sftStudent_(full) {
+  var parts = String(full || '').split(/\s+/).filter(String);
   return {
     display: parts.length ? parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0] + '.' : '') : '(name not found)',
     names: parts.length ? [parts[0]] : [],
@@ -750,8 +771,10 @@ function sftPapers_() {
   var decks = got.files.map(function (f) {
     return { file: f, slides: sftSlidesOf_(SlidesApp.openById(f.getId())), sharers: sftSharers_(f) };
   });
-  var teachers = sftTeachers_(decks.map(function (d) { return d.sharers; }), sftMe_());
-  decks.forEach(function (d) { d.who = sftStudent_(d.file, d.sharers, teachers); });
+  var full = sftPickAll_(decks.map(function (d) {
+    return { fileName: d.file.getName(), owner: d.sharers.owner, people: d.sharers.people };
+  }), sftMe_());
+  decks.forEach(function (d, i) { d.who = sftStudent_(full[i]); });
   var roster = [];
   decks.forEach(function (d) { d.who.allNames.forEach(function (n) { if (roster.indexOf(n) < 0) roster.push(n); }); });
   course = sftBlankClass_(course, roster); lesson = sftBlankClass_(lesson, roster);
@@ -953,5 +976,6 @@ if (typeof module !== 'undefined') {
     SFT_SCHEMA_: SFT_SCHEMA_, sftWords_: sftWords_, sftSchemaFor_: sftSchemaFor_, sftTidy_: sftTidy_,
     sftFitEvidence_: sftFitEvidence_, sftFixAsk_: sftFixAsk_, sftCommon_: sftCommon_, sftMarked_: sftMarked_,
     sftLev_: sftLev_, sftBlankClass_: sftBlankClass_, sftClassQuestions_: sftClassQuestions_,
-    sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_, sftTeachers_: sftTeachers_ };
+    sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_, sftTeachers_: sftTeachers_,
+    sftPickAll_: sftPickAll_, sftStudent_: sftStudent_ };
 }
