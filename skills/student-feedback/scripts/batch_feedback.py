@@ -37,7 +37,6 @@ import os
 import re
 import sys
 import time
-from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -208,15 +207,16 @@ def question_key(code, i):
 
 
 def schema_for(p):
-    """One schema per paper: revision_questions has a required field for every answered code, so
-    a reply cannot leave a slide out. A paper with no answers keeps the plain schema."""
-    codes = answered_codes(p)
-    if not codes:
+    """revision_questions has a required field for every code in the lesson block, so a reply
+    cannot leave a slide out; the field is empty for a blank answer. Papers with the same lesson
+    block share one schema, which keeps the prompt cache (a change of format starts it again)."""
+    if not p["answers"]:
         return SCHEMA
     s = copy.deepcopy(SCHEMA)
-    props = {question_key(c, i): {"type": "string", "description":
-                                  "Revision question for [%s]: one question under 30 words, ending with a question mark." % c}
-             for i, c in enumerate(codes)}
+    props = {question_key(a["code"], i): {"type": "string", "description":
+                                          "Revision question for [%s]: one question under 30 words, ending with a "
+                                          "question mark. Empty when the answer for [%s] is (blank)." % (a["code"], a["code"])}
+             for i, a in enumerate(p["answers"])}
     s["properties"]["revision_questions"] = {
         "type": "object", "description": "One revision question for each answered code, named for its code.",
         "properties": props, "required": list(props), "additionalProperties": False}
@@ -249,14 +249,36 @@ def words(text):
 
 
 # ---------- tidying a reply (same as sftTidy_ in apps-script/SlidesFeedbackTest.gs) ----------
-# Before the checks: the revision questions go back to a list in slide order; a quote that is
-# nearly the student's words (at least 8 in 10 of its words, in one stretch of one answer for that
-# aspect) is replaced by the student's exact words there, cut to 25 words; and a last sentence that
-# starts like a question (What, Why, How, Does...) but ends in a full stop gets its question mark.
-# Anything else stays as written and the checks catch it.
+# Before the checks: the revision questions for answered slides go back to a list in slide order;
+# a quote that is the student's words in the same order, but for case, punctuation or a small
+# spelling slip in a word of four or more letters, is replaced by the student's exact words there,
+# cut to 25 words; and a last sentence that starts like a question (What, Why, How, Do you...) but
+# ends in a full stop gets its question mark. A quote with a word added, missing or moved stays as
+# written, and the checks catch it.
 
 def _tok(t):
-    return re.sub(r"[^\w']", "", norm(t))
+    return re.sub(r"[^\w]", "", norm(t))
+
+
+def _lev(a, b):
+    """Edits between two words, a swap of two neighbouring letters counting as one."""
+    d = [[i] + [0] * len(b) for i in range(len(a) + 1)]
+    d[0] = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(a)][len(b)]
+
+
+def _same_word(a, b):
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 4:
+        return False
+    lim = 2 if max(len(a), len(b)) >= 8 else 1
+    return abs(len(a) - len(b)) <= lim and _lev(a, b) <= lim
 
 
 def fit_evidence(ev, answers):
@@ -266,54 +288,53 @@ def fit_evidence(ev, answers):
     if any(nev in norm(x) for x in answers) and words(ev) <= 25:
         return ev
     et = [t for t in (_tok(x) for x in nev.split(" ")) if t]
-    need = min(len(et), 25)
-    if not need:
+    if not et:
         return ev
-    want, best, span = Counter(et), 0, None
     for x in answers:
         toks = (x or "").split()
-        keys = [_tok(t) for t in toks]
-        w = min(need, len(toks))
-        if w < 0.8 * need:
-            continue
-        for i in range(len(toks) - w + 1):
-            hit = sum((Counter(k for k in keys[i:i + w] if k) & want).values())
-            if hit / need > best:
-                best, span = hit / need, toks[i:i + w]
-    if span is None or best < 0.8:
-        return ev
-    while len(span) > 1 and words(" ".join(span)) > 25:
-        span = span[:-1]
-    return " ".join(span)
+        at = [i for i, t in enumerate(toks) if _tok(t)]
+        keys = [_tok(toks[i]) for i in at]
+        for i in range(len(keys) - len(et) + 1):
+            if all(_same_word(keys[i + j], et[j]) for j in range(len(et))):
+                span = toks[at[i]:at[i + len(et) - 1] + 1]
+                while len(span) > 1 and words(" ".join(span)) > 25:
+                    span = span[:-1]
+                return " ".join(span)
+    return ev
 
 
-ASKS = re.compile(r"^[\"'\u201c\u2018(]*(what|why|how|which|where|when|who|whose|can|could|does|do|did|is|are"
-                  r"|was|were|would|should|will|has|have|had|if)\b", re.I)
-QEND = re.compile(r"\?[\"'\u201d\u2019)]*$")
+ASKS = re.compile(r"^[\"'“‘(]*(?:(?:what|why|how|which|where|when|who|whose|if)\b"
+                  r"|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\s+(?:you|your|it|its|this|that"
+                  r"|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\b"
+                  r"|(?:do|have)\s+(?:you|it|this|that|these|those|they|there|we|he|she)\b)", re.I)
+QEND = re.compile(r"\?[\"'”’)]*$")
 
 
 def fix_ask(q):
     s = (q or "").strip()
     if not s or QEND.search(s):
         return s
-    return re.sub(r"[.!]*$", "", s) + "?" if ASKS.search(re.split(r"[.!?]\s+", s)[-1]) else s
+    last = re.split(r"[.!?][\"'”’)]*\s+", s)[-1]
+    return re.sub(r"[.!]*$", "", s) + "?" if ASKS.search(last) else s
 
 
 def tidy(p, out):
     out = copy.deepcopy(out or {})
     rq = out.get("revision_questions")
     if isinstance(rq, dict):
-        out["revision_questions"] = [{"code": c, "question": rq[question_key(c, i)]}
-                                     for i, c in enumerate(answered_codes(p)) if question_key(c, i) in rq]
+        out["revision_questions"] = [{"code": x["code"], "question": rq[question_key(x["code"], i)]}
+                                     for i, x in enumerate(p["answers"])
+                                     if not is_blank(x.get("answer")) and question_key(x["code"], i) in rq]
     name = first_name(p["display_name"])
     for a in out.get("aspects") or []:
-        if a and a.get("level") != "Evidence unavailable" and a.get("evidence"):
+        if (isinstance(a, dict) and a.get("level") != "Evidence unavailable"
+                and isinstance(a.get("evidence"), str) and a["evidence"]):
             answers = [blank_name(x.get("answer") or "", name) for x in p["answers"] if x["aspect"] == a.get("name")]
             a["evidence"] = fit_evidence(a["evidence"], answers)
     if isinstance(out.get("question"), str):
         out["question"] = fix_ask(out["question"])
     for r in out.get("revision_questions") or []:
-        if r and isinstance(r.get("question"), str):
+        if isinstance(r, dict) and isinstance(r.get("question"), str):
             r["question"] = fix_ask(r["question"])
     return out
 
@@ -398,24 +419,17 @@ def cost_of(model, usage, batch=True):
 
 def estimate(papers, model, output_tokens=1500):
     """Rough, offline: about 4 characters a token. Real usage comes from collect."""
+    # Each different lesson block (and so reply format) writes the cache once; papers that share
+    # it read it.
     system_tokens = len(SYSTEM_PROMPT) // 4
-    lessons = {}
+    seen = set()
     total = {"input_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0,
              "output_tokens": 0}
-    first_system = True
     for p in sorted(papers, key=lambda p: (p["course"], p["lesson"])):
-        key = (p["course"], p["lesson"])
-        lesson_tokens = len(lesson_block(p)) // 4
-        if first_system:
-            total["cache_creation_input_tokens"] += system_tokens
-            first_system = False
-        else:
-            total["cache_read_input_tokens"] += system_tokens
-        if key in lessons:
-            total["cache_read_input_tokens"] += lesson_tokens
-        else:
-            lessons[key] = True
-            total["cache_creation_input_tokens"] += lesson_tokens
+        block = lesson_block(p)
+        kind = "cache_read_input_tokens" if block in seen else "cache_creation_input_tokens"
+        seen.add(block)
+        total[kind] += system_tokens + len(block) // 4
         total["input_tokens"] += len(student_block(p)) // 4
         total["output_tokens"] += output_tokens
     return total, cost_of(model, total)

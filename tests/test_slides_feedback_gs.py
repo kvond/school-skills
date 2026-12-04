@@ -194,25 +194,100 @@ class SlidesFeedbackGs(unittest.TestCase):
                           "a first check before other tests"])
         self.assertEqual([a["answer"] for a in got[1]["answers"]], ["Pressure in the womb", "AB", ""])
         self.assertEqual([a["answer"] for a in got[2]["answers"]], ["", "", ""])
-        text = json.dumps([got, common])
+        self.assertEqual([g["extra"] for g in got], [0, 0, 0])
         for name in ("Avery", "Jordan", "Riley"):
             self.assertNotIn(name, json.dumps(got))
         # The same lesson block for every unmarked paper, so it is read from cache.
         blocks = gs(*[["sftLessonBlock_", [dict(course="Forensics", lesson="Fingerprints", names=[], allNames=[],
                                                  aspects=g["aspects"], answers=g["answers"])]] for g in got])[:-1]
         self.assertEqual(len(set(blocks)), 1)
-        self.assertTrue(text)
 
-    def test_schema_has_a_field_for_every_answered_slide(self):
+    def test_schema_has_a_field_for_every_slide_and_one_per_lesson(self):
         p1, p2 = PAPERS[0], PAPERS[1]
-        blank = dict(p1, answers=[dict(a, answer="") for a in p1["answers"]])
-        got = gs(*[["sftSchemaFor_", [js_paper(p)]] for p in (p1, p2, blank)])[:-1]
-        self.assertEqual(got, [bf.schema_for(p) for p in (p1, p2, blank)])
+        none = dict(p1, answers=[])
+        got = gs(*[["sftSchemaFor_", [js_paper(p)]] for p in (p1, p2, none)])[:-1]
+        self.assertEqual(got, [bf.schema_for(p) for p in (p1, p2, none)])
         rq = got[1]["properties"]["revision_questions"]
         self.assertEqual(rq["required"], ["q1_NOTES_99_CA1", "q2_NOTES_99_CA2"])
         self.assertEqual(rq["additionalProperties"], False)
-        self.assertEqual(got[0]["properties"]["revision_questions"]["required"], ["q1_NOTES_99_CA1"])
+        self.assertIn("Empty when the answer for [NOTES:99:CA2] is (blank).",
+                      rq["properties"]["q2_NOTES_99_CA2"]["description"])
+        # Avery left CA2 blank and Jordan did not: the same lesson, so the same schema (and cache).
+        self.assertEqual(got[0], got[1])
         self.assertEqual(got[2], bf.SCHEMA)
+
+    def test_empty_field_for_a_blank_slide_is_dropped(self):
+        p1 = PAPERS[0]
+        reply = dict(GOOD_1, revision_questions={
+            "q1_NOTES_99_CA1": "You wrote \"turns it into sugar.\" What does the plant build from that sugar?",
+            "q2_NOTES_99_CA2": ""})
+        got, = gs(["sftTidy_", [js_paper(p1), reply]])[:-1]
+        self.assertEqual(got, bf.tidy(p1, reply))
+        self.assertEqual([r["code"] for r in got["revision_questions"]], ["NOTES:99:CA1"])
+        self.assertEqual(bf.check_paper(p1, got), [])
+
+    def test_estimate_writes_the_cache_once_per_lesson_block(self):
+        papers = [PAPERS[0], PAPERS[1], PAPERS[1]]
+        js, = gs(["sftEstimate_", [[js_paper(p) for p in papers], "claude-sonnet-5-5"]])[:-1]
+        py, _ = bf.estimate(papers, "claude-sonnet-5-5")
+        self.assertEqual(js["tokens"], py)
+        block = len(bf.SYSTEM_PROMPT) // 4 + len(bf.lesson_block(PAPERS[0])) // 4
+        self.assertEqual(py["cache_creation_input_tokens"], block)
+        self.assertEqual(py["cache_read_input_tokens"], 2 * block)
+
+    def test_lines_few_decks_share_never_reach_another_paper(self):
+        # Review of #50: a name typed in a slide title, lab partners' extra slide and a name typed
+        # on the title slide stay out of every lesson block; an answer two students typed alike
+        # stays theirs; a teacher line starting "Name" stays in the question.
+        def deck(name, title_slide="", why_title="Why prints differ", why=(), common=(), extra=False):
+            slides = [
+                {"title": "Fingerprints", "boxes": ["Fingerprints", "Name: " + name] + ([title_slide] if title_slide else []), "notes": ""},
+                {"title": why_title, "boxes": [why_title, "Why do twins have different prints?", "Your answer"] + list(why), "notes": ""},
+                {"title": "Patterns", "boxes": ["Patterns", "Name the three ridge patterns.", "Which is most common?",
+                                                "Answer: ____"] + list(common), "notes": ""},
+            ]
+            if extra:
+                slides.append({"title": "Our lab notes", "boxes": ["Our lab notes", "Jordan Tate and Riley Shaw we think it is a loop"], "notes": ""})
+            return slides
+        decks = [deck("Avery Quill", why_title="Why prints differ - Avery Quill", why=["the womb presses"]),
+                 deck("Jordan Tate", why=["pressure"], common=["Loops"], extra=True),
+                 deck("Riley Shaw", why=["random"], common=["Loops"], extra=True),
+                 deck("Sam Lee", title_slide="Sammy Lee, per 3", why=["genes are not all"], common=["Whorls"]),
+                 deck("Pat Kim", common=["Arches"])]
+        common, = gs(["sftCommon_", [decks]])[:-1]
+        got = gs(*[["sftReadDeck_", [d, common]] for d in decks])[:-1]
+        self.assertEqual([g["extra"] for g in got], [1, 0, 0, 0, 0])
+        self.assertTrue(all(g["together"] for g in got))
+        for g in got:
+            self.assertEqual([a["code"] for a in g["answers"]], ["AUTO:2", "AUTO:3"])
+            self.assertEqual(g["answers"][1]["question"], "Name the three ridge patterns. Which is most common?")
+        self.assertEqual([g["answers"][1]["answer"] for g in got], ["", "Loops", "Loops", "Whorls", "Arches"])
+        self.assertEqual([g["answers"][0]["answer"] for g in got[3:]], ["genes are not all", ""])
+        sent = json.dumps([[a["question"] for a in g["answers"]] + g["aspects"] + [a["answer"] for a in g["answers"]] for g in got])
+        for word in ("Avery", "Quill", "Jordan", "Tate", "Riley", "Shaw", "Sammy", "loop", "____", "womb"):
+            self.assertNotIn(word, sent)
+
+    def test_quote_repair_keeps_word_order(self):
+        p = dict(PAPERS[1], answers=[dict(PAPERS[1]["answers"][0],
+                                          answer="I think plants get their mass from the soil they grow in becuase roots"),
+                                     PAPERS[1]["answers"][1]])
+        flipped = dict(GOOD_2, aspects=[dict(GOOD_2["aspects"][0], evidence="plants do not get their mass from the soil"),
+                                        GOOD_2["aspects"][1]])
+        slip = dict(GOOD_2, aspects=[dict(GOOD_2["aspects"][0], evidence="Plants get their mass from the soil they grow in because roots."),
+                                     GOOD_2["aspects"][1]])
+        got = gs(["sftTidy_", [js_paper(p), flipped]], ["sftTidy_", [js_paper(p), slip]])[:-1]
+        self.assertEqual(got, [bf.tidy(p, flipped), bf.tidy(p, slip)])
+        self.assertEqual(got[0]["aspects"][0]["evidence"], "plants do not get their mass from the soil")
+        self.assertIn("evidence is not the student's own words", bf.check_paper(p, got[0]))
+        self.assertEqual(got[1]["aspects"][0]["evidence"], "plants get their mass from the soil they grow in becuase roots")
+
+    def test_question_mark_only_for_questions(self):
+        qs = ["Have another look at slide 3.", "Do the test again.", "Have you checked the control.",
+              "You wrote \"heat.\" Where does it go", "Can the stain identify a person."]
+        got = gs(*[["sftFixAsk_", [q]] for q in qs])[:-1]
+        self.assertEqual(got, [bf.fix_ask(q) for q in qs])
+        self.assertEqual(got, ["Have another look at slide 3.", "Do the test again.", "Have you checked the control?",
+                               "You wrote \"heat.\" Where does it go?", "Can the stain identify a person?"])
 
     def test_reply_is_tidied_like_python_then_checked(self):
         p2 = PAPERS[1]
