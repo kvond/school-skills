@@ -166,6 +166,59 @@ class SubmitCollect(unittest.TestCase):
         self.assertEqual(bf.summary(id_map, state)["counts"], {"ready": 1, "needs you": 1})
 
 
+class NamesThatAreWords(unittest.TestCase):
+    def test_will_as_a_word_is_kept_and_will_as_a_name_is_blanked(self):
+        self.assertEqual(bf.blank_name("The cell will divide.", "Will"), "The cell will divide.")
+        self.assertEqual(bf.blank_name("My partner and Will think so.", "Will"), "My partner and [name] think so.")
+        self.assertEqual(bf.blank_name("Will thinks the cell will divide.", "Will"), "Will thinks the cell will divide.")
+        self.assertEqual(bf.blank_name("Will thinks it splits.", "Will"), "[name] thinks it splits.")
+
+    def test_feedback_using_the_word_passes(self):
+        p = paper("FAKE-0003", "Will B.", [
+            {"code": "NOTES:99:CA1", "aspect": A1, "question": "Where does a tree's mass come from?",
+             "answer": "The cell will divide and the plant takes in carbon dioxide"},
+            {"code": "NOTES:99:CA2", "aspect": A2, "question": "Does energy cycle?", "answer": ""}])
+        out = json.loads(json.dumps(GOOD_1))
+        out["aspects"][0]["evidence"] = "the plant takes in carbon dioxide"
+        out["how_you_did"] = "You will see carbon dioxide go into the plant. The energy question was blank."
+        out["revision_questions"] = [{"code": "NOTES:99:CA1", "question": "What will the plant build from it?"}]
+        self.assertEqual(bf.check_paper(p, out), [])
+        out["how_you_did"] = "Nice thinking, Will. The energy question was blank."
+        self.assertIn("student text names the student", bf.check_paper(p, out))
+
+
+class Interruption(unittest.TestCase):
+    def test_retry_batch_is_saved_before_the_wait_and_never_sent_twice(self):
+        id_map = bf.custom_ids(PAPERS)
+        replies = {"claude-haiku-5-5": {"FAKE-0001": GOOD_1, "FAKE-0002": BAD_2},
+                   "claude-sonnet-5-5": {"FAKE-0002": GOOD_2}}
+        api = fake_client(replies, id_map)
+        models = ["claude-haiku-5-5", "claude-sonnet-5-5"]
+        state = {"models": models, "batches": [bf.submit(api, id_map, models[0])]}
+        saved = []
+        real_retrieve = api.messages.batches.retrieve
+
+        def retrieve(batch_id):
+            if batch_id.endswith("_2"):
+                raise ConnectionError("network dropped during the wait")
+            return real_retrieve(batch_id)
+        api.messages.batches.retrieve = retrieve
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ConnectionError):
+                bf.collect(api, id_map, state, Path(tmp), models,
+                           save=lambda s: saved.append(json.loads(json.dumps(s))))
+            last = saved[-1]
+            self.assertEqual([b["batch_id"] for b in last["batches"]], ["msgbatch_fake_1", "msgbatch_fake_2"])
+            self.assertTrue(last["batches"][0]["read"])
+            api.messages.batches.retrieve = real_retrieve
+            self.assertTrue(bf.collect(api, id_map, last, Path(tmp), models))
+        self.assertEqual(len(api.messages.batches.created), 2)
+        self.assertEqual(bf.summary(id_map, last)["counts"], {"ready": 2})
+
+    def test_errored_request_reads_as_retry(self):
+        self.assertEqual(bf.status_of({"problems": ["batch request errored"]}), "retry")
+
+
 class Cost(unittest.TestCase):
     def test_batch_is_half_price(self):
         u = {"input_tokens": 1_000_000, "output_tokens": 1_000_000}

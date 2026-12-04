@@ -106,10 +106,32 @@ def first_name(display_name):
     return (display_name or "").strip().split(" ")[0]
 
 
-def blank_name(text, name):
+SENTENCE_START = re.compile(r"(?:^|[.!?:;]\s+|\n\s*|[\"'(]\s*)$")
+
+
+def name_spots(text, name):
+    """Where the student's first name stands as a name, not as an ordinary word.
+
+    Names like Will, May, Mark or Grace are also words, so only the name as written
+    (capitalized, or in capitals) counts. At the start of a sentence a capital is no
+    sign, so there it counts unless the same word turns up in lower case in TEXT,
+    which shows it is a word this text uses ("Will the cell ... it will divide").
+    """
     if not name or len(name) < 2:
-        return text
-    return re.sub(r"(?i)\b%s\b" % re.escape(name), "[name]", text)
+        return []
+    word_also = re.search(r"\b%s\b" % re.escape(name.lower()), text) is not None
+    spots = []
+    for m in re.finditer(r"\b(%s|%s)\b" % (re.escape(name), re.escape(name.upper())), text):
+        at_start = SENTENCE_START.search(text[:m.start()]) is not None
+        if not at_start or not word_also:
+            spots.append(m.span())
+    return spots
+
+
+def blank_name(text, name):
+    for a, b in reversed(name_spots(text, name)):
+        text = text[:a] + "[name]" + text[b:]
+    return text
 
 
 def norm(text):
@@ -226,7 +248,7 @@ def check_paper(p, out):
     for w in BANNED + STUDENT_TEXT_FORBIDDEN:
         if re.search(r"\b%s\b" % re.escape(w), low):
             problems.append("student text uses %r" % w)
-    if name and re.search(r"(?i)\b%s\b" % re.escape(name), student_text):
+    if name_spots(student_text, name):
         problems.append("student text names the student")
     return sorted(set(problems))
 
@@ -321,8 +343,11 @@ def manifest_digest(papers):
     return hashlib.sha256(json.dumps(papers, sort_keys=True).encode()).hexdigest()
 
 
-def collect(api, id_map, state, out_dir, models, wait=0, poll=30):
-    """Read every ended batch in STATE. Returns True when nothing is left running."""
+def collect(api, id_map, state, out_dir, models, wait=0, poll=30, save=lambda state: None):
+    """Read every ended batch in STATE. Returns True when nothing is left running.
+
+    SAVE is called with STATE after each batch is read and after each retry batch is
+    sent, so an interrupted wait never loses a batch id or sends a paid batch twice."""
     deadline = time.time() + wait
     results = state.setdefault("results", {})
     for b in state["batches"]:
@@ -337,8 +362,10 @@ def collect(api, id_map, state, out_dir, models, wait=0, poll=30):
             return False
         for r in api.messages.batches.results(b["batch_id"]):
             cid, res = r.custom_id, r.result
+            if any(t.get("batch_id") == b["batch_id"] for t in results.get(cid, [])):
+                continue  # already read before an interruption
             p = id_map[cid]
-            entry = {"model": b["model"], "usage": {}, "problems": []}
+            entry = {"model": b["model"], "batch_id": b["batch_id"], "usage": {}, "problems": []}
             if res.type == "succeeded":
                 msg = res.message
                 entry["usage"] = as_dict(msg.usage)
@@ -358,6 +385,7 @@ def collect(api, id_map, state, out_dir, models, wait=0, poll=30):
                 entry["problems"] = ["batch request %s" % res.type]
             results.setdefault(cid, []).append(entry)
         b["read"] = True
+        save(state)
     # Failures go to the next model, once each.
     retry = {}
     for cid, tries in results.items():
@@ -368,9 +396,20 @@ def collect(api, id_map, state, out_dir, models, wait=0, poll=30):
                 retry.setdefault(models[i + 1], []).append(cid)
     for model, cids in retry.items():
         state["batches"].append(submit(api, id_map, model, cids))
+        save(state)
     if retry:
-        return collect(api, id_map, state, out_dir, models, max(0, deadline - time.time()), poll)
+        return collect(api, id_map, state, out_dir, models, max(0, deadline - time.time()), poll, save)
     return True
+
+
+def status_of(last):
+    if not last:
+        return "not read"
+    if not last["problems"]:
+        return "ready"
+    if any(p in ("batch request errored", "batch request expired") for p in last["problems"]):
+        return "retry"  # the API did not answer; submit again, nothing is wrong with the paper
+    return "needs you"
 
 
 def summary(id_map, state):
@@ -381,7 +420,7 @@ def summary(id_map, state):
             cost += cost_of(t["model"], t["usage"])
         last = tries[-1] if tries else None
         rows.append({"custom_id": cid, "paper_id": p["paper_id"],
-                     "status": "not read" if not last else ("ready" if not last["problems"] else "needs you"),
+                     "status": status_of(last),
                      "model": last and last["model"], "problems": last["problems"] if last else []})
     counts = {}
     for r in rows:
@@ -430,8 +469,10 @@ def main(argv=None):
     state = json.loads(state_path.read_text(encoding="utf-8"))
     if state["manifest_sha256"] != manifest_digest(papers):
         raise Refused("The manifest changed since submit; the numbering would not match.")
-    done = collect(client(), id_map, state, out_dir, state["models"], a.wait)
-    state_path.write_text(json.dumps(state, indent=1), encoding="utf-8")
+    def save(s):
+        state_path.write_text(json.dumps(s, indent=1), encoding="utf-8")
+    done = collect(client(), id_map, state, out_dir, state["models"], a.wait, save=save)
+    save(state)
     s = summary(id_map, state)
     (out_dir / "summary.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
     print(json.dumps({"finished": done, "counts": s["counts"], "cost_usd": s["cost_usd"]}))
