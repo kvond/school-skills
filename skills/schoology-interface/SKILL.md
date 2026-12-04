@@ -20,7 +20,7 @@ students will tell me and I'll change it."
 **Where it runs.** Claude Duet runs this skill (Katherine, 2026-12-02: "Everything should be done
 on my main Claude account"). Every step that reads or changes Schoology runs in the **afternoon
 Chrome run** (§6): Claude in Chrome in Katherine's UD (udel) Chrome on her Windows computer,
-signed in to Schoology, started when she taps Go on the 2:15 p.m. sweep alert. A scheduled run cannot
+signed in to Schoology, started when she taps Go at 2:30 p.m. after the 2:15 p.m. sweep alert. A scheduled run cannot
 drive her Chrome, so these steps always start from her tap or message. There is no Schoology API
 key available to her (Katherine, 2026-12-03); never plan or suggest one. Claude Duet is the only AI
 that writes the Agenda (§1). One browser worker at a time. School Claude and Dot no longer run
@@ -147,7 +147,7 @@ families; edit the deck itself (that is `vt-skill`).
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
-One run, started when Katherine taps Go on the 2:15 p.m. sweep alert, in Claude in Chrome in her UD
+One run, started when Katherine taps Go at 2:30 p.m. after the 2:15 p.m. sweep alert, in Claude in Chrome in her UD
 (udel) Chrome on her Windows computer, signed in to Schoology. If Chrome is not connected or
 Schoology shows a sign-in page, stop and say which; never type a password. It does four things,
 in this order:

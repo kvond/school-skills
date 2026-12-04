@@ -51,7 +51,7 @@ Models: Sonnet gathers and writes the brief; Haiku writes the Hub row.
 5. Verify the saved plan links, actual school-account access where available, and exact remaining decisions. Run [`scripts/two_week_prep_check.py`](../../scripts/two_week_prep_check.py) for the same next two lessons per course: flag unverified student attachments, missing response codes, or missing Schoology CSV Upload columns or points as readiness gaps; put its "For the Morning School Brief" lines in the next Morning School Brief. Points findings are prep gaps, not authorization to switch on the proposed live CSV requirement. Report one concise handoff and measure repairs on the next applicable real use. Preserve the separate schedule and limited authority for live changes.
 6. Hand in one run receipt as job `two_week_prep` under [Run receipts](#run-receipts-for-every-scheduled-job), whichever agent ran the preparation, including a run that stopped partway.
 
-**Who runs it.** Dot or Claude Duet can run the Thursday preparation (Katherine, December 1, 2026). Either way it is one run with one writer; do not start a second run or a competing writer.
+**Who runs it.** The eligible AI assigned to the job runs the Thursday preparation, Thursdays at 3:00 p.m. Eastern, as `two_week_prep` in [the school schedule](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json). Dot is retired. It is one run with one writer; do not start a second run or a competing writer.
 
 The rules below are Katherine's standing additions to this procedure, moved here from the saved Dot task on December 1, 2026 so that GitHub holds the only copy. Private file links and folder IDs stay in the saved task and private records, not here.
 
