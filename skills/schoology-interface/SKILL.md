@@ -74,7 +74,9 @@ The check runs once each school day in the afternoon Chrome run (§6), after the
 3. **Compare, lesson by lesson**, matching saved Schoology item IDs to the Agenda lesson. A
    similar title or a new date alone does not make a new item.
    - **Keep** — Schoology already matches.
-   - **Add** — a lesson deck the Agenda schedules has no Schoology assignment yet (§3).
+   - **Add** — a lesson deck the Agenda schedules has no Schoology assignment yet (§3). A Lesson
+     Host cycle's missing day, typed-revision or Revision Paper column is an Add too
+     ([Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns)).
    - **Update** — the lesson moved: change the same saved item's week folder, title date and due
      date (§4). Never re-create an assignment that already has student work.
    - **Hold** — only when the match itself is unclear: two candidate items, the wrong section,
