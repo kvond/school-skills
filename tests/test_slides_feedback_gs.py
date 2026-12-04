@@ -298,6 +298,21 @@ class SlidesFeedbackGs(unittest.TestCase):
                 self.assertNotIn(word, sent)
             self.assertIn("What does the drop shape tell you?", sent)
 
+    def test_student_is_the_one_named_in_the_file_name(self):
+        # Schoology leaves the teacher as owner and the student as commenter or editor; the
+        # teacher's other account is an editor too and must never be taken for the student.
+        me = "teacher@school.example"
+        owner = {"email": me, "name": "Dr. V"}
+        other = {"email": "teacher@uni.example", "name": "drv"}
+        ana = {"email": "s.ana.ruiz@school.example", "name": "Ana Ruiz"}
+        cases = [["Ana Ruiz - Wk 13 · Blood Evidence (Notes) - 1758", owner, [other, ana], me],
+                 ["Ana Ruiz - Wk 13 · Blood Evidence (Notes) - 1758", owner, [ana, other], me],
+                 ["Copy of Blood Evidence", ana, [other], me],
+                 ["Copy of Blood Evidence", owner, [other], me],
+                 ["Ana Cole - Wk 13 · Blood Evidence - 1758", owner, [other, ana], me]]
+        got = gs(*[["sftPickStudent_", c] for c in cases])[:-1]
+        self.assertEqual(got, ["Ana Ruiz", "Ana Ruiz", "Ana Ruiz", "", ""])
+
     def test_quote_repair_keeps_word_order(self):
         p = dict(PAPERS[1], answers=[dict(PAPERS[1]["answers"][0],
                                           answer="I think plants get their mass from the soil they grow in becuase roots"),

@@ -648,12 +648,27 @@ function sftDeckFiles_() {
   });
   return { files: files, folderName: folderName };
 }
-// The student's names, from the deck's owner or editors other than you.
+// The student's full name: the person the deck is shared with (owner, editor, commenter or viewer)
+// whose every name part is in the deck's file name, since Schoology names each turned-in copy for
+// its student and leaves the student as an editor or commenter on a copy you own; else the deck's
+// owner when that is not you. Your other accounts (an editor such as your university address) are
+// never taken for the student. '' when no one fits.
+function sftPickStudent_(fileName, owner, people, me) {
+  var inName = function (u) {
+    var parts = String(u.name || '').split(/\s+/).filter(String);
+    return parts.length > 0 && parts.every(function (w) { return sftWordRe_(sftEsc_(w), 'i').test(String(fileName || '')); });
+  };
+  var all = [owner].concat(people || []).filter(function (u) { return u && u.name && u.email !== me; });
+  var hit = all.filter(inName)[0];
+  if (hit) return hit.name;
+  return owner && owner.name && owner.email !== me ? owner.name : '';
+}
 function sftStudent_(file) {
-  var me = sftMe_(), people = [];
-  try { people = [file.getOwner()].concat(file.getEditors()); } catch (e) { people = []; }
-  var p = people.filter(function (u) { return u && String(u.getEmail()).toLowerCase() !== me && u.getName(); })[0];
-  var full = p ? String(p.getName()).trim() : '', parts = full.split(/\s+/).filter(String);
+  var me = sftMe_(), owner = null, people = [];
+  var u = function (x) { return x ? { email: String(x.getEmail() || '').trim().toLowerCase(), name: String(x.getName() || '').trim() } : null; };
+  try { owner = u(file.getOwner()); } catch (e) { owner = null; }
+  try { people = file.getEditors().concat(file.getViewers()).map(u); } catch (e) { people = []; }
+  var full = sftPickStudent_(file.getName(), owner, people, me), parts = full.split(/\s+/).filter(String);
   return {
     display: parts.length ? parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0] + '.' : '') : '(name not found)',
     names: parts.length ? [parts[0]] : [],
@@ -899,5 +914,5 @@ if (typeof module !== 'undefined') {
     SFT_SCHEMA_: SFT_SCHEMA_, sftWords_: sftWords_, sftSchemaFor_: sftSchemaFor_, sftTidy_: sftTidy_,
     sftFitEvidence_: sftFitEvidence_, sftFixAsk_: sftFixAsk_, sftCommon_: sftCommon_, sftMarked_: sftMarked_,
     sftLev_: sftLev_, sftBlankClass_: sftBlankClass_, sftClassQuestions_: sftClassQuestions_,
-    sftSameWord_: sftSameWord_ };
+    sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_ };
 }

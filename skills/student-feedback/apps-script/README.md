@@ -66,7 +66,10 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
 ## Limits
 
 - One lesson at a time; more than 80 decks is refused.
-- The student's name for blanking comes from the deck's owner or editors other than Katherine.
+- The student's name for blanking comes from the person the deck is shared with whose name is in the
+  deck's file name (Schoology names each turned-in copy for its student), else from the deck's owner
+  when that is not Katherine. An editor whose name is not in the file name, such as Katherine's
+  university account, is never taken for the student.
   The first name is blanked as in batch_feedback.py; the last name only where written as a name,
   so words like "moss" stay. When no name is found the row says `(name not found)`, the answers go
   unblanked (answer slides rarely hold a name) and a question taken from the slide before an
