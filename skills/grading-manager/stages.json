@@ -325,7 +325,7 @@
           "owner_kind": "ai",
           "destination": "the student's private folder; the dated print packet; Grading Checklist, Last run date tab",
           "verify": "Reopen the saved PDF and the packet: expected pages, source match and private access. Print-ready is not printed.",
-          "receipt": "today's Last run date row, Printables count",
+          "receipt": "today's Last run date row, Printables count, linked to the packet PDF",
           "rule_link": "../student-feedback/SKILL.md",
           "established": true
         },
