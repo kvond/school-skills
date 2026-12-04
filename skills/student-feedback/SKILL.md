@@ -66,7 +66,7 @@ Forensics deliberately uses AI revision coaching. Polish alone is not a flag. If
 Screen before preparing student pages, but do not invent a blanket pre-review hold on routine feedback. Katherine’s latest instruction: finish, file, link and make ordinary feedback/writing print-ready without her pre-review; she reviews after printing. Preserve genuine source/identity/privacy/final-grade safeguards. Parent sending and student-facing authorship allegations are separate.
 
 **Peer-response comparison**
-Compare readable answers to the same question across the complete current class set and available same-lesson sections. Ordinary scientific vocabulary is not a flag. For a useful alert, retain privately:
+Compare readable answers to the same question across the complete current class set and available same-lesson sections. Ordinary scientific vocabulary is not a flag. Matching lab tables or lab data are not a flag, since lab partners share results; word-for-word matching written answers still are (Katherine, December 4, 2026: "It's okay if lab tables are the same, but it's concerning that [two students] wrote the same answers word for word"). For a useful alert, retain privately:
 • both students, exact question/aspect/slide and shared wording
 • similarity percentage only when actually calculated
 • distinctive wording, errors, sentence order or other observable pattern.
