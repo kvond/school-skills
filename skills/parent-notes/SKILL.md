@@ -58,16 +58,13 @@ Grades only, no attendance or "present" line:
 - the window: due date plus 14 days. Never list work not yet due as missing.
 - Sign-off: Dr. V.
 
-### Plain-text format (Katherine, 2026-12-04)
+### Narrative, in her feedback voice (Katherine, 2026-12-04)
 
-The I-Tracker note box is plain text and "tends to run everything together". Make every note readable either way:
+Parents see the note as one run-on line: line breaks disappear, and symbols such as ★ ━ ▶ ✖ ✿ ➜ arrive as "?". So, in her words, "the text can only be written as narrative."
 
-- short lines, one fact each, with real line breaks;
-- a ━━━━━━━━━━ bar between sections;
-- a mark at the start of each section (▶ grade, ✖ too late, ⚠ get it done soon, ✿ still workable, ✔ nothing missing, ✎ feedback, ➜ next step) and • for items, so sections stand apart even if the lines join up;
-- no links, no long paragraphs.
-
-Any mark may fail in I-Tracker, so the read-back below matters. Emoji such as 💀🔥🌱 may not survive I-Tracker: until a saved note shows they do, use the marks above. On each run, read back the first saved note and check the marks and line breaks before entering the rest.
+- Write short plain sentences in one paragraph. No layout, bars, symbol marks or emoji, and no links.
+- Use the voice she uses when she gives students feedback: academic, friendly, warm, accurate and to the point, written for parents.
+- Plain punctuation only. Read back the first saved note each run before entering the rest.
 
 ### Scores
 
@@ -78,22 +75,11 @@ Any mark may fail in I-Tracker, so the read-back below matters. Emoji such as �
 
 ### Example (daily, did some)
 
-```
-Hi [Name] and family,
-★ BIOLOGY UPDATE ★ Monday
-━━━━━━━━━━
-▶ Today: started Cycle 09, Cell Membrane & Transport
-▶ Score: 3 of 7 Day 1 questions, not complete yet
-━━━━━━━━━━
-✎ Feedback:
- • [One line on what they wrote.]
-━━━━━━━━━━
-➜ Next step:
- • Open "[Schoology assignment]" in Schoology
- • Finish the other 4, due [date]
-━━━━━━━━━━
-Thank you! Dr. V
-```
+> Hi [Name] and family, on Monday we started Cycle 09, Cell Membrane & Transport, in Biology. [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] Please open "[Schoology assignment]" in Schoology and finish the other 4. It's due [date]. Thank you! Dr. V
+
+### Example (Friday letter)
+
+> Hi [Name] and family, here is where [Name]'s Biology grade stands this week. [Name] has [grade]% in Schoology right now. The [assignment] was due [date] and is now too late for credit, but the [assignment] can still be turned in until [last day]. Thank you! Dr. V
 
 ---
 
