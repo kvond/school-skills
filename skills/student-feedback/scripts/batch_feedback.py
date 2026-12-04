@@ -30,6 +30,7 @@ Papers use the lesson_onepage layout (Biology, Forensics). A&P's lessons_grouped
 papers stay on the existing route.
 """
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -196,11 +197,37 @@ def student_block(p):
     return "\n".join(lines)
 
 
+def answered_codes(p):
+    """The codes with a non-blank answer: each gets a revision question."""
+    return [x["code"] for x in p["answers"] if not is_blank(x.get("answer"))]
+
+
+def question_key(code, i):
+    return ("q%d_%s" % (i + 1, re.sub(r"[^A-Za-z0-9_-]", "_", str(code))))[:64]
+
+
+def schema_for(p):
+    """revision_questions has a required field for every code in the lesson block, so a reply
+    cannot leave a slide out; the field is empty for a blank answer. Papers with the same lesson
+    block share one schema, which keeps the prompt cache (a change of format starts it again)."""
+    if not p["answers"]:
+        return SCHEMA
+    s = copy.deepcopy(SCHEMA)
+    props = {question_key(a["code"], i): {"type": "string", "description":
+                                          "Revision question for [%s]: one question under 30 words, ending with a "
+                                          "question mark. Empty when the answer for [%s] is (blank)." % (a["code"], a["code"])}
+             for i, a in enumerate(p["answers"])}
+    s["properties"]["revision_questions"] = {
+        "type": "object", "description": "One revision question for each answered code, named for its code.",
+        "properties": props, "required": list(props), "additionalProperties": False}
+    return s
+
+
 def request_params(p, model):
     return {
         "model": model,
         "max_tokens": 6000,
-        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema_for(p)}},
         "system": [
             {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}},
             {"type": "text", "text": lesson_block(p), "cache_control": {"type": "ephemeral"}},
@@ -218,7 +245,100 @@ def build_requests(id_map, model, only=None):
 # ---------- checks ----------
 
 def words(text):
-    return len(re.findall(r"\b[\w']+\b", text or ""))
+    return len(re.findall(r"[\w']*\w[\w']*", text or ""))
+
+
+# ---------- tidying a reply (same as sftTidy_ in apps-script/SlidesFeedbackTest.gs) ----------
+# Before the checks: the revision questions for answered slides go back to a list in slide order;
+# a quote that is the student's words in the same order, but for case, punctuation or a small
+# spelling slip (one letter) in a word of four or more letters, is replaced by the student's exact
+# words there, cut to 25 words; and a last sentence, or its part after the last comma, that starts
+# like a question (What, Why, How, Do you...) but ends in a full stop gets its question mark.
+# "What you wrote...", "When you test it..." and "If..." are not questions by their start. A quote with a word added, missing or moved stays as
+# written, and the checks catch it.
+
+def _tok(t):
+    return re.sub(r"[^\w]", "", norm(t))
+
+
+def _lev(a, b):
+    """Edits between two words, a swap of two neighbouring letters counting as one."""
+    d = [[i] + [0] * len(b) for i in range(len(a) + 1)]
+    d[0] = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(a)][len(b)]
+
+
+def _same_word(a, b):
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 4:
+        return False
+    return abs(len(a) - len(b)) <= 1 and _lev(a, b) <= 1
+
+
+def fit_evidence(ev, answers):
+    nev = norm(ev)
+    if not nev:
+        return ev
+    if any(nev in norm(x) for x in answers) and words(ev) <= 25:
+        return ev
+    et = [t for t in (_tok(x) for x in nev.split(" ")) if t]
+    if not et:
+        return ev
+    for x in answers:
+        toks = (x or "").split()
+        at = [i for i, t in enumerate(toks) if _tok(t)]
+        keys = [_tok(toks[i]) for i in at]
+        for i in range(len(keys) - len(et) + 1):
+            if all(_same_word(keys[i + j], et[j]) for j in range(len(et))):
+                span = toks[at[i]:at[i + len(et) - 1] + 1]
+                while len(span) > 1 and words(" ".join(span)) > 25:
+                    span = span[:-1]
+                return " ".join(span)
+    return ev
+
+
+ASKS = re.compile(r"^[\"'“‘(]*(?:(?:what|why|how|which|where|when|who|whose)\b"
+                  r"(?!\s+(?:you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those)\b)"
+                  r"|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\s+(?:you|your|it|its|this|that"
+                  r"|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\b"
+                  r"|(?:do|have)\s+(?:you|it|this|that|these|those|they|there|we|he|she)\b)", re.I)
+QEND = re.compile(r"\?[\"'”’)]*$")
+
+
+def fix_ask(q):
+    s = (q or "").strip()
+    if not s or QEND.search(s):
+        return s
+    last = re.split(r"[.!?][\"'”’)]*\s+", s)[-1]
+    ask = ASKS.search(last) or ("," in last and ASKS.search(last[last.rindex(",") + 1:].strip()))
+    return re.sub(r"[.!]*$", "", s) + "?" if ask else s
+
+
+def tidy(p, out):
+    out = copy.deepcopy(out or {})
+    rq = out.get("revision_questions")
+    if isinstance(rq, dict):
+        out["revision_questions"] = [{"code": x["code"], "question": rq[question_key(x["code"], i)]}
+                                     for i, x in enumerate(p["answers"])
+                                     if not is_blank(x.get("answer")) and question_key(x["code"], i) in rq]
+    name = first_name(p["display_name"])
+    for a in out.get("aspects") or []:
+        if (isinstance(a, dict) and a.get("level") != "Evidence unavailable"
+                and isinstance(a.get("evidence"), str) and a["evidence"]):
+            answers = [blank_name(x.get("answer") or "", name) for x in p["answers"] if x["aspect"] == a.get("name")]
+            a["evidence"] = fit_evidence(a["evidence"], answers)
+    if isinstance(out.get("question"), str):
+        out["question"] = fix_ask(out["question"])
+    for r in out.get("revision_questions") or []:
+        if isinstance(r, dict) and isinstance(r.get("question"), str):
+            r["question"] = fix_ask(r["question"])
+    return out
 
 
 def check_paper(p, out):
@@ -247,14 +367,14 @@ def check_paper(p, out):
     if words(out.get("how_you_did")) > 60:
         problems.append("how_you_did over 60 words")
     q = (out.get("question") or "").strip()
-    if not q.endswith("?") or words(q) > 35:
+    if not QEND.search(q) or words(q) > 35:
         problems.append("question must be one question under 35 words")
     answered = [x["code"] for x in p["answers"] if not is_blank(x.get("answer"))]
     rq = out.get("revision_questions", [])
     if [r["code"] for r in rq] != answered:
         problems.append("revision questions do not match the answered slides")
     for r in rq:
-        if not r["question"].strip().endswith("?") or words(r["question"]) > 30:
+        if not QEND.search(r["question"].strip()) or words(r["question"]) > 30:
             problems.append("revision question for %s must be one question under 30 words" % r["code"])
     student_text = " ".join([out.get("how_you_did", ""), q] + [r["question"] for r in rq])
     if DASHES.search(student_text):
@@ -301,24 +421,17 @@ def cost_of(model, usage, batch=True):
 
 def estimate(papers, model, output_tokens=1500):
     """Rough, offline: about 4 characters a token. Real usage comes from collect."""
+    # Each different lesson block (and so reply format) writes the cache once; papers that share
+    # it read it.
     system_tokens = len(SYSTEM_PROMPT) // 4
-    lessons = {}
+    seen = set()
     total = {"input_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0,
              "output_tokens": 0}
-    first_system = True
     for p in sorted(papers, key=lambda p: (p["course"], p["lesson"])):
-        key = (p["course"], p["lesson"])
-        lesson_tokens = len(lesson_block(p)) // 4
-        if first_system:
-            total["cache_creation_input_tokens"] += system_tokens
-            first_system = False
-        else:
-            total["cache_read_input_tokens"] += system_tokens
-        if key in lessons:
-            total["cache_read_input_tokens"] += lesson_tokens
-        else:
-            lessons[key] = True
-            total["cache_creation_input_tokens"] += lesson_tokens
+        block = lesson_block(p)
+        kind = "cache_read_input_tokens" if block in seen else "cache_creation_input_tokens"
+        seen.add(block)
+        total[kind] += system_tokens + len(block) // 4
         total["input_tokens"] += len(student_block(p)) // 4
         total["output_tokens"] += output_tokens
     return total, cost_of(model, total)
@@ -388,7 +501,7 @@ def collect(api, id_map, state, out_dir, models, wait=0, poll=30, save=lambda st
                     entry["problems"] = ["model declined"]
                 else:
                     try:
-                        out = json.loads(text_of(msg))
+                        out = tidy(p, json.loads(text_of(msg)))
                         entry["problems"] = check_paper(p, out)
                     except (ValueError, KeyError, TypeError):
                         entry["problems"] = ["reply was not valid JSON"]

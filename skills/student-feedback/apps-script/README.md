@@ -14,10 +14,34 @@ effort), same name blanking and the same checks. A test in
 1. Reads one lesson's turned-in Google Slides decks (a Drive folder, or deck links).
 2. Takes every answer slide: each `[[NOTES:...]]` or `[[DRAFT:...]]` slide, its aspect from the
    slide title, its question from the speaker notes `QUESTION:` line.
+   When a lesson has three or more decks with no markers at all (the Forensics decks from Wk 13
+   on), they are read against each other. Only a slide that at least 8 in 10 of them have is read,
+   never the first (title) slide, so a slide that lab partners added is not read. On it, a line
+   that at least 8 in 10 of those decks have is the teacher's, and the rest of the slide is the
+   student's answer. Every such slide where some deck has an answer is an answer slide, coded
+   `AUTO:<slide number>`, with the teacher's lines as its question. Lines such as "Next:", "Back to slide", "Name:", fill-in blanks (`___`), labels and
+   boilerplate are skipped. A line on any other slide is never sent; a deck with a line of its own
+   on such a slide (a renamed slide title, an added slide) is not sent, and neither is a deck
+   whose student name is not found. Every student's name in the lesson (from the decks' owners)
+   is blanked from the questions, lesson and course where it is written as a name.
+   One or two unmarked decks are read by their labels instead: each slide with a box reading "Your answer",
+   "Your answers", "Your first claim", "Your first answer" or "Your revised answer" is an answer
+   slide; a box after the label counts as the question only when it ends with "?" or is a
+   capital-letter heading that is not the last box.
 3. Sends them to Claude as one half-price batch. What reaches the API: course, lesson, aspect
    names, questions, codes and answers, with the student's name blanked. Never the name,
    deck link or any ID; papers are numbered p0001, p0002...
-4. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
+   The reply format has one revision-question field for every answer slide (left empty for a
+   blank answer), so no answered slide is left without a question. Papers with the same slides
+   share one format, which keeps the prompt cache.
+4. Before the checks, tidies two small slips: an evidence quote that is the student's words in the
+   same order, but for case, punctuation or a one-letter spelling slip, or that runs over 25 words,
+   is replaced by the student's exact words there (at most 25); a question that starts like a
+   question but ends in "." gets its "?" ("What you wrote...", "When you test it, ..." and "If you get
+   stuck, ..." are not questions). A quote with a word added, missing or moved is left as written,
+   and so is one word swapped for another (decrease for increase).
+   Anything that still fails is marked `needs you`.
+5. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
    Katherine's Drive (`Slides feedback test (private) <lesson>`): one row per paper with the
    levels, the student text, one revision question per answered slide, the teacher-only notes
    and the real cost, plus a Summary tab. It emails her the totals only (counts and cost, no
@@ -42,7 +66,10 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
 ## Limits
 
 - One lesson at a time; more than 80 decks is refused.
-- The student's name for blanking comes from the deck's owner or editors other than Katherine.
+- The student's name for blanking comes from the person the deck is shared with whose name is in the
+  deck's file name (Schoology names each turned-in copy for its student), else from the deck's owner
+  when that is not Katherine. An editor whose name is not in the file name, such as Katherine's
+  university account, is never taken for the student.
   The first name is blanked as in batch_feedback.py; the last name only where written as a name,
   so words like "moss" stay. When no name is found the row says `(name not found)`, the answers go
   unblanked (answer slides rarely hold a name) and a question taken from the slide before an
@@ -52,5 +79,11 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
   student's name. Course is `COURSE`, else "Science". Every part of the student's name is blanked
   from the lesson, course and question text too.
 - Failed papers are marked `needs you`; this test does not resend them to another model.
+- When decks are read against each other, a prompt line that more than 2 in 10 students typed
+  over (with three or four decks, one student is enough) reads as the answer in the decks that left
+  it as it was, and the question falls back to the slide title. An answer that 8 in 10 students
+  typed word for word reads as the teacher's question, with every student's name blanked. A slide
+  that more than 2 in 10 students deleted or renamed is not read, and a deck with a line of its
+  own on it is not sent.
 - When a check keeps failing (6 times in a row), the sheet stops being private, or the batch is 3
   days old, it stops checking and emails once. `resetSlidesFeedbackTest` cancels the batch first.
