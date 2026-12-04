@@ -80,7 +80,8 @@ The check runs once each school day in the afternoon Chrome run (§6), after the
    - **Update** — the lesson moved: change the same saved item's week folder, title date and due
      date (§4). Never re-create an assignment that already has student work.
    - **Hold** — only when the match itself is unclear: two candidate items, the wrong section,
-     no deck found for the lesson, or a blank or contradictory Agenda date.
+     no deck found for the lesson, a blank or contradictory Agenda date, or a Lesson Host
+     day column whose points Katherine has not set yet.
 4. **Apply every Add and Update.** No approval list. If something is wrong, students will tell
    Katherine and she will change it.
 5. **Read back** each changed item: folder and position, title, due date, attachment. A second run
