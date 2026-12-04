@@ -41,6 +41,7 @@ python3 skills/student-feedback/scripts/batch_feedback.py submit PRIVATE/manifes
 python3 skills/student-feedback/scripts/batch_feedback.py collect PRIVATE/manifest.json --state PRIVATE/state.json --out PRIVATE/out --wait 3600
 ```
 The API key is the ANTHROPIC_API_KEY setting where the run happens, entered by Katherine herself, never pasted in chat.
+- One-lesson test in Apps Script (Katherine, 2026-12-04: "Apps Script"): [apps-script/SlidesFeedbackTest.gs](apps-script/SlidesFeedbackTest.gs) runs the same prompt, model, name blanking and checks from a new, empty Apps Script project of its own, with ANTHROPIC_API_KEY in Script Properties like Lesson Host, and reads one lesson's turned-in decks straight from Drive. Results and the real cost go to a private sheet in her Drive, and only counts and cost go to her by email. Setup in [its README](apps-script/README.md). It is a test: nothing reaches students, and the 2:30 p.m. runs stay on the current route until she says yes.
 
 **1/6 — Scope, evidence, identity and conceptual feedback**
 
