@@ -232,7 +232,11 @@ feedback or a revision cannot be matched, hold it; do not say it was posted or
 offer a revision box. Do not require this for mechanical tasks, such as recall,
 links, or raw measurements. This exception changes no grading rules or other
 courses' feedback and revisions. From Cycle 09 Day 2, each follow-up run also
-codes the answer by critical aspect (§4.22).
+codes the answer by critical aspect (§4.22). Biology Lesson Host lessons also
+get a printed Revision Paper, written by the weekday 2:30 p.m. Biology Lesson
+Host paper run from `Biology answers` (Katherine, 2026-12-04: "revision papers,
+all classes get those"; steps in
+[scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
 
 **Where to count it (checked 2026-12-03).** Both files are in Katherine's Red
 Clay Drive and open only in her Red Clay account. Find each by its exact name.

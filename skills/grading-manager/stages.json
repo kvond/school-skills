@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "done_note": "Done. Katherine reviews posted grades afterward and may ask for a revert. Nothing waits on her for this item.",
   "kinds": [
     {
@@ -320,8 +320,8 @@
             "where": "the student's private folder and the dated all-class print packet in School Drive FILES; Grading Checklist, Last run date tab, Printables column (linked to the packet), a Submission audit row linking the student's copy, and the class tab's Revision cell for that student and lesson",
             "proves": "the saved Feedback PDF for this student and lesson, reopened, inside the verified all-class packet, and counted in that day's Printables"
           },
-          "next_action": "Write the Revision Paper with student-feedback. Reuse a matching verified report instead of writing a second one. Save it once in the student's private folder, reopen it, and add it to the one dated all-class print packet. Link the packet in Printables and the student's copy on the Submission audit tab and on the class tab (Revision cell; Copy Report in the Feedback cell). When the copy check finds word-for-word matching written answers, or more than 25% of a student's words estimated to come from AI or another source, also write a Copy Report and place it right after that student's paper.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "next_action": "Write the Revision Paper with student-feedback, from Biology answers for the Biology Lesson Host or from the turned-in Slides deck for Forensics and A&P. Reuse a matching verified report instead of writing a second one. Save it once in the student's private folder, reopen it, and add it to the one dated all-class print packet. Link the packet in Printables and the student's copy on the Submission audit tab and on the class tab (Revision cell; Copy Report in the Feedback cell). When the copy check finds word-for-word matching written answers, or more than 25% of a student's words estimated to come from AI or another source, also write a Copy Report and place it right after that student's paper.",
+          "owner": "Claude Duet, the weekday 2:30 p.m. Revision Paper runs from the cloud (Biology Lesson Host; Google Slides for Forensics and A&P)",
           "owner_kind": "ai",
           "destination": "the student's private folder; the dated all-class print packet in FILES; Grading Checklist, Last run date tab (packet link), Submission audit tab (copy link) and class tab (Revision and Feedback cells)",
           "verify": "Reopen the saved PDF and the packet: expected pages, source match and private access. Print-ready is not printed.",
