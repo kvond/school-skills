@@ -124,13 +124,17 @@ function sftWords_(t) { return (String(t || '').match(/[\p{L}\p{N}_']+/gu) || []
 // SLIDES: [{title, boxes: [text...], notes}] in deck order. Returns {aspects, answers}.
 // A response slide carries a [[NOTES:...]] or [[DRAFT:...]] marker. Its aspect comes from the
 // title (Your answer · Critical Aspect N · <name>, or What if? · <name>) or a "Critical aspect:"
-// label; its question from the speaker notes QUESTION: line, else the slide before it.
+// label; its question from the speaker notes QUESTION: line, else the slide before it (any box
+// starting with "Name" left out). Names in the question are blanked in sftLessonBlock_.
 function sftReadDeck_(slides) {
   var aspects = [], answers = [], before = '';
   slides.forEach(function (s) {
     var boxes = s.boxes.map(function (b) { return String(b || '').trim(); }).filter(String);
     var all = boxes.join('\n'), marks = all.match(SFT_MARKER_) || [];
-    if (!marks.length) { before = boxes.join(' ').replace(/\s+/g, ' ').slice(0, 420); return; }
+    if (!marks.length) {
+      before = boxes.filter(function (b) { return !/^\s*name\b/i.test(b); }).join(' ').replace(/\s+/g, ' ').slice(0, 420);
+      return;
+    }
     var notes = marks.filter(function (m) { return /^\[\[NOTES:/.test(m); });
     var code = (notes[0] || marks[0]).replace(/^\[\[|\]\]$/g, '');
     var aspect = sftAspectOf_(s.title, boxes);
@@ -164,14 +168,27 @@ function sftAspectOf_(title, boxes) {
 
 // ---------- the request ----------
 
+// Every part of the student's name (first, last, hyphenated parts) is blanked here: the question
+// can come from a slide the student typed on, and nothing in this block is the student's own answer.
 function sftLessonBlock_(p) {
-  var lines = ['COURSE: ' + p.course, 'LESSON: ' + p.lesson, 'CRITICAL ASPECTS, in order:'];
-  p.aspects.forEach(function (a) { lines.push('- ' + a); });
+  var all = p.allNames || p.names || [], b = function (t) { return sftBlankNames_(t, all); };
+  var lines = ['COURSE: ' + b(p.course), 'LESSON: ' + b(p.lesson), 'CRITICAL ASPECTS, in order:'];
+  p.aspects.forEach(function (a) { lines.push('- ' + b(a)); });
   lines.push('RESPONSE QUESTIONS:');
   p.answers.forEach(function (a) {
-    lines.push('[' + a.code + '] aspect: ' + a.aspect + ' | question: ' + (a.question || ''));
+    lines.push('[' + a.code + '] aspect: ' + b(a.aspect) + ' | question: ' + b(a.question || ''));
   });
   return lines.join('\n');
+}
+// All the name parts worth blanking from a full name: "Avery Quill-Moss" gives Avery, Quill-Moss,
+// Quill, Moss.
+function sftNameParts_(full) {
+  var out = [];
+  String(full || '').split(/\s+/).filter(String).forEach(function (w) {
+    w = w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
+    [w].concat(w.split(/[-']/)).forEach(function (x) { if (x.length >= 2 && out.indexOf(x) < 0) out.push(x); });
+  });
+  return out;
 }
 function sftStudentBlock_(p) {
   var lines = ["THIS STUDENT'S ANSWERS:"];
@@ -307,12 +324,17 @@ function sftFetch_(method, path, body) {
   if (code < 200 || code > 299) throw Error('Claude API ' + code + ': ' + text.slice(0, 300));
   return text;
 }
+// Each link in DECKS as {id, kind}: 'folder' for a /folders/ link, 'file' for a /d/ link, and
+// 'unknown' for a bare ID or ?id= link, which sftDeckFiles_ settles by the file's type.
 function sftIds_(raw) {
   return String(raw || '').split(/\s+/).filter(String).map(function (s) {
-    var m = s.match(/\/folders\/([A-Za-z0-9_-]{10,})/) || s.match(/\/d\/([A-Za-z0-9_-]{10,})/) ||
-      s.match(/[?&]id=([A-Za-z0-9_-]{10,})/) || s.match(/^([A-Za-z0-9_-]{20,})$/);
-    if (!m) throw Error('Could not read this link in DECKS: ' + s.slice(0, 80));
-    return m[1];
+    var m = s.match(/\/folders\/([A-Za-z0-9_-]{10,})/);
+    if (m) return { id: m[1], kind: 'folder' };
+    m = s.match(/\/d\/([A-Za-z0-9_-]{10,})/);
+    if (m) return { id: m[1], kind: 'file' };
+    m = s.match(/[?&]id=([A-Za-z0-9_-]{10,})/) || s.match(/^([A-Za-z0-9_-]{20,})$/);
+    if (m) return { id: m[1], kind: 'unknown' };
+    throw Error('Could not read this link in DECKS: ' + s.slice(0, 80));
   });
 }
 // Every Slides deck in DECKS: decks as given, and the Slides files directly inside a folder.
@@ -320,10 +342,11 @@ function sftDeckFiles_() {
   var raw = sftProps_().getProperty('DECKS');
   if (!raw) throw Error('Add script property DECKS: a Drive folder link, or deck links, for one lesson.');
   var files = [], seen = {}, folderName = '';
-  sftIds_(raw).forEach(function (id) {
-    var folder = null;
-    try { folder = DriveApp.getFolderById(id); } catch (e) { folder = null; }
-    if (folder) {
+  sftIds_(raw).forEach(function (link) {
+    var id = link.id, kind = link.kind;
+    if (kind === 'unknown') kind = DriveApp.getFileById(id).getMimeType() === MimeType.FOLDER ? 'folder' : 'file';
+    if (kind === 'folder') {
+      var folder = DriveApp.getFolderById(id);
       folderName = folderName || folder.getName();
       var it = folder.getFilesByType(MimeType.GOOGLE_SLIDES);
       while (it.hasNext()) { var f = it.next(); if (!seen[f.getId()]) { seen[f.getId()] = true; files.push(f); } }
@@ -343,7 +366,8 @@ function sftStudent_(file) {
   var full = p ? String(p.getName()).trim() : '', parts = full.split(/\s+/).filter(String);
   return {
     display: parts.length ? parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0] + '.' : '') : '(name not found)',
-    names: parts.length ? [parts[0]] : []
+    names: parts.length ? [parts[0]] : [],
+    allNames: sftNameParts_(full)
   };
 }
 function sftSlidesOf_(deck) {
@@ -374,19 +398,19 @@ function sftSlidesOf_(deck) {
     return { title: title, boxes: boxes, notes: notes };
   });
 }
-function sftCleanLesson_(name) {
-  return String(name || '').replace(/^Copy of\s+/i, '').replace(/\s+-\s+[^-]+$/, '').trim();
-}
+// The lesson is the LESSON property, else the folder's name; never a deck's file name, which can
+// hold the student's name. One lesson for every paper keeps the lesson block cached.
 function sftPapers_() {
-  var got = sftDeckFiles_(), course = sftProps_().getProperty('COURSE') || '', lesson = sftProps_().getProperty('LESSON') || '';
+  var got = sftDeckFiles_(), course = sftProps_().getProperty('COURSE') || 'Science';
+  var lesson = sftProps_().getProperty('LESSON') || got.folderName;
+  if (!lesson) throw Error('Add script property LESSON with the lesson name (it is taken from the folder name only when DECKS is a folder).');
   var papers = [], skipped = [];
   got.files.forEach(function (f) {
     var read = sftReadDeck_(sftSlidesOf_(SlidesApp.openById(f.getId())));
     if (!read.answers.length) { skipped.push(f.getName()); return; }
     var who = sftStudent_(f);
-    papers.push({ deck: f.getId(), display: who.display, names: who.names,
-      course: course || got.folderName || 'Science', lesson: lesson || sftCleanLesson_(f.getName()),
-      aspects: read.aspects, answers: read.answers });
+    papers.push({ deck: f.getId(), display: who.display, names: who.names, allNames: who.allNames,
+      course: course, lesson: lesson, aspects: read.aspects, answers: read.answers });
   });
   return { papers: papers, skipped: skipped };
 }
@@ -445,69 +469,110 @@ function startSlidesFeedbackTest() {
   } finally { lock.releaseLock(); }
 }
 
-// Reads the batch when it is done, checks every paper and writes the sheet. Runs by itself.
+// Runs by itself every 30 minutes. When a check fails 6 times in a row, the results sheet stops
+// being private, or the batch is 3 days old, it stops checking and emails you once; the batch id
+// stays saved, so you can run collectSlidesFeedbackTest by hand after fixing the cause.
+var SFT_MAX_FAILS_ = 6;
+var SFT_MAX_AGE_MS_ = 3 * 24 * 3600 * 1000;
 function collectSlidesFeedbackTest() {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var state = null;
   try {
-    var state = JSON.parse(sftProps_().getProperty(SFT_STATE_) || 'null');
+    state = JSON.parse(sftProps_().getProperty(SFT_STATE_) || 'null');
     if (!state) { sftStopChecking_(); return 'No test batch is out.'; }
-    var info = JSON.parse(sftFetch_('get', '/batches/' + encodeURIComponent(state.id)));
-    if (info.processing_status !== 'ended') { console.log('Batch still running.'); return 'Still running.'; }
-    var book = sftSheet_(state.sheet), data = book.getSheetByName(SFT_PAPERS_TAB_);
-    var papers = {};
-    data.getRange(2, 1, state.n, 4).getValues().forEach(function (r) { papers[r[0]] = { display: r[1], deck: r[2], p: JSON.parse(r[3]) }; });
-    var lines = sftFetch_('get', '/batches/' + encodeURIComponent(state.id) + '/results').split('\n')
-      .filter(function (l) { return l.trim(); }).map(function (l) { return JSON.parse(l); });
-    var byId = {}; lines.forEach(function (l) { byId[l.custom_id] = l.result; });
-    var counts = { ready: 0, 'needs you': 0 }, total = 0, tokens = { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 };
-    var rows = Object.keys(papers).sort().map(function (cid) {
-      var x = papers[cid], r = sftResult_(x.p, byId[cid]), o = r.out || {}, u = r.usage || {};
-      var cost = sftCost_(state.model, u);
-      counts[r.status]++; total += cost;
-      Object.keys(tokens).forEach(function (k) { tokens[k] += u[k] || 0; });
-      return [cid, x.display, x.deck, r.status, r.problems.join('; '),
-        (o.aspects || []).map(function (a) { return a.name + ': ' + a.level + (a.evidence ? ' ("' + a.evidence + '")' : ''); }).join('\n'),
-        o.how_you_did || '', o.question || '',
-        (o.revision_questions || []).map(function (q) { return q.code + ': ' + q.question; }).join('\n'),
-        o.possible_ai || '', o.ai_reason || '', o.teacher_notes || '',
-        u.input_tokens || 0, u.cache_creation_input_tokens || 0, u.cache_read_input_tokens || 0, u.output_tokens || 0,
-        Math.round(cost * 100000) / 100000];
-    });
-    var res = book.getSheetByName(SFT_RESULTS_TAB_);
-    res.getRange(2, 1, rows.length, SFT_RESULTS_HEAD_.length).setValues(rows);
-    var perPaper = total / Math.max(1, rows.length);
-    var sum = book.insertSheet(SFT_SUMMARY_TAB_, 1);
-    sum.getRange(1, 1, 10, 2).setValues([
-      ['Lesson', state.lesson], ['Model', state.model + ' (half-price batch)'], ['Papers', rows.length],
-      ['Ready', counts.ready], ['Needs you', counts['needs you']],
-      ['Real cost (USD)', Math.round(total * 10000) / 10000], ['Cost per paper (USD)', Math.round(perPaper * 100000) / 100000],
-      ['Tokens in / cache write / cache read / out', [tokens.input_tokens, tokens.cache_creation_input_tokens, tokens.cache_read_input_tokens, tokens.output_tokens].join(' / ')],
-      ['Sent', state.at], ['Read', new Date().toISOString()]]);
-    sftProps_().deleteProperty(SFT_STATE_);
-    sftStopChecking_();
-    var note = 'Slides feedback test for ' + state.lesson + ' is done: ' + rows.length + ' papers, ' + counts.ready +
-      ' ready, ' + counts['needs you'] + ' need you. Real cost $' + total.toFixed(4) + ' ($' + perPaper.toFixed(5) +
-      ' a paper) on ' + state.model + ' at half price. Nothing went to students. Private results: ' + book.getUrl();
-    MailApp.sendEmail(sftMe_(), 'Slides feedback test: done', note);
-    console.log(note);
-    return note;
+    return sftCollect_(state);
+  } catch (err) {
+    if (!state) throw err;
+    state.fails = (state.fails || 0) + 1;
+    sftProps_().setProperty(SFT_STATE_, JSON.stringify(state));
+    var old = Date.now() - Date.parse(state.at) > SFT_MAX_AGE_MS_, priv = /not private/.test(err.message);
+    console.log('Check ' + state.fails + ' failed: ' + err.message);
+    if (state.fails >= SFT_MAX_FAILS_ || old || priv) {
+      sftStopChecking_();
+      MailApp.sendEmail(sftMe_(), 'Slides feedback test: stopped checking',
+        'The Slides feedback test stopped checking its batch for ' + state.lesson + ': ' + err.message.slice(0, 300) +
+        '. Nothing went to students. The batch id is still saved: run collectSlidesFeedbackTest after fixing this, ' +
+        'or resetSlidesFeedbackTest to cancel it.');
+    }
+    return 'Check failed: ' + err.message;
   } finally { lock.releaseLock(); }
+}
+function sftCollect_(state) {
+  var info = JSON.parse(sftFetch_('get', '/batches/' + encodeURIComponent(state.id)));
+  if (info.processing_status !== 'ended') {
+    if (state.fails) { state.fails = 0; sftProps_().setProperty(SFT_STATE_, JSON.stringify(state)); }
+    console.log('Batch still running.');
+    return 'Still running.';
+  }
+  var book = sftSheet_(state.sheet), data = book.getSheetByName(SFT_PAPERS_TAB_);
+  var papers = {};
+  data.getRange(2, 1, state.n, 4).getValues().forEach(function (r) { papers[r[0]] = { display: r[1], deck: r[2], p: JSON.parse(r[3]) }; });
+  var lines = sftFetch_('get', '/batches/' + encodeURIComponent(state.id) + '/results').split('\n')
+    .filter(function (l) { return l.trim(); }).map(function (l) { return JSON.parse(l); });
+  var byId = {}; lines.forEach(function (l) { byId[l.custom_id] = l.result; });
+  var counts = { ready: 0, 'needs you': 0 }, total = 0, tokens = { input_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 0 };
+  var rows = Object.keys(papers).sort().map(function (cid) {
+    var x = papers[cid], r = sftResult_(x.p, byId[cid]), o = r.out || {}, u = r.usage || {};
+    var cost = sftCost_(state.model, u);
+    counts[r.status]++; total += cost;
+    Object.keys(tokens).forEach(function (k) { tokens[k] += u[k] || 0; });
+    return [cid, x.display, x.deck, r.status, r.problems.join('; '),
+      (o.aspects || []).map(function (a) { return a.name + ': ' + a.level + (a.evidence ? ' ("' + a.evidence + '")' : ''); }).join('\n'),
+      o.how_you_did || '', o.question || '',
+      (o.revision_questions || []).map(function (q) { return q.code + ': ' + q.question; }).join('\n'),
+      o.possible_ai || '', o.ai_reason || '', o.teacher_notes || '',
+      u.input_tokens || 0, u.cache_creation_input_tokens || 0, u.cache_read_input_tokens || 0, u.output_tokens || 0,
+      Math.round(cost * 100000) / 100000];
+  });
+  var res = book.getSheetByName(SFT_RESULTS_TAB_);
+  res.getRange(2, 1, rows.length, 12).setNumberFormat('@');  // model text is never read as a formula
+  res.getRange(2, 1, rows.length, SFT_RESULTS_HEAD_.length).setValues(rows);
+  var perPaper = total / Math.max(1, rows.length);
+  var sum = book.getSheetByName(SFT_SUMMARY_TAB_) || book.insertSheet(SFT_SUMMARY_TAB_, 1);
+  sum.getRange(1, 1, 10, 2).setValues([
+    ['Lesson', state.lesson], ['Model', state.model + ' (half-price batch)'], ['Papers', rows.length],
+    ['Ready', counts.ready], ['Needs you', counts['needs you']],
+    ['Real cost (USD)', Math.round(total * 10000) / 10000], ['Cost per paper (USD)', Math.round(perPaper * 100000) / 100000],
+    ['Tokens in / cache write / cache read / out', [tokens.input_tokens, tokens.cache_creation_input_tokens, tokens.cache_read_input_tokens, tokens.output_tokens].join(' / ')],
+    ['Sent', state.at], ['Read', new Date().toISOString()]]);
+  sftProps_().deleteProperty(SFT_STATE_);
+  sftStopChecking_();
+  var note = 'Slides feedback test for ' + state.lesson + ' is done: ' + rows.length + ' papers, ' + counts.ready +
+    ' ready, ' + counts['needs you'] + ' need you. Real cost $' + total.toFixed(4) + ' ($' + perPaper.toFixed(5) +
+    ' a paper) on ' + state.model + ' at half price. Nothing went to students. Private results: ' + book.getUrl();
+  MailApp.sendEmail(sftMe_(), 'Slides feedback test: done', note);
+  console.log(note);
+  return note;
 }
 
 function sftStopChecking_() {
   ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === SFT_HANDLER_; })
     .forEach(function (t) { ScriptApp.deleteTrigger(t); });
 }
-// Forgets an unfinished test batch and stops checking. The results sheet stays in your Drive.
+// Cancels an unfinished test batch (requests not yet done are not billed), forgets it and stops
+// checking. The results sheet stays in your Drive.
 function resetSlidesFeedbackTest() {
-  sftProps_().deleteProperty(SFT_STATE_);
-  sftStopChecking_();
-  return 'Reset. Nothing is out.';
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var state = JSON.parse(sftProps_().getProperty(SFT_STATE_) || 'null'), note = 'Reset. No test batch was out.';
+    if (state) {
+      try {
+        sftFetch_('post', '/batches/' + encodeURIComponent(state.id) + '/cancel');
+        note = 'Reset. The test batch was cancelled; anything it already finished is still billed.';
+      } catch (e) {
+        note = 'Reset, but the batch could not be cancelled (' + e.message.slice(0, 120) + '). It may already be done; check the Anthropic console before starting again.';
+      }
+    }
+    sftProps_().deleteProperty(SFT_STATE_);
+    sftStopChecking_();
+    return note;
+  } finally { lock.releaseLock(); }
 }
 
 if (typeof module !== 'undefined') {
   module.exports = { sftNameSpots_: sftNameSpots_, sftBlankNames_: sftBlankNames_, sftReadDeck_: sftReadDeck_,
     sftParams_: sftParams_, sftRequests_: sftRequests_, sftCheck_: sftCheck_, sftCost_: sftCost_,
     sftEstimate_: sftEstimate_, sftResult_: sftResult_, sftIds_: sftIds_, SFT_SYSTEM_: SFT_SYSTEM_,
+    sftNameParts_: sftNameParts_, sftLessonBlock_: sftLessonBlock_,
     SFT_SCHEMA_: SFT_SCHEMA_, sftWords_: sftWords_ };
 }

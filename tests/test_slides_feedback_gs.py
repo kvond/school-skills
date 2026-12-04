@@ -139,7 +139,29 @@ class SlidesFeedbackGs(unittest.TestCase):
                        ["sftIds_", ["https://drive.google.com/drive/folders/FAKEFOLDER0001xyz "
                                     "https://docs.google.com/presentation/d/FAKEDECK00000000002/edit"]])[:-1]
         self.assertEqual([r["custom_id"] for r in reqs], ["p0001", "p0002"])
-        self.assertEqual(ids, ["FAKEFOLDER0001xyz", "FAKEDECK00000000002"])
+        self.assertEqual(ids, [{"id": "FAKEFOLDER0001xyz", "kind": "folder"},
+                               {"id": "FAKEDECK00000000002", "kind": "file"}])
+
+    def test_no_name_in_the_shared_lesson_block(self):
+        # Review of #43: a deck's file name or the slide before an answer can hold the full name.
+        parts, = gs(["sftNameParts_", ["Avery Quill-Moss"]])[:-1]
+        self.assertEqual(parts, ["Avery", "Quill-Moss", "Quill", "Moss"])
+        p = dict(js_paper(PAPERS[0]), allNames=parts, lesson="Avery Quill-Moss Cycle 09",
+                 answers=[dict(PAPERS[0]["answers"][0], question="Name: Avery Quill-Moss. Where does mass come from?"),
+                          PAPERS[0]["answers"][1]])
+        block, params = gs(["sftLessonBlock_", [p]], ["sftParams_", [p, "claude-sonnet-5-5"]])[:-1]
+        for name in ("Avery", "Quill", "Moss"):
+            self.assertNotIn(name, block)
+            self.assertNotIn(name, json.dumps(params))
+
+    def test_name_box_left_out_of_the_question_fallback(self):
+        slides = [
+            {"title": "", "boxes": ["Name: Avery Q.", "Where does a tree's mass come from?"], "notes": ""},
+            {"title": "Your answer — Critical Aspect 1 · Carbon",
+             "boxes": ["Your answer — Critical Aspect 1 · Carbon", "from the air [[NOTES:99:CA1]]"], "notes": ""},
+        ]
+        got, = gs(["sftReadDeck_", [slides]])[:-1]
+        self.assertEqual(got["answers"][0]["question"], "Where does a tree's mass come from?")
 
 
 if __name__ == "__main__":

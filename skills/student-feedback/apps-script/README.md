@@ -37,7 +37,7 @@ Nothing goes to students, Schoology, the Grading Checklist or a print packet.
    (Drive, Slides, Sheets, outside requests, triggers, and email to yourself).
 
 `estimateSlidesFeedbackTest` reads the decks and prints the estimated cost without sending
-anything. `resetSlidesFeedbackTest` forgets an unfinished batch.
+anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
 
 ## Limits
 
@@ -45,5 +45,9 @@ anything. `resetSlidesFeedbackTest` forgets an unfinished batch.
 - The student's name for blanking comes from the deck's owner or editors other than Katherine.
   When none is found the row says `(name not found)` and the answers go unblanked; answer slides
   rarely hold a name.
-- Lesson and course come from the deck and folder names unless `LESSON` and `COURSE` are set.
+- The lesson name is `LESSON`, else the folder's name; never a deck's file name, which can hold the
+  student's name. Course is `COURSE`, else "Science". Every part of the student's name is blanked
+  from the lesson, course and question text too.
 - Failed papers are marked `needs you`; this test does not resend them to another model.
+- When a check keeps failing (6 times in a row), the sheet stops being private, or the batch is 3
+  days old, it stops checking and emails once. `resetSlidesFeedbackTest` cancels the batch first.
