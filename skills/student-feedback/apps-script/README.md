@@ -14,6 +14,9 @@ effort), same name blanking and the same checks. A test in
 1. Reads one lesson's turned-in Google Slides decks (a Drive folder, or deck links).
 2. Takes every answer slide: each `[[NOTES:...]]` or `[[DRAFT:...]]` slide, its aspect from the
    slide title, its question from the speaker notes `QUESTION:` line.
+   A deck with no markers at all (the Forensics decks from Wk 13 on) is read by its labels
+   instead: each slide with a box reading "Your answer", "Your answers", "Your first claim",
+   "Your first answer" or "Your revised answer" is an answer slide, coded `AUTO:<slide number>`.
 3. Sends them to Claude as one half-price batch. What reaches the API: course, lesson, aspect
    names, questions, codes and answers, with the student's name blanked. Never the name,
    deck link or any ID; papers are numbered p0001, p0002...

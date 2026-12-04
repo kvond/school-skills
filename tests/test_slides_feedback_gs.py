@@ -119,6 +119,34 @@ class SlidesFeedbackGs(unittest.TestCase):
         self.assertEqual(got["answers"][1]["answer"], "")
         self.assertNotIn("Avery", json.dumps(got))
 
+    def test_reads_an_unmarked_deck_by_its_labels(self):
+        slides = [
+            {"title": "Fingerprints", "boxes": ["Fingerprints", "Name: Avery Q."], "notes": ""},
+            {"title": "Ridge patterns", "boxes": ["Ridge patterns", "Loops, whorls and arches."], "notes": ""},
+            {"title": "Critical Aspect 1 · Ridge patterns are inherited",
+             "boxes": ["Critical Aspect 1 · Ridge patterns are inherited", "Why do twins have different prints?",
+                       "Your answer", "Because the womb presses each finger differently",
+                       "Next: slide 5"], "notes": ""},
+            {"title": "", "boxes": ["Your first claim", "WHICH PATTERN IS MOST COMMON?", "Loops"], "notes": ""},
+            {"title": "Blank", "boxes": ["Blank", "Your answers"], "notes": ""},
+        ]
+        got, = gs(["sftReadDeck_", [slides]])[:-1]
+        self.assertEqual([a["code"] for a in got["answers"]], ["AUTO:3", "AUTO:4", "AUTO:5"])
+        self.assertEqual(got["aspects"], ["Ridge patterns are inherited", "The lesson idea"])
+        one, two, three = got["answers"]
+        self.assertEqual(one["question"], "Why do twins have different prints?")
+        self.assertEqual(one["answer"], "Because the womb presses each finger differently")
+        self.assertEqual(two["question"], "WHICH PATTERN IS MOST COMMON?")
+        self.assertEqual(two["answer"], "Loops")
+        self.assertEqual((three["question"], three["answer"]), ("Blank", ""))
+        self.assertNotIn("Avery", json.dumps(got))
+
+    def test_marked_decks_ignore_labels(self):
+        slides = [{"title": "T", "boxes": ["T", "Your answer", "a guess"], "notes": ""},
+                  {"title": "U", "boxes": ["U", "x [[NOTES:1:CA1]]"], "notes": ""}]
+        got, = gs(["sftReadDeck_", [slides]])[:-1]
+        self.assertEqual([a["code"] for a in got["answers"]], ["NOTES:1:CA1"])
+
     def test_results_and_cost(self):
         p = js_paper(PAPERS[0])
         usage = {"input_tokens": 300, "cache_creation_input_tokens": 1200, "cache_read_input_tokens": 0,

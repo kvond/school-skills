@@ -148,6 +148,7 @@ function sftWords_(t) { return (String(t || '').match(/[\p{L}\p{N}_']+/gu) || []
 // title (Your answer · Critical Aspect N · <name>, or What if? · <name>) or a "Critical aspect:"
 // label; its question from the speaker notes QUESTION: line, else the slide before it (any box
 // starting with "Name" left out). Names in the question are blanked in sftLessonBlock_.
+// A deck with no markers at all is read by its "Your answer" labels instead (sftReadLabelled_).
 function sftReadDeck_(slides) {
   var aspects = [], answers = [], before = '';
   slides.forEach(function (s) {
@@ -174,6 +175,34 @@ function sftReadDeck_(slides) {
     });
     if (aspects.indexOf(aspect) < 0) aspects.push(aspect);
     answers.push({ code: code, aspect: aspect, question: (q || before).trim(), fromNotes: !!q, answer: text.join('\n') });
+  });
+  return answers.length ? { aspects: aspects, answers: answers } : sftReadLabelled_(slides);
+}
+// Decks with no markers at all (the Forensics decks from Wk 13 on): a response slide has a box that
+// reads only "Your answer", "Your answers", "Your first claim", "Your first answer" or "Your revised
+// answer". Boxes after that label are the answer, except a box ending in "?" or in capitals, which is
+// part of the question; boxes before it, other than the title, are the question. "Next: ..." and
+// "Back to slide ..." boxes are left out. The code is AUTO:<slide number>.
+var SFT_LABELS_ = ['your answer', 'your answers', 'your first claim', 'your first answer', 'your revised answer'];
+function sftReadLabelled_(slides) {
+  var aspects = [], answers = [];
+  slides.forEach(function (s, i) {
+    var boxes = s.boxes.map(function (b) { return String(b || '').trim(); }).filter(String);
+    var at = -1;
+    boxes.forEach(function (b, j) { if (at < 0 && SFT_LABELS_.indexOf(b.toLowerCase().replace(/[:.]$/, '')) >= 0) at = j; });
+    if (at < 0) return;
+    var title = String(s.title || '').trim() || boxes[0];
+    var skip = function (b) { return b === title || /^(next:|back to slide)/i.test(b) || SFT_LABELS_.indexOf(b.toLowerCase()) >= 0; };
+    var asks = boxes.slice(0, at).filter(function (b) { return !skip(b) && !/^\s*name\b/i.test(b); });
+    var text = [];
+    boxes.slice(at + 1).forEach(function (b) {
+      if (skip(b)) return;
+      if (/\?$/.test(b) || (/\p{Lu}/u.test(b) && b === b.toUpperCase())) asks.push(b); else text.push(b);
+    });
+    var aspect = sftAspectOf_(s.title, boxes);
+    if (aspects.indexOf(aspect) < 0) aspects.push(aspect);
+    answers.push({ code: 'AUTO:' + (i + 1), aspect: aspect, fromNotes: false, answer: text.join('\n'),
+      question: (asks.join(' ') || title).replace(/\s+/g, ' ').slice(0, 420).trim() });
   });
   return { aspects: aspects, answers: answers };
 }
