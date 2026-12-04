@@ -157,7 +157,7 @@ in this order:
    assignments' submissions lists, the course pages or the Drive turn-in folders looking for it.
    Open the assignment lists only as a recorded fallback, when Notifications will not load or does
    not reach back to the last verified cutoff, and say so in the run's Posted log row (Katherine,
-   December 1, 2026: "When school hub looks for asskgnments - it only needs to go here";
+   December 1, 2026: "When school hub looks for assignments - it only needs to go here";
    [decisions log](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md)). Write one turned-in row on the **Submission
    audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
    with the exact assignment name and its points possible as Schoology shows them, so the next
