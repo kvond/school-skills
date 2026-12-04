@@ -61,10 +61,11 @@ When saved evidence conflicts with a report, use [Failure diagnosis and recovery
 Open this skill whenever one of these happens. Each starts at the item's last verified stage.
 
 1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to Dot, Claude Duet or any authorized AI.
-2. **The 2:15 p.m. weekday sweep** of Claude Duet from the cloud, under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds, and every Revision Paper it owes (`paper.written`, intake step 3). The sweep writes those papers itself every weekday.
-3. **Katherine's Go tap on the sweep alert,** or her own message in her UD Chrome, which starts the [afternoon Chrome run](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run): each Ready batch it imports and each turned-in item it records.
-4. **The Morning School Brief,** which runs `waiting-on-katherine` and lists a stage of hers only when a live record shows it is due.
-5. **Any authorized AI holding a piece of student work** that needs to know what happens next, who owns it, or whether a step really happened, including a run resuming after an interruption.
+2. **The 2:15 p.m. weekday sweep** of Claude Duet from the cloud, under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds. It writes no Revision Papers.
+3. **The two weekday 2:30 p.m. Revision Paper runs** of Claude Duet from the cloud, one for the Biology Lesson Host and one for Google Slides decks in Forensics and A&P (`paper.written`, [intake step 3](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). They write every Revision Paper owed and share one all-class packet.
+4. **Katherine's Go tap on the sweep alert,** or her own message in her UD Chrome, which starts the [afternoon Chrome run](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run): each Ready batch it imports and each turned-in item it records.
+5. **The Morning School Brief,** which runs `waiting-on-katherine` and lists a stage of hers only when a live record shows it is due.
+6. **Any authorized AI holding a piece of student work** that needs to know what happens next, who owns it, or whether a step really happened, including a run resuming after an interruption.
 
 ## Where an individual problem goes
 
