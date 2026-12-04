@@ -152,9 +152,13 @@ in this order:
 2. **Read turned-in work.** Starting from the last verified cutoff, open
    [Schoology Notifications](https://redclayschools.schoology.com/home/notifications?from_popup),
    which shows turned-in work by date. Open each notification and verify the exact course section,
-   assignment, student, submitted version and submission time. A detail page for one student does
-   not show the whole assignment, so also check the submissions list of every in-scope native
-   assignment, including any not in Notifications. Write one turned-in row on the **Submission
+   assignment, student, submitted version and submission time. Confirm each notified item on that
+   assignment's submissions list. Find new work on Notifications only: do not go through other
+   assignments' submissions lists, the course pages or the Drive turn-in folders looking for it.
+   Open the assignment lists only as a recorded fallback, when Notifications will not load or does
+   not reach back to the last verified cutoff, and say so in the run's Posted log row (Katherine,
+   December 1, 2026: "When school hub looks for asskgnments - it only needs to go here";
+   [decisions log](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md)). Write one turned-in row on the **Submission
    audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
    with the exact assignment name and its points possible as Schoology shows them, so the next
    sweep stages it. Score nothing here. Several notifications for the same student and
