@@ -326,8 +326,23 @@ class SlidesFeedbackGs(unittest.TestCase):
         teachers, one = gs(["sftTeachers_", [sharers, uni["email"]]], ["sftTeachers_", [sharers[:1], uni["email"]]])[:-1]
         self.assertEqual(sorted(teachers), sorted([school["email"], uni["email"]]))
         self.assertEqual(one, [uni["email"]])
-        got = gs(*[["sftPickStudent_", [f, d["owner"], d["people"], teachers]] for f, d in zip(files, sharers)])[:-1]
+        got, = gs(["sftPickAll_", [[dict(d, fileName=f) for f, d in zip(files, sharers)], uni["email"]]])[:-1]
         self.assertEqual(got, ["", "Ben Cole", "Cy Dale", "Dee Fox"])
+
+    def test_lab_partners_who_shared_copies_are_still_found(self):
+        # Two partners shared their copies with each other, so both are on every deck and count as
+        # teacher accounts; the file name still names each deck's student.
+        school = {"email": "teacher@school.example", "name": "Dr. V"}
+        ana = {"email": "s1@school.example", "name": "Ana Ruiz"}
+        ben = {"email": "s2@school.example", "name": "Ben Cole"}
+        sharers = [{"owner": school, "people": [ana, ben]}, {"owner": school, "people": [ben, ana]}]
+        teachers, = gs(["sftTeachers_", [sharers, school["email"]]])[:-1]
+        self.assertEqual(sorted(teachers), sorted([school["email"], ana["email"], ben["email"]]))
+        files = ["Ana Ruiz - Wk 13 · Blood Evidence - 1758", "Ben Cole - Wk 13 · Blood Evidence - 1759"]
+        decks = [dict(d, fileName=f) for f, d in zip(files, sharers)]
+        got, who = gs(["sftPickAll_", [decks, school["email"]]], ["sftStudent_", ["Ana Maria Ruiz"]])[:-1]
+        self.assertEqual(got, ["Ana Ruiz", "Ben Cole"])
+        self.assertEqual(who, {"display": "Ana R.", "names": ["Ana"], "allNames": ["Ana", "Maria", "Ruiz"]})
 
     def test_class_names_left_where_they_are_words(self):
         roster = ["Do", "Will", "An", "Ana", "Ruiz"]
@@ -360,7 +375,9 @@ class SlidesFeedbackGs(unittest.TestCase):
               "Look at the ridge ending, where the line stops.", "Read slide 3 again, which shows the print.",
               "When the stain dries, write the color down.", "Look at the ridge, where it is darkest.",
               "How the drop spreads tells you the height.", "Why not test it again.", "When does the drop dry.",
-              "In your answer, how many drops fell.", "After the test, which drop is larger."]
+              "In your answer, how many drops fell.", "After the test, which drop is larger.",
+              "Look at the left drop, which is darker.", "Look at the left drop, which was darker.",
+              "After the te\u017ft, what \u017fhape is it."]
         got = gs(*[["sftFixAsk_", [q]] for q in qs])[:-1]
         self.assertEqual(got, [bf.fix_ask(q) for q in qs])
         self.assertEqual(got, ["Have another look at slide 3.", "Do the test again.", "Have you checked the control?",
@@ -371,7 +388,9 @@ class SlidesFeedbackGs(unittest.TestCase):
                                "Look at the ridge ending, where the line stops.", "Read slide 3 again, which shows the print.",
                                "When the stain dries, write the color down.", "Look at the ridge, where it is darkest.",
                                "How the drop spreads tells you the height.", "Why not test it again?", "When does the drop dry?",
-                               "In your answer, how many drops fell?", "After the test, which drop is larger?"])
+                               "In your answer, how many drops fell?", "After the test, which drop is larger?",
+                               "Look at the left drop, which is darker.", "Look at the left drop, which was darker.",
+                               "After the te\u017ft, what \u017fhape is it."])
 
     def test_quote_repair_never_swaps_a_word_for_its_opposite(self):
         pairs = [("decrease", "increase"), ("exothermic", "endothermic"), ("hypotonic", "hypertonic"), ("becuase", "because")]

@@ -40,7 +40,9 @@ effort), same name blanking and the same checks. A test in
    is replaced by the student's exact words there (at most 25); a question that starts like a
    question but ends in "." gets its "?" ("What you wrote...", "When you test it, ...", "When the stain
    dries, ..." and "If you get stuck, ..." are not questions; after a comma only a wh-word with a
-   helping verb counts, so "..., what would change." gets one and "..., where the line stops." does not). A quote with a word added, missing or moved is left as written,
+   helping verb counts, so "..., what would change." gets one and "..., where the line stops." and
+   "..., which is darker." do not). A statement that opens like a question ("What matters is the
+   shape.") still gets a "?". A quote with a word added, missing or moved is left as written,
    and so is one word swapped for another (decrease for increase).
    Anything that still fails is marked `needs you`.
 5. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
@@ -73,7 +75,8 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
   when that is not a teacher account. Teacher accounts are the account running the script and, with
   two or more decks, any account on more than half of them (Katherine's school and university
   accounts are on every copy), so neither is ever taken for the student, from whichever account the
-  script runs.
+  script runs. The file name still wins for any account but the one running the script, so lab
+  partners who shared their copies with each other are each found on their own deck.
   The first name is blanked as in batch_feedback.py; the last name only where written as a name,
   so words like "moss" stay. When no name is found the row says `(name not found)`, the answers go
   unblanked (answer slides rarely hold a name) and a question taken from the slide before an
