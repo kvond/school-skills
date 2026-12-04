@@ -31,7 +31,7 @@ Models: Sonnet gathers and writes the brief; Haiku writes the Hub row.
 
 ## School-day text reminders
 
-**No texts are sent** (Katherine dropped the school-day texts; see `ai-ops/DECISIONS.md` in kvond/ai-operations). Step 2, the wrap, now runs as the **after-school brief**: weekdays at 2:35 p.m., posted in her main chat and never as a text (her words, December 3, 2026: "can the end of day check in also tell me what I need to do after school?" and "Move brief to main chat"). It adds what she needs to do after school: school actions waiting on her, Ready batches not yet posted, a parent note waiting on her yes, and tomorrow's prep or printing. Steps 1, 3 and 4 below are kept for reference only.
+**No texts are sent** (Katherine dropped the school-day texts; see `ai-ops/DECISIONS.md` in kvond/ai-operations). Step 2, the wrap, now runs as the **after-school brief**: weekdays at 2:35 p.m., posted in her main chat and never as a text (her words, December 3, 2026: "can the end of day check in also tell me what I need to do after school?" and "Move brief to main chat"). It adds what she needs to do after school: school actions waiting on her, Ready batches not yet posted, parent notes for her to look over, and tomorrow's prep or printing. Steps 1, 3 and 4 below are kept for reference only.
 
 **Use GitHub for the procedure, not the live data.** The saved Dot automations hold the live cadence, time zone, approved source bindings and texting authorization. The School Calendar supplies the current school day and bell times; the calendar and private briefs, to-do list, and latest direct confirmations supply appointments and open actions. The School Workflow Map identifies the teacher's part in the three loops. Keep individual tasks, calendar entries, contact and student details, direct private links, and send records in their approved private systems, not this repo. Do not create a second to-do list or mirror Google Tasks. A task appearing on the calendar can be used after verification.
 
@@ -188,5 +188,5 @@ Changing a job's time, adding a job or pausing one is a schedule change: update 
 ## Related scheduled tasks
 
 - **Agenda and Schoology due dates:** use [schoology-interface](../schoology-interface/SKILL.md) §2. The check runs in the afternoon Chrome run that Katherine's tap starts, together with the import and the read of turned-in work; no scheduled run changes Schoology.
-- **Parent notes:** use [parent-notes](../parent-notes/SKILL.md). Each note waits for Katherine's yes. This scheduled status task never opens a note entry form, enters text, selects recipients, saves, or sends.
+- **Parent notes:** use [parent-notes](../parent-notes/SKILL.md). Notes are entered from her UDEL Chrome without approval first, and she checks them afterward. This scheduled status task still never opens a note entry form, enters text, selects recipients, saves, or sends.
 - **Skills maintenance:** use the current GitHub skill files and live scheduler to reconcile active references; apply the saved maintenance phases. Slack is optional communication, not a skill or schedule source.
