@@ -66,7 +66,7 @@ Forensics deliberately uses AI revision coaching. Polish alone is not a flag. If
 Screen before preparing student pages, but do not invent a blanket pre-review hold on routine feedback. Katherine’s latest instruction: finish, file, link and make ordinary feedback/writing print-ready without her pre-review; she reviews after printing. Preserve genuine source/identity/privacy/final-grade safeguards. Parent sending and student-facing authorship allegations are separate.
 
 **Peer-response comparison**
-Compare readable answers to the same question across the complete current class set and available same-lesson sections. Ordinary scientific vocabulary is not a flag. For a useful alert, retain privately:
+Compare readable answers to the same question across the complete current class set and available same-lesson sections. Ordinary scientific vocabulary is not a flag. Matching lab tables or lab data are not a flag, since lab partners share results; word-for-word matching written answers still are (Katherine, December 4, 2026: "It's okay if lab tables are the same, but it's concerning that [two students] wrote the same answers word for word"). For a useful alert, retain privately:
 • both students, exact question/aspect/slide and shared wording
 • similarity percentage only when actually calculated
 • distinctive wording, errors, sentence order or other observable pattern.
@@ -83,6 +83,19 @@ Keep pasted AI feedback/URLs, keyboard mash, copied lesson/web language, near-id
 
 **Teacher decisions retained**
 Katherine decides interpretation overrides, whether similarity means copying, student-facing authorship wording, any assessment consequences, teaching choices and next lessons. AI may organize evidence, rate against the approved framework, compare legitimate earlier/current work, identify patterns, suggest contrasts/questions and prepare ordinary feedback and summaries. No new numeric grade authority follows. Suggested teaching moves remain suggestions, not scheduled lessons.
+
+**Copy Report (approved by Katherine, December 4, 2026)**
+Her words: "a copy report goes out to where there's issues. So I'm not accusing students. I'm letting them know what I see for now. Eyes on them is accountability." This is her approval of student-facing wording for these two cases only, in this form only.
+
+The 25% rule applies to every student: "25% of her words can be from AI and no more. You can make that a rule for all students." Students may use AI or other sources to find information, but no more than 25% of their words may come from them.
+
+When to write one, after the peer-response comparison and the AI/borrowed-language check above:
+• word-for-word or near word-for-word matching written answers or definitions between students (matching lab tables or lab data never count), or
+• an estimated AI/web/borrowed share of the student's written words above 25%. Count only the student's written answers, leaving out lab tables, template text and drag-and-drop labels. Call the share an estimate, never proof, and keep the count and its signals in teacher-only notes.
+
+Format: one page, rendered with `scripts/copy_report.py` from JSON (kicker, name, lesson, date, 1 to 4 "what I noticed" sentences naming slides or questions, 1 to 3 "what to do" sentences). The script prints the not-accusing line, the 25% rule and a response box. File name `YYYY-MM-DD COPY REPORT <lesson> <First L>.pdf`. Save it once in the student's private folder, reopen it, and put it in the dated print packet right after that student's Revision Paper (or on its own if the student has no paper that day). Count it separately in the Printables cell, for example "16 Revision Papers + 5 Copy Reports".
+
+Tone: tell the student what was noticed and what to do; never accuse, never name or hint at the other student, never state a percentage as fact. A Copy Report changes no score; any consequence stays Katherine's decision. The Revision Paper itself carries no copying lines.
 
 ---
 
