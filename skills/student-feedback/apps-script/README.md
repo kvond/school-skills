@@ -15,7 +15,7 @@ effort), same name blanking and the same checks. A test in
 2. Takes every answer slide: each `[[NOTES:...]]` or `[[DRAFT:...]]` slide, its aspect from the
    slide title, its question from the speaker notes `QUESTION:` line.
 3. Sends them to Claude as one half-price batch. What reaches the API: course, lesson, aspect
-   names, questions, codes and answers, with the student's first name blanked. Never the name,
+   names, questions, codes and answers, with the student's name blanked. Never the name,
    deck link or any ID; papers are numbered p0001, p0002...
 4. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
    Katherine's Drive (`Slides feedback test (private) <lesson>`): one row per paper with the

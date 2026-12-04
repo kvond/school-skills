@@ -9,7 +9,8 @@
 // Script properties (Project Settings, Script Properties):
 //   ANTHROPIC_API_KEY  your Anthropic key, pasted by you
 //   DECKS              one lesson's decks: a Drive folder link, or deck links, separated by spaces
-//   COURSE, LESSON     optional; otherwise taken from the folder and deck names
+//   LESSON             the lesson name; optional when DECKS is a folder (the folder's name is used)
+//   COURSE             optional; otherwise "Science"
 //
 // Run startSlidesFeedbackTest once. It sends the batch and checks back every 30 minutes by
 // itself; when the batch is done it fills the sheet, emails you the totals (counts and cost
@@ -466,7 +467,7 @@ function sftSheet_(id) {
     f.getSharingAccess() !== DriveApp.Access.PRIVATE || f.getEditors().concat(f.getViewers()).some(function (u) {
       return String(u.getEmail()).toLowerCase() !== me;
     }))
-    throw Error('The results sheet is not private to you any more; nothing was written.');
+    throw Error('The results sheet is not private to you; stopped before sending anything.');
   return SpreadsheetApp.openById(id);
 }
 
@@ -481,6 +482,7 @@ function startSlidesFeedbackTest() {
     if (got.papers.length > SFT_MAX_PAPERS_) throw Error(got.papers.length + ' decks is more than one lesson; point DECKS at one lesson.');
     var lessonName = got.papers[0].lesson;
     var book = SpreadsheetApp.create('Slides feedback test (private) ' + lessonName);
+    sftSheet_(book.getId());  // private to you before any student work is written to it
     var data = book.getSheets()[0]; data.setName(SFT_PAPERS_TAB_);
     var reqs = sftRequests_(got.papers, SFT_MODEL_);
     var rows = reqs.map(function (r, i) {
@@ -492,7 +494,11 @@ function startSlidesFeedbackTest() {
     var res = book.insertSheet(SFT_RESULTS_TAB_, 0);
     res.getRange(1, 1, 1, SFT_RESULTS_HEAD_.length).setValues([SFT_RESULTS_HEAD_]).setFontWeight('bold');
     res.setFrozenRows(1);
-    sftSheet_(book.getId());  // private to you before anything is sent
+    try { sftSheet_(book.getId()); }  // and still private before anything is sent
+    catch (e) {
+      throw Error('The results sheet "' + book.getName() + '" is not private to you, and its ' + SFT_PAPERS_TAB_ +
+        ' tab holds student work. Nothing was sent. Make that sheet private or move it to the trash.');
+    }
     var batch = JSON.parse(sftFetch_('post', '/batches', { requests: reqs }));
     sftProps_().setProperty(SFT_STATE_, JSON.stringify({ id: batch.id, sheet: book.getId(), n: reqs.length,
       model: SFT_MODEL_, at: new Date().toISOString(), lesson: lessonName }));
