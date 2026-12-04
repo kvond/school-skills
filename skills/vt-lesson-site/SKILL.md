@@ -258,9 +258,11 @@ treat that file as unverified.
 - **Inline revisions:** a revision written in the box under a follow-up is
   saved only inside that follow-up's Protected JSON, not in `Biology answers`.
   Don't look for it there, and don't count it.
-- **No access, no count.** The Google Sheets connector in cloud runs can't open
-  either file. If `Biology answers` can't be opened or verified, hold Lesson
-  Host. If only the follow-up file can't, leave its count blank. Either way,
+- **No access, no count.** Cloud runs open `Biology answers` through the
+  Composio Google Sheets connection on her Red Clay account (verified December
+  3 and 4, 2026: the 2:15 p.m. sweep counted its rows, and the December 4
+  Biology Lesson Host paper run wrote papers from them). If `Biology answers`
+  can't be opened or verified, hold Lesson Host. If only the follow-up file can't, leave its count blank. Either way,
   the receipt's Result is `partial` and Notes names the unchecked file, as
   [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
   steps 2 and 5 say.
