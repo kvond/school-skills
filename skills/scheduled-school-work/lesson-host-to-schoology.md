@@ -10,6 +10,7 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 - **Not started by the end of the day it was taught gets 0** (Katherine, December 3, 2026: "if something was assigned and not done by the end of the day put 0s in right away all classes"). A student with no saved notes answer for a taught day gets 0, and a later answer replaces it. This replaces the earlier "not started stays blank" rule ([intake section](SKILL.md#schoology-submission-intake-and-csv-staging)).
 - **Never lower a score already in Schoology.** Keep the higher one.
 - **Every import writes a Posted log row.** No grade goes into Schoology any other way, including typed by hand.
+- **Every score goes to the CSV Upload and the Grading Checklist as soon as it is graded** ([intake section](SKILL.md#schoology-submission-intake-and-csv-staging), Katherine, December 3, 2026).
 - **Change no scores while reading.** Reading the teacher page, the answers sheet or Schoology changes nothing.
 
 ## Schoology columns
