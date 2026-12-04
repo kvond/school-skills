@@ -82,12 +82,13 @@ function sftEsc_(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function sftWordRe_(alts, flags) {
   return new RegExp('(?<![\\p{L}\\p{N}_])(?:' + alts + ')(?![\\p{L}\\p{N}_])', 'gu' + (flags || ''));
 }
-// Where NAME stands as a name in TEXT, as [start, end] pairs.
-function sftNameSpots_(text, name) {
+// Where NAME stands as a name in TEXT, as [start, end] pairs. NARROW uses the word-name rule
+// (written capitalized, not at a sentence start where the word also appears) for any name.
+function sftNameSpots_(text, name, narrow) {
   text = String(text || ''); name = String(name || '');
   if (name.length < 2) return [];
   var spots = [], m, re;
-  if (SFT_WORD_NAMES_.indexOf(name.toLowerCase()) < 0) {
+  if (!narrow && SFT_WORD_NAMES_.indexOf(name.toLowerCase()) < 0) {
     re = sftWordRe_(sftEsc_(name), 'i');
     while ((m = re.exec(text))) spots.push([m.index, m.index + m[0].length]);
     return spots;
@@ -108,6 +109,26 @@ function sftBlankNames_(text, names) {
     });
   });
   return text;
+}
+// The student's first name by the usual rule (as batch_feedback.py), and the other parts of the
+// full name (last name, hyphenated parts) only where written as a name, so "moss" or "how long"
+// stay words while "Avery Quill" becomes "[name] [name]".
+function sftOtherNames_(p) {
+  var first = (p.names || []).map(function (n) { return n.toLowerCase(); });
+  return (p.allNames || []).filter(function (n) { return first.indexOf(n.toLowerCase()) < 0; });
+}
+function sftBlankStudent_(text, p) {
+  text = sftBlankNames_(text, p.names);
+  sftOtherNames_(p).forEach(function (n) {
+    sftNameSpots_(text, n, true).reverse().forEach(function (s) {
+      text = text.slice(0, s[0]) + '[name]' + text.slice(s[1]);
+    });
+  });
+  return text;
+}
+function sftHasName_(text, p) {
+  return (p.names || []).some(function (n) { return sftNameSpots_(text, n).length; }) ||
+    sftOtherNames_(p).some(function (n) { return sftNameSpots_(text, n, true).length; });
 }
 function sftNorm_(t) {
   return String(t || '').replace(/’/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ')
@@ -151,7 +172,7 @@ function sftReadDeck_(slides) {
       if (lines.length) text.push(lines.join('\n'));
     });
     if (aspects.indexOf(aspect) < 0) aspects.push(aspect);
-    answers.push({ code: code, aspect: aspect, question: (q || before).trim(), answer: text.join('\n') });
+    answers.push({ code: code, aspect: aspect, question: (q || before).trim(), fromNotes: !!q, answer: text.join('\n') });
   });
   return { aspects: aspects, answers: answers };
 }
@@ -168,15 +189,16 @@ function sftAspectOf_(title, boxes) {
 
 // ---------- the request ----------
 
-// Every part of the student's name (first, last, hyphenated parts) is blanked here: the question
-// can come from a slide the student typed on, and nothing in this block is the student's own answer.
+// Course, lesson and questions have the student's name blanked: a question can come from a slide
+// the student typed on. Aspect names are the teacher's slide titles and go as written, because the
+// reply must repeat them exactly; a paper whose aspect names hold the student's name is not sent.
 function sftLessonBlock_(p) {
-  var all = p.allNames || p.names || [], b = function (t) { return sftBlankNames_(t, all); };
+  var b = function (t) { return sftBlankStudent_(t, p); };
   var lines = ['COURSE: ' + b(p.course), 'LESSON: ' + b(p.lesson), 'CRITICAL ASPECTS, in order:'];
-  p.aspects.forEach(function (a) { lines.push('- ' + b(a)); });
+  p.aspects.forEach(function (a) { lines.push('- ' + a); });
   lines.push('RESPONSE QUESTIONS:');
   p.answers.forEach(function (a) {
-    lines.push('[' + a.code + '] aspect: ' + b(a.aspect) + ' | question: ' + b(a.question || ''));
+    lines.push('[' + a.code + '] aspect: ' + a.aspect + ' | question: ' + b(a.question || ''));
   });
   return lines.join('\n');
 }
@@ -193,7 +215,7 @@ function sftNameParts_(full) {
 function sftStudentBlock_(p) {
   var lines = ["THIS STUDENT'S ANSWERS:"];
   p.answers.forEach(function (a) {
-    var t = sftBlankNames_(a.answer, p.names).trim();
+    var t = sftBlankStudent_(a.answer, p).trim();
     lines.push('[' + a.code + '] ' + (sftIsBlank_(t) ? '(blank)' : t));
   });
   return lines.join('\n');
@@ -223,7 +245,7 @@ function sftCheck_(p, out) {
   var byAspect = {};
   p.aspects.forEach(function (a) {
     byAspect[a] = p.answers.filter(function (x) { return x.aspect === a; })
-      .map(function (x) { return sftBlankNames_(x.answer, p.names); });
+      .map(function (x) { return sftBlankStudent_(x.answer, p); });
   });
   var got = (out.aspects || []).map(function (a) { return a.name; });
   if (JSON.stringify(got) !== JSON.stringify(p.aspects)) problems.push('aspect names or order differ from the deck');
@@ -255,7 +277,7 @@ function sftCheck_(p, out) {
   SFT_BANNED_.concat(SFT_FORBIDDEN_).forEach(function (w) {
     if (sftWordRe_(sftEsc_(w)).test(low)) problems.push("student text uses '" + w + "'");
   });
-  if ((p.names || []).some(function (n) { return sftNameSpots_(studentText, n).length; }))
+  if (sftHasName_(studentText, p))
     problems.push('student text names the student');
   return problems.filter(function (x, i, a) { return a.indexOf(x) === i; }).sort();
 }
@@ -408,17 +430,30 @@ function sftPapers_() {
   got.files.forEach(function (f) {
     var read = sftReadDeck_(sftSlidesOf_(SlidesApp.openById(f.getId())));
     if (!read.answers.length) { skipped.push(f.getName()); return; }
-    var who = sftStudent_(f);
-    papers.push({ deck: f.getId(), display: who.display, names: who.names, allNames: who.allNames,
-      course: course, lesson: lesson, aspects: read.aspects, answers: read.answers });
+    var who = sftStudent_(f), p = { deck: f.getId(), display: who.display, names: who.names, allNames: who.allNames,
+      course: course, lesson: lesson, aspects: read.aspects, answers: read.answers };
+    var held = sftHold_(p);
+    if (held) { skipped.push(f.getName() + ' (not sent: ' + held + ')'); return; }
+    papers.push(p);
   });
   return { papers: papers, skipped: skipped };
+}
+function sftDropFallback_(p) {
+  if (!(p.names || []).length) p.answers.forEach(function (a) { if (!a.fromNotes) a.question = ''; });
+  return p;
+}
+// Prepares P for sending, or says why it is not sent. With no name to blank, a question taken from
+// the slide before an answer is dropped, since nothing could be blanked from it.
+function sftHold_(p) {
+  sftDropFallback_(p);
+  if (p.aspects.some(function (a) { return sftHasName_(a, p); })) return "an aspect name holds the student's name";
+  return '';
 }
 
 // Sends nothing. Shows what would be sent and about what it would cost.
 function estimateSlidesFeedbackTest() {
   var got = sftPapers_(), est = sftEstimate_(got.papers, SFT_MODEL_);
-  var msg = got.papers.length + ' answer decks found (' + got.skipped.length + ' decks with no answer slides skipped). ' +
+  var msg = got.papers.length + ' answer decks found (' + got.skipped.length + ' skipped: ' + (got.skipped.join('; ') || 'none') + '). ' +
     'Estimated cost on ' + SFT_MODEL_ + ' at half price: $' + est.usd.toFixed(3) + ' (about $' +
     (est.usd / Math.max(1, got.papers.length)).toFixed(4) + ' a paper). Nothing was sent.';
   console.log(msg);
@@ -462,7 +497,8 @@ function startSlidesFeedbackTest() {
     sftProps_().setProperty(SFT_STATE_, JSON.stringify({ id: batch.id, sheet: book.getId(), n: reqs.length,
       model: SFT_MODEL_, at: new Date().toISOString(), lesson: lessonName }));
     ScriptApp.newTrigger(SFT_HANDLER_).timeBased().everyMinutes(30).create();
-    var msg = 'Sent ' + reqs.length + ' papers for ' + lessonName + ' as one half-price batch. Results go to ' +
+    var msg = 'Sent ' + reqs.length + ' papers for ' + lessonName + ' as one half-price batch (' + got.skipped.length +
+      ' decks skipped: ' + (got.skipped.join('; ') || 'none') + '). Results go to ' +
       book.getUrl() + ' when it is done, usually within a few hours.';
     console.log(msg);
     return msg;
@@ -540,7 +576,8 @@ function sftCollect_(state) {
   var note = 'Slides feedback test for ' + state.lesson + ' is done: ' + rows.length + ' papers, ' + counts.ready +
     ' ready, ' + counts['needs you'] + ' need you. Real cost $' + total.toFixed(4) + ' ($' + perPaper.toFixed(5) +
     ' a paper) on ' + state.model + ' at half price. Nothing went to students. Private results: ' + book.getUrl();
-  MailApp.sendEmail(sftMe_(), 'Slides feedback test: done', note);
+  try { MailApp.sendEmail(sftMe_(), 'Slides feedback test: done', note); }
+  catch (e) { console.log('Done, but the email did not send: ' + e.message); }
   console.log(note);
   return note;
 }
@@ -573,6 +610,7 @@ if (typeof module !== 'undefined') {
   module.exports = { sftNameSpots_: sftNameSpots_, sftBlankNames_: sftBlankNames_, sftReadDeck_: sftReadDeck_,
     sftParams_: sftParams_, sftRequests_: sftRequests_, sftCheck_: sftCheck_, sftCost_: sftCost_,
     sftEstimate_: sftEstimate_, sftResult_: sftResult_, sftIds_: sftIds_, SFT_SYSTEM_: SFT_SYSTEM_,
-    sftNameParts_: sftNameParts_, sftLessonBlock_: sftLessonBlock_,
+    sftNameParts_: sftNameParts_, sftLessonBlock_: sftLessonBlock_, sftBlankStudent_: sftBlankStudent_,
+    sftHold_: sftHold_, sftDropFallback_: sftDropFallback_,
     SFT_SCHEMA_: SFT_SCHEMA_, sftWords_: sftWords_ };
 }

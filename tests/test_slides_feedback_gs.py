@@ -154,6 +154,37 @@ class SlidesFeedbackGs(unittest.TestCase):
             self.assertNotIn(name, block)
             self.assertNotIn(name, json.dumps(params))
 
+    def test_aspect_names_go_as_written_and_last_names_stay_words(self):
+        # Re-review of #43: "Jordan Moss" and an aspect "Moss needs water to reproduce".
+        aspect = "Moss needs water to reproduce"
+        p = {"course": "Biology", "lesson": "Plants", "names": ["Jordan"], "allNames": ["Jordan", "Moss"],
+             "aspects": [aspect],
+             "answers": [{"code": "NOTES:99:CA1", "aspect": aspect, "question": "How long can moss dry out?",
+                          "answer": "the moss needs water for sperm to swim. Jordan Moss"}]}
+        out = {"aspects": [{"name": aspect, "level": "Developing", "evidence": "the moss needs water for sperm to swim"}],
+               "how_you_did": "You link water to how moss sperm move.",
+               "question": "What would happen to moss in a dry summer?",
+               "revision_questions": [{"code": "NOTES:99:CA1", "question": "Why does sperm need water to swim?"}],
+               "possible_ai": "no", "ai_reason": "", "teacher_notes": ""}
+        block, check, student, held = gs(["sftLessonBlock_", [p]], ["sftCheck_", [p, out]],
+                                         ["sftBlankStudent_", [p["answers"][0]["answer"], p]],
+                                         ["sftHold_", [dict(p, aspects=["Jordan's idea"])]])[:-1]
+        self.assertIn("- " + aspect, block)
+        self.assertIn("How long can moss dry out?", block)
+        self.assertEqual(check, [])
+        self.assertEqual(student, "the moss needs water for sperm to swim. [name] [name]")
+        self.assertEqual(held, "an aspect name holds the student's name")
+
+    def test_no_name_found_drops_the_slide_before_question(self):
+        p = {"course": "Biology", "lesson": "Plants", "names": [], "allNames": [], "aspects": ["A"],
+             "answers": [{"code": "NOTES:99:CA1", "aspect": "A", "question": "Avery Quill", "fromNotes": False, "answer": "x"},
+                         {"code": "NOTES:99:CA2", "aspect": "A", "question": "From the notes?", "fromNotes": True, "answer": "y"}]}
+        held, dropped, kept = gs(["sftHold_", [p]], ["sftDropFallback_", [p]],
+                                 ["sftDropFallback_", [dict(p, names=["Avery"], allNames=["Avery"])]])[:-1]
+        self.assertEqual(held, "")
+        self.assertEqual([a["question"] for a in dropped["answers"]], ["", "From the notes?"])
+        self.assertEqual(kept["answers"][0]["question"], "Avery Quill")
+
     def test_name_box_left_out_of_the_question_fallback(self):
         slides = [
             {"title": "", "boxes": ["Name: Avery Q.", "Where does a tree's mass come from?"], "notes": ""},
