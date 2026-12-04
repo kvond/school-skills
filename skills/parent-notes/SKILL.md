@@ -1,6 +1,6 @@
 ---
 name: parent-notes
-description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Biology class on what the student did, and a Friday letter on where their grades stand. Claude Duet drafts from Katherine's UDEL Chrome; she approves each exact note and its guardians before anything is entered. Triggers - "parent notes", "notes home", "daily Biology note", "Friday parent notes", "Sunday parent notes", "I-Tracker notes", "notes for Biology families".
+description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Biology class on what the student did, and a Friday letter on where their grades stand. Claude Duet writes and enters them from Katherine's UDEL Chrome without stopping for her yes on each note; she checks them afterward. Triggers - "parent notes", "notes home", "daily Biology note", "Friday parent notes", "Sunday parent notes", "I-Tracker notes", "notes for Biology families".
 ---
 
 # Parent notes
@@ -8,7 +8,7 @@ description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Bi
 Biology only. I-Tracker Pro only, not email.
 
 **Owner:** Claude Duet, in Katherine's signed-in UDEL Chrome.
-**Rule that never changes:** she sees every exact note and its guardians and says yes before anything is entered. Entering a note in I-Tracker sends it.
+**No approval first (Katherine, 2026-12-03; confirmed 2026-12-04):** notes go in without her yes on each one. She checks them after the run and deletes any bad note. Entering a note in I-Tracker sends it, so read each one back.
 
 No student data in GitHub, except standing rules Katherine gives about one student, in [Individual students](#individual-students) (Katherine, 2026-12-04, once the repos were private). Exports and drafts stay in Red Clay Drive and the chat.
 
@@ -98,25 +98,19 @@ Katherine's standing rules about one student. Check each name before drafting.
 
 ---
 
-## 4. Her yes
+## 4. Her check, afterward
 
-Show her, numbered:
-
-- each exact note;
-- the guardians under each one;
-- open questions (attendance, no guardian).
-
-Enter nothing until she says yes. If anything changes after her yes, show it again.
+Don't stop for her yes on each note. Ask her first only for open questions, such as attendance or a student with no guardian on file. After the run, she checks the saved notes and deletes any that are wrong.
 
 ---
 
 ## 5. Enter and check
 
-For each approved note, in her UDEL Chrome:
+For each note, in her UDEL Chrome:
 
 1. Check no note for this student was already saved today (or this week, for Friday).
-2. Reopen SIS Contacts. Select only the approved guardians, still listed.
-3. Paste the approved text exactly. Save.
+2. Reopen SIS Contacts. Select only the guardians from section 3.
+3. Paste the note text exactly. Save.
 4. Reopen the note. Confirm text, student and recipients match.
 5. Unsure it saved? Stop on that note and tell her. Don't retry.
 
@@ -124,6 +118,6 @@ For each approved note, in her UDEL Chrome:
 
 ## 6. Report
 
-One short line to her: entered and checked, held (with why). No student details in Slack or GitHub.
+One short line to her: entered and checked, held (with why), so she knows what to look over. No student details in Slack or GitHub.
 
 No grade, guardian record or sharing changes.
