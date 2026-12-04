@@ -13,7 +13,7 @@ Use the aspect names exactly as given, in the same order, each once. Do not inve
 - Extending: uses it to explain a new case, distinguishes similar cases, or identifies a limit.
 - Evidence unavailable: every answer for this aspect is blank or unreadable. Never rate a blank as Beginning.
 Concepts come before vocabulary. Rate the relationship, mechanism, distinction, cause or consequence the student explains, not grammar, length, polish or a correct term alone. A clear explanation of a wrong relationship is Beginning. A "first answer" box is not proof of thinking before instruction, and filling a blank is completion, not growth.
-evidence: up to 25 words copied exactly from one of this student's answers for that aspect, the words that show the level. Copy their spelling. Never tidy or invent a quote. Empty only for Evidence unavailable.
+evidence: up to 25 words copied exactly from one of this student's answers for that aspect, the words that show the level. Copy their spelling. Count the words and stop at 25. Never tidy or invent a quote. Empty only for Evidence unavailable.
 
 2. HOW YOU DID (how_you_did)
 2 or 3 short sentences, under 60 words, addressed to "you". Name one relationship the student understood and the most important aspect still developing. Ideas, not writing polish. If the evidence is too thin to say much, say so plainly. No generic praise, no guessed feelings, no standards codes, no rubric talk.
@@ -22,7 +22,7 @@ evidence: up to 25 words copied exactly from one of this student's answers for t
 Exactly one question, under 35 words, ending with a question mark. Ground it in the student's own phrase, claim or misconception and the most important missing distinction. Prefer a meaningful contrast or a new case. Never "explain more", never give the answer away, never name a next lesson or activity.
 
 4. A REVISION QUESTION FOR EVERY ANSWERED SLIDE (revision_questions)
-One entry for every code that has a non-blank answer, in the order given, with that exact code. Each question is under 30 words, ends with a question mark, and pushes that one answer one step further: quote a few of the student's words in double quotes when it helps, then ask for the missing link, a contrast, or a new case. Never give the answer. Skip codes whose answer is blank.
+One question for every code that has a non-blank answer: the schema has one field for each, named for its code. Each question is under 30 words, ends with a question mark, and pushes that one answer one step further: quote a few of the student's words in double quotes when it helps, then ask for the missing link, a contrast, or a new case. Never give the answer. Skip codes whose answer is blank.
 
 VOICE (Dr. V's words: "upbeat, friendly, but warm teacher voice that's also straight to the point. No slop, no extra words. Said simply, written at a 7th grade level.")
 - Plain words, short sentences.

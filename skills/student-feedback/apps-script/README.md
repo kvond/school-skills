@@ -14,13 +14,25 @@ effort), same name blanking and the same checks. A test in
 1. Reads one lesson's turned-in Google Slides decks (a Drive folder, or deck links).
 2. Takes every answer slide: each `[[NOTES:...]]` or `[[DRAFT:...]]` slide, its aspect from the
    slide title, its question from the speaker notes `QUESTION:` line.
-   A deck with no markers at all (the Forensics decks from Wk 13 on) is read by its labels
-   instead: each slide with a box reading "Your answer", "Your answers", "Your first claim",
-   "Your first answer" or "Your revised answer" is an answer slide, coded `AUTO:<slide number>`.
+   Decks with no markers at all (the Forensics decks from Wk 13 on) are read against each other:
+   a line that stands on the same slide in at least half the lesson's unmarked decks (and at least
+   two) is the teacher's, and the rest of the slide is the student's answer. Every slide where some
+   deck has an answer is an answer slide, coded `AUTO:<slide number>`, with the teacher's lines as
+   its question. Lines such as "Next:", "Back to slide", "Name:", labels and boilerplate are skipped.
+   A lone unmarked deck is read by its labels instead: each slide with a box reading "Your answer",
+   "Your answers", "Your first claim", "Your first answer" or "Your revised answer" is an answer
+   slide; a box after the label counts as the question only when it ends with "?" or is a
+   capital-letter heading that is not the last box.
 3. Sends them to Claude as one half-price batch. What reaches the API: course, lesson, aspect
    names, questions, codes and answers, with the student's name blanked. Never the name,
    deck link or any ID; papers are numbered p0001, p0002...
-4. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
+   Each paper gets its own reply format with one revision-question field for every slide the
+   student answered, so no answered slide is left without a question.
+4. Before the checks, tidies two small slips: an evidence quote that is a near-copy of the
+   student's words, or runs over 25 words, is replaced by the matching run of the student's exact
+   words (at most 25); a question that starts like a question but ends in "." gets its "?".
+   Anything that still fails is marked `needs you`.
+5. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
    Katherine's Drive (`Slides feedback test (private) <lesson>`): one row per paper with the
    levels, the student text, one revision question per answered slide, the teacher-only notes
    and the real cost, plus a Summary tab. It emails her the totals only (counts and cost, no

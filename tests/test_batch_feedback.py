@@ -225,6 +225,21 @@ class Interruption(unittest.TestCase):
         self.assertEqual(len(api.messages.batches.created), 2)
         self.assertEqual(bf.summary(id_map, last)["counts"], {"ready": 2})
 
+    def test_reply_with_a_field_per_slide_is_tidied_and_rendered(self):
+        papers = PAPERS[1:]
+        id_map = bf.custom_ids(papers)
+        keyed = dict(GOOD_2, revision_questions={"q1_NOTES_99_CA1": "Where could the mass come from besides soil?",
+                                                 "q2_NOTES_99_CA2": "Where does the heat go after it leaves?"})
+        api = fake_client({"claude-sonnet-5-5": {"FAKE-0002": keyed}}, id_map)
+        state = {"batches": [bf.submit(api, id_map, "claude-sonnet-5-5")]}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(bf.collect(api, id_map, state, Path(d), ["claude-sonnet-5-5"]))
+            out = json.loads((Path(d) / "p0001.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["results"]["p0001"][-1]["problems"], [])
+        self.assertEqual([r["code"] for r in out["revision_questions"]], ["NOTES:99:CA1", "NOTES:99:CA2"])
+        schema = api.messages.batches.created[0][0]["params"]["output_config"]["format"]["schema"]
+        self.assertEqual(schema["properties"]["revision_questions"]["required"], ["q1_NOTES_99_CA1", "q2_NOTES_99_CA2"])
+
     def test_errored_request_reads_as_retry(self):
         self.assertEqual(bf.status_of({"problems": ["batch request errored"]}), "retry")
 

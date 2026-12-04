@@ -30,12 +30,14 @@ Papers use the lesson_onepage layout (Biology, Forensics). A&P's lessons_grouped
 papers stay on the existing route.
 """
 import argparse
+import copy
 import hashlib
 import json
 import os
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -196,11 +198,36 @@ def student_block(p):
     return "\n".join(lines)
 
 
+def answered_codes(p):
+    """The codes with a non-blank answer: each gets a revision question."""
+    return [x["code"] for x in p["answers"] if not is_blank(x.get("answer"))]
+
+
+def question_key(code, i):
+    return ("q%d_%s" % (i + 1, re.sub(r"[^A-Za-z0-9_-]", "_", str(code))))[:64]
+
+
+def schema_for(p):
+    """One schema per paper: revision_questions has a required field for every answered code, so
+    a reply cannot leave a slide out. A paper with no answers keeps the plain schema."""
+    codes = answered_codes(p)
+    if not codes:
+        return SCHEMA
+    s = copy.deepcopy(SCHEMA)
+    props = {question_key(c, i): {"type": "string", "description":
+                                  "Revision question for [%s]: one question under 30 words, ending with a question mark." % c}
+             for i, c in enumerate(codes)}
+    s["properties"]["revision_questions"] = {
+        "type": "object", "description": "One revision question for each answered code, named for its code.",
+        "properties": props, "required": list(props), "additionalProperties": False}
+    return s
+
+
 def request_params(p, model):
     return {
         "model": model,
         "max_tokens": 6000,
-        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+        "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema_for(p)}},
         "system": [
             {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}},
             {"type": "text", "text": lesson_block(p), "cache_control": {"type": "ephemeral"}},
@@ -219,6 +246,76 @@ def build_requests(id_map, model, only=None):
 
 def words(text):
     return len(re.findall(r"\b[\w']+\b", text or ""))
+
+
+# ---------- tidying a reply (same as sftTidy_ in apps-script/SlidesFeedbackTest.gs) ----------
+# Before the checks: the revision questions go back to a list in slide order; a quote that is
+# nearly the student's words (at least 8 in 10 of its words, in one stretch of one answer for that
+# aspect) is replaced by the student's exact words there, cut to 25 words; and a last sentence that
+# starts like a question (What, Why, How, Does...) but ends in a full stop gets its question mark.
+# Anything else stays as written and the checks catch it.
+
+def _tok(t):
+    return re.sub(r"[^\w']", "", norm(t))
+
+
+def fit_evidence(ev, answers):
+    nev = norm(ev)
+    if not nev:
+        return ev
+    if any(nev in norm(x) for x in answers) and words(ev) <= 25:
+        return ev
+    et = [t for t in (_tok(x) for x in nev.split(" ")) if t]
+    need = min(len(et), 25)
+    if not need:
+        return ev
+    want, best, span = Counter(et), 0, None
+    for x in answers:
+        toks = (x or "").split()
+        keys = [_tok(t) for t in toks]
+        w = min(need, len(toks))
+        if w < 0.8 * need:
+            continue
+        for i in range(len(toks) - w + 1):
+            hit = sum((Counter(k for k in keys[i:i + w] if k) & want).values())
+            if hit / need > best:
+                best, span = hit / need, toks[i:i + w]
+    if span is None or best < 0.8:
+        return ev
+    while len(span) > 1 and words(" ".join(span)) > 25:
+        span = span[:-1]
+    return " ".join(span)
+
+
+ASKS = re.compile(r"^[\"'\u201c\u2018(]*(what|why|how|which|where|when|who|whose|can|could|does|do|did|is|are"
+                  r"|was|were|would|should|will|has|have|had|if)\b", re.I)
+QEND = re.compile(r"\?[\"'\u201d\u2019)]*$")
+
+
+def fix_ask(q):
+    s = (q or "").strip()
+    if not s or QEND.search(s):
+        return s
+    return re.sub(r"[.!]*$", "", s) + "?" if ASKS.search(re.split(r"[.!?]\s+", s)[-1]) else s
+
+
+def tidy(p, out):
+    out = copy.deepcopy(out or {})
+    rq = out.get("revision_questions")
+    if isinstance(rq, dict):
+        out["revision_questions"] = [{"code": c, "question": rq[question_key(c, i)]}
+                                     for i, c in enumerate(answered_codes(p)) if question_key(c, i) in rq]
+    name = first_name(p["display_name"])
+    for a in out.get("aspects") or []:
+        if a and a.get("level") != "Evidence unavailable" and a.get("evidence"):
+            answers = [blank_name(x.get("answer") or "", name) for x in p["answers"] if x["aspect"] == a.get("name")]
+            a["evidence"] = fit_evidence(a["evidence"], answers)
+    if isinstance(out.get("question"), str):
+        out["question"] = fix_ask(out["question"])
+    for r in out.get("revision_questions") or []:
+        if r and isinstance(r.get("question"), str):
+            r["question"] = fix_ask(r["question"])
+    return out
 
 
 def check_paper(p, out):
@@ -247,14 +344,14 @@ def check_paper(p, out):
     if words(out.get("how_you_did")) > 60:
         problems.append("how_you_did over 60 words")
     q = (out.get("question") or "").strip()
-    if not q.endswith("?") or words(q) > 35:
+    if not QEND.search(q) or words(q) > 35:
         problems.append("question must be one question under 35 words")
     answered = [x["code"] for x in p["answers"] if not is_blank(x.get("answer"))]
     rq = out.get("revision_questions", [])
     if [r["code"] for r in rq] != answered:
         problems.append("revision questions do not match the answered slides")
     for r in rq:
-        if not r["question"].strip().endswith("?") or words(r["question"]) > 30:
+        if not QEND.search(r["question"].strip()) or words(r["question"]) > 30:
             problems.append("revision question for %s must be one question under 30 words" % r["code"])
     student_text = " ".join([out.get("how_you_did", ""), q] + [r["question"] for r in rq])
     if DASHES.search(student_text):
@@ -388,7 +485,7 @@ def collect(api, id_map, state, out_dir, models, wait=0, poll=30, save=lambda st
                     entry["problems"] = ["model declined"]
                 else:
                     try:
-                        out = json.loads(text_of(msg))
+                        out = tidy(p, json.loads(text_of(msg)))
                         entry["problems"] = check_paper(p, out)
                     except (ValueError, KeyError, TypeError):
                         entry["problems"] = ["reply was not valid JSON"]

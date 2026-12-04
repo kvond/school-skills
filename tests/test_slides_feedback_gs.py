@@ -147,6 +147,107 @@ class SlidesFeedbackGs(unittest.TestCase):
         got, = gs(["sftReadDeck_", [slides]])[:-1]
         self.assertEqual([a["code"] for a in got["answers"]], ["NOTES:1:CA1"])
 
+    def test_capitals_after_the_label_stay_the_answer(self):
+        # Review of #47: a short answer such as "AB", or an answer typed in capitals, is the student's.
+        slides = [
+            {"title": "ABO", "boxes": ["ABO", "Which markers are on type AB cells?", "Your answer", "AB"], "notes": ""},
+            {"title": "Three tests", "boxes": ["Three tests", "Your answers", "1   SCREENING",
+                                               "The screening test is positive. What can you say so far?",
+                                               "THE BLOOD IS HUMAN"], "notes": ""},
+        ]
+        got, = gs(["sftReadDeck_", [slides]])[:-1]
+        one, two = got["answers"]
+        self.assertEqual((one["question"], one["answer"]), ("Which markers are on type AB cells?", "AB"))
+        self.assertEqual(two["question"], "1 SCREENING The screening test is positive. What can you say so far?")
+        self.assertEqual(two["answer"], "THE BLOOD IS HUMAN")
+
+    def test_unmarked_decks_are_read_together(self):
+        def deck(name, why, tests, define, drop_patterns=False):
+            slides = [
+                {"title": "Fingerprints", "boxes": ["Fingerprints", "Name: " + name], "notes": ""},
+                {"title": "Ridge patterns", "boxes": ["Ridge patterns", "Loops, whorls and arches."], "notes": ""},
+                {"title": "Why prints differ", "boxes": ["Why prints differ", "Why do twins have different prints?",
+                                                         "Your answer"] + why, "notes": ""},
+                {"title": "Three tests", "boxes": ["Three tests", "Your answers", "1   SCREENING",
+                                                   "2   SPECIES (precipitin test )",
+                                                   "The species test shows human blood. What do you know now?"] + tests,
+                 "notes": ""},
+                {"title": "Define", "boxes": ["Define", "screening test"] + define, "notes": ""},
+                {"title": "", "boxes": ["Next: slide 6"], "notes": ""},
+            ]
+            return [s for s in slides if not (drop_patterns and s["title"] == "Ridge patterns")]
+        decks = [deck("Avery Q.", ["Because the womb presses each finger differently"], ["THE BLOOD IS HUMAN"],
+                      ["a first check before other tests"]),
+                 deck("Jordan T.", ["Pressure in the womb"], ["AB"], [], drop_patterns=True),
+                 deck("Riley S.", [], [], [])]
+        common, marked = gs(["sftCommon_", [decks]], ["sftMarked_", [decks[0]]])[:-1]
+        self.assertFalse(marked)
+        got = gs(*[["sftReadDeck_", [d, common]] for d in decks])[:-1]
+        for g in got:
+            self.assertEqual([a["code"] for a in g["answers"]], ["AUTO:3", "AUTO:4", "AUTO:5"])
+            self.assertEqual(g["aspects"], ["The lesson idea"])
+            self.assertEqual(g["answers"][1]["question"], "1 SCREENING 2 SPECIES (precipitin test ) "
+                                                          "The species test shows human blood. What do you know now?")
+            self.assertEqual(g["answers"][2]["question"], "screening test")
+        self.assertEqual([a["answer"] for a in got[0]["answers"]],
+                         ["Because the womb presses each finger differently", "THE BLOOD IS HUMAN",
+                          "a first check before other tests"])
+        self.assertEqual([a["answer"] for a in got[1]["answers"]], ["Pressure in the womb", "AB", ""])
+        self.assertEqual([a["answer"] for a in got[2]["answers"]], ["", "", ""])
+        text = json.dumps([got, common])
+        for name in ("Avery", "Jordan", "Riley"):
+            self.assertNotIn(name, json.dumps(got))
+        # The same lesson block for every unmarked paper, so it is read from cache.
+        blocks = gs(*[["sftLessonBlock_", [dict(course="Forensics", lesson="Fingerprints", names=[], allNames=[],
+                                                 aspects=g["aspects"], answers=g["answers"])]] for g in got])[:-1]
+        self.assertEqual(len(set(blocks)), 1)
+        self.assertTrue(text)
+
+    def test_schema_has_a_field_for_every_answered_slide(self):
+        p1, p2 = PAPERS[0], PAPERS[1]
+        blank = dict(p1, answers=[dict(a, answer="") for a in p1["answers"]])
+        got = gs(*[["sftSchemaFor_", [js_paper(p)]] for p in (p1, p2, blank)])[:-1]
+        self.assertEqual(got, [bf.schema_for(p) for p in (p1, p2, blank)])
+        rq = got[1]["properties"]["revision_questions"]
+        self.assertEqual(rq["required"], ["q1_NOTES_99_CA1", "q2_NOTES_99_CA2"])
+        self.assertEqual(rq["additionalProperties"], False)
+        self.assertEqual(got[0]["properties"]["revision_questions"]["required"], ["q1_NOTES_99_CA1"])
+        self.assertEqual(got[2], bf.SCHEMA)
+
+    def test_reply_is_tidied_like_python_then_checked(self):
+        p2 = PAPERS[1]
+        reply = dict(GOOD_2, aspects=[
+            {"name": GOOD_2["aspects"][0]["name"], "level": "Beginning", "evidence": "From the soil!"},
+            {"name": GOOD_2["aspects"][1]["name"], "level": "Proficient",
+             "evidence": "Energy leaves as heat, so it has to keep coming from the Sun."}],
+            question="Why does a tree keep growing if soil weight stays the same.",
+            revision_questions={"q1_NOTES_99_CA1": "What else besides soil could add mass",
+                                "q2_NOTES_99_CA2": "You wrote \"leaves as heat.\" Where does the heat go?\""})
+        far = dict(BAD_2)  # quotes that are not the student's words stay, and the checks catch them
+        got = gs(["sftTidy_", [js_paper(p2), reply]], ["sftTidy_", [js_paper(p2), far]])[:-1]
+        self.assertEqual(got, [bf.tidy(p2, reply), bf.tidy(p2, far)])
+        ok, still = got
+        self.assertEqual([a["evidence"] for a in ok["aspects"]],
+                         ["from the soil", "energy leaves as heat so it has to keep coming from the sun"])
+        self.assertEqual([r["code"] for r in ok["revision_questions"]], ["NOTES:99:CA1", "NOTES:99:CA2"])
+        self.assertEqual(ok["question"], "Why does a tree keep growing if soil weight stays the same?")
+        self.assertEqual(ok["revision_questions"][0]["question"], "What else besides soil could add mass?")
+        self.assertEqual(still["aspects"], BAD_2["aspects"])
+        checks = gs(["sftCheck_", [js_paper(p2), ok]], ["sftCheck_", [js_paper(p2), still]])[:-1]
+        self.assertEqual(checks[0], [])
+        self.assertEqual(bf.check_paper(p2, ok), [])
+        self.assertIn("evidence is not the student's own words", checks[1])
+
+    def test_long_exact_quote_is_cut_to_25_words(self):
+        words = ("the stain could be blood but a screening test only gives a clue so the lab still has to "
+                 "run a species test and then a blood type test before it can rule anyone out at all")
+        p = dict(PAPERS[1], answers=[dict(PAPERS[1]["answers"][0], answer=words), PAPERS[1]["answers"][1]])
+        reply = dict(GOOD_2, aspects=[dict(GOOD_2["aspects"][0], evidence=words), GOOD_2["aspects"][1]])
+        got, = gs(["sftTidy_", [js_paper(p), reply]])[:-1]
+        self.assertEqual(got, bf.tidy(p, reply))
+        self.assertEqual(got["aspects"][0]["evidence"], " ".join(words.split()[:25]))
+        self.assertEqual(bf.check_paper(p, got), [])
+
     def test_results_and_cost(self):
         p = js_paper(PAPERS[0])
         usage = {"input_tokens": 300, "cache_creation_input_tokens": 1200, "cache_read_input_tokens": 0,
