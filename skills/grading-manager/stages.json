@@ -323,7 +323,7 @@
           "next_action": "Write the Revision Paper with student-feedback. Reuse a matching verified report instead of writing a second one. Save it once in the student's private folder, reopen it, and add it to the one dated all-class print packet. Link the packet in Printables and the student's copy on the Submission audit tab and on the class tab (Revision cell; Copy Report in the Feedback cell). When the copy check finds word-for-word matching written answers, or more than 25% of a student's words estimated to come from AI or another source, also write a Copy Report and place it right after that student's paper.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
-          "destination": "the student's private folder; the dated all-class print packet in FILES; Grading Checklist, Last run date tab (packet link) Submission audit tab (copy link) and class tab (Revision and Feedback cells)",
+          "destination": "the student's private folder; the dated all-class print packet in FILES; Grading Checklist, Last run date tab (packet link), Submission audit tab (copy link) and class tab (Revision and Feedback cells)",
           "verify": "Reopen the saved PDF and the packet: expected pages, source match and private access. Print-ready is not printed.",
           "receipt": "today's Last run date row, Printables count, linked to the packet PDF",
           "rule_link": "../student-feedback/SKILL.md",
