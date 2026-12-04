@@ -14,12 +14,16 @@ No student data in GitHub, except standing rules Katherine gives about one stude
 
 ---
 
+## Executor portability (Katherine, December 4, 2026)
+
+Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. The scheduled task sends a prompt only, and actual browser work starts from her reply. Friday's prompt can arrive while the Go-started import is pending; hold actual grade-letter entry until its required posting is verified. No per-note approval is added.
+
 ## When
 
 | Note | When |
 |---|---|
 | Daily lesson note | After each Biology class: Mon, Wed, 2:15 PM |
-| Friday letter | Friday 2:30 PM, after the 2:15 grade import |
+| Friday letter prompt | Friday 2:30 PM; actual letter entry waits for verified grade posting and Katherine's reply |
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
@@ -121,3 +125,4 @@ For each note, in her UDEL Chrome:
 One short line to her: entered and checked, held (with why), so she knows what to look over. No student details in Slack or GitHub.
 
 No grade, guardian record or sharing changes.
+

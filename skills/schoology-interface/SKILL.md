@@ -26,6 +26,11 @@ key available to her (Katherine, 2026-12-03); never plan or suggest one. Claude 
 that writes the Agenda (§1). One browser worker at a time. School Claude and Dot no longer run
 any part of this skill (Katherine, 2026-12-03).
 
+
+## Executor portability (Katherine, December 4, 2026)
+
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. An eligible replacement uses the same approved signed-in UD Chrome on Katherine's Windows computer, starts only from her Go or equivalent direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the four-step procedure in section 6.
+
 ## 0. Sources, and the older rules this replaces
 
 | Source | What it supplies |
@@ -206,3 +211,4 @@ remove Missing for work given out and not turned in (step 3), then do §2 for
 every current Biology, A&P and Forensics section. Write the Posted log row and post one short
 list. Course, section and lesson only; no student names, work or grades.
 ```
+
