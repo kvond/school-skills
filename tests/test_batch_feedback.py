@@ -186,6 +186,16 @@ class NamesThatAreWords(unittest.TestCase):
         out["how_you_did"] = "Nice thinking, Will. The energy question was blank."
         self.assertIn("student text names the student", bf.check_paper(p, out))
 
+    def test_ordinary_names_are_blanked_in_any_case(self):
+        self.assertEqual(bf.blank_name("avery thinks the plant takes in co2", "Avery"),
+                         "[name] thinks the plant takes in co2")
+        self.assertEqual(bf.blank_name("my name is jordan and i think soil", "Jordan"),
+                         "my name is [name] and i think soil")
+        self.assertEqual(bf.blank_name("Me and avery think so. Avery said soil", "Avery"),
+                         "Me and [name] think so. [name] said soil")
+        out = dict(GOOD_1, how_you_did="nice work, avery. The energy question was blank.")
+        self.assertIn("student text names the student", bf.check_paper(PAPERS[0], out))
+
 
 class Interruption(unittest.TestCase):
     def test_retry_batch_is_saved_before_the_wait_and_never_sent_twice(self):

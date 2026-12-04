@@ -106,19 +106,34 @@ def first_name(display_name):
     return (display_name or "").strip().split(" ")[0]
 
 
+# First names that are also everyday English words. Only these get the narrower,
+# capitalization-based blanking; every other name is blanked in any case.
+WORD_NAMES = set("""
+will may mark grace hope rose faith joy june april august summer autumn sky chase hunter
+bill art jack ray dawn max bob sue pat rob drew lane reed rich frank sterling page
+holly ivy lily daisy iris violet jade amber ruby pearl crystal honey star storm rain
+river brook ocean forest stone wade gray grey penny buddy angel destiny harmony
+patience charity justice royal king prince major hero sunny cherry hazel olive
+rocky dash ace sage glen dale cliff guy chance chip dusty bud mason miles
+""".split())
+
 SENTENCE_START = re.compile(r"(?:^|[.!?:;]\s+|\n\s*|[\"'(]\s*)$")
 
 
 def name_spots(text, name):
     """Where the student's first name stands as a name, not as an ordinary word.
 
-    Names like Will, May, Mark or Grace are also words, so only the name as written
+    Most names are blanked in any case ("avery thinks" too). Names in WORD_NAMES,
+    like Will, May, Mark or Grace, are also words, so for them only the name as written
     (capitalized, or in capitals) counts. At the start of a sentence a capital is no
     sign, so there it counts unless the same word turns up in lower case in TEXT,
     which shows it is a word this text uses ("Will the cell ... it will divide").
     """
     if not name or len(name) < 2:
         return []
+    if name.lower() not in WORD_NAMES:
+        # An ordinary name: every copy, in any case, is the name.
+        return [m.span() for m in re.finditer(r"(?i)\b%s\b" % re.escape(name), text)]
     word_also = re.search(r"\b%s\b" % re.escape(name.lower()), text) is not None
     spots = []
     for m in re.finditer(r"\b(%s|%s)\b" % (re.escape(name), re.escape(name.upper())), text):
