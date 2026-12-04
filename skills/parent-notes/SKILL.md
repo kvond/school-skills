@@ -109,7 +109,7 @@ Don't stop for her yes on each note. Ask her first only for open questions, such
 For each note, in her UDEL Chrome:
 
 1. Check no note for this student was already saved today (or this week, for Friday).
-2. Reopen SIS Contacts. Select the student (Self) and only the guardians from section 3.
+2. Reopen SIS Contacts. Select only the guardians from section 3.
 3. Paste the note text exactly. Save.
 4. Reopen the note. Confirm text, student and recipients match.
 5. Unsure it saved? Stop on that note and tell her. Don't retry.
