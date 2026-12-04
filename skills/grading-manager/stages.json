@@ -320,7 +320,7 @@
             "where": "the student's private folder and the dated print packet; Grading Checklist, Last run date tab, Printables column",
             "proves": "the saved Feedback PDF for this student and lesson, reopened, inside the verified new-only packet, and counted in that day's Printables"
           },
-          "next_action": "Write the Revision Paper with student-feedback. Reuse a matching verified report instead of writing a second one. Save it once in the student's private folder, reopen it, and add it to the one dated new-only print packet.",
+          "next_action": "Write the Revision Paper with student-feedback. Reuse a matching verified report instead of writing a second one. Save it once in the student's private folder, reopen it, and add it to the one dated new-only print packet. When the copy check finds word-for-word matching written answers, or more than 25% of a student's words estimated to come from AI or another source, also write a Copy Report and place it right after that student's paper.",
           "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "the student's private folder; the dated print packet; Grading Checklist, Last run date tab",
