@@ -82,6 +82,12 @@ A problem with one student's work is recorded in a private record that already e
 - **A Lesson Host follow-up that can't be matched to its answer:** nothing to record. The Lesson Host posts nothing for that answer and offers no revision box; the sweep counts only rows in `C09 Feedback` ([Cycle 09 section](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision)).
 - **Paper or Slides feedback that can't be matched,** because of an unclear identity, a missing or misplaced revision, or a file or version problem: the reason goes privately in the Teacher Notes of the teacher-only Growth record for that class and lesson, and no student page is printed for it ([student-feedback](../student-feedback/SKILL.md), parts 1 and 4).
 
+## Individual students
+
+Katherine's standing rules about one student (Katherine, 2026-12-04: these go in the skills now that the repos are private). Check each name before acting on that student's work.
+
+- **Shanise N.:** she has left the school. Make no updates for her: no scoring, feedback, notes, records or name-match fixes. Her words (Dec 3, 2026, main chat): "shanise left the school delete all updates on that." Her old records stay as they are; deleting them needs Katherine's yes.
+
 ## Where a teacher handoff is sent
 
 A teacher handoff is a stage Katherine owns. It exists only when she has something to do that no AI can do or verify for her. [STAGES.md](STAGES.md) lists each one with its action, when it is needed and the private file to open, named but never linked in GitHub; the live link is added from private records when the handoff is sent. The exceptions under "Only when it comes up" there arise only when something goes wrong.

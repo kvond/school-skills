@@ -10,7 +10,7 @@ Biology only. I-Tracker Pro only, not email.
 **Owner:** Claude Duet, in Katherine's signed-in UDEL Chrome.
 **Rule that never changes:** she sees every exact note and its guardians and says yes before anything is entered. Entering a note in I-Tracker sends it.
 
-No student names or student data in GitHub. Exports and drafts stay in Red Clay Drive and the chat.
+No student data in GitHub, except standing rules Katherine gives about one student, in [Individual students](#individual-students) (Katherine, 2026-12-04, once the repos were private). Exports and drafts stay in Red Clay Drive and the chat.
 
 ---
 
@@ -38,7 +38,7 @@ A scheduled run can't use her Chrome. It posts that notes are ready to draft and
 
 ## 2. Draft
 
-Every Biology student gets a note, whatever the score.
+Every Biology student gets a note, whatever the score, except a student named in [Individual students](#individual-students).
 
 ### Mon/Wed note
 
@@ -80,6 +80,12 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 ### Example (Friday letter)
 
 > Hi [Name] and family, here is where [Name]'s Biology grade stands this week. [Name] has [grade]% in Schoology right now. The [assignment] was due [date] and is now too late for credit, but the [assignment] can still be turned in until [last day]. Thank you! Dr. V
+
+### Individual students
+
+Katherine's standing rules about one student. Check each name before drafting.
+
+- **Davian:** no note of any kind, daily or Friday. Her words (Dec 2, 2026, main chat): "Never include Davion in these notes."
 
 ---
 
