@@ -52,6 +52,32 @@ Three lines, first thing under the title:
 
 - **With:** the phenomenon, demo, activity or sim she teaches it with.
 
+## Critical aspects → Variation Theory questions (2026-12-04)
+
+In every lesson guide, give each critical aspect its own heading. State the
+distinction students need to see in one plain sentence. Under it, list the
+Variation Theory moves actually used, in lesson order. For each move:
+
+- Name it and say in one short phrase what it does **in this lesson**.
+- Put the actual student question or prompt directly beneath it, linked to its
+  exact slide or lesson-host screen. Keep the three tier questions together.
+- For a Contrast, say what changes and what stays the same. For a Build a Rule,
+  name what the new cases preserve. For a Pattern Break, name the limit it tests.
+  For Fusion, name the aspects students must use together to explain the whole.
+  For a What if, name the changed condition and what stays fixed.
+
+Put a move that uses multiple aspects once under **Together**, naming those
+aspects. Fusion is not a recap, and a What if tests a changed case rather than
+creating the guided fusion. Do not invent a move or equate a publisher's activity
+with one without evidence. Mark a missing planned move in one line; omit unused
+conditional moves. Keep this in the teacher guide, not on student slides.
+
+Refresh existing guides in place from the current linked lesson, not an old
+copy. Keep prep links and the brief at the top. Before delivery, open each
+question link and compare the wording with the actual student prompt.
+For the move names and meanings, see [VT question types](../vt-skill/reference/01-words.md)
+and [Dynamic fusion](../vt-skill/reference/18-dynamic-fusion.md).
+
 ## Katherine's own VT decks: the guide replaces the teaching notes (2026-11-23)
 
 Katherine, 2026-11-23: the VT teaching notes are the same thing as the teacher guide.
@@ -182,6 +208,7 @@ stopped.
 
 - Every link opens the intended target. Check each one; list any that did not open.
 - For Katherine's own units, verify the Day 1 linked overview against the lesson divisions, and check that tentative choices and stale files are labeled separately.
+- Every critical aspect has its linked prompts grouped under the real moves, with combined prompts listed once under Together.
 - Every section has all the parts in §2.4. A section without critical aspects or a
   print/project line is not finished.
 - Claims about the science or the software match the publisher's documents.
