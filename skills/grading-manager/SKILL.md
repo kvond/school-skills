@@ -86,7 +86,7 @@ A problem with one student's work is recorded in a private record that already e
 
 Katherine's standing rules about one student (Katherine, 2026-12-04: these go in the skills now that the repos are private). Check each name before acting on that student's work.
 
-- **Shanise N.:** she has left the school. Make no updates for her: no scoring, feedback, notes, records or name-match fixes. Her words (Dec 3, 2026, main chat): "shanise left the school delete all updates on that." Her old records stay as they are; deleting them needs Katherine's yes.
+- **Shanise N.:** has left the school. Make no updates for this student: no scoring, feedback, notes, records or name-match fixes. Katherine's words (Dec 3, 2026, main chat): "shanise left the school delete all updates on that." This student's old records stay as they are; deleting them needs Katherine's yes.
 
 ## Where a teacher handoff is sent
 

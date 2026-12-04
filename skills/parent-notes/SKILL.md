@@ -85,7 +85,7 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 
 Katherine's standing rules about one student. Check each name before drafting.
 
-- **Davian:** no note of any kind, daily or Friday. Her words (Dec 2, 2026, main chat): "Never include Davion in these notes."
+- **Davian** (roster spelling; dictated as "Davion"): no note of any kind, daily or Friday. Katherine's words (Dec 2, 2026, main chat): "Never include Davion in these notes."
 
 ---
 
