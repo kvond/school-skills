@@ -43,8 +43,11 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
 
 - One lesson at a time; more than 80 decks is refused.
 - The student's name for blanking comes from the deck's owner or editors other than Katherine.
-  When none is found the row says `(name not found)` and the answers go unblanked; answer slides
-  rarely hold a name.
+  The first name is blanked as in batch_feedback.py; the last name only where written as a name,
+  so words like "moss" stay. When no name is found the row says `(name not found)`, the answers go
+  unblanked (answer slides rarely hold a name) and a question taken from the slide before an
+  answer is left out. Aspect names go as written; a deck whose aspect names hold the student's
+  name is not sent.
 - The lesson name is `LESSON`, else the folder's name; never a deck's file name, which can hold the
   student's name. Course is `COURSE`, else "Science". Every part of the student's name is blanked
   from the lesson, course and question text too.
