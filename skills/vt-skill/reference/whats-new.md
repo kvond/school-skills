@@ -52,6 +52,7 @@ Rules for teacher guides, worksheets, lab sheets and Schoology are not deck rows
 | 27 | 2026-12-02 | All | Every original slide of the teacher's deck is still present, in its original order, with its own text and pictures; VT slides and critical-aspect labels are added around it. Nothing original was deleted, merged or replaced. | SKILL.md §2 step 6 (Katherine, 2026-12-02) | any |
 | 28 | 2026-12-03 | All | Before each Build a Rule, two or three generalisation cases keep the critical aspect the same and change only surface details, on the Build a Rule slide or one picture slide right before it. The rule sentence, its marker and its binding are unchanged. | [Authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03); §2.1; §7 | any |
 | 29 | 2026-12-03 | All | After each Pattern Break, an unscored "Always, sometimes or never?" check: two or three statements about the aspect, a choice and one example or counterexample each, answers in the teacher guide; no writing box, code or slide-type marker. | [Authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03); §2.1; §7 | any |
+| 30 | 2026-12-04 | All | A generated picture is allowed only where Biology Corner and Commons had none; it carries no text labels, and its record names Gemini, the date and who checked it for scientific accuracy. Replaces §6's ban on generated images. | [§6](06-images.md) | any |
 
 ## Adding a row
 

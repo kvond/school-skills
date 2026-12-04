@@ -35,11 +35,21 @@ which applies to Biology, Forensics and A&P.
 
 **Where to get an image**
 
-- Use Wikimedia Commons only. Public domain and CC0 are best. CC BY and CC BY-SA
-  are acceptable if you record the attribution.
+- Take pictures in the order [lesson-style](../../lesson-style/SKILL.md#pictures)
+  gives: Biology Corner images first, then real Wikimedia Commons photos. On
+  Commons, public domain and CC0 are best. CC BY and CC BY-SA are acceptable if
+  you record the attribution.
 - Never use a photograph from a news site.
-- Never use an image from a generative model. These models corrupt biological
-  labels. An incorrect label is worse than no image.
+- **Generated images are allowed (Katherine, 2026-12-04).** School Gemini may
+  make an image for a deck when Biology Corner and Commons have none that shows
+  the case clearly. A generated image carries no text labels: no words, letters
+  or numbers on the picture, because these models corrupt biological labels and an
+  incorrect label is worse than no image. Before it goes in a deck, check it for
+  scientific accuracy against the lesson's source: the structure, proportions,
+  colour and setting are right for the organism or process, and nothing in it
+  shows a feature the real case does not have. If it fails, leave the slot empty
+  or use another source. This replaces the earlier rule that never allowed an
+  image from a generative model.
 - Prefer an image with no label. A caption that names the category gives the
   student the discrimination that the slide asks the student to make.
 
@@ -59,6 +69,8 @@ which applies to Biology, Forensics and A&P.
    image count alone does not establish this pass.
 
 **What to record.** Record `LicenseShortName`, `Artist`, `LicenseUrl`, and the URL
-of the Commons page for each image. Record them when you get the image. Make two
+of the Commons page for each image. For a generated image, record "Generated with
+Gemini", the date, and who checked it for accuracy. Record them when you get the
+image. Make two
 outputs: an `.md` table of the licenses, and an **Image credits** slide at the end
 of the deck.
