@@ -532,7 +532,9 @@ function collectSlidesFeedbackTest() {
     if (state.fails >= SFT_MAX_FAILS_ || old || priv) {
       sftStopChecking_();
       MailApp.sendEmail(sftMe_(), 'Slides feedback test: stopped checking',
-        'The Slides feedback test stopped checking its batch for ' + state.lesson + ': ' + err.message.slice(0, 300) +
+        'The Slides feedback test stopped checking its batch for ' + state.lesson + ': ' +
+        (priv ? 'its results sheet is not private to you any more, and that sheet holds student work. ' +
+          'Make it private or move it to the trash' : err.message.slice(0, 300)) +
         '. Nothing went to students. The batch id is still saved: run collectSlidesFeedbackTest after fixing this, ' +
         'or resetSlidesFeedbackTest to cancel it.');
     }
