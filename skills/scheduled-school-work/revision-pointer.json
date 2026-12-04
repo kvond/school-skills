@@ -1,6 +1,10 @@
 {
   "purpose": "Next past teaching week for the one-week revision in Two Week Lesson Preparation. Week numbers are Agenda weeks from the first week of school.",
-  "next_week": 1,
-  "last_revised_week": null,
-  "updated": "2026-12-02"
+  "next_week": 2,
+  "last_revised_week": 1,
+  "open_from_earlier_weeks": [
+    "Week 1 Biology, Lab Safety Symbols: guide rewritten; deck labels its aspect 'What makes a science class worth being in' but the guide says 'What a safety symbol is really telling you', so tagging stopped.",
+    "Week 1 Forensics, Sheppard Case: no teacher guide yet, so no aspects to tag from."
+  ],
+  "updated": "2026-12-04"
 }
