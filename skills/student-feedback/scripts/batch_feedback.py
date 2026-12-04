@@ -245,15 +245,16 @@ def build_requests(id_map, model, only=None):
 # ---------- checks ----------
 
 def words(text):
-    return len(re.findall(r"\b[\w']+\b", text or ""))
+    return len(re.findall(r"[\w']*\w[\w']*", text or ""))
 
 
 # ---------- tidying a reply (same as sftTidy_ in apps-script/SlidesFeedbackTest.gs) ----------
 # Before the checks: the revision questions for answered slides go back to a list in slide order;
 # a quote that is the student's words in the same order, but for case, punctuation or a small
-# spelling slip in a word of four or more letters, is replaced by the student's exact words there,
-# cut to 25 words; and a last sentence that starts like a question (What, Why, How, Do you...) but
-# ends in a full stop gets its question mark. A quote with a word added, missing or moved stays as
+# spelling slip (one letter) in a word of four or more letters, is replaced by the student's exact
+# words there, cut to 25 words; and a last sentence, or its part after the last comma, that starts
+# like a question (What, Why, How, Do you...) but ends in a full stop gets its question mark.
+# "What you wrote...", "When you test it..." and "If..." are not questions by their start. A quote with a word added, missing or moved stays as
 # written, and the checks catch it.
 
 def _tok(t):
@@ -277,8 +278,7 @@ def _same_word(a, b):
         return True
     if min(len(a), len(b)) < 4:
         return False
-    lim = 2 if max(len(a), len(b)) >= 8 else 1
-    return abs(len(a) - len(b)) <= lim and _lev(a, b) <= lim
+    return abs(len(a) - len(b)) <= 1 and _lev(a, b) <= 1
 
 
 def fit_evidence(ev, answers):
@@ -303,7 +303,8 @@ def fit_evidence(ev, answers):
     return ev
 
 
-ASKS = re.compile(r"^[\"'“‘(]*(?:(?:what|why|how|which|where|when|who|whose|if)\b"
+ASKS = re.compile(r"^[\"'“‘(]*(?:(?:what|why|how|which|where|when|who|whose)\b"
+                  r"(?!\s+(?:you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those)\b)"
                   r"|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\s+(?:you|your|it|its|this|that"
                   r"|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\b"
                   r"|(?:do|have)\s+(?:you|it|this|that|these|those|they|there|we|he|she)\b)", re.I)
@@ -315,7 +316,8 @@ def fix_ask(q):
     if not s or QEND.search(s):
         return s
     last = re.split(r"[.!?][\"'”’)]*\s+", s)[-1]
-    return re.sub(r"[.!]*$", "", s) + "?" if ASKS.search(last) else s
+    ask = ASKS.search(last) or ("," in last and ASKS.search(last[last.rindex(",") + 1:].strip()))
+    return re.sub(r"[.!]*$", "", s) + "?" if ask else s
 
 
 def tidy(p, out):

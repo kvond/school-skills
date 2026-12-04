@@ -267,6 +267,37 @@ class SlidesFeedbackGs(unittest.TestCase):
         for word in ("Avery", "Quill", "Jordan", "Tate", "Riley", "Shaw", "Sammy", "loop", "____", "womb"):
             self.assertNotIn(word, sent)
 
+    def test_lab_partners_slide_stays_out_of_other_papers(self):
+        # Second review of #50: three lab partners in five decks add a slide naming all three. It is
+        # not read, and the partner who typed more on it is held. With four partners in five decks
+        # the slide is read, and every student's name is blanked from the question.
+        group = "Ana Ruiz, Ben Cole, Cy Dale and Dee Fox"
+        def deck(name, drop, partner=False, more=False):
+            slides = [
+                {"title": "Bloodstains", "boxes": ["Bloodstains", "Name: " + name], "notes": ""},
+                {"title": "Drop shape", "boxes": ["Drop shape", "What does the drop shape tell you?", "Your answer", drop], "notes": ""},
+                {"title": "Direction", "boxes": ["Direction", "Which way was the drop moving?", "Your answer"], "notes": ""},
+            ]
+            if partner:
+                slides.append({"title": "Lab group", "boxes": ["Lab group", group] + (["we swabbed the door"] if more else []), "notes": ""})
+            return slides
+        names = ["Ana Ruiz", "Ben Cole", "Cy Dale", "Dee Fox", "Eli Park"]
+        roster = [part for n in names for part in n.split()]
+        for partners, extra in ((3, [1, 0, 0, 0, 0]), (4, [0, 0, 0, 0, 0])):
+            drops = ["round so it fell straight", "it fell from high up", "a tail points the way", "", "small and round"]
+            decks = [deck(n, drops[i], partner=i < partners, more=i == 0) for i, n in enumerate(names)]
+            common, = gs(["sftCommon_", [decks]])[:-1]
+            got = gs(*[["sftReadDeck_", [d, common]] for d in decks])[:-1]
+            self.assertEqual([g["extra"] for g in got], extra)
+            codes = ["AUTO:2"] if partners == 3 else ["AUTO:2", "AUTO:4"]
+            self.assertEqual([[a["code"] for a in g["answers"]] for g in got], [codes] * 5)
+            asked = gs(*[["sftClassQuestions_", [g["answers"], roster]] for g in got])[:-1]
+            sent = json.dumps([[a["question"] for a in q] + g["aspects"] + [a["answer"] for a in g["answers"]]
+                               for q, g in zip(asked, got)])
+            for word in roster:
+                self.assertNotIn(word, sent)
+            self.assertIn("What does the drop shape tell you?", sent)
+
     def test_quote_repair_keeps_word_order(self):
         p = dict(PAPERS[1], answers=[dict(PAPERS[1]["answers"][0],
                                           answer="I think plants get their mass from the soil they grow in becuase roots"),
@@ -283,11 +314,34 @@ class SlidesFeedbackGs(unittest.TestCase):
 
     def test_question_mark_only_for_questions(self):
         qs = ["Have another look at slide 3.", "Do the test again.", "Have you checked the control.",
-              "You wrote \"heat.\" Where does it go", "Can the stain identify a person."]
+              "You wrote \"heat.\" Where does it go", "Can the stain identify a person.",
+              "If you get stuck, look at your first answer again.", "What you wrote about heat is right.",
+              "When you test it, write down the color.", "If the drop fell from higher, what would change.",
+              "What if the stain came from below."]
         got = gs(*[["sftFixAsk_", [q]] for q in qs])[:-1]
         self.assertEqual(got, [bf.fix_ask(q) for q in qs])
         self.assertEqual(got, ["Have another look at slide 3.", "Do the test again.", "Have you checked the control?",
-                               "You wrote \"heat.\" Where does it go?", "Can the stain identify a person?"])
+                               "You wrote \"heat.\" Where does it go?", "Can the stain identify a person?",
+                               "If you get stuck, look at your first answer again.", "What you wrote about heat is right.",
+                               "When you test it, write down the color.", "If the drop fell from higher, what would change?",
+                               "What if the stain came from below?"])
+
+    def test_quote_repair_never_swaps_a_word_for_its_opposite(self):
+        pairs = [("decrease", "increase"), ("exothermic", "endothermic"), ("hypotonic", "hypertonic"), ("becuase", "because")]
+        got = gs(*[["sftSameWord_", [a, b]] for a, b in pairs])[:-1]
+        self.assertEqual(got, [bf._same_word(a, b) for a, b in pairs])
+        self.assertEqual(got, [False, False, False, True])
+        p = dict(PAPERS[1], answers=[dict(PAPERS[1]["answers"][0], answer="the cell will shrink because the water is hypertonic outside"),
+                                     PAPERS[1]["answers"][1]])
+        flip = dict(GOOD_2, aspects=[dict(GOOD_2["aspects"][0], evidence="the water is hypotonic outside"), GOOD_2["aspects"][1]])
+        got, = gs(["sftTidy_", [js_paper(p), flip]])[:-1]
+        self.assertEqual(got, bf.tidy(p, flip))
+        self.assertEqual(got["aspects"][0]["evidence"], "the water is hypotonic outside")
+
+    def test_word_count_matches_python(self):
+        texts = ["it ' s here", "' '", "students' prints don't match", "x' 'y", "rock'n'roll and _ too"]
+        got = gs(*[["sftWords_", [t]] for t in texts])[:-1]
+        self.assertEqual(got, [bf.words(t) for t in texts])
 
     def test_reply_is_tidied_like_python_then_checked(self):
         p2 = PAPERS[1]

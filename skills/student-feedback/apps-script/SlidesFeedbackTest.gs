@@ -127,6 +127,25 @@ function sftBlankStudent_(text, p) {
   });
   return text;
 }
+// Every lesson student's name parts (ROSTER), blanked where written as a name, from text that goes
+// to every paper alike: the questions, lesson and course. A line lab partners all typed can read as
+// the teacher's when they are 8 in 10 of the class; their names still do not reach other papers.
+function sftBlankClass_(text, roster) {
+  text = String(text || '');
+  (roster || []).forEach(function (n) {
+    sftNameSpots_(text, n, true).reverse().forEach(function (s) {
+      text = text.slice(0, s[0]) + '[name]' + text.slice(s[1]);
+    });
+  });
+  return text;
+}
+function sftClassQuestions_(answers, roster) {
+  return (answers || []).map(function (a) {
+    var b = JSON.parse(JSON.stringify(a));
+    b.question = sftBlankClass_(b.question, roster);
+    return b;
+  });
+}
 function sftHasName_(text, p) {
   return (p.names || []).some(function (n) { return sftNameSpots_(text, n).length; }) ||
     sftOtherNames_(p).some(function (n) { return sftNameSpots_(text, n, true).length; });
@@ -139,7 +158,7 @@ function sftIsBlank_(a) {
   var n = sftNorm_(a);
   return !n || ['(blank)', 'idk', "i don't know", 'n/a', '.'].indexOf(n) >= 0;
 }
-function sftWords_(t) { return (String(t || '').match(/[\p{L}\p{N}_']+/gu) || []).length; }
+function sftWords_(t) { return (String(t || '').match(/[\p{L}\p{N}_']*[\p{L}\p{N}_][\p{L}\p{N}_']*/gu) || []).length; }
 
 // ---------- reading one deck ----------
 
@@ -184,15 +203,17 @@ function sftMarked_(slides) {
   return slides.some(function (s) { return (s.boxes || []).join('\n').match(SFT_MARKER_); });
 }
 // Unmarked decks read together (the Forensics decks from Wk 13 on), when a lesson has three or
-// more. Every copy starts as the same deck. Only a slide that at least half the lesson's unmarked
-// decks have, and three or more, is read, and never the first (title) slide. On such a slide a
-// line that at least 8 in 10 of those decks have, and three or more, is the teacher's; any other
-// line is the student's. A slide where any student wrote a line is an answer slide for every
+// more. Every copy starts as the same deck. Only a slide that at least 8 in 10 of the lesson's
+// unmarked decks have, and three or more, is read, and never the first (title) slide, so a slide
+// lab partners added is not read unless they are 8 in 10 of the class. On such a slide a line
+// that at least 8 in 10 of those decks have, and three or more, is the teacher's; any other line
+// is the student's. A slide where any student wrote a line is an answer slide for every
 // paper, coded AUTO:<slide number>; its number is where most decks have it, and its question is
 // the teacher's lines there. Slides are matched by title (or first line), not position, so one
 // deleted slide does not shift the rest. A line on any other slide is never sent; a deck with a
 // line of its own on such a slide (a renamed title, an added slide) is held back whole, so its
-// answer is not lost unseen. Fill-in blanks (___) and lines starting "Name:" are left out. A
+// answer is not lost unseen. Every student's name in the lesson is blanked from the questions
+// (sftPapers_). Fill-in blanks (___) and lines starting "Name:" are left out. A
 // prompt most students rewrote can read as the answer in a deck that left it as it was.
 var SFT_SKIP_LINE_ = /^(next:|back to slide|critical aspect:|names?\s*(?:[:\-–—_]|$))/i;
 var SFT_NAME_LINE_ = /^\s*names?\s*(?:[:\-–—_]|$)/i;
@@ -216,7 +237,7 @@ function sftSkipLine_(l) {
   var low = sftNorm_(l).replace(/[:.]$/, '');
   return SFT_SKIP_LINE_.test(l) || /_{3,}/.test(l) || SFT_LABELS_.indexOf(low) >= 0 || SFT_BOILER_.indexOf(low) >= 0;
 }
-function sftSlideBar_(n) { return Math.max(3, Math.ceil(n / 2)); }
+function sftSlideBar_(n) { return Math.max(3, Math.ceil(0.8 * n)); }
 function sftLineBar_(e) { return Math.max(3, Math.ceil(0.8 * e.decks)); }
 function sftTeacherLine_(e, l) { return (e.lines[sftNorm_(l)] || 0) >= sftLineBar_(e); }
 function sftStudentLine_(e, l) { return !sftTeacherLine_(e, l) && !sftSkipLine_(l); }
@@ -409,10 +430,11 @@ function sftRequests_(papers, model) {
 
 // Before the checks: the revision questions for answered slides go back to a list in slide order;
 // a quote that is the student's words in the same order, but for case, punctuation or a small
-// spelling slip in a word of four or more letters, is replaced by the student's exact words there,
-// cut to 25 words; and a last sentence that starts like a question (What, Why, How, Do you...) but
-// ends in a full stop gets its question mark. A quote with a word added, missing or moved stays as
-// written, and the checks catch it.
+// spelling slip (one letter) in a word of four or more letters, is replaced by the student's exact
+// words there, cut to 25 words; and a last sentence, or its part after the last comma, that starts
+// like a question (What, Why, How, Do you...) but ends in a full stop gets its question mark. "What
+// you wrote...", "When you test it..." and "If..." are not questions by their start. A quote with
+// a word added, missing or moved stays as written, and the checks catch it.
 function sftTok_(t) { return sftNorm_(t).replace(/[^\p{L}\p{N}_]/gu, ''); }
 // Edits between two words, a swap of two neighbouring letters counting as one.
 function sftLev_(a, b) {
@@ -430,8 +452,7 @@ function sftLev_(a, b) {
 function sftSameWord_(a, b) {
   if (a === b) return true;
   if (Math.min(a.length, b.length) < 4) return false;
-  var lim = Math.max(a.length, b.length) >= 8 ? 2 : 1;
-  return Math.abs(a.length - b.length) <= lim && sftLev_(a, b) <= lim;
+  return Math.abs(a.length - b.length) <= 1 && sftLev_(a, b) <= 1;
 }
 function sftFitEvidence_(ev, answers) {
   var nev = sftNorm_(ev);
@@ -453,14 +474,17 @@ function sftFitEvidence_(ev, answers) {
   }
   return ev;
 }
-var SFT_ASKS_ = new RegExp('^["\'\u201c\u2018(]*(?:(?:what|why|how|which|where|when|who|whose|if)\\b' +
+var SFT_ASKS_ = new RegExp('^["\'\u201c\u2018(]*(?:(?:what|why|how|which|where|when|who|whose)\\b' +
+  '(?!\\s+(?:you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those)\\b)' +
   '|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\\s+(?:you|your|it|its|this|that|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\\b' +
   '|(?:do|have)\\s+(?:you|it|this|that|these|those|they|there|we|he|she)\\b)', 'i');
 var SFT_QEND_ = /\?["'”’)]*$/;
 function sftFixAsk_(q) {
   var s = String(q || '').trim();
   if (!s || SFT_QEND_.test(s)) return s;
-  return SFT_ASKS_.test(s.split(/[.!?]["'\u201d\u2019)]*\s+/).pop()) ? s.replace(/[.!]*$/, '') + '?' : s;
+  var last = s.split(/[.!?]["'\u201d\u2019)]*\s+/).pop();
+  var ask = SFT_ASKS_.test(last) || (last.indexOf(',') >= 0 && SFT_ASKS_.test(last.slice(last.lastIndexOf(',') + 1).trim()));
+  return ask ? s.replace(/[.!]*$/, '') + '?' : s;
 }
 function sftTidy_(p, out) {
   out = JSON.parse(JSON.stringify(out || {}));
@@ -671,16 +695,20 @@ function sftPapers_() {
   var lesson = sftProps_().getProperty('LESSON') || got.folderName;
   if (!lesson) throw Error('Add script property LESSON with the lesson name (it is taken from the folder name only when DECKS is a folder).');
   var papers = [], skipped = [];
-  var decks = got.files.map(function (f) { return { file: f, slides: sftSlidesOf_(SlidesApp.openById(f.getId())) }; });
+  var decks = got.files.map(function (f) {
+    return { file: f, slides: sftSlidesOf_(SlidesApp.openById(f.getId())), who: sftStudent_(f) };
+  });
+  var roster = [];
+  decks.forEach(function (d) { d.who.allNames.forEach(function (n) { if (roster.indexOf(n) < 0) roster.push(n); }); });
+  course = sftBlankClass_(course, roster); lesson = sftBlankClass_(lesson, roster);
   var common = sftCommon_(decks.filter(function (d) { return !sftMarked_(d.slides); }).map(function (d) { return d.slides; }));
   decks.forEach(function (d) {
-    var f = d.file, read = sftReadDeck_(d.slides, common);
+    var f = d.file, read = sftReadDeck_(d.slides, common), who = d.who;
     if (!read.answers.length) { skipped.push(f.getName()); return; }
     if (read.extra) { skipped.push(f.getName() + ' (not sent: typed on a slide the other decks do not have)'); return; }
-    var who = sftStudent_(f);
     if (read.together && !who.names.length) { skipped.push(f.getName() + ' (not sent: student name not found)'); return; }
     var p = { deck: f.getId(), display: who.display, names: who.names, allNames: who.allNames,
-      course: course, lesson: lesson, aspects: read.aspects, answers: read.answers };
+      course: course, lesson: lesson, aspects: read.aspects, answers: sftClassQuestions_(read.answers, roster) };
     var held = sftHold_(p);
     if (held) { skipped.push(f.getName() + ' (not sent: ' + held + ')'); return; }
     papers.push(p);
@@ -870,5 +898,6 @@ if (typeof module !== 'undefined') {
     sftHold_: sftHold_, sftDropFallback_: sftDropFallback_,
     SFT_SCHEMA_: SFT_SCHEMA_, sftWords_: sftWords_, sftSchemaFor_: sftSchemaFor_, sftTidy_: sftTidy_,
     sftFitEvidence_: sftFitEvidence_, sftFixAsk_: sftFixAsk_, sftCommon_: sftCommon_, sftMarked_: sftMarked_,
-    sftLev_: sftLev_ };
+    sftLev_: sftLev_, sftBlankClass_: sftBlankClass_, sftClassQuestions_: sftClassQuestions_,
+    sftSameWord_: sftSameWord_ };
 }
