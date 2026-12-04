@@ -28,6 +28,20 @@ SCRATCH=$(mktemp -d)
 python3 skills/student-feedback/scripts/render.py "$SCRATCH/report.json" "$SCRATCH/out.pdf"
 ```
 
+**Dated update — 2026-12-04: overnight batch writer on the API. Candidate, off until Katherine says yes.**
+Katherine, 2026-12-04: "I would want to do the overnight discount. I would like all of their answer slides." [batch_feedback.py](scripts/batch_feedback.py) writes the student text of a lesson_onepage Revision Paper (Biology, Forensics) through the Anthropic Message Batches API at half price, reading every answer slide, with the rules in [batch-feedback-system.md](reference/batch-feedback-system.md). Nothing changes in the 2:15 sweep, in decks or for students until she says yes; until then papers stay on the current route. A&P lessons_grouped papers are not covered.
+- What reaches the API: course, lesson, aspect names, questions, codes and answers, with the student's first name blanked where it stands as a name (a name that is also a word, like Will, is kept when it is used as the word). A last name or nickname a student writes in an answer is not blanked. Never the name field, date, IDs or section; requests are numbered p0001, p0002. The manifest, state file and output stay outside Git; the script refuses a path inside a checkout.
+- Model for each part (her order, 2026-12-02): Sonnet 5.5 at low effort writes the paper, matching her Lesson Host pick. Haiku 5.5 is an optional cheaper first pass (`--models claude-haiku-5-5,claude-sonnet-5-5`); any paper that fails a check goes to Sonnet. The checks themselves are code, no model: aspect names and order, evidence copied from the student's own answer, blanks as Evidence unavailable, word limits, one revision question per answered slide, no dashes or banned words, no AI or grade talk, no name. A paper that fails on the last model is held as "needs you". Opus and Fable are not needed.
+- Revision questions: the writer gives one question per answered slide. Students answer in the existing "Your revised answer" box with its DRAFT partner code on the same slide, so no slide is inserted and no deck is edited. Whether the printed paper lists all of them, instead of the one "question to think about", is Katherine's choice and waits in Executive's decision queue; until she chooses, render.py prints the one question and ignores the list.
+- Cost: `estimate` gives an offline figure; `collect` writes the real cost from the API's usage into summary.json. Cache hits across batch requests are best effort, so the real figure can be higher than the estimate.
+
+```sh
+python3 skills/student-feedback/scripts/batch_feedback.py estimate PRIVATE/manifest.json
+python3 skills/student-feedback/scripts/batch_feedback.py submit PRIVATE/manifest.json --state PRIVATE/state.json
+python3 skills/student-feedback/scripts/batch_feedback.py collect PRIVATE/manifest.json --state PRIVATE/state.json --out PRIVATE/out --wait 3600
+```
+The API key is the ANTHROPIC_API_KEY setting where the run happens, entered by Katherine herself, never pasted in chat.
+
 **1/6 — Scope, evidence, identity and conceptual feedback**
 
 This skill prepares lesson feedback, separate science-writing reports, teacher records and printable packets for Biology, Forensics and Anatomy/A&P. It never changes grades, completion scores, IC, Forms, decks or original student work. Conceptual levels are not numeric IC grades.
