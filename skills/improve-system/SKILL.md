@@ -80,7 +80,7 @@ Use this section for a failure found in the requested review or an existing scho
   - work on a `claude/` branch and open a draft PR;
   - get an independent review and run the checks;
   - merge only after that. Never push to main.
-- Sanitized documentation backups follow `ai-ops/review-and-merge.md`: an agent may merge after a second agent's independent review and passing checks (Katherine, 2026-12-01, `ai-ops/DECISIONS.md`).
+- Sanitized documentation backups follow `ai-ops/review-and-merge.md`: the reviewer merges after an independent review and passing checks (Katherine, 2026-12-01, `ai-ops/DECISIONS.md`). The reviewer is a separate review session under Katherine's one Claude account that did not write the change; there is no second Claude account (Katherine, 2026-12-04).
 - Use existing scoped approval for bounded follow-through, including approved skill upkeep under Working Agreement 22. Ask only if the change falls outside that scope or requires separate confirmation. Do not assume permission to change schedules, access, spending, or grading policy, or to delete anything.
 - Slack gets no student names, grades or feedback text.
 
