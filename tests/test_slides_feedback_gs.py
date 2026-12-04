@@ -328,6 +328,10 @@ class SlidesFeedbackGs(unittest.TestCase):
         self.assertEqual(one, [uni["email"]])
         got, = gs(["sftPickAll_", [[dict(d, fileName=f) for f, d in zip(files, sharers)], uni["email"]]])[:-1]
         self.assertEqual(got, ["", "Ben Cole", "Cy Dale", "Dee Fox"])
+        # A file name that also holds every part of the teacher's name still names the student.
+        named = [f.replace(" · Blood Evidence", " · Dr. V Blood Lab") for f in files]
+        got, = gs(["sftPickAll_", [[dict(d, fileName=f) for f, d in zip(named, sharers)], uni["email"]]])[:-1]
+        self.assertEqual(got, ["", "Ben Cole", "Cy Dale", "Dee Fox"])
 
     def test_lab_partners_who_shared_copies_are_still_found(self):
         # Two partners shared their copies with each other, so both are on every deck and count as

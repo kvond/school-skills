@@ -75,8 +75,10 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
   when that is not a teacher account. Teacher accounts are the account running the script and, with
   two or more decks, any account on more than half of them (Katherine's school and university
   accounts are on every copy), so neither is ever taken for the student, from whichever account the
-  script runs. The file name still wins for any account but the one running the script, so lab
-  partners who shared their copies with each other are each found on their own deck.
+  script runs, even when a file name holds the teacher's name ("... Dr. V Blood Lab"). The one
+  exception is a lab partner who shared their copy with the others: an account whose name is in
+  exactly one deck's file name and that owns at most one deck is not a teacher account, so each
+  partner is found on their own deck.
   The first name is blanked as in batch_feedback.py; the last name only where written as a name,
   so words like "moss" stay. When no name is found the row says `(name not found)`, the answers go
   unblanked (answer slides rarely hold a name) and a question taken from the slide before an

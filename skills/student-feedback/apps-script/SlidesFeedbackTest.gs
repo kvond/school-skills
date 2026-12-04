@@ -668,21 +668,20 @@ function sftDeckFiles_() {
   });
   return { files: files, folderName: folderName };
 }
+// True when every part of NAME is a word in FILENAME.
+function sftNameIn_(name, fileName) {
+  var parts = String(name || '').split(/\s+/).filter(String);
+  return parts.length > 0 && parts.every(function (w) { return sftWordRe_(sftEsc_(w), 'i').test(String(fileName || '')); });
+}
 // The student's full name: the person the deck is shared with (owner, editor, commenter or viewer)
 // whose every name part is in the deck's file name, since Schoology names each turned-in copy for
 // its student and leaves the student as an editor or commenter on a copy you own; else the deck's
-// owner when that is not a teacher account. ME (the account running the script) is never taken;
-// TEACHERS (accounts on most of the lesson's decks) are passed over only when no name matches, so
-// lab partners who shared their copies with each other are still found by the file name. '' when
-// no one fits.
+// owner when that is not a teacher account. ME (the account running the script) and TEACHERS are
+// never taken for the student. '' when no one fits.
 function sftPickStudent_(fileName, owner, people, me, teachers) {
   teachers = [].concat(me || [], teachers || []);
-  var inName = function (u) {
-    var parts = String(u.name || '').split(/\s+/).filter(String);
-    return parts.length > 0 && parts.every(function (w) { return sftWordRe_(sftEsc_(w), 'i').test(String(fileName || '')); });
-  };
-  var all = [owner].concat(people || []).filter(function (u) { return u && u.name && u.email !== me; });
-  var hit = all.filter(inName)[0];
+  var all = [owner].concat(people || []).filter(function (u) { return u && u.name && teachers.indexOf(u.email) < 0; });
+  var hit = all.filter(function (u) { return sftNameIn_(u.name, fileName); })[0];
   if (hit) return hit.name;
   return owner && owner.name && teachers.indexOf(owner.email) < 0 ? owner.name : '';
 }
@@ -708,9 +707,22 @@ function sftSharers_(file) {
   try { people = file.getEditors().concat(file.getViewers()).map(u); } catch (e) { people = []; }
   return { owner: owner, people: people };
 }
-// Each deck's student name for one lesson: DECKS is one {fileName, owner, people} per deck.
+// Each deck's student name for one lesson: DECKS is one {fileName, owner, people} per deck. An
+// account on most decks is a teacher account, except one whose name is in exactly one deck's file
+// name and that owns at most one deck: a lab partner who shared their copy with the others. Your
+// own accounts own every copy, or have a name that is in no file name or in many.
 function sftPickAll_(decks, me) {
-  var teachers = sftTeachers_(decks, me);
+  var named = {}, owns = {};
+  decks.forEach(function (d) {
+    if (d.owner && d.owner.email) owns[d.owner.email] = (owns[d.owner.email] || 0) + 1;
+    var seen = {};
+    [d.owner].concat(d.people || []).forEach(function (u) {
+      if (u && u.email && !seen[u.email] && sftNameIn_(u.name, d.fileName)) { seen[u.email] = 1; named[u.email] = (named[u.email] || 0) + 1; }
+    });
+  });
+  var teachers = sftTeachers_(decks, me).filter(function (e) {
+    return e === me || !(named[e] === 1 && (owns[e] || 0) <= 1);
+  });
   return decks.map(function (d) { return sftPickStudent_(d.fileName, d.owner, d.people, me, teachers); });
 }
 function sftStudent_(full) {
