@@ -303,11 +303,21 @@ def fit_evidence(ev, answers):
     return ev
 
 
-ASKS = re.compile(r"^[\"'“‘(]*(?:(?:what|why|how|which|where|when|who|whose)\b"
-                  r"(?!\s+(?:you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those)\b)"
-                  r"|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\s+(?:you|your|it|its|this|that"
-                  r"|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\b"
-                  r"|(?:do|have)\s+(?:you|it|this|that|these|those|they|there|we|he|she)\b)", re.I)
+# A question opener: what, how, which, who or whose not followed by a subject ("What you wrote...",
+# "How the drop..."); why, where or when followed by a helping verb or "not" ("When the stain
+# dries, ..." is not a question); or a helping verb followed by a subject. The part after a
+# sentence's last comma counts only when it opens with a wh-word and a helping verb, with at most
+# one word between them, or "how many/much/long/far/often". Same rule as SlidesFeedbackTest.gs.
+AUX = "can|could|do|does|did|is|are|was|were|would|should|will|might|may|must|has|have|had|shall"
+SUBJ = "you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those|the|a|an|there"
+HELPS = (r"|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\s+(?:you|your|it|its|this|that"
+         r"|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\b"
+         r"|(?:do|have)\s+(?:you|it|this|that|these|those|they|there|we|he|she)\b)")
+ASKS = re.compile(r"^[\"'“‘(]*(?:(?:what|how|which|who|whose)\b(?!\s+(?:" + SUBJ + r")\b)"
+                  r"|(?:why|where|when)\s+(?:" + AUX + r"|not)\b" + HELPS, re.I)
+ASK_CLAUSE = re.compile(r"^[\"'“‘(]*(?:(?:what|why|how|which|where|when|who|whose)\s+"
+                        r"(?:(?!(?:" + SUBJ + r")\b)[a-z']+\s+)?(?:" + AUX + r")\b"
+                        r"|how\s+(?:many|much|long|far|often)\b" + HELPS, re.I)
 QEND = re.compile(r"\?[\"'”’)]*$")
 
 
@@ -316,7 +326,7 @@ def fix_ask(q):
     if not s or QEND.search(s):
         return s
     last = re.split(r"[.!?][\"'”’)]*\s+", s)[-1]
-    ask = ASKS.search(last) or ("," in last and ASKS.search(last[last.rindex(",") + 1:].strip()))
+    ask = ASKS.search(last) or ("," in last and ASK_CLAUSE.search(last[last.rindex(",") + 1:].strip()))
     return re.sub(r"[.!]*$", "", s) + "?" if ask else s
 
 

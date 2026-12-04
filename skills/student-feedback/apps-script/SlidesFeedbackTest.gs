@@ -130,10 +130,17 @@ function sftBlankStudent_(text, p) {
 // Every lesson student's name parts (ROSTER), blanked where written as a name, from text that goes
 // to every paper alike: the questions, lesson and course. A line lab partners all typed can read as
 // the teacher's when they are 8 in 10 of the class; their names still do not reach other papers.
+// A name that is also a common word ("Do", "An", "Will") is left at a sentence start, where the
+// capital says nothing, so "Do twins have different prints?" reaches every paper as written.
+var SFT_SHORT_WORDS_ = ('a an i do go he me my no of on or so to up us we am as at be by if in is it ' +
+  'can did does had has was were are may might must shall should would could').split(' ');
 function sftBlankClass_(text, roster) {
   text = String(text || '');
   (roster || []).forEach(function (n) {
-    sftNameSpots_(text, n, true).reverse().forEach(function (s) {
+    var word = SFT_WORD_NAMES_.indexOf(String(n).toLowerCase()) >= 0 || SFT_SHORT_WORDS_.indexOf(String(n).toLowerCase()) >= 0;
+    sftNameSpots_(text, n, true).filter(function (s) {
+      return !word || !SFT_SENTENCE_START_.test(text.slice(0, s[0]));
+    }).reverse().forEach(function (s) {
       text = text.slice(0, s[0]) + '[name]' + text.slice(s[1]);
     });
   });
@@ -474,16 +481,27 @@ function sftFitEvidence_(ev, answers) {
   }
   return ev;
 }
-var SFT_ASKS_ = new RegExp('^["\'\u201c\u2018(]*(?:(?:what|why|how|which|where|when|who|whose)\\b' +
-  '(?!\\s+(?:you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those)\\b)' +
-  '|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\\s+(?:you|your|it|its|this|that|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\\b' +
-  '|(?:do|have)\\s+(?:you|it|this|that|these|those|they|there|we|he|she)\\b)', 'i');
+// A question opener: what, how, which, who or whose not followed by a subject ("What you wrote...",
+// "How the drop..."); why, where or when followed by a helping verb or "not" ("When the stain
+// dries, ..." is not a question); or a helping verb followed by a subject. The part after a
+// sentence's last comma counts only when it opens with a wh-word and a helping verb, with at most
+// one word between them, or "how many/much/long/far/often" ("..., what would change." is a question;
+// "..., where the line stops." and "..., which shows the print." are not).
+var SFT_AUX_ = 'can|could|do|does|did|is|are|was|were|would|should|will|might|may|must|has|have|had|shall';
+var SFT_SUBJ_ = 'you|your|i|we|our|they|their|he|his|she|her|it|its|this|that|these|those|the|a|an|there';
+var SFT_HELPS_ = '|(?:can|could|does|did|is|are|was|were|would|should|will|has|had)\\s+(?:you|your|it|its|this|that|these|those|they|their|there|we|he|she|the|a|an|any|each|one|some|someone|anyone)\\b' +
+  '|(?:do|have)\\s+(?:you|it|this|that|these|those|they|there|we|he|she)\\b)';
+var SFT_ASKS_ = new RegExp('^["\'“‘(]*(?:(?:what|how|which|who|whose)\\b(?!\\s+(?:' + SFT_SUBJ_ + ')\\b)' +
+  '|(?:why|where|when)\\s+(?:' + SFT_AUX_ + '|not)\\b' + SFT_HELPS_, 'i');
+var SFT_ASK_CLAUSE_ = new RegExp('^["\'“‘(]*(?:(?:what|why|how|which|where|when|who|whose)\\s+' +
+  '(?:(?!(?:' + SFT_SUBJ_ + ')\\b)[a-z\']+\\s+)?(?:' + SFT_AUX_ + ')\\b' +
+  '|how\\s+(?:many|much|long|far|often)\\b' + SFT_HELPS_, 'i');
 var SFT_QEND_ = /\?["'”’)]*$/;
 function sftFixAsk_(q) {
   var s = String(q || '').trim();
   if (!s || SFT_QEND_.test(s)) return s;
-  var last = s.split(/[.!?]["'\u201d\u2019)]*\s+/).pop();
-  var ask = SFT_ASKS_.test(last) || (last.indexOf(',') >= 0 && SFT_ASKS_.test(last.slice(last.lastIndexOf(',') + 1).trim()));
+  var last = s.split(/[.!?]["'”’)]*\s+/).pop();
+  var ask = SFT_ASKS_.test(last) || (last.indexOf(',') >= 0 && SFT_ASK_CLAUSE_.test(last.slice(last.lastIndexOf(',') + 1).trim()));
   return ask ? s.replace(/[.!]*$/, '') + '?' : s;
 }
 function sftTidy_(p, out) {
@@ -651,24 +669,43 @@ function sftDeckFiles_() {
 // The student's full name: the person the deck is shared with (owner, editor, commenter or viewer)
 // whose every name part is in the deck's file name, since Schoology names each turned-in copy for
 // its student and leaves the student as an editor or commenter on a copy you own; else the deck's
-// owner when that is not you. Your other accounts (an editor such as your university address) are
-// never taken for the student. '' when no one fits.
-function sftPickStudent_(fileName, owner, people, me) {
+// owner when that is not a teacher account. TEACHERS (an email or a list) are never taken for the
+// student. '' when no one fits.
+function sftPickStudent_(fileName, owner, people, teachers) {
+  teachers = [].concat(teachers || []);
   var inName = function (u) {
     var parts = String(u.name || '').split(/\s+/).filter(String);
     return parts.length > 0 && parts.every(function (w) { return sftWordRe_(sftEsc_(w), 'i').test(String(fileName || '')); });
   };
-  var all = [owner].concat(people || []).filter(function (u) { return u && u.name && u.email !== me; });
+  var all = [owner].concat(people || []).filter(function (u) { return u && u.name && teachers.indexOf(u.email) < 0; });
   var hit = all.filter(inName)[0];
   if (hit) return hit.name;
-  return owner && owner.name && owner.email !== me ? owner.name : '';
+  return owner && owner.name && teachers.indexOf(owner.email) < 0 ? owner.name : '';
 }
-function sftStudent_(file) {
-  var me = sftMe_(), owner = null, people = [];
+// Teacher accounts: the account running the script, and, with two or more decks, any account that
+// owns or shares more than half of them (your school and university accounts are on every copy; a
+// student is on their own). SHARERS is one {owner, people} per deck.
+function sftTeachers_(sharers, me) {
+  var out = me ? [me] : [], seen = {};
+  if ((sharers || []).length >= 2) {
+    sharers.forEach(function (d) {
+      var mine = {};
+      [d.owner].concat(d.people || []).forEach(function (u) { if (u && u.email) mine[u.email] = 1; });
+      Object.keys(mine).forEach(function (e) { seen[e] = (seen[e] || 0) + 1; });
+    });
+    Object.keys(seen).forEach(function (e) { if (seen[e] * 2 > sharers.length && out.indexOf(e) < 0) out.push(e); });
+  }
+  return out;
+}
+function sftSharers_(file) {
+  var owner = null, people = [];
   var u = function (x) { return x ? { email: String(x.getEmail() || '').trim().toLowerCase(), name: String(x.getName() || '').trim() } : null; };
   try { owner = u(file.getOwner()); } catch (e) { owner = null; }
   try { people = file.getEditors().concat(file.getViewers()).map(u); } catch (e) { people = []; }
-  var full = sftPickStudent_(file.getName(), owner, people, me), parts = full.split(/\s+/).filter(String);
+  return { owner: owner, people: people };
+}
+function sftStudent_(file, sharers, teachers) {
+  var full = sftPickStudent_(file.getName(), sharers.owner, sharers.people, teachers), parts = full.split(/\s+/).filter(String);
   return {
     display: parts.length ? parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0] + '.' : '') : '(name not found)',
     names: parts.length ? [parts[0]] : [],
@@ -711,8 +748,10 @@ function sftPapers_() {
   if (!lesson) throw Error('Add script property LESSON with the lesson name (it is taken from the folder name only when DECKS is a folder).');
   var papers = [], skipped = [];
   var decks = got.files.map(function (f) {
-    return { file: f, slides: sftSlidesOf_(SlidesApp.openById(f.getId())), who: sftStudent_(f) };
+    return { file: f, slides: sftSlidesOf_(SlidesApp.openById(f.getId())), sharers: sftSharers_(f) };
   });
+  var teachers = sftTeachers_(decks.map(function (d) { return d.sharers; }), sftMe_());
+  decks.forEach(function (d) { d.who = sftStudent_(d.file, d.sharers, teachers); });
   var roster = [];
   decks.forEach(function (d) { d.who.allNames.forEach(function (n) { if (roster.indexOf(n) < 0) roster.push(n); }); });
   course = sftBlankClass_(course, roster); lesson = sftBlankClass_(lesson, roster);
@@ -914,5 +953,5 @@ if (typeof module !== 'undefined') {
     SFT_SCHEMA_: SFT_SCHEMA_, sftWords_: sftWords_, sftSchemaFor_: sftSchemaFor_, sftTidy_: sftTidy_,
     sftFitEvidence_: sftFitEvidence_, sftFixAsk_: sftFixAsk_, sftCommon_: sftCommon_, sftMarked_: sftMarked_,
     sftLev_: sftLev_, sftBlankClass_: sftBlankClass_, sftClassQuestions_: sftClassQuestions_,
-    sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_ };
+    sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_, sftTeachers_: sftTeachers_ };
 }

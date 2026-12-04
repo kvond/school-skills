@@ -22,8 +22,9 @@ effort), same name blanking and the same checks. A test in
    `AUTO:<slide number>`, with the teacher's lines as its question. Lines such as "Next:", "Back to slide", "Name:", fill-in blanks (`___`), labels and
    boilerplate are skipped. A line on any other slide is never sent; a deck with a line of its own
    on such a slide (a renamed slide title, an added slide) is not sent, and neither is a deck
-   whose student name is not found. Every student's name in the lesson (from the decks' owners)
-   is blanked from the questions, lesson and course where it is written as a name.
+   whose student name is not found. Every student's name in the lesson is blanked from the
+   questions, lesson and course where it is written as a name; a name that is also a common word
+   ("Will", "Do", "An") is left at the start of a sentence.
    One or two unmarked decks are read by their labels instead: each slide with a box reading "Your answer",
    "Your answers", "Your first claim", "Your first answer" or "Your revised answer" is an answer
    slide; a box after the label counts as the question only when it ends with "?" or is a
@@ -37,8 +38,9 @@ effort), same name blanking and the same checks. A test in
 4. Before the checks, tidies two small slips: an evidence quote that is the student's words in the
    same order, but for case, punctuation or a one-letter spelling slip, or that runs over 25 words,
    is replaced by the student's exact words there (at most 25); a question that starts like a
-   question but ends in "." gets its "?" ("What you wrote...", "When you test it, ..." and "If you get
-   stuck, ..." are not questions). A quote with a word added, missing or moved is left as written,
+   question but ends in "." gets its "?" ("What you wrote...", "When you test it, ...", "When the stain
+   dries, ..." and "If you get stuck, ..." are not questions; after a comma only a wh-word with a
+   helping verb counts, so "..., what would change." gets one and "..., where the line stops." does not). A quote with a word added, missing or moved is left as written,
    and so is one word swapped for another (decrease for increase).
    Anything that still fails is marked `needs you`.
 5. Checks back every 30 minutes by itself. When the batch is done it writes a private sheet in
@@ -68,8 +70,10 @@ anything. `resetSlidesFeedbackTest` cancels an unfinished batch and forgets it.
 - One lesson at a time; more than 80 decks is refused.
 - The student's name for blanking comes from the person the deck is shared with whose name is in the
   deck's file name (Schoology names each turned-in copy for its student), else from the deck's owner
-  when that is not Katherine. An editor whose name is not in the file name, such as Katherine's
-  university account, is never taken for the student.
+  when that is not a teacher account. Teacher accounts are the account running the script and, with
+  two or more decks, any account on more than half of them (Katherine's school and university
+  accounts are on every copy), so neither is ever taken for the student, from whichever account the
+  script runs.
   The first name is blanked as in batch_feedback.py; the last name only where written as a name,
   so words like "moss" stay. When no name is found the row says `(name not found)`, the answers go
   unblanked (answer slides rarely hold a name) and a question taken from the slide before an

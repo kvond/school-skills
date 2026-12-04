@@ -313,6 +313,30 @@ class SlidesFeedbackGs(unittest.TestCase):
         got = gs(*[["sftPickStudent_", c] for c in cases])[:-1]
         self.assertEqual(got, ["Ana Ruiz", "Ana Ruiz", "Ana Ruiz", "", ""])
 
+    def test_teacher_accounts_are_never_the_student(self):
+        # Run from the university account: the school account owns every copy, so it is a teacher
+        # account too, and a student whose account name differs from the file name is not found.
+        school = {"email": "teacher@school.example", "name": "Dr. V"}
+        uni = {"email": "teacher@uni.example", "name": "drv"}
+        kids = [{"email": "s%d@school.example" % i, "name": n}
+                for i, n in enumerate(["Ana Maria Ruiz", "Ben Cole", "Cy Dale", "Dee Fox"])]
+        sharers = [{"owner": school, "people": [uni, k]} for k in kids]
+        files = ["Ana Ruiz - Wk 13 · Blood Evidence - 1758", "Ben Cole - Wk 13 · Blood Evidence - 1759",
+                 "Cy Dale - Wk 13 · Blood Evidence - 1760", "Dee Fox - Wk 13 · Blood Evidence - 1761"]
+        teachers, one = gs(["sftTeachers_", [sharers, uni["email"]]], ["sftTeachers_", [sharers[:1], uni["email"]]])[:-1]
+        self.assertEqual(sorted(teachers), sorted([school["email"], uni["email"]]))
+        self.assertEqual(one, [uni["email"]])
+        got = gs(*[["sftPickStudent_", [f, d["owner"], d["people"], teachers]] for f, d in zip(files, sharers)])[:-1]
+        self.assertEqual(got, ["", "Ben Cole", "Cy Dale", "Dee Fox"])
+
+    def test_class_names_left_where_they_are_words(self):
+        roster = ["Do", "Will", "An", "Ana", "Ruiz"]
+        texts = ["Do twins have different prints? Will the drop spread? An arch is common.",
+                 "Ask Ana Ruiz and Will.", "Ana measured the drops."]
+        got = gs(*[["sftBlankClass_", [t, roster]] for t in texts])[:-1]
+        self.assertEqual(got, ["Do twins have different prints? Will the drop spread? An arch is common.",
+                               "Ask [name] [name] and [name].", "[name] measured the drops."])
+
     def test_quote_repair_keeps_word_order(self):
         p = dict(PAPERS[1], answers=[dict(PAPERS[1]["answers"][0],
                                           answer="I think plants get their mass from the soil they grow in becuase roots"),
@@ -332,14 +356,22 @@ class SlidesFeedbackGs(unittest.TestCase):
               "You wrote \"heat.\" Where does it go", "Can the stain identify a person.",
               "If you get stuck, look at your first answer again.", "What you wrote about heat is right.",
               "When you test it, write down the color.", "If the drop fell from higher, what would change.",
-              "What if the stain came from below."]
+              "What if the stain came from below.",
+              "Look at the ridge ending, where the line stops.", "Read slide 3 again, which shows the print.",
+              "When the stain dries, write the color down.", "Look at the ridge, where it is darkest.",
+              "How the drop spreads tells you the height.", "Why not test it again.", "When does the drop dry.",
+              "In your answer, how many drops fell.", "After the test, which drop is larger."]
         got = gs(*[["sftFixAsk_", [q]] for q in qs])[:-1]
         self.assertEqual(got, [bf.fix_ask(q) for q in qs])
         self.assertEqual(got, ["Have another look at slide 3.", "Do the test again.", "Have you checked the control?",
                                "You wrote \"heat.\" Where does it go?", "Can the stain identify a person?",
                                "If you get stuck, look at your first answer again.", "What you wrote about heat is right.",
                                "When you test it, write down the color.", "If the drop fell from higher, what would change?",
-                               "What if the stain came from below?"])
+                               "What if the stain came from below?",
+                               "Look at the ridge ending, where the line stops.", "Read slide 3 again, which shows the print.",
+                               "When the stain dries, write the color down.", "Look at the ridge, where it is darkest.",
+                               "How the drop spreads tells you the height.", "Why not test it again?", "When does the drop dry?",
+                               "In your answer, how many drops fell?", "After the test, which drop is larger?"])
 
     def test_quote_repair_never_swaps_a_word_for_its_opposite(self):
         pairs = [("decrease", "increase"), ("exothermic", "endothermic"), ("hypotonic", "hypertonic"), ("becuase", "because")]
