@@ -23,7 +23,7 @@ No student names or student data in GitHub. Exports and drafts stay in Red Clay 
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
-A scheduled run can't use her Chrome. It posts that notes are ready to draft and asks for attendance. The Chrome work starts from her reply.
+A scheduled run can't use her Chrome. It posts that notes are ready to draft and, for a Mon/Wed note, asks for attendance. The Chrome work starts from her reply.
 
 ---
 
@@ -55,9 +55,8 @@ Grades only, no attendance or "present" line:
 
 - current Schoology grade (marking period);
 - missing work under too late, get it done soon, still workable;
-- the window: due date plus 14 days. Never list work not yet due as missing;
-- coming up: open work with its due date (and the score so far, if any);
-- one short kind closing line. Sign-off: Dr. V.
+- the window: due date plus 14 days. Never list work not yet due as missing.
+- Sign-off: Dr. V.
 
 ### Plain-text format (Katherine, 2026-12-04)
 
@@ -65,10 +64,10 @@ The I-Tracker note box is plain text and "tends to run everything together". Mak
 
 - short lines, one fact each, with real line breaks;
 - a ━━━━━━━━━━ bar between sections;
-- a mark at the start of each section (▶ grade, ✖ too late, ⚠ get it done soon, ✿ still workable, ✔ nothing missing, ➜ coming up) and • for items, so sections stand apart even if the lines join up;
+- a mark at the start of each section (▶ grade, ✖ too late, ⚠ get it done soon, ✿ still workable, ✔ nothing missing, ✎ feedback, ➜ next step) and • for items, so sections stand apart even if the lines join up;
 - no links, no long paragraphs.
 
-Use symbols from the basic character set like those above. Emoji such as 💀🔥🌱 may not survive I-Tracker: until a saved note shows they do, use the marks above. On each run, read back the first saved note and check the marks and line breaks before entering the rest.
+Any mark may fail in I-Tracker, so the read-back below matters. Emoji such as 💀🔥🌱 may not survive I-Tracker: until a saved note shows they do, use the marks above. On each run, read back the first saved note and check the marks and line breaks before entering the rest.
 
 ### Scores
 
@@ -79,7 +78,22 @@ Use symbols from the basic character set like those above. Emoji such as 💀�
 
 ### Example (daily, did some)
 
-> Hi [Name] and family, on Monday we started Cycle 09, Cell Membrane & Transport, in Biology. [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] Please open "[Schoology assignment]" in Schoology and finish the other 4. It's due [date]. Thank you! Dr. V
+```
+Hi [Name] and family,
+★ BIOLOGY UPDATE ★ Monday
+━━━━━━━━━━
+▶ Today: started Cycle 09, Cell Membrane & Transport
+▶ Score: 3 of 7 Day 1 questions, not complete yet
+━━━━━━━━━━
+✎ Feedback:
+ • [One line on what they wrote.]
+━━━━━━━━━━
+➜ Next step:
+ • Open "[Schoology assignment]" in Schoology
+ • Finish the other 4, due [date]
+━━━━━━━━━━
+Thank you! Dr. V
+```
 
 ---
 
