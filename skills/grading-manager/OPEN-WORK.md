@@ -27,8 +27,8 @@ None are open. Her December 3, 2026 answers on typed revisions and Revision Pape
 ### Who makes a cycle's Schoology columns
 
 - **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist (open [PR #25](https://github.com/kvond/school-skills/pull/25)), but no skill names who creates them. Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
-- **Next action:** name the owner in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md) once PR 25 merges, for all three kinds of column. The afternoon Chrome run already creates assignments for scheduled decks ([schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes)), so it is the likely owner.
-- **Owner:** the next AI that edits that page; ask Katherine only if she has said otherwise.
+- **Next action:** owner named on December 4, 2026 in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns): the daily check in the afternoon Chrome run adds each missing column as an Add. What is left is for that run to create Cycle 10's columns and read them back.
+- **Owner:** Claude Duet, afternoon Chrome run.
 - **Closed when:** the page names the owner and Cycle 10's day, typed-revision and Revision Paper columns exist.
 
 ### Record the December 3 revision decision in the decisions log
