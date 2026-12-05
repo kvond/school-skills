@@ -1,6 +1,6 @@
 ---
 name: grading-manager
-description: The Loop 2 entry point for Dot, Claude Duet or any authorized AI. It answers "I have this piece of student work at this stage. What happens next, who owns it, and how do I know it happened?" for Schoology slide Notes, Biology Lesson Host first answers and inline revisions, paper revisions and completion work, and links each stage to the rule that governs it.
+description: The Loop 2 entry point for any authorized AI. It answers "I have this piece of student work at this stage. What happens next, who owns it, and how do I know it happened?" for Schoology slide Notes, Biology Lesson Host first answers and inline revisions, paper revisions and completion work, and links each stage to the rule that governs it.
 ---
 
 # Grading Manager
@@ -60,7 +60,7 @@ When saved evidence conflicts with a report, use [Failure diagnosis and recovery
 
 Open this skill whenever one of these happens. Each starts at the item's last verified stage.
 
-1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to Dot, Claude Duet or any authorized AI.
+1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to any authorized AI.
 2. **The 2:15 p.m. weekday sweep** by an AI from the cloud, under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds. It writes no Revision Papers.
 3. **The two weekday 2:30 p.m. Revision Paper runs** by an AI from the cloud, one for the Biology Lesson Host and one for Google Slides decks in Forensics and A&P (`paper.written`, [intake step 3](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). They write every Revision Paper owed and share one all-class packet.
 4. **The [afternoon Chrome run](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run),** at 2:30 p.m. on school days with no Go tap, or when her own message starts it in her UD Chrome: each Ready batch it imports and each turned-in item it records.
@@ -94,7 +94,7 @@ Katherine's standing rules about one student (Katherine, 2026-12-04: these go in
 A teacher handoff is a stage Katherine owns. It exists only when she has something to do that no AI can do or verify for her. [STAGES.md](STAGES.md) lists each one with its action, when it is needed and the private file to open, named but never linked in GitHub; the live link is added from private records when the handoff is sent. The exceptions under "Only when it comes up" there arise only when something goes wrong.
 
 1. **The Morning School Brief, by default.** Every waiting stage of hers goes in the brief, listed by `waiting-on-katherine`, and only when a live record shows it is due ([Morning School Brief](../scheduled-school-work/SKILL.md#morning-school-brief)).
-2. **A decision only she can make** is asked once, in Executive, her Claude Duet main chat, one decision at a time, with the exact item, a direct link and multiple-choice options with a recommendation (Working Agreement 11 in the [Project Manager skill](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/working-agreements.md)). The brief lists it as waiting; it is not asked again there.
+2. **A decision only she can make** is asked once, in Executive, her Claude Duet main chat, until that account closes about December 5, 2026 (where after that is an [open decision](OPEN-WORK.md#decisions-only-katherine-can-make)), one decision at a time, with the exact item, a direct link and multiple-choice options with a recommendation (Working Agreement 11 in the [Project Manager skill](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/working-agreements.md)). The brief lists it as waiting; it is not asked again there.
 3. **A text only when all three are true:** the action is time-sensitive, texting is authorized, and texting is enabled. Texting is not enabled: Katherine agreed on December 2, 2026 to drop the school-day texts (`ai-ops/DECISIONS.md` in kvond/ai-operations), so no handoff goes by text. Do not turn texts back on and do not make a schedule for any handoff.
 
 These never go to her as a handoff: anything an AI can do or verify itself; a staged CSV or a `Ready` batch, since the 2:30 p.m. afternoon Chrome run imports it with no Go tap and she never exports, uploads, maps or approves a preview; pre-review of routine feedback, which is finished and print-ready without her ([vt-lesson-site 4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23)); a receipt or a missing receipt, which the job's owner looks into; a routine merge; and reviewing posted grades, which she does when she chooses.

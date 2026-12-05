@@ -2,11 +2,24 @@
 
 What is still open in Loop 2 after the Grading Manager was built on December 3, 2026. Each item says what is open, the next action, who owns it and what closes it. When an item closes, remove it here in the same pull request that closes it, and add a [known fix](known-fixes.md) if something had gone wrong.
 
-Nothing here holds student details. Decisions are asked of Katherine one at a time, in Executive, her Claude Duet main chat, with a recommendation; they are listed here so the next AI does not ask again.
+Nothing here holds student details. Decisions are asked of Katherine one at a time, with a recommendation; they are listed here so the next AI does not ask again.
 
 ## Decisions only Katherine can make
 
-None are open. Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026), and every stage in [stages.json](stages.json) is now established. Recording her words in `ai-ops/DECISIONS.md` in kvond/ai-operations is tracked below.
+Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Two questions are open:
+
+1. **Points for Lesson Host day columns, Cycle 10 on.** [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) adds each day's `Cycle NN · <title> (Day N)` column at the points she sets for that cycle; until she sets them, the day columns are a Hold and the report says so. The two extra credit revision columns are 10 points unless she sets otherwise.
+2. **Where decisions are asked, and where the Morning School Brief and after-school brief post, once the Claude account that runs Claude Duet closes.** Until now decisions were asked in Executive, her Claude Duet main chat, which closes with that account about December 5, 2026. The Morning School Brief posts in her morning-school-brief channel and the after-school brief in her main chat, both in that account. The draft architecture in kvond/ai-operations (pull request 34) asks her only where decisions go; where the briefs post is not yet asked.
+
+## The closing Claude account
+
+### No school job may depend on the closing Claude account
+
+- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, closes about December 5, 2026. Any routine, wake-up or saved task held in that account stops with it. Two school jobs also post into that account: the Morning School Brief (Operating Map step 1.9) in her morning-school-brief channel, and the after-school brief (step 1.10) in her main chat. Where they post next is part of decision 2 above.
+- **Checked:** at about 9:30 p.m. Eastern on December 4, 2026, that account held no recurring routine for a school job. It held only Claude Duet's own morning brief and check-ins, though whether the 4:27 a.m. Morning School Brief is that morning brief was not checked, an hourly watch for a data-export email that ends December 6, and two one-time runs that night: a report-only nightly maintenance and the morning report.
+- **Next action:** each AI that may run school jobs keeps its one standing wake-up, under "Each AI checks" on the [School System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), in its own account. Add no school routine to the closing account. Whether each such AI already holds its wake-up was not checked.
+- **Owner:** each AI that may run school jobs.
+- **Closed when:** after the account has closed, the next school day's Morning School Brief and after-school brief have posted in their new places, and its 2:15 p.m. sweep and 2:30 p.m. afternoon Chrome run have receipts in the Grading Checklist.
 
 ## Work other owners can do now
 
@@ -19,17 +32,10 @@ None are open. Her December 3, 2026 answers on typed revisions and Revision Pape
 
 ### Who makes a cycle's Schoology columns
 
-- **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist (open [PR #25](https://github.com/kvond/school-skills/pull/25)), but no skill names who creates them. Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
+- **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist ([PR #25](https://github.com/kvond/school-skills/pull/25)). Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
 - **Next action:** owner named on December 4, 2026 in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns): the daily check in the afternoon Chrome run adds each missing column as an Add. What is left is for that run to create Cycle 10's columns and read them back.
-- **Owner:** Claude Duet, afternoon Chrome run.
-- **Closed when:** the page names the owner and Cycle 10's day, typed-revision and Revision Paper columns exist.
-
-### Record the December 3 revision decision in the decisions log
-
-- **Open:** Katherine's three December 3, 2026 messages on typed revisions and Revision Papers are recorded in this skill, in [vt-lesson-site 4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23) and in the Grading Manager pull request, but not yet in `ai-ops/DECISIONS.md` in kvond/ai-operations.
-- **Next action:** add one dated entry with her exact words and a link to [her decision](biology-revision-path.md#katherines-decision-december-3-2026), through a pull request there.
-- **Owner:** an AI with write access to kvond/ai-operations.
-- **Closed when:** that pull request merges.
+- **Owner:** the AI running the afternoon Chrome run.
+- **Closed when:** Cycle 10's day, typed-revision and Revision Paper columns exist and have been read back. The day columns also wait on decision 1 above.
 
 ### The student line about Revision Paper points
 
@@ -41,8 +47,8 @@ None are open. Her December 3, 2026 answers on typed revisions and Revision Pape
 ### Retrying a batch marked `Not posted`
 
 - **Open:** intake step 7 allows a retry after the gradebook is read, and also says a settled batch is never set back to `Ready`. No skill says whether the retry keeps the batch's ID or makes a new batch.
-- **Next action:** until a skill says which, read the gradebook before any retry, never upload a row twice, and name the batch ID in the report. Settle the wording in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) after PR 23 merges.
-- **Owner:** Claude Duet, as the import worker.
+- **Next action:** until a skill says which, read the gradebook before any retry, never upload a row twice, and name the batch ID in the report. Settle the wording in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
+- **Owner:** the next AI that edits intake step 7.
 - **Closed when:** intake step 7 says which.
 
 ### The Submission audit row for a scan
@@ -54,22 +60,22 @@ None are open. Her December 3, 2026 answers on typed revisions and Revision Pape
 
 ### The Posted page
 
-- **Open:** open [PR #23](https://github.com/kvond/school-skills/pull/23) tells runs to refresh the Posted page, while `ai-ops/NAMES.md` in kvond/ai-operations says that page is built by formula and nobody types on it. The Grading Manager leaves the Posted page out of every receipt.
-- **Next action:** the reviewer of PR 23 settles it against NAMES.md before merging.
-- **Owner:** PR 23's reviewer.
-- **Closed when:** PR 23 and NAMES.md agree.
+- **Open:** since [PR #23](https://github.com/kvond/school-skills/pull/23) merged on the evening of December 3, 2026, the posting steps in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (**Note when it was posted**, step 7 and the lines around them) tell runs to refresh or write the **Posted** tab, while `ai-ops/NAMES.md` in kvond/ai-operations says that page is built by formula and nobody types on it. The Grading Manager leaves the Posted page out of every receipt.
+- **Next action:** open the Grading Checklist's Posted tab and see whether its counts are formulas, then correct whichever of the posting steps or NAMES.md is wrong, in a pull request in its own repository.
+- **Owner:** the next AI that runs the afternoon Chrome run or edits the posting steps.
+- **Closed when:** the posting steps and NAMES.md agree.
 
 ### The Lesson Host follow-up timer fix going live
 
 - **Open:** [lesson-host PR #7](https://github.com/kvond/lesson-host/pull/7) stops follow-ups on days off and for days not yet taught. It is merged, but no one has verified that the rebuilt script is installed in the live Apps Script project.
 - **Next action:** compare the live script with the merged build, as the [known fix](known-fixes.md#lesson-host-follow-ups-posted-on-days-off-and-for-days-not-yet-taught) says.
-- **Owner:** Claude Duet in Katherine's UD Chrome; installing it is a release and waits for her yes.
+- **Owner:** an AI that can work in Katherine's UD Chrome; installing it is a release and waits for her yes.
 - **Closed when:** the live script matches the merged build.
 
 ### The Operating Map
 
-- **Open:** `OPERATING_MAP.md` in kvond/ai-operations still gives Loop 2 steps to School Claude, which stopped running school jobs on December 3, 2026, and step 1.10 still lists the dropped school-day texts.
-- **Next action:** point the Loop 2 rows at this skill, name Claude Duet as the worker, and remove the texts from step 1.10, in one pull request there.
+- **Open:** since kvond/ai-operations pull request 33 merged on December 4, 2026, `OPERATING_MAP.md` names an AI role, not a provider, for every Loop 2 step an AI runs, as Katherine asked that evening, and step 1.10 says the school-day texts are dropped. No Loop 2 row links to this skill yet.
+- **Next action:** link this skill from the Loop 2 rows, in one pull request there.
 - **Owner:** an AI with write access to kvond/ai-operations.
 - **Closed when:** that pull request merges.
 
