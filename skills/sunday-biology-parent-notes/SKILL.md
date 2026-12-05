@@ -1,6 +1,6 @@
 ---
 name: sunday-biology-parent-notes
-description: Compatibility alias. Biology parent notes now follow parent-notes (daily after Biology plus Friday weekly; entered without approval first, Katherine checks them afterward). Load parent-notes.
+description: Compatibility alias. Biology parent notes now follow parent-notes (daily after Biology, entered without approval first and checked by Katherine afterward; the Friday weekly letter stops at drafts until she approves them). Load parent-notes.
 ---
 
 # Moved
