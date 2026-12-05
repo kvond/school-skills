@@ -59,7 +59,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - Who: Claude Duet. Owner: school-system-map.
    - Where: Katherine's UD Chrome on her Windows computer, signed in to Schoology.
    - How: Gradebook → Import, map Unique User ID and the exact assignment, check Preview, Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
-   - When: after Katherine taps Go on the 2:15 p.m. sweep alert ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
+   - When: after Katherine taps Go at 2:30 p.m., following the 2:15 p.m. sweep alert ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
 
 7. **Katherine looks it over.**
    - Who: Katherine, on the teacher page. The Hub's GROWTH page reads the same answers sheet. Owners: biology-lesson-host and school-hub-work.
