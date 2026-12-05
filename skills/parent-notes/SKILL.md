@@ -35,7 +35,7 @@ At the scheduled time the AI posts that notes are ready to draft and, for a Mon/
 
 1. **Attendance (Mon/Wed note only):** ask her who was absent. Don't check the roster yourself. The Friday letter needs no attendance.
 2. **Daily scores:** the lesson site's teacher view, Export CSV. Read each student's answers too.
-3. **Weekly grade:** the current course grade in Schoology. Check the 2:15 import posted first.
+3. **Weekly grade:** the current course grade in Schoology. Check that the 2:30 p.m. import posted first.
 4. **Guardians:** each student's SIS Contacts in I-Tracker Pro (ClassLink > Data Service Center > I-Tracker Pro; the Add Note form lists them).
 
 ---

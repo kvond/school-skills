@@ -1,6 +1,6 @@
 ---
 name: grading-manager
-description: The Loop 2 entry point for Dot, Claude Duet or any authorized AI. It answers "I have this piece of student work at this stage. What happens next, who owns it, and how do I know it happened?" for Schoology slide Notes, Biology Lesson Host first answers and inline revisions, paper revisions and completion work, and links each stage to the rule that governs it.
+description: The Loop 2 entry point for any authorized AI. It answers "I have this piece of student work at this stage. What happens next, who owns it, and how do I know it happened?" for Schoology slide Notes, Biology Lesson Host first answers and inline revisions, paper revisions and completion work, and links each stage to the rule that governs it.
 ---
 
 # Grading Manager
@@ -60,7 +60,7 @@ When saved evidence conflicts with a report, use [Failure diagnosis and recovery
 
 Open this skill whenever one of these happens. Each starts at the item's last verified stage.
 
-1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to Dot, Claude Duet or any authorized AI.
+1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to any authorized AI.
 2. **The 2:15 p.m. weekday sweep** by an AI from the cloud, under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds. It writes no Revision Papers.
 3. **The two weekday 2:30 p.m. Revision Paper runs** by an AI from the cloud, one for the Biology Lesson Host and one for Google Slides decks in Forensics and A&P (`paper.written`, [intake step 3](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). They write every Revision Paper owed and share one all-class packet.
 4. **The [afternoon Chrome run](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run),** at 2:30 p.m. on school days with no Go tap, or when her own message starts it in her UD Chrome: each Ready batch it imports and each turned-in item it records.
