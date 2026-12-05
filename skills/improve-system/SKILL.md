@@ -1,6 +1,6 @@
 ---
 name: improve-system
-description: Run the School Operations Weekly Review on demand. Reviews the school and book systems for redundancy, contradictions, cost-route readiness and quality, using actual run evidence. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system".
+description: Run the School Operations Weekly Review, on demand or on Saturday, and the nightly maintenance troubleshooting. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "a job is Missing or Partial".
 ---
 
 # improve-system (School Operations Weekly Review, on demand)
@@ -12,6 +12,13 @@ This GitHub main skill governs the review procedure. Katherine's private
 and may hold operational evidence and outcomes; it is not a skill source.
 The Saturday automation "Review school and book systems" remains the scheduled run.
 The finding sort and cost-route table do not add work to that run.
+
+The nightly maintenance job (`nightly_maintenance`, 10:53 p.m. Eastern on the map) and
+any AI that wakes and sees a run labeled Missing or Partial use **Stopped parts: the
+troubleshooting playbook** below. The weekly review uses **The weekly cost review** in
+section 4. Both come from the system design Katherine approved on December 5, 2026
+([`docs/system-architecture.md`](https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md),
+sections 7 and 8; `ai-ops/DECISIONS.md`, December 5).
 
 ## 0. Set the scope (one question)
 
@@ -48,6 +55,30 @@ Use this section for a failure found in the requested review or an existing scho
 3. **Propose a bounded correction.** Name the exact target/version, evidence-backed action, existing sole writer, expected effect, stop condition and rollback or reconciliation plan. Check the original approval's date, source and scope, plus later corrections or withdrawals. Apply only within that authority and the affected workflow's contract; an investigation or review is not write permission. Follow `ai-ops/review-and-merge.md` for code. Keep live writes, deployments, publishing, sending, access, schedules and grading under their separate requirements. Reconcile an uncertain save before any retry; never automatically replay it or retry a denied action through another route. Use one bounded recovery pass, then isolate the remaining blocker with owner and next action while unaffected work proceeds.
 4. **Verify the promised outcome.** Before a correction, name the trusted recovery signals, affected scope/version and check window from the workflow's acceptance requirements. Re-read the actual saved destination or authenticated user view as applicable; a healthy endpoint, passing test, merged PR or deployment alone does not establish recovery. Recovery checks stay read-only unless that exact live test is separately authorized. Record changed, tested and live-verified separately. If signals are missing or disagree, keep recovery unverified and report the smallest next diagnostic step; take no further live action without applicable authority. Carry verified findings into the close-the-loop step below.
 
+### Stopped parts: the troubleshooting playbook
+
+Use this when a run is labeled Missing or Partial, or nightly maintenance finds an expected run with no finished receipt. The record is the Grading Checklist: its **Runs** tab holds claims and receipts, and its **Waiting on you** tab holds what only Katherine can do (Decisions 1 and 2, December 5, 2026).
+
+1. **Claim first.** The first AI that sees the label, or the 10:53 p.m. nightly maintenance run, whichever comes first, writes its own claim row in the Runs tab, reads it back, and stops if another AI's open claim for the same fix is already there.
+2. **Read.** The occurrence's claim and receipt rows, the job's skill, the job's `catch_up` and `idempotency` rules in `schedule/school-schedule.json`, and the last verified run.
+3. **Sort the cause** into one of five kinds, then diagnose with steps 1 to 4 of Failure diagnosis and recovery above:
+
+   | Cause | Sign | What the troubleshooter does |
+   | --- | --- | --- |
+   | No AI woke | No claim at all | If the job's catch up rule allows, the next AI with usage runs the occurrence now. Otherwise it records the miss once. |
+   | Claimed, never finished | A claim with no receipt after the grace period | Read the usage-limit handoff note and resume from the last verified stage. Never repeat a write that may already have saved; read back first. |
+   | Access failed | A sign-in expired, Chrome closed, a permission refused | Escalate the one step only Katherine can do. Mark the jobs that depend on it Partial. |
+   | A source changed | A tab or folder renamed or moved | Bounded repair by pull request. |
+   | The skill or code is wrong | The same failure in two receipts | Repair pull request, reviewed by a second AI. The next real run proves it (Working Agreement 21). |
+
+4. **Stay inside the limits.** At most one retry per occurrence and one repair pull request per cause. Then escalate.
+5. **Write a troubleshoot receipt** in the Runs tab: the cause, what was done, what is left and who owns it. Read it back.
+6. **Escalate only what is left,** as one Waiting on you row: Opened, Item (one plain line, no student names), Why it is yours, Options and pick, Opened by ("AI" and this job), Status Open, and a Link to the pull request, file or receipt. Whichever AI Katherine is talking to asks her the oldest open row first, one at a time, with a menu (Decision 3).
+
+Troubleshooting never changes a grade by hand, acts in Infinite Campus, accepts terms, enters her password, merges its own pull request, changes who has access, or resends anything whose earlier save is uncertain.
+
+When an AI runs out of usage it writes the handoff note and stops; the next AI with usage resumes, in the order Katherine kept on December 5, 2026 (`schedule/executors/README.md` in `kvond/ai-operations`).
+
 ## 3. Sort findings three ways
 
 - **Redundancy:** several rules that say essentially the same thing.
@@ -67,7 +98,11 @@ Use this section for a failure found in the requested review or an existing scho
    - authorized model usage, only where judgment is genuinely needed.
    Compare quality, access, maintenance and actual cost before choosing. Do not buy credits, change plans, or move data to another service.
 
-   Katherine's November 2 stabilization hold is in force. This step is assessment only: no trial, migration, build or Claude implementation handoff until she lifts the hold. Unknown cost stays unknown; do not estimate savings.
+   Katherine's November 2 stabilization hold is in force. This step is assessment only: no trial, migration, build or Claude implementation handoff until she lifts the hold. Costs are dated estimates (Katherine, December 5, 2026: "it has to be an estimate. but as a system refines itself cost will be a factor."). Every estimate names the date of the price it used, and a cost nobody can estimate stays marked unknown.
+
+   [Challenge: the December 5 design lets a cost proposal that passes review and its next real run replace a route. That is a migration under the November 2 hold. Until Katherine says whether her December 5 approval lifts the hold for such changes, the weekly cost review proposes and does not migrate.]
+
+   **The weekly cost review.** For each part, sum the week's `Estimated cost` cells from its receipts in the Runs tab, note the `Route` each run took, and compare the sum with the part's estimate in section 9 of `docs/system-architecture.md`. Open a proposal to change the part's route when its estimated cost runs at more than double its table estimate for two weeks in a row, or when the monthly savings scan finds a cheaper route that fits the part's limits. The proposal says the problem, the change, what the next real run must show, and the part's estimated cost before and after. Whether a part works comes first: a cheaper route that has not yet produced a verified receipt never replaces a route that works. After a change merges, compare the next real run's estimated cost with the proposal's estimate and record keep, revise or reverse on both counts. [The "double for two weeks" threshold is the design's starting point, to be adjusted once real costs come in.]
 2. **Output quality** against Katherine's own standards (Answerable Teaching, VT). Add no new rubric criteria, scales or tallies.
 3. **Agent roles:** Check current ownership before assigning work. Preserve the sole writer and use each authorized worker where it helps; do not start a competing workflow or assume outside agents can receive private data.
 4. **What still pulls Katherine off students**, ranked.
@@ -91,10 +126,10 @@ Use this section for a failure found in the requested review or an existing scho
    - scope line;
    - sources read, with revision dates;
    - the Redundancy, Contradiction and Necessary complexity tables;
-   - the cost-route table (job | current route | proposed route | estimated savings);
+   - the cost-route table (job | current route | estimated cost this week, with price dates | table estimate | proposed route | estimated savings);
    - draft PR links;
    - decisions Katherine needs to make, numbered, one per line.
-3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the Saturday review as job `weekly_review`, Dot's Monday 11:00 p.m. reconcile as `dot_monday_reconcile`, Dot's Wednesday 11:00 p.m. rewrite flags as `dot_wednesday_rewrites`, and the Monday evening SIS workflow watch as `sis_workflow_watch` once its time is recorded. An on-demand `/improve-system` run hands in none.
+3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the Saturday review as job `weekly_review`, the nightly maintenance run as job `nightly_maintenance`, Dot's Monday 11:00 p.m. reconcile as `dot_monday_reconcile`, Dot's Wednesday 11:00 p.m. rewrite flags as `dot_wednesday_rewrites`, and the Monday evening SIS workflow watch as `sis_workflow_watch` once its time is recorded. An on-demand `/improve-system` run hands in none.
 4. Report in the requesting conversation or follow the saved run’s notification rules. Use existing private records for blockers and decisions. Do not post to Slack or delegate outside Dot unless the user has authorized the specific destination, recipient and scope.
 
 ## 7. Close the loop (Working Agreement 22)
