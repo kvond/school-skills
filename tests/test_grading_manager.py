@@ -6,6 +6,7 @@ temporary copy of the data.
 import copy
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -151,15 +152,27 @@ class StageTableTest(unittest.TestCase):
     def test_check_catches_a_route_that_stops_at_ready(self):
         broken = copy.deepcopy(self.data)
         notes = broken["kinds"][0]
-        notes["stages"] = [s for s in notes["stages"] if s["id"] not in ("notes.go_import", "notes.posted")]
+        notes["stages"] = [s for s in notes["stages"] if s["id"] not in ("notes.posted",)]
         problems = gm.check(broken)
         self.assertTrue(any("gradebook" in p for p in problems), problems)
 
     def test_check_catches_a_handoff_with_a_link(self):
         broken = copy.deepcopy(self.data)
-        stage = broken["kinds"][0]["stages"][0]
+        stage = next(s for k in broken["kinds"] for s in k["stages"] if s["owner_kind"] == "katherine")
         stage["handoff"]["link_name"] = "https://example.invalid/private"
         self.assertTrue(any("names its file" in p for p in gm.check(broken)))
+
+    def test_no_go_tap_stage(self):
+        # Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it".
+        # The 2:30 p.m. afternoon Chrome run imports Ready batches with no Go tap.
+        texts = []
+        for kind in self.data["kinds"]:
+            for stage in kind["stages"]:
+                self.assertNotIn(".go_", stage["id"], stage["id"])
+                texts.append(json.dumps(stage, ensure_ascii=False))
+        texts += [json.dumps(e, ensure_ascii=False) for e in gm.exceptions(self.data)]
+        for text in texts:
+            self.assertIsNone(re.search(r"tap(s|ped)? Go\b", text, re.IGNORECASE), text[:120])
 
     def test_skill_page_is_short_and_links_its_parts(self):
         text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")

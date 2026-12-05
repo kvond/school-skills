@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "done_note": "Done. Katherine reviews posted grades afterward and may ask for a revert. Nothing waits on her for this item.",
   "kinds": [
     {
@@ -10,39 +10,17 @@
       "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
       "stages": [
         {
-          "id": "notes.go_read",
-          "name": "Go starts the afternoon Chrome run",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap on that day's alert, or her own message starting the afternoon Chrome run in her UD Chrome"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day with work turned in in Schoology since the last afternoon Chrome run, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "notes.turned_in",
           "name": "Turn-in recorded",
           "evidence": {
             "where": "Grading Checklist, Submission audit tab",
             "proves": "a `Turned in` row from the Chrome run for this section, Unique User ID and exact assignment name, with points possible as Schoology shows them"
           },
-          "next_action": "Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Several notifications for one student and assignment are one row. Score nothing.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run reads work turned in since the last run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Several notifications for one student and assignment are one row. Score nothing.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Submission audit tab",
-          "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time.",
+          "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a `Turned in` row on the Submission audit tab, Status `Waiting for sweep`",
           "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
           "established": true
@@ -55,7 +33,7 @@
             "proves": "this student's score in that column, read back, and a Ready batches row for its batch"
           },
           "next_action": "Open the submitted deck in FILES and score it with its own Notes rule. Keep the higher of this score and any existing one; an existing 0 is a placeholder. Write the score to the CSV Upload column, read it back, and add the batch to Ready batches in the same run.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row.",
@@ -71,7 +49,7 @@
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
           "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -80,39 +58,17 @@
           "established": true
         },
         {
-          "id": "notes.go_import",
-          "name": "Go starts the import",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the batch was marked Ready"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "notes.posted",
           "name": "Score posted and read back",
           "evidence": {
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
@@ -133,7 +89,7 @@
             "proves": "this student's day score, read back, and a Ready batches row for its batch"
           },
           "next_action": "Read `Biology answers`, tab `answers`, and the Agenda. For each taught day, count this student's first answers to that day's scored `NOTES:` questions and score the day as the route's step 3 says. Revisions and follow-ups never count here, and first-answer credit never waits for them. Not started by the end of a taught day gets 0, and a later answer replaces it (Katherine, 2026-12-03). Keep the higher score. If the cycle has no scored-question list or no Schoology day columns, hold it and say which.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cells for each taught day and the Ready batches row.",
@@ -149,7 +105,7 @@
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
           "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, day column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -158,39 +114,17 @@
           "established": true
         },
         {
-          "id": "lh_first.go_import",
-          "name": "Go starts the import",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the batch was marked Ready"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "lh_first.posted",
           "name": "Day score posted and read back",
           "evidence": {
             "where": "the Schoology gradebook for the exact section and day column; Grading Checklist, Posted log tab",
             "proves": "the intended day score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact day column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact day column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended day cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "verify": "Reopen the exact section gradebook and read back every intended day cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
           "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
           "established": true
@@ -227,7 +161,7 @@
             "proves": "the student's own typed revision on the page, kept apart from the follow-up, which is a feedback suggestion and never a revision. A typed revision under a Cycle 09 follow-up, called an inline revision, is saved only inside Protected JSON and does not show here yet."
           },
           "next_action": "Count each revised conceptual question once, per lesson day, with `scripts/revision_scores.py`, writing only to approved private school storage. First-answer day scores go ahead without it.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "the typed-revision completion table in approved private school storage",
           "verify": "Reopen `Biology answers`, tab `answers`, and find the row by Unit, Unique User ID, Response code and Version. It never changes the first-answer day score. Say in the run report that Cycle 09 inline revisions were not counted.",
@@ -243,7 +177,7 @@
             "proves": "this student's typed-revision score for that lesson day, read back, in its own column and its own batch, apart from the same day's first-answer score"
           },
           "next_action": "A day later: on the 2:15 p.m. sweep the next school day after a lesson day's first-answer scores were staged, score that day's typed revisions with `scripts/revision_scores.py`, passing the day's typed-revision column and its points possible read from that Schoology assignment. Score = points possible × that day's conceptual questions the student revised ÷ that day's conceptual questions, counting a challenge question only if the student answered it. No typed revision yet stays blank, never 0. Stage it in a batch of its own, never in the first-answer batch, and never change the first-answer score. A later revision may raise a staged or posted score under the higher-score rule, never lower it. The column title above is the name to give a new assignment; once the assignment exists, its exact Schoology title is the mapping, whatever it is called, as intake and CSV staging says. If that lesson day has no typed-revision assignment in Schoology yet, hold the batch as `Held: no typed-revision column` and say which day. Say in the run report that Cycle 09 inline revisions were not counted until the Lesson Host change is released.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload, the lesson day's typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cells for the day's typed-revision column and the Ready batches row. The same day's first-answer column is unchanged.",
@@ -259,7 +193,7 @@
             "proves": "Status exactly `Ready` for the typed-revision batch, and that run's Sweep receipts row"
           },
           "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the day's typed-revision column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -268,39 +202,17 @@
           "established": true
         },
         {
-          "id": "lh_revision.go_import",
-          "name": "Go starts the import",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the typed-revision batch was marked Ready"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a typed-revision batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "lh_revision.posted",
           "name": "Day's typed-revision score posted and read back",
           "evidence": {
             "where": "the Schoology gradebook for the exact section and the day's typed-revision column; Grading Checklist, Posted log tab",
             "proves": "the intended typed-revision score in the student's gradebook cell, separate from the day's first-answer score, and a Posted log row for the batch"
           },
-          "next_action": "Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact typed-revision column, check Preview, then Confirm. Reopen the gradebook and read back every intended change. This is its own posting, apart from the first-answer import.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact typed-revision column, check Preview, then Confirm. Reopen the gradebook and read back every intended change. This is its own posting, apart from the first-answer import.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended typed-revision cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "verify": "Reopen the exact section gradebook and read back every intended typed-revision cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
           "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
           "established": true
@@ -321,7 +233,7 @@
             "proves": "the saved Feedback PDF for this student and lesson, reopened, inside the verified all-class packet, and counted in that day's Printables"
           },
           "next_action": "Write the Revision Paper with student-feedback, from Biology answers for the Biology Lesson Host or from the turned-in Slides deck for Forensics and A&P. Reuse a matching verified report instead of writing a second one. Save it once in the student's private folder, reopen it, and add it to the one dated all-class print packet. Link the packet in Printables and the student's copy on the Submission audit tab and on the class tab (Revision cell; Copy Report in the Feedback cell). When the copy check finds word-for-word matching written answers, or more than 25% of a student's words estimated to come from AI or another source, also write a Copy Report and place it right after that student's paper.",
-          "owner": "Claude Duet, the weekday 2:30 p.m. Revision Paper runs from the cloud (Biology Lesson Host; Google Slides for Forensics and A&P)",
+          "owner": "AI, the weekday 2:30 p.m. Revision Paper runs from the cloud (Biology Lesson Host; Google Slides for Forensics and A&P)",
           "owner_kind": "ai",
           "destination": "the student's private folder; the dated all-class print packet in FILES; Grading Checklist, Last run date tab (packet link), Submission audit tab (copy link) and class tab (Revision and Feedback cells)",
           "verify": "Reopen the saved PDF and the packet: expected pages, source match and private access. Print-ready is not printed.",
@@ -381,7 +293,7 @@
             "proves": "the scan filed once beside the original work, reopened, and one Submission audit row for it naming SCANS as its Source"
           },
           "next_action": "Register each new scan file and version once. Match student, section, lesson, the original response and the issued Revision Paper; hold only an unreadable or unmatched page. File it once in the student's folder and reopen it.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "the student's private folder; Grading Checklist, Submission audit tab",
           "verify": "Reopen the filed scan and its Submission audit row. One row per scan file and version.",
@@ -397,7 +309,7 @@
             "proves": "this student's Revision Paper score, read back, in its own extra credit column, apart from the lesson's Notes or day scores"
           },
           "next_action": "Open the filed scan and estimate the share of the Revision Paper's revision the student completed, multiply by the points possible read from the Schoology assignment and round, as the completion rule says. This is completion, not correctness. A returned page with nothing written is a share of 0 and scores 0; a scan that cannot be read is held, not scored. Keep the higher score. Stage it in a batch of its own. The column title above is the name to give a new assignment; once the assignment exists, its exact Schoology title is the mapping, whatever it is called. If the lesson has no Revision Paper assignment in Schoology yet, hold the batch as `Held: no Revision Paper column` and say which lesson.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload, the lesson's Revision Paper column, `<lesson> · Revision Paper`; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row.",
@@ -413,7 +325,7 @@
             "proves": "Status exactly `Ready` for the Revision Paper batch, and that run's Sweep receipts row"
           },
           "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the lesson's Revision Paper column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -422,39 +334,17 @@
           "established": true
         },
         {
-          "id": "paper.go_import",
-          "name": "Go starts the import",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the Revision Paper batch was marked Ready"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a Revision Paper batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "paper.posted",
           "name": "Revision Paper score posted and read back",
           "evidence": {
             "where": "the Schoology gradebook for the exact section and the lesson's Revision Paper column; Grading Checklist, Posted log tab",
             "proves": "the intended Revision Paper score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact Revision Paper column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact Revision Paper column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended Revision Paper cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "verify": "Reopen the exact section gradebook and read back every intended Revision Paper cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
@@ -468,39 +358,17 @@
       "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
       "stages": [
         {
-          "id": "completion.go_read",
-          "name": "Go starts the afternoon Chrome run",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap on that day's alert, or her own message starting the afternoon Chrome run in her UD Chrome"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go. Work returned on paper to SCANS does not wait for Go: the sweep reads SCANS itself and stages it at completion.staged.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day with work turned in in Schoology since the last afternoon Chrome run, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "completion.turned_in",
           "name": "Turn-in recorded",
           "evidence": {
             "where": "Grading Checklist, Submission audit tab",
             "proves": "a `Turned in` row from the Chrome run for this section, Unique User ID and exact assignment name, with points possible as Schoology shows them"
           },
-          "next_action": "Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Score nothing.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run reads work turned in since the last run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Score nothing. Work returned on paper to SCANS does not wait for this run: the sweep reads SCANS itself and stages it at completion.staged.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Submission audit tab",
-          "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time.",
+          "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a `Turned in` row on the Submission audit tab, Status `Waiting for sweep`",
           "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
           "established": true
@@ -513,7 +381,7 @@
             "proves": "this student's completion score in that column, read back, and a Ready batches row for its batch"
           },
           "next_action": "Open the submitted work itself, or the paper return in SCANS, estimate the share of the assignment done, multiply by the points possible and round. This is completion, not correctness, and turning work in alone never earns full points. If the work cannot be opened, hold it. Keep the higher score. Write the CSV Upload cell, read it back, and add the batch to Ready batches in the same run.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row.",
@@ -529,7 +397,7 @@
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
           "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "Claude Duet, 2:15 p.m. sweep from the cloud",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -538,39 +406,17 @@
           "established": true
         },
         {
-          "id": "completion.go_import",
-          "name": "Go starts the import",
-          "evidence": {
-            "where": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "proves": "Katherine's Go tap, or her own message starting the afternoon Chrome run, after the batch was marked Ready"
-          },
-          "next_action": "Tap Go on the 2:15 p.m. sweep alert. Her own message starting the run in her UD Chrome counts as Go.",
-          "owner": "Katherine",
-          "owner_kind": "katherine",
-          "destination": "the afternoon Chrome run in Katherine's UD Chrome on Windows",
-          "verify": "Reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch. No row that day means the run did not happen.",
-          "receipt": null,
-          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
-          "established": true,
-          "handoff": {
-            "action": "Tap Go on the 2:15 p.m. sweep alert, with UD Chrome open on the Windows computer and Schoology signed in.",
-            "when": "A school day when a batch's Status in Ready batches is exactly `Ready`, after the 2:15 p.m. sweep alert posts",
-            "link_name": "the 2:15 p.m. sweep alert in the school-system-map channel",
-            "channel": "Morning School Brief"
-          }
-        },
-        {
           "id": "completion.posted",
           "name": "Score posted and read back",
           "evidence": {
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "Claude Duet, afternoon Chrome run in Katherine's UD Chrome on Windows",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score; the Posted log row and Status only record it.",
+          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
@@ -619,7 +465,7 @@
         "where": "the afternoon Chrome run's own report naming the stop, then a Posted log row from the run after it",
         "proves": "the run could not reach Schoology until Katherine signed in or reconnected Chrome. No AI types a password."
       },
-      "next_action": "Sign in to Schoology in UD Chrome, or reconnect Claude in Chrome, then tap Go again. Every batch stays Ready until then.",
+      "next_action": "Sign in to Schoology in UD Chrome, or reconnect Claude in Chrome. Every batch stays Ready until the next 2:30 p.m. run, or until her own message starts the run sooner.",
       "owner": "Katherine",
       "owner_kind": "katherine",
       "destination": "Katherine's UD Chrome on her Windows computer",
@@ -628,7 +474,7 @@
       "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
       "established": true,
       "handoff": {
-        "action": "Sign in to Schoology in UD Chrome, or reconnect Claude in Chrome, then tap Go again.",
+        "action": "Sign in to Schoology in UD Chrome, or reconnect Claude in Chrome. The next 2:30 p.m. run imports every Ready batch; a message from you can start it sooner.",
         "when": "Only when the afternoon Chrome run reports that Chrome is not connected or Schoology shows a sign-in page.",
         "link_name": "the Schoology gradebook, in UD Chrome on the Windows computer",
         "channel": "Morning School Brief"

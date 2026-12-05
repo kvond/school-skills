@@ -13,12 +13,12 @@
         {"where": "the Schoology Notifications page", "shows": "a turned-in notification for this student and assignment", "proves_stage": null},
         {"where": "the Schoology assignment's submissions list", "shows": "the submission and its time", "proves_stage": null}
       ],
-      "expected_next_stage": "notes.go_read",
-      "expected_owner_kind": "katherine",
+      "expected_next_stage": "notes.turned_in",
+      "expected_owner_kind": "ai",
       "expected_exit": 0
     },
     {
-      "id": "notes-go-tapped-not-recorded",
+      "id": "notes-run-not-recorded",
       "kind": "notes",
       "course": "Forensics",
       "section": "Fictional Section F1",
@@ -27,7 +27,7 @@
       "unique_user_id": "FAKE-0002",
       "visible": [
         {"where": "the Schoology Notifications page", "shows": "a turned-in notification", "proves_stage": null},
-        {"where": "the 2:15 p.m. sweep alert", "shows": "Katherine's Go tap the same day", "proves_stage": "notes.go_read"}
+        {"where": "Grading Checklist, Posted log tab", "shows": "a row from today's 2:30 p.m. run, Batch ID `none`, but no `Turned in` row for this item", "proves_stage": null}
       ],
       "expected_next_stage": "notes.turned_in",
       "expected_owner_kind": "ai",
@@ -42,7 +42,6 @@
       "student": "Fictional Student C",
       "unique_user_id": "FAKE-0003",
       "visible": [
-        {"where": "the 2:15 p.m. sweep alert", "shows": "Katherine's Go tap", "proves_stage": "notes.go_read"},
         {"where": "Grading Checklist, Submission audit tab", "shows": "a `Turned in` row, Status `Waiting for sweep`", "proves_stage": "notes.turned_in"}
       ],
       "expected_next_stage": "notes.staged",
@@ -62,8 +61,8 @@
         {"where": "Schoology CSV Upload", "shows": "this student's score in the exact column, and a Ready batches row", "proves_stage": "notes.staged"},
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "notes.ready"}
       ],
-      "expected_next_stage": "notes.go_import",
-      "expected_owner_kind": "katherine",
+      "expected_next_stage": "notes.posted",
+      "expected_owner_kind": "ai",
       "expected_exit": 0
     },
     {
@@ -76,7 +75,6 @@
       "unique_user_id": "FAKE-0005",
       "visible": [
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "notes.ready"},
-        {"where": "the 2:15 p.m. sweep alert", "shows": "Katherine's Go tap after the batch was marked Ready", "proves_stage": "notes.go_import"},
         {"where": "the Schoology gradebook", "shows": "the intended score, but no Posted log row for the batch, so it is not a verified posting", "proves_stage": null}
       ],
       "expected_next_stage": "notes.posted",
@@ -126,8 +124,8 @@
         {"where": "Schoology CSV Upload", "shows": "this student's Day 2 score in the day column", "proves_stage": "lh_first.staged"},
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "lh_first.ready"}
       ],
-      "expected_next_stage": "lh_first.go_import",
-      "expected_owner_kind": "katherine",
+      "expected_next_stage": "lh_first.posted",
+      "expected_owner_kind": "ai",
       "expected_exit": 0
     },
     {
@@ -233,8 +231,8 @@
       "visible": [
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "completion.ready"}
       ],
-      "expected_next_stage": "completion.go_import",
-      "expected_owner_kind": "katherine",
+      "expected_next_stage": "completion.posted",
+      "expected_owner_kind": "ai",
       "expected_exit": 0
     }
   ]

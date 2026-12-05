@@ -46,7 +46,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - When: the one weekday sweep at 2:15 p.m.
 
 4. **The higher score is kept.**
-   - Who: the sweep, then Claude Duet at import. Owner: school-system-map.
+   - Who: the sweep, then the AI that runs the import. Owner: school-system-map.
    - Where: the sweep compares with the value already in that `Schoology CSV Upload` column. At import, Preview shows Schoology's current score.
    - How: keep the higher one, and leave out any row that would lower a score. An existing 0 is a placeholder and gets replaced. If the scales differ and it can't tell which is higher, hold that score.
 
@@ -56,7 +56,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - When: same 2:15 p.m. run. It writes the **Sweep receipts** row and updates **Last run date**.
 
 6. **Claude in Chrome imports it.**
-   - Who: Claude Duet. Owner: school-system-map.
+   - Who: the AI that runs the 2:30 p.m. afternoon Chrome run. Owner: school-system-map.
    - Where: Katherine's UD Chrome on her Windows computer, signed in to Schoology.
    - How: Gradebook → Import, map Unique User ID and the exact assignment, check Preview, Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
    - When: at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).

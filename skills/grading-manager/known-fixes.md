@@ -38,15 +38,15 @@ An entry whose fix is still in an open pull request says so. Until that pull req
 
 - **Date:** seen and fixed December 3, 2026.
 - **What went wrong:** The skills said the afternoon Chrome run starts after a 1:57 p.m. sweep, and the receipt rule still named a Sunday 2:30 a.m. sweep, while Katherine runs one sweep a day at 2:15 p.m.
-- **What fixed it:** The sweep runs once each weekday at 2:15 p.m. (Katherine, December 3, 2026: "at 2:15, just one time"), and the Chrome run starts when she taps Go on that sweep's alert ([PR #16](https://github.com/kvond/school-skills/pull/16); intake steps 5 and 6 of [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
+- **What fixed it:** The sweep runs once each weekday at 2:15 p.m. (Katherine, December 3, 2026: "at 2:15, just one time"), and the Chrome run starts when she taps Go on that sweep's alert ([PR #16](https://github.com/kvond/school-skills/pull/16); intake steps 5 and 6 of [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). Changed December 5, 2026: the Chrome run now starts at 2:30 p.m. on school days with no Go tap (Katherine: "there should be no need for a GO if school claude is handling it").
 - **How the next AI checks:** Search `skills/` and `prompts/` in this repository for `1:57` and `2:30 a.m.`. Any match outside a dated history line is this problem recurring. The last known leftover, the retired banner at the top of `prompts/school-ai-workflow/schoology-import-csv.md`, was changed to 2:15 p.m. in the pull request that added this page.
 
 ## Skills gave Schoology jobs to a retired worker
 
 - **Date:** seen and fixed December 3, 2026.
 - **What went wrong:** Skills and prompts named School Claude as the worker for reading Schoology, due dates and gradebook imports after it stopped running school jobs.
-- **What fixed it:** No skill gives School Claude a job. Reading turned-in work, due dates and the import are one afternoon Chrome run by Claude Duet in Katherine's UD Chrome, started by her Go tap ([PR #15](https://github.com/kvond/school-skills/pull/15); [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
-- **How the next AI checks:** Search `skills/` for `School Claude`. Every match must be a history line that says it is retired. The **Posted by** cell of every **Posted log** row since December 3, 2026 names Claude Duet in UD Chrome.
+- **What fixed it:** No skill gives School Claude a job. Reading turned-in work, due dates and the import are one afternoon Chrome run by Claude Duet in Katherine's UD Chrome, started by her Go tap ([PR #15](https://github.com/kvond/school-skills/pull/15); [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)). Changed December 5, 2026: skills name the runner as an AI, not a named worker, and School Claude may run it again as one of those AIs (Katherine: "school claude does come back but not as school claude on the map - it should be AI"); the run starts at 2:30 p.m. on school days with no Go tap.
+- **How the next AI checks:** Search `skills/` for `School Claude`. Every match must be a dated history line or a quote of Katherine; no skill gives a job to School Claude by name. The **Posted by** cell of every **Posted log** row names the AI that ran the import, in UD Chrome.
 
 ## Written work sat at 0 or blank because no rule named it
 
