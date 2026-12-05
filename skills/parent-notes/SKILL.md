@@ -1,6 +1,6 @@
 ---
 name: parent-notes
-description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Biology class on what the student did, and a Friday letter on where their grades stand. An AI writes and enters them from Katherine's UDEL Chrome without stopping for her yes on each note; she checks them afterward. Triggers - "parent notes", "notes home", "daily Biology note", "Friday parent notes", "Sunday parent notes", "I-Tracker notes", "notes for Biology families".
+description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Biology class on what the student did, and a Friday letter on where their grades stand. An AI writes and enters the Mon/Wed notes from Katherine's UDEL Chrome without stopping for her yes on each note, and she checks them afterward; the Friday letter starts on its own and stops at drafts for her approval. Triggers - "parent notes", "notes home", "daily Biology note", "Friday parent notes", "Sunday parent notes", "I-Tracker notes", "notes for Biology families".
 ---
 
 # Parent notes
@@ -8,7 +8,8 @@ description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Bi
 Biology only. I-Tracker Pro only, not email.
 
 **Owner:** an AI working in Katherine's signed-in UDEL Chrome; the skill names no specific AI (Katherine, 2026-12-05).
-**No approval first (Katherine, 2026-12-03; confirmed 2026-12-04):** notes go in without her yes on each one. She checks them after the run and deletes any bad note. Entering a note in I-Tracker sends it, so read each one back.
+**No approval first for Mon/Wed notes (Katherine, 2026-12-03; confirmed 2026-12-04):** these notes go in without her yes on each one. She checks them after the run and deletes any bad note. Entering a note in I-Tracker sends it, so read each one back.
+**Friday letter: drafts for her approval (Katherine, 2026-12-05):** the letter starts on its own, with no reply from her, and stops at drafts, because it goes out in her name. Nothing is entered in I-Tracker until she approves the drafts. No letter the week of December 5; the first letter's date is open because Friday, December 11 is a closed day.
 
 No student data in GitHub, except standing rules Katherine gives about one student, in [Individual students](#individual-students) (Katherine, 2026-12-04, once the repos were private). Exports and drafts stay in Red Clay Drive and the chat.
 
@@ -23,11 +24,11 @@ Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/m
 | Note | When |
 |---|---|
 | Daily lesson note | After each Biology class: Mon, Wed, 2:15 PM |
-| Friday letter prompt | Friday 2:30 PM; actual letter entry waits for verified grade posting and Katherine's reply |
+| Friday letter | Friday 2:30 PM; starts on its own once grade posting is verified, and stops at drafts for Katherine's approval |
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
-At the scheduled time the AI posts that notes are ready to draft and, for a Mon/Wed note, asks for attendance. The Chrome work starts from her reply.
+For a Mon/Wed note, at the scheduled time the AI posts that notes are ready to draft and asks for attendance; the Chrome work starts from her reply. The Friday letter needs no reply: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
 
 ---
 
@@ -104,13 +105,13 @@ Katherine's standing rules about one student. Check each name before drafting.
 
 ## 4. Her check, afterward
 
-Don't stop for her yes on each note. Ask her first only for open questions, such as attendance or a student with no guardian on file. After the run, she checks the saved notes and deletes any that are wrong.
+Don't stop for her yes on each note. Ask her first only for open questions, such as attendance or a student with no guardian on file. After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
 
 ---
 
 ## 5. Enter and check
 
-For each note, in her UDEL Chrome:
+For each note, in her UDEL Chrome (for the Friday letter, only the letters she approved, exactly as approved):
 
 1. Check no note for this student was already saved today (or this week, for Friday).
 2. Reopen SIS Contacts. Select only the guardians from section 3.

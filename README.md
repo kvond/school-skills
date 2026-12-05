@@ -21,7 +21,7 @@ For Loop 2 grading (turned-in work, feedback, revisions and scores), start with 
 | lesson-site-release | Go-lives and the daily check for the Biology Lesson Host, run in Claude in Chrome in Katherine's UD Chrome on Windows. | [SKILL.md](skills/lesson-site-release/SKILL.md) |
 | lesson-style | One short page of visual rules for lessons: tier colors, fonts, pictures, concept maps, guides, prep lists. | [SKILL.md](skills/lesson-style/SKILL.md) |
 | make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
-| parent-notes | Biology parent notes in I-Tracker: daily after Biology and Friday weekly, entered without approval first; Katherine checks them afterward. | [SKILL.md](skills/parent-notes/SKILL.md) |
+| parent-notes | Biology parent notes in I-Tracker: daily after Biology, entered without approval first and checked by Katherine afterward; the Friday weekly letter stops at drafts until she approves them. | [SKILL.md](skills/parent-notes/SKILL.md) |
 | renew-lesson-slides | Compatibility alias for the consolidated vt-skill; load vt-skill and select its B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |
 | repaginate-taught-lesson | Compatibility alias for the consolidated vt-skill; load vt-skill and select its E. | [SKILL.md](skills/repaginate-taught-lesson/SKILL.md) |
 | scheduled-school-work | Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. | [SKILL.md](skills/scheduled-school-work/SKILL.md) |
