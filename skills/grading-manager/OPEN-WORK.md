@@ -15,11 +15,11 @@ Her December 3, 2026 answers on typed revisions and Revision Papers are recorded
 
 ### No school job may depend on the closing Claude account
 
-- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, closes about December 5, 2026. Any routine, wake-up or saved task held in that account stops with it.
+- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, closes about December 5, 2026. Any routine, wake-up or saved task held in that account stops with it. Two school jobs also post into that account: the Morning School Brief (Operating Map step 1.9) in her morning-school-brief channel, and the after-school brief (step 1.10) in her main chat. Where they post next is part of decision 2 above.
 - **Checked:** at about 9:30 p.m. Eastern on December 4, 2026, that account held no recurring routine for a school job. It held only Claude Duet's own morning brief and check-ins, an hourly watch for a data-export email that ends December 6, and two one-time runs that night: a report-only nightly maintenance and the morning report.
-- **Next action:** each AI that runs school jobs keeps its one standing wake-up, under "Each AI checks" on the [School System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), in its own account. Add no school routine to the closing account. Whether each AI on the map's list already holds its wake-up was not checked.
-- **Owner:** each AI on the map's list.
-- **Closed when:** the account has closed and the next school day's 2:15 p.m. sweep and 2:30 p.m. afternoon Chrome run have receipts in the Grading Checklist from an AI outside it.
+- **Next action:** each AI that may run school jobs keeps its one standing wake-up, under "Each AI checks" on the [School System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), in its own account. Add no school routine to the closing account. Whether each such AI already holds its wake-up was not checked.
+- **Owner:** each AI that may run school jobs.
+- **Closed when:** after the account has closed, the next school day's Morning School Brief and after-school brief have posted in their new places, and its 2:15 p.m. sweep and 2:30 p.m. afternoon Chrome run have receipts in the Grading Checklist.
 
 ## Work other owners can do now
 
@@ -60,10 +60,10 @@ Her December 3, 2026 answers on typed revisions and Revision Papers are recorded
 
 ### The Posted page
 
-- **Open:** since [PR #23](https://github.com/kvond/school-skills/pull/23) merged on December 4, 2026, the posting steps in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (step 4, **Note when it was posted**) tell runs to refresh the **Posted** tab's counts and posting list, while `ai-ops/NAMES.md` in kvond/ai-operations says that page is built by formula and nobody types on it. The Grading Manager leaves the Posted page out of every receipt.
-- **Next action:** open the Grading Checklist's Posted tab and see whether its counts are formulas, then correct whichever of step 4 or NAMES.md is wrong, in a pull request in its own repository.
+- **Open:** since [PR #23](https://github.com/kvond/school-skills/pull/23) merged on the evening of December 3, 2026, the posting steps in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (**Note when it was posted**, step 7 and the lines around them) tell runs to refresh or write the **Posted** tab, while `ai-ops/NAMES.md` in kvond/ai-operations says that page is built by formula and nobody types on it. The Grading Manager leaves the Posted page out of every receipt.
+- **Next action:** open the Grading Checklist's Posted tab and see whether its counts are formulas, then correct whichever of the posting steps or NAMES.md is wrong, in a pull request in its own repository.
 - **Owner:** the next AI that runs the afternoon Chrome run or edits the posting steps.
-- **Closed when:** step 4 and NAMES.md agree.
+- **Closed when:** the posting steps and NAMES.md agree.
 
 ### The Lesson Host follow-up timer fix going live
 
@@ -74,7 +74,7 @@ Her December 3, 2026 answers on typed revisions and Revision Papers are recorded
 
 ### The Operating Map
 
-- **Open:** since kvond/ai-operations pull request 33 merged on December 4, 2026, `OPERATING_MAP.md` names "AI" for every job, as Katherine asked that evening, and step 1.10 says the school-day texts are dropped. No Loop 2 row links to this skill yet.
+- **Open:** since kvond/ai-operations pull request 33 merged on December 4, 2026, `OPERATING_MAP.md` names an AI role, not a provider, for every Loop 2 step an AI runs, as Katherine asked that evening, and step 1.10 says the school-day texts are dropped. No Loop 2 row links to this skill yet.
 - **Next action:** link this skill from the Loop 2 rows, in one pull request there.
 - **Owner:** an AI with write access to kvond/ai-operations.
 - **Closed when:** that pull request merges.
