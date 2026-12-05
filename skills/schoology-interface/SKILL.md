@@ -20,8 +20,9 @@ students will tell me and I'll change it."
 **Where it runs.** Claude Duet runs this skill (Katherine, 2026-12-02: "Everything should be done
 on my main Claude account"). Every step that reads or changes Schoology runs in the **afternoon
 Chrome run** (§6): Claude in Chrome in Katherine's UD (udel) Chrome on her Windows computer,
-signed in to Schoology, started when she taps Go at 2:30 p.m. after the 2:15 p.m. sweep alert. A scheduled run cannot
-drive her Chrome, so these steps always start from her tap or message. There is no Schoology API
+signed in to Schoology, started at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no
+Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
+The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
 key available to her (Katherine, 2026-12-03); never plan or suggest one. Claude Duet is the only AI
 that writes the Agenda (§1). One browser worker at a time. School Claude and Dot no longer run
 any part of this skill (Katherine, 2026-12-03).
@@ -29,7 +30,7 @@ any part of this skill (Katherine, 2026-12-03).
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. An eligible replacement uses the same approved signed-in UD Chrome on Katherine's Windows computer, starts only from her Go or equivalent direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the four-step procedure in section 6.
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. An eligible replacement uses the same approved signed-in UD Chrome on Katherine's Windows computer, starts at 2:30 p.m. on school days with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the four-step procedure in section 6.
 
 ## 0. Sources, and the older rules this replaces
 
@@ -147,7 +148,7 @@ families; edit the deck itself (that is `vt-skill`).
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
-One run, started when Katherine taps Go at 2:30 p.m. after the 2:15 p.m. sweep alert, in Claude in Chrome in her UD
+One run, started at 2:30 p.m. on school days after the 2:15 p.m. sweep alert, with no Go tap, in Claude in Chrome in her UD
 (udel) Chrome on her Windows computer, signed in to Schoology. If Chrome is not connected or
 Schoology shows a sign-in page, stop and say which; never type a password. It does four things,
 in this order:
@@ -194,7 +195,7 @@ with the due-date and turned-in counts in the Notes of the first row, and post o
 batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
 Course, section and lesson only; no student names, work or grades.
 
-A run started from Katherine's message in place of Go is this same run. If any run scores work, it
+A run started from Katherine's message instead of at 2:30 p.m. is this same run. If any run scores work, it
 first writes each score to the CSV Upload and a Ready batches row, then imports it; it never types a
 score into a gradebook cell, and it notes the posting in the Posted log, today's Last run date row
 and the Posted tab ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging),
