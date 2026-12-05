@@ -1,13 +1,13 @@
 ---
 name: parent-notes
-description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Biology class on what the student did, and a Friday letter on where their grades stand. Claude Duet writes and enters them from Katherine's UDEL Chrome without stopping for her yes on each note; she checks them afterward. Triggers - "parent notes", "notes home", "daily Biology note", "Friday parent notes", "Sunday parent notes", "I-Tracker notes", "notes for Biology families".
+description: Biology parent notes in I-Tracker Pro. A Mon/Wed note after each Biology class on what the student did, and a Friday letter on where their grades stand. An AI writes and enters them from Katherine's UDEL Chrome without stopping for her yes on each note; she checks them afterward. Triggers - "parent notes", "notes home", "daily Biology note", "Friday parent notes", "Sunday parent notes", "I-Tracker notes", "notes for Biology families".
 ---
 
 # Parent notes
 
 Biology only. I-Tracker Pro only, not email.
 
-**Owner:** Claude Duet, in Katherine's signed-in UDEL Chrome.
+**Owner:** an AI working in Katherine's signed-in UDEL Chrome; the skill names no specific AI (Katherine, 2026-12-05).
 **No approval first (Katherine, 2026-12-03; confirmed 2026-12-04):** notes go in without her yes on each one. She checks them after the run and deletes any bad note. Entering a note in I-Tracker sends it, so read each one back.
 
 No student data in GitHub, except standing rules Katherine gives about one student, in [Individual students](#individual-students) (Katherine, 2026-12-04, once the repos were private). Exports and drafts stay in Red Clay Drive and the chat.

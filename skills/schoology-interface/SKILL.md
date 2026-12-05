@@ -17,15 +17,16 @@ submit-and-grade loop:
 And on the nightly run: "the nightly check on Schoology to just go through. If there's a mistake,
 students will tell me and I'll change it."
 
-**Where it runs.** Claude Duet runs this skill (Katherine, 2026-12-02: "Everything should be done
-on my main Claude account"). Every step that reads or changes Schoology runs in the **afternoon
+**Where it runs.** An AI runs this skill; the skill names no specific AI (Katherine, 2026-12-05: "school
+claude does come back but not as school claude on the map - it should be AI"). This replaces her
+2026-12-02 rule that everything runs on her main Claude account and her 2026-12-03 rule that School
+Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **afternoon
 Chrome run** (§6): Claude in Chrome in Katherine's UD (udel) Chrome on her Windows computer,
 signed in to Schoology, started at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
 The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
-key available to her (Katherine, 2026-12-03); never plan or suggest one. Claude Duet is the only AI
-that writes the Agenda (§1). One browser worker at a time. School Claude and Dot no longer run
-any part of this skill (Katherine, 2026-12-03).
+key available to her (Katherine, 2026-12-03); never plan or suggest one. Only the AI running this skill
+writes the Agenda (§1). One browser worker at a time.
 
 
 ## Executor portability (Katherine, December 4, 2026)
