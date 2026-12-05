@@ -17,13 +17,6 @@ None are open. Her December 3, 2026 answers on typed revisions and Revision Pape
 - **Owner:** an authorized AI prepares it; Katherine's yes releases it under [lesson-site-release](../lesson-site-release/SKILL.md#5-go-live-only-with-a-release-prompt). Nothing goes live without her.
 - **Closed when:** the change is live and a `Biology answers` row with Version `revision 1` appears for an inline revision.
 
-### A reader for `Biology answers`
-
-- **Open:** cloud runs cannot open `Biology answers`, so the sweep holds Lesson Host scores and marks its Sweep receipts row `partial` ([Cycle 09 section](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision)). Katherine's System Map marks this route unproven.
-- **Next action:** verify one read of the tab from the afternoon Chrome run in her UD Chrome, record the receipt, and say in that skill section which run reads it.
-- **Owner:** Claude Duet.
-- **Closed when:** a Sweep receipts row counts `Biology answers` rows from a verified read.
-
 ### Who makes a cycle's Schoology columns
 
 - **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist (open [PR #25](https://github.com/kvond/school-skills/pull/25)), but no skill names who creates them. Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
