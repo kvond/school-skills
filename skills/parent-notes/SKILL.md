@@ -16,7 +16,7 @@ No student data in GitHub, except standing rules Katherine gives about one stude
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. The scheduled task sends a prompt only, and actual browser work starts from her reply. Friday's prompt can arrive while the Go-started import is pending; hold actual grade-letter entry until its required posting is verified. No per-note approval is added.
+Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. The scheduled task sends a prompt only, and actual browser work starts from her reply. Friday's prompt can arrive while the 2:30 import is pending; hold actual grade-letter entry until its required posting is verified. No per-note approval is added.
 
 ## When
 
@@ -27,7 +27,7 @@ Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/m
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
-A scheduled run can't use her Chrome. It posts that notes are ready to draft and, for a Mon/Wed note, asks for attendance. The Chrome work starts from her reply.
+At the scheduled time the AI posts that notes are ready to draft and, for a Mon/Wed note, asks for attendance. The Chrome work starts from her reply.
 
 ---
 
