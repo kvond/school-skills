@@ -69,6 +69,7 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 
 - Write short plain sentences in one paragraph. No layout, bars, symbol marks or emoji, and no links.
 - Use the voice she uses when she gives students feedback: academic, friendly, warm, accurate and to the point, written for parents.
+- **Written to the family, warm, in her first person (Katherine, 2026-12-04).** This holds for every note to families in any class, interim and danger-of-failing notes included. Open to the family ("Hi [Name]'s family,") and speak as Katherine: "I wanted to let you know...", "I'd love to help [Name]...". Never a flat status report about the student, and never written as if she were making a note to herself. Her words: "you wrote the parents interim note as if I was talking to myself not to them - I told you to use a warm voice to them".
 - Plain punctuation only. Read back the first saved note each run before entering the rest.
 
 ### Scores
@@ -80,11 +81,11 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 
 ### Example (daily, did some)
 
-> Hi [Name] and family, on Monday we started Cycle 09, Cell Membrane & Transport, in Biology. [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] Please open "[Schoology assignment]" in Schoology and finish the other 4. It's due [date]. Thank you! Dr. V
+> Hi [Name]'s family, I wanted to share how Monday's Biology class went. We started Cycle 09, Cell Membrane & Transport, and [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] I'd love for [Name] to open "[Schoology assignment]" in Schoology and finish the other 4 by [date]. Thank you for your support! Dr. V
 
 ### Example (Friday letter)
 
-> Hi [Name] and family, here is where [Name]'s Biology grade stands this week. [Name] has [grade]% in Schoology right now. The [assignment] was due [date] and is now too late for credit, but the [assignment] can still be turned in until [last day]. Thank you! Dr. V
+> Hi [Name]'s family, I wanted to let you know where [Name]'s Biology grade stands this week. [Name] has [grade]% in Schoology right now. The [assignment] was due [date] and is now too late for credit, but [Name] can still turn in the [assignment] until [last day], and I'd be glad to help in class. Thank you for your support! Dr. V
 
 ### Individual students
 
