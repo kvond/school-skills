@@ -213,7 +213,7 @@ Changing a job's time, adding a job or pausing one is a schedule change: update 
 
 ## Related scheduled tasks
 
-- **Agenda and Schoology due dates:** use [schoology-interface](../schoology-interface/SKILL.md) §2. The check runs in the afternoon Chrome run that Katherine's tap starts, together with the import and the read of turned-in work; no scheduled run changes Schoology.
+- **Agenda and Schoology due dates:** use [schoology-interface](../schoology-interface/SKILL.md) §2. The check runs in the afternoon Chrome run, which an AI starts at 2:30 p.m. on school days with no Go tap (Katherine, December 5, 2026), together with the import and the read of turned-in work; no other run changes Schoology.
 - **Parent notes:** use [parent-notes](../parent-notes/SKILL.md). Mon/Wed notes are entered from her UDEL Chrome without approval first, and she checks them afterward; the Friday letter stops at drafts, and only the letters she approves are entered. This scheduled status task still never opens a note entry form, enters text, selects recipients, saves, or sends.
 - **Skills maintenance:** use the current GitHub skill files and live scheduler to reconcile active references; apply the saved maintenance phases. Slack is optional communication, not a skill or schedule source.
 
