@@ -116,6 +116,9 @@ the same checks (vt-skill §17.13).
 An agent other than Dot stops here and hands the list to Dot or Katherine. Until Dot's
 self-check is recorded, Dot stops here too and hands the list to Katherine.
 
+A nightly maintenance run proposes at most five moves a night, each with its `reason`
+(moved from the saved nightly maintenance task on 2026-12-07).
+
 ## 3. Refuse every move that touches a live file
 
 Check each row and refuse it if any of these is true:
