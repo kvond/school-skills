@@ -25,8 +25,8 @@ Chrome run** (§6): Claude in Chrome in Katherine's UD (udel) Chrome on her Wind
 signed in to Schoology, started at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
 The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
-key available to her (Katherine, 2026-12-03); never plan or suggest one. Only the AI running this skill
-writes the Agenda (§1). One browser worker at a time.
+key available to her (Katherine, 2026-12-03); never plan or suggest one. Any assigned AI may write
+the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). One browser worker at a time.
 
 
 ## Executor portability (Katherine, December 4, 2026)
@@ -39,8 +39,8 @@ Katherine wants the school schedule to be runnable by an authorized AI, without 
 |---|---|
 | The Agenda, `Agenda 26-27 CLEAN` (`ai-ops/NAMES.md`) | Which lesson is taught in which week and on which dates, and each lesson's first-assigned date. It is the schedule (Grading and Roster 8a, Katherine 2026-11-08). |
 | The lesson's teacher guide (`teacher-guide`) | The exact deck file ID for each lesson. |
-| Schoology layout (Page *Move the Biology Course Map into Schoology*, 2026-11-14) | Marking period → week folder → dated lesson pages in Agenda order, each activity right after its lesson. Keep / Add / Update / Hold. |
-| Assignment settings (VT Decks Page, *Markers, assessment and access*, 2026-11-09) | Collected unchecked for numeric grading; Submissions enabled for work students turn in. |
+| Schoology layout (retired Page *Move the Biology Course Map into Schoology*, 2026-11-14; dated snapshot [`reference/pages/2026-11-21/move-the-biology-course-map-into-schoology.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/move-the-biology-course-map-into-schoology.md) in `kvond/ai-operations`) | Marking period → week folder → dated lesson pages in Agenda order, each activity right after its lesson. Keep / Add / Update / Hold. |
+| Assignment settings (retired VT Decks Page, *Markers, assessment and access*, 2026-11-09; dated snapshot [`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md#markers-assessment-and-access) in `kvond/ai-operations`) | Collected unchecked for numeric grading; Submissions enabled for work students turn in. |
 | Schoology Help Center (below) | How a Google Drive assignment gives each student a copy. |
 
 Katherine's 2026-11-23 instructions replace these older rules for Schoology:
