@@ -1,6 +1,6 @@
 ---
 name: scheduled-school-work
-description: Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. Times and triggers live in the GitHub schedule, and the job steps live only in GitHub; an AI's saved wake-up only says to read the GitHub map and holds no job (Katherine, December 4, 2026, "Each AI checks"). Private school bindings stay in the approved private records.
+description: Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. Intended times and triggers are maintained in the GitHub schedule. By the System Map, a saved wake-up should hold no job of its own; the job steps live only in GitHub (Katherine, December 4, 2026, "Each AI checks"). Installed triggers, private school bindings and approval boundaries remain in each saved task.
 ---
 
 # Scheduled school work

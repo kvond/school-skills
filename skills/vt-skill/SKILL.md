@@ -11,7 +11,7 @@ One skill for every job on a VT lesson deck. Katherine merged the deck skills in
 
 Current skills live on GitHub main (Katherine's November 23 source-home decision). Read the
 Working Agreements in the Project Manager skill (private repo `kvond/ai-operations`,
-`skills/project-manager/`) and the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md) (`SYSTEM_MAP.md`, private `kvond/ai-operations`) as applicable. Use this skill as the consolidated deck entry
+`skills/project-manager/`) and the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md) (`SYSTEM_MAP.md` in `kvond/ai-operations`) as applicable. Use this skill as the consolidated deck entry
 point. Current explicit teacher instructions and their scope govern older procedural copies. The latest retained
 snapshot of the earlier VT Decks Page is
 [`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md) (private `kvond/ai-operations`). Its
