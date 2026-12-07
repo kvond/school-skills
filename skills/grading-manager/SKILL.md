@@ -85,9 +85,7 @@ A problem with one student's work is recorded in a private record that already e
 
 ## Individual students
 
-Katherine's standing rules about one student (Katherine, 2026-12-04: these go in the skills now that the repos are private). Check each name before acting on that student's work.
-
-- **Shanise N.:** has left the school. Make no updates for this student: no scoring, feedback, notes, records or name-match fixes. Katherine's words (Dec 3, 2026, main chat): "shanise left the school delete all updates on that." This student's old records stay as they are; deleting them needs Katherine's yes.
+Katherine's standing rules about one student are kept privately in `records/student-standing-rules.md` in kvond/school-workflow-hub, because this repository is public (Katherine, December 7, 2026). Read that file before acting on any student's work. No student's name goes in this repository.
 
 ## Where a teacher handoff is sent
 
