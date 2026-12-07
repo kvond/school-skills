@@ -22,6 +22,7 @@ troubleshooting playbook** below. The weekly review uses **The weekly cost revie
 section 4. Both come from the system design Katherine approved on December 5, 2026
 ([`docs/system-architecture.md`](https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md),
 sections 7 and 8; `ai-ops/DECISIONS.md`, December 5).
+The nightly run fixes what is safe to fix, inside the playbook's limits, not only reports it (Katherine, December 4, 2026: "Make it fix things").
 
 ## 0. Set the scope (one question)
 
@@ -124,7 +125,7 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
 ## 6. Re-check, then report
 
 1. Re-read the Current Working Agreements and the assigned skill on GitHub `main` for a newer revision. Reconcile anything that changed.
-2. Report in this order:
+2. Report in this order (a scheduled Saturday run's report starts with the line "Your Saturday review:"):
    - scope line;
    - sources read, with revision dates;
    - the Redundancy, Contradiction and Necessary complexity tables;
@@ -132,7 +133,7 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
    - draft PR links;
    - decisions Katherine needs to make, numbered, one per line.
 3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the Saturday review as job `weekly_review` and the nightly maintenance run as job `nightly_maintenance`. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the daily 10:53 p.m. maintenance.
-4. Report in the requesting conversation or follow the saved run’s notification rules. Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
+4. Report in the requesting conversation or follow the saved run’s notification rules. The nightly maintenance run posts nothing at night (quiet hours); its findings go in the next morning brief. Only if something can't wait until morning, such as a run about to send something wrong, it posts one short line starting "Nightly maintenance:". Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
 
 ## 7. Close the loop (Working Agreement 22)
 
