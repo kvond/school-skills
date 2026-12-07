@@ -11,7 +11,7 @@ Biology only. I-Tracker Pro only, not email.
 **No approval first for Mon/Wed notes (Katherine, 2026-12-03; confirmed 2026-12-04):** these notes go in without her yes on each one. She checks them after the run and deletes any bad note. Entering a note in I-Tracker sends it, so read each one back.
 **Friday letter: drafts for her approval (Katherine, 2026-12-05):** the letter starts on its own, with no reply from her, and stops at drafts, because it goes out in her name. Nothing is entered in I-Tracker until she approves the drafts. No letter the week of December 5; the first letter's date is open because Friday, December 11 is a closed day.
 
-No student data in GitHub, except standing rules Katherine gives about one student, in [Individual students](#individual-students) (Katherine, 2026-12-04, once the repos were private). Exports and drafts stay in Red Clay Drive and the chat.
+No student data in this repository. Standing rules Katherine gives about one student are kept privately, as [Individual students](#individual-students) says. Exports and drafts stay in Red Clay Drive and the chat.
 
 ---
 
@@ -91,9 +91,7 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 
 ### Individual students
 
-Katherine's standing rules about one student. Check each name before drafting.
-
-- **Davian** (roster spelling; dictated as "Davion"): no note of any kind, daily or Friday. Katherine's words (Dec 2, 2026, main chat): "Never include Davion in these notes."
+Katherine's standing rules about one student, including who gets no note, are kept privately in `records/student-standing-rules.md` in kvond/school-workflow-hub, because this repository is public (Katherine, December 7, 2026). Read that file before acting on any student's work. No student's name goes in this repository.
 
 ---
 
