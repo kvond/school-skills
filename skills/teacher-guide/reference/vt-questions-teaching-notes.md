@@ -64,7 +64,7 @@ writing; an unresolved overlapping claim stays on hold.
 
 Read the whole live deck, speaker notes included where the connector shows them:
 slide 1 critical aspects, the teacher note slide (the seven declarations written by
-[`scripts/add_teacher_note.py`](https://github.com/kvond/optimized-system/blob/main/scripts/add_teacher_note.py), a `.pptx`-era script still in `kvond/optimized-system`), each critical-aspect block, Contrast Set, Build a Rule,
+[`scripts/add_teacher_note.py`](../../../scripts/add_teacher_note.py), a `.pptx`-era script), each critical-aspect block, Contrast Set, Build a Rule,
 Pattern Break, 3-Tier, What if, Concept Bank, activities, response slides and the
 teacher slide index. Cite slide numbers as the deck stands today.
 

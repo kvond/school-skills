@@ -591,7 +591,7 @@ every count must be unchanged.
 Measure the copy against the box before you ship it — at 12pt this text runs off
 the bottom, and the check that finds that is a measurement, not a glance.
 
-[`scripts/deck_apply_changes.py`](https://github.com/kvond/optimized-system/blob/main/scripts/deck_apply_changes.py) (`.pptx`-era; still in `kvond/optimized-system`) holds the copy and inserts the slide. Take it from
+[`scripts/deck_apply_changes.py`](../../../scripts/deck_apply_changes.py) (`.pptx`-era) holds the copy and inserts the slide. Take it from
 there rather than retyping it; the wording is the same on every deck in the arc.
 Its absence is an advisory in [`deck_lint.py`](../../../scripts/deck_lint.py), never a hard failure.
 

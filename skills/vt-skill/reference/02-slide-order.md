@@ -114,7 +114,7 @@ move name on this slide is written in a form with no marker in it —
 to a person and is invisible to the matchers. Count the markers before and after
 you add the slide. Every count must be unchanged.
 
-**Building it.** [`scripts/deck_apply_changes.py`](https://github.com/kvond/optimized-system/blob/main/scripts/deck_apply_changes.py) (a `.pptx`-era build script; it stays in `kvond/optimized-system` and did not move with the deck scripts on 2026-12-03) holds the copy in `VL_BLOCKS` and
+**Building it.** [`scripts/deck_apply_changes.py`](../../../scripts/deck_apply_changes.py) (a `.pptx`-era build script, moved here from the retired `kvond/optimized-system`) holds the copy in `VL_BLOCKS` and
 builds it in `build_visibility_ladder()`. Import that; do not retype the wording
 into a deck build script. Two copies of the same paragraph that have to stay in
 sync is the failure §7.1a is about, one level down. The insert is idempotent and
