@@ -22,6 +22,7 @@ troubleshooting playbook** below. The weekly review uses **The weekly cost revie
 section 4. Both come from the system design Katherine approved on December 5, 2026
 ([`docs/system-architecture.md`](https://github.com/kvond/ai-operations/blob/main/docs/system-architecture.md),
 sections 7 and 8; `ai-ops/DECISIONS.md`, December 5).
+The nightly run fixes what is safe to fix, inside the playbook's limits, not only reports it (Katherine, December 4, 2026: "Make it fix things").
 
 ## 0. Set the scope (one question)
 
