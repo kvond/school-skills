@@ -10,14 +10,14 @@ An entry whose fix is still in an open pull request says so. Until that pull req
 
 - **Date:** seen and decided December 3, 2026.
 - **What went wrong:** Cycle 10's gradebook had only its single notes column and its single summative column, so the Lesson Host route had no day column to put day scores in. Putting them in the single column would have mixed days.
-- **What fixed it:** Katherine, December 3, 2026: "Wait for day columns." Lesson Host scores for a cycle with no day columns are held until the columns exist. Proposed in open [PR #25](https://github.com/kvond/school-skills/pull/25), in the [Schoology columns](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) section of the Lesson Host route.
+- **What fixed it:** Katherine, December 3, 2026: "Wait for day columns." Lesson Host scores for a cycle with no day columns are held until the columns exist. Merged December 3, 2026 in [PR #25](https://github.com/kvond/school-skills/pull/25), in the [Schoology columns](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) section of the Lesson Host route.
 - **How the next AI checks:** Before staging any Lesson Host score, reopen that section's Schoology gradebook and find a column named like `Cycle NN · <title> (Day N)` for each day being scored. If none exists, the cycle's **Ready batches** row must read `Held: <reason>` naming the missing day column, and the CSV Upload must have no Lesson Host score in the cycle's single `_F` or `_S` column.
 
 ## A run started from her message typed scores straight into the gradebook
 
 - **Date:** seen December 3, 2026.
 - **What went wrong:** A run started from Katherine's message, not from the sweep, graded work and typed two scores straight into a Schoology gradebook cell. Nothing went to the CSV Upload or **Ready batches**, no **Posted log** row was written, and only sweeps updated the **Last run date** row.
-- **What fixed it:** Every run that scores anything writes each score to the CSV Upload and a **Ready batches** row in the same run, before anything touches Schoology, and scores reach Schoology only by CSV import (Katherine, December 3, 2026: "as soon as something's graded, it should go in those two places"). Proposed in open [PR #23](https://github.com/kvond/school-skills/pull/23), at the top of [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
+- **What fixed it:** Every run that scores anything writes each score to the CSV Upload and a **Ready batches** row in the same run, before anything touches Schoology, and scores reach Schoology only by CSV import (Katherine, December 3, 2026: "as soon as something's graded, it should go in those two places"). Merged December 3, 2026 in [PR #23](https://github.com/kvond/school-skills/pull/23), at the top of [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
 - **How the next AI checks:** Reopen the **Posted log** for the period being checked. Every row with Rows posted above `0` has a **Ready batches** row with the same Batch ID whose Created time is earlier than its Posted at time. A score in the Schoology gradebook with no matching CSV Upload cell and no Ready batches row was typed by hand: report it as this problem recurring.
 
 ## The Submission audit tab did not exist

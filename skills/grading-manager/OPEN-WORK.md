@@ -16,7 +16,7 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 
 ### No school job may depend on the closing Claude account
 
-- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, closes about December 5, 2026. Any routine, wake-up or saved task held in that account stops with it. Two school jobs also post into that account: the Morning School Brief (Operating Map step 1.9) in her morning-school-brief channel, and the after-school brief (step 1.10) in her main chat. After that account closes, both post to the Hub (Katherine, December 5, 2026: "6 hub"); the Hub has no place for the after-school brief yet.
+- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, was expected to close about December 5, 2026. On December 7, 2026 it was still running her main chat and school routines, so no close date is known now. Whenever it closes, any routine, wake-up or saved task held in that account stops with it. Two school jobs also post into that account: the Morning School Brief (Operating Map step 1.9) in her morning-school-brief channel, and the after-school brief (step 1.10) in her main chat. After that account closes, both post to the Hub (Katherine, December 5, 2026: "6 hub"); the Hub has no place for the after-school brief yet.
 - **Checked:** at about 9:30 p.m. Eastern on December 4, 2026, that account held no recurring routine for a school job. It held only Claude Duet's own morning brief and check-ins, though whether the 4:27 a.m. Morning School Brief is that morning brief was not checked, an hourly watch for a data-export email that ends December 6, and two one-time runs that night: a report-only nightly maintenance and the morning report.
 - **Next action:** each AI that may run school jobs keeps its one standing wake-up, under "Each AI checks" on the [School System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), in its own account. Add no school routine to the closing account. Whether each such AI already holds its wake-up was not checked.
 - **Owner:** each AI that may run school jobs.
@@ -72,13 +72,6 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 - **Next action:** compare the live script with the merged build, as the [known fix](known-fixes.md#lesson-host-follow-ups-posted-on-days-off-and-for-days-not-yet-taught) says.
 - **Owner:** an AI that can work in Katherine's UD Chrome; installing it is a release and waits for her yes.
 - **Closed when:** the live script matches the merged build.
-
-### The Operating Map
-
-- **Open:** since kvond/ai-operations pull request 33 merged on December 4, 2026, `OPERATING_MAP.md` names an AI role, not a provider, for every Loop 2 step an AI runs, as Katherine asked that evening, and step 1.10 says the school-day texts are dropped. No Loop 2 row links to this skill yet.
-- **Next action:** link this skill from the Loop 2 rows, in one pull request there.
-- **Owner:** an AI with write access to kvond/ai-operations.
-- **Closed when:** that pull request merges.
 
 ## Smaller gaps the stages already work around
 
