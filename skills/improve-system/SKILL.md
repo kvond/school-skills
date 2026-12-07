@@ -10,7 +10,10 @@ This skill runs the **School Operations Weekly Review** for the scope Katherine 
 This GitHub main skill governs the review procedure. Katherine's private
 **School Operations Weekly Review** Page records this on-demand route (November 19, 2026)
 and may hold operational evidence and outcomes; it is not a skill source.
-The Saturday automation "Review school and book systems" remains the scheduled run.
+The scheduled run is `weekly_review`, Saturday 8:00 a.m. Eastern on the
+[System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md). The older saved
+automation "Review school and book systems" is not the schedule; no AI holds the timetable
+(Katherine, December 4, 2026, `ai-ops/DECISIONS.md`).
 The finding sort and cost-route table do not add work to that run.
 
 The nightly maintenance job (`nightly_maintenance`, 10:53 p.m. Eastern on the map) and
@@ -23,7 +26,7 @@ sections 7 and 8; `ai-ops/DECISIONS.md`, December 5).
 ## 0. Set the scope (one question)
 
 If the invocation doesn't name a scope, ask one question and wait:
-- **Full review:** the whole pipeline (slides → extraction → feedback → Teaching Hub → IC → I-Tracker → reports).
+- **Full review:** the whole pipeline (slides → extraction → feedback → Teaching Hub → Schoology → I-Tracker → reports). Infinite Campus fills from the Schoology sync; no AI writes to it.
 - **Orchestrator:** the cheapest reliable route for each scheduled job.
 - **Narrow:** one area, e.g. Teaching Hub, VT decks, Feedback Pipeline, drive and skill cleanup.
 
@@ -32,10 +35,9 @@ For an unattended run, follow only the scope and notification rules already save
 ## 1. Read the rules BEFORE starting
 
 Do this in order, and check each source for a newer revision:
-1. **Working Agreements** in the Project Manager skill (private repo `kvond/ai-operations`, [`skills/project-manager/`](https://github.com/kvond/ai-operations/tree/main/skills/project-manager)), then the **School Operations Schedule**, then applicable skills under `skills/` on GitHub `main`.
-   - The schedule is Katherine's private Page. Use the authorized Pages connector when available; use Katherine’s signed-in browser only if needed and authorized.
-   - Its binding is kept outside this repo (`ai-ops/HANDOFF.md`).
-   - If the agreements or the Page can't be opened, say so and stop that part. Don't guess their contents.
+1. **Working Agreements** in the Project Manager skill (private repo `kvond/ai-operations`, [`skills/project-manager/`](https://github.com/kvond/ai-operations/tree/main/skills/project-manager)), then the school schedule, [`SYSTEM_MAP.md`](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md) and [`schedule/school-schedule.json`](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json) in `kvond/ai-operations`, then applicable skills under `skills/` on GitHub `main`.
+   - The GitHub map is the one school schedule (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`). The old School Operations Schedule Page is retired; its dated snapshots are in `reference/pages/` there.
+   - If the agreements or the map can't be opened, say so and stop that part. Don't guess their contents.
 2. In the private `kvond/ai-operations`: `ai-ops/NAMES.md`, `ai-ops/HANDOFF.md`, `ai-ops/DECISIONS.md`, `ai-ops/worker-registry/roles-and-schedules.md`, `ai-ops/review-and-merge.md`, and `SYSTEM_INDEX.md` (moved from `kvond/optimized-system` 2026-12-03). Treat old schedule and ownership records as historical until checked against the current schedule and actual run. Current Working Agreements and the canonical skill control.
    - Read `ai-ops/privacy-rules/` too before going near student data.
 3. Commits and open PRs from the last 7 days, including `codex/` branches.
@@ -129,8 +131,8 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
    - the cost-route table (job | current route | estimated cost this week, with price dates | table estimate | proposed route | estimated savings);
    - draft PR links;
    - decisions Katherine needs to make, numbered, one per line.
-3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the Saturday review as job `weekly_review`, the nightly maintenance run as job `nightly_maintenance`, Dot's Monday 11:00 p.m. reconcile as `dot_monday_reconcile`, Dot's Wednesday 11:00 p.m. rewrite flags as `dot_wednesday_rewrites`, and the Monday evening SIS workflow watch as `sis_workflow_watch` once its time is recorded. An on-demand `/improve-system` run hands in none.
-4. Report in the requesting conversation or follow the saved run’s notification rules. Use existing private records for blockers and decisions. Do not post to Slack or delegate outside Dot unless the user has authorized the specific destination, recipient and scope.
+3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the Saturday review as job `weekly_review` and the nightly maintenance run as job `nightly_maintenance`. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the daily 10:53 p.m. maintenance.
+4. Report in the requesting conversation or follow the saved run’s notification rules. Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
 
 ## 7. Close the loop (Working Agreement 22)
 
