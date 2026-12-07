@@ -30,7 +30,7 @@ If the invocation doesn't name a scope, ask one question and wait:
 - **Orchestrator:** the cheapest reliable route for each scheduled job.
 - **Narrow:** one area, e.g. Teaching Hub, VT decks, Feedback Pipeline, drive and skill cleanup.
 
-For an unattended run, follow only the scope and notification rules already saved for that run. Do not start, broaden or reschedule a run from this skill. Complete priority student work before optional maintenance.
+For an unattended run, follow only the scope and notification rules already saved for that run. Each AI's standing wake-up only says to read the GitHub map (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`), so these are the run's own job entry, such as `nightly_maintenance` or `weekly_review`, in [`schedule/school-schedule.json`](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json). Do not start, broaden or reschedule a run from this skill. Complete priority student work before optional maintenance.
 
 ## 1. Read the rules BEFORE starting
 
