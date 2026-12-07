@@ -145,7 +145,7 @@ Google's separate Assignments LTI is a different tool; do not switch to it witho
 
 ## 5. Never
 
-Change scores, grades or submissions, apart from the end-of-day zeros in §6 step 3; delete or re-create an assignment that has student work;
+Change scores, grades or submissions, apart from the scores and end-of-day zeros in §6 steps 3 and 4; delete or re-create an assignment that has student work;
 change sharing beyond the copy the Google Drive Assignments app makes; message students or
 families; edit the deck itself (that is `vt-skill`).
 
@@ -157,7 +157,7 @@ One run, started at 2:30 p.m. on school days after the 2:15 p.m. sweep alert, wi
 Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school
 claude using school browser on either machine"), while she checks whether School Claude can complete
 one full 24-hour Loop 2 cycle. If Chrome is not connected or
-Schoology shows a sign-in page, stop and say which; never type a password. It does four things,
+Schoology shows a sign-in page, stop and say which; never type a password. It does five things,
 in this order:
 
 1. **Import.** Import each Ready CSV and read it back
@@ -173,25 +173,44 @@ in this order:
    December 1, 2026: "When school hub looks for assignments - it only needs to go here";
    [decisions log](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md)). Write one turned-in row on the **Submission
    audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
-   with the exact assignment name and its points possible as Schoology shows them, so the next
-   sweep stages it. Score nothing here. Several notifications for the same student and
-   assignment are one item: log it once with the latest submission time, and say how many in Notes.
-   Note the new cutoff.
+   with the exact assignment name and its points possible as Schoology shows them. Several
+   notifications for the same student and assignment are one item: log it once with the latest
+   submission time, and say how many in Notes. Note the new cutoff.
 
    The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
    Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
    Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
-   at (NY), Source, Score in Schoology when logged, Status (for example `Waiting for sweep` or
-   `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
+   at (NY), Source, Score in Schoology when logged, Status (for example `Scored in Chrome run`,
+   `Held: <reason>`, `Waiting for sweep` or `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
    (sheet and cell, with the bypass used) and any receipt write failure; leave the student columns
    blank. Student names and IDs stay on this tab and never go into
    receipts, posts or this repository.
-3. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
+3. **Score what you logged, in this same run** (Katherine, December 7, 2026: "several students
+   show work they turned into schoology with no grade"). This run is the one that has the work
+   open in her Chrome, so it scores each item it logged in step 2; the cloud sweep cannot open
+   the work and only scores a row this run left unscored. Use the
+   [Grading Manager](../grading-manager/SKILL.md) kind for the assignment: work that is not
+   Lesson Host or notes gets a completion score (share of the work done × points possible,
+   rounded; a real attempt counts, correctness does not; turning work in alone never earns full
+   points); notes (`_F`) use their own Notes rule. Hold, with the reason in the row's Status,
+   work that will not open, a turn-in with no file, link or text, a `_S` turn-in that is the same
+   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), and any item whose
+   student or assignment match is unclear. Never score work Katherine keeps for herself, such as
+   Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
+   already in Schoology; an existing 0 is a placeholder. Write each score to both places at
+   once, as [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
+   says: the CSV Upload cell in the column titled with the exact Schoology name (add the column at
+   the end of the section's tab if it is missing), read back, and one **Ready batches** row per
+   course and assignment, Status `Ready` after the CSV check. Set the Submission audit row's
+   Status to `Scored in Chrome run` or `Held: <reason>`. Then import those batches as step 1
+   does and read every changed cell back in the gradebook before the run moves on; a score is
+   posted only after that readback.
+4. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
    and not done by the end of the day put 0s in right away all classes - remove missing and add 0
    otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
    section, take each native assignment the Agenda gave that section today or earlier in the
    current grading period. Skip the Lesson Host `(Day N)` columns; the 2:15 sweep stages those.
-   Every student with no turn-in (in Schoology from step 2, on the Submission audit tab, or a
+   Every student with no turn-in (in Schoology from steps 2 and 3, on the Submission audit tab, or a
    paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
    Missing mark is still on a cell that now shows 0, remove the mark. Leave alone any score, a
@@ -199,7 +218,7 @@ in this order:
    [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
    ("Not done by the end of the day it was assigned"). Put the counts (zeros entered, Missing
    marks removed) in the Notes of the first Posted log row and in the report; no student names.
-4. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
+5. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
 with the due-date and turned-in counts in the Notes of the first row, and post one short report:
@@ -217,9 +236,10 @@ for the Posted log and Submission audit rows.
 
 ```
 Afternoon Chrome run. In my school (Red Clay) Chrome, on my Mac or Windows computer, read skills/schoology-interface/SKILL.md §6 in
-kvond/school-skills and do its four steps in order: import each Ready CSV and read it back,
-record turned-in work from Schoology Notifications on the Submission audit tab, enter 0 and
-remove Missing for work given out and not turned in (step 3), then do §2 for
+kvond/school-skills and do its five steps in order: import each Ready CSV and read it back,
+record turned-in work from Schoology Notifications on the Submission audit tab, score what you
+recorded and import it with a gradebook readback (step 3), enter 0 and remove Missing for work
+given out and not turned in (step 4), then do §2 for
 every current Biology, A&P and Forensics section. Write the Posted log row and post one short
 list. Course, section and lesson only; no student names, work or grades.
 ```
