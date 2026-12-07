@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "done_note": "Done. Katherine reviews posted grades afterward and may ask for a revert. Nothing waits on her for this item.",
   "kinds": [
     {
@@ -16,12 +16,12 @@
             "where": "Grading Checklist, Submission audit tab",
             "proves": "a `Turned in` row from the Chrome run for this section, Unique User ID and exact assignment name, with points possible as Schoology shows them"
           },
-          "next_action": "On school days the 2:30 p.m. afternoon Chrome run reads work turned in since the last run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Several notifications for one student and assignment are one row. Score nothing.",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run reads work turned in since the last run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Several notifications for one student and assignment are one row. Then score it in this same run, while the work is open in her Chrome (the next stage): the run that opens the work scores it (Katherine, 2026-12-07: \"several students show work they turned into schoology with no grade\").",
           "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Submission audit tab",
           "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a `Turned in` row on the Submission audit tab, Status `Waiting for sweep`",
+          "receipt": "a `Turned in` row on the Submission audit tab, Status `Scored in Chrome run` or, when the work could not be opened or is held, `Held: <reason>`",
           "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
           "established": true
         },
@@ -32,8 +32,8 @@
             "where": "Schoology CSV Upload, the section's tab, the column titled with the exact Schoology assignment name; Grading Checklist, Ready batches tab",
             "proves": "this student's score in that column, read back, and a Ready batches row for its batch"
           },
-          "next_action": "Open the submitted deck in FILES and score it with its own Notes rule. Keep the higher of this score and any existing one; an existing 0 is a placeholder. Write the score to the CSV Upload column, read it back, and add the batch to Ready batches in the same run.",
-          "owner": "AI, the 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
+          "next_action": "Open the submitted deck (in Schoology or FILES) and score it with its own Notes rule. A `_S` turn-in that is the same file as that student's `_F` is held, not scored a second time (Katherine's rule, relayed 2026-12-07). Keep the higher of this score and any existing one; an existing 0 is a placeholder. Write the score to the CSV Upload column, read it back, and add the batch to Ready batches in the same run.",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run, which has the work open in her Chrome; the 2:15 p.m. sweep scores any turned-in row still unscored; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row.",
@@ -48,8 +48,8 @@
             "where": "Grading Checklist, Ready batches tab, Status column",
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "AI, the 2:15 p.m. sweep from the cloud",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. The sweep writes the Sweep receipts row; the Chrome run notes the check in its Posted log row instead. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud, or the 2:30 p.m. afternoon Chrome run for the batches it staged itself",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -64,7 +64,7 @@
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, including the batches it staged earlier in the same run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
           "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
@@ -364,12 +364,12 @@
             "where": "Grading Checklist, Submission audit tab",
             "proves": "a `Turned in` row from the Chrome run for this section, Unique User ID and exact assignment name, with points possible as Schoology shows them"
           },
-          "next_action": "On school days the 2:30 p.m. afternoon Chrome run reads work turned in since the last run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Score nothing. Work returned on paper to SCANS does not wait for this run: the sweep reads SCANS itself and stages it at completion.staged.",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run reads work turned in since the last run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Open the entry on the Schoology Notifications page, which points to the work, then the Schoology assignment's submissions list, which confirms the submission. Check section, assignment, student, submitted version and time, and write one `Turned in` row. Then score it in this same run, while the work is open in her Chrome (the next stage): the run that opens the work scores it (Katherine, 2026-12-07: \"several students show work they turned into schoology with no grade\"). Work returned on paper to SCANS does not wait for this run: the sweep reads SCANS itself and stages it at completion.staged.",
           "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Submission audit tab",
           "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time. If the run seems not to have happened, reopen the Posted log tab: every afternoon Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a `Turned in` row on the Submission audit tab, Status `Waiting for sweep`",
+          "receipt": "a `Turned in` row on the Submission audit tab, Status `Scored in Chrome run` or, when the work could not be opened or is held, `Held: <reason>`",
           "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
           "established": true
         },
@@ -381,7 +381,7 @@
             "proves": "this student's completion score in that column, read back, and a Ready batches row for its batch"
           },
           "next_action": "Open the submitted work itself, or the paper return in SCANS, estimate the share of the assignment done, multiply by the points possible and round. This is completion, not correctness, and turning work in alone never earns full points. If the work cannot be opened, hold it. Keep the higher score. Write the CSV Upload cell, read it back, and add the batch to Ready batches in the same run.",
-          "owner": "AI, the 2:15 p.m. sweep from the cloud; any authorized run that grades writes the same two records",
+          "owner": "AI, the 2:30 p.m. afternoon Chrome run, which has the work open in her Chrome; the 2:15 p.m. sweep scores any turned-in row still unscored; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row.",
@@ -396,8 +396,8 @@
             "where": "Grading Checklist, Ready batches tab, Status column",
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "AI, the 2:15 p.m. sweep from the cloud",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. The sweep writes the Sweep receipts row; the Chrome run notes the check in its Posted log row instead. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "owner": "AI, the 2:15 p.m. sweep from the cloud, or the 2:30 p.m. afternoon Chrome run for the batches it staged itself",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -412,7 +412,7 @@
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
+          "next_action": "On school days the 2:30 p.m. afternoon Chrome run takes every batch whose Status is exactly `Ready`, including the batches it staged earlier in the same run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
           "owner": "AI, the 2:30 p.m. afternoon Chrome run in Katherine's UD Chrome on Windows",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
