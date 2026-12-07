@@ -17,7 +17,7 @@ No student data in GitHub, except standing rules Katherine gives about one stude
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. The scheduled task sends a prompt only, and actual browser work starts from her reply. Friday's prompt can arrive while the 2:30 import is pending; hold actual grade-letter entry until its required posting is verified. No per-note approval is added.
+Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. For Mon/Wed, the scheduled task prompts for attendance; browser work starts from her attendance reply, not from approval of each note. On Friday, the prompt may arrive while the 2:30 import is pending. Draft without waiting for a reply once the required posting is verified, then stop before entry until she approves the drafts.
 
 ## When
 
@@ -28,7 +28,7 @@ Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/m
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
-For a Mon/Wed note, at the scheduled time the AI posts that notes are ready to draft and asks for attendance; the Chrome work starts from her reply. The Friday letter needs no reply: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
+For a Mon/Wed note, at the scheduled time the AI posts that notes are ready to draft and asks for attendance; the Chrome work starts from her reply. The Friday letter needs no reply to begin drafting once the required posting is verified: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
 
 ---
 

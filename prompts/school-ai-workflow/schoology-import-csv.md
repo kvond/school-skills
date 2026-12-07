@@ -1,6 +1,6 @@
 # Schoology: Import CSV
 
-> **Retired 2026-12-03. Kept as history; do not run.** This prompt was written for School Claude, which no longer runs school jobs (Katherine, 2026-12-03). The import now runs in the afternoon Chrome run that her tap starts after the 2:15 p.m. sweep, in her UD Chrome on Windows: see [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) and [scheduled-school-work](../../skills/scheduled-school-work/SKILL.md) intake steps 6 and 7. Hub receipts are retired too; receipts live only in the Grading Checklist.
+> **Retired 2026-12-03. History only; do not run.** Current instructions are in [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run). This backup does not govern the runtime trigger or receipt destination.
 
 School Claude's daily grade-posting handoff, drafted December 1, 2026.
 

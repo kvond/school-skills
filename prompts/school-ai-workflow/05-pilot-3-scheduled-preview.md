@@ -1,6 +1,6 @@
 # Pilot 3: scheduled 1:45 p.m. preview with nobody watching
 
-> **Retired 2026-12-03. Kept as history; do not run.** This prompt was written for School Claude, which no longer runs school jobs (Katherine, 2026-12-03). No scheduled run drives a browser; the afternoon Chrome run starts on her tap: see [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run).
+> **Retired 2026-12-03. History only; do not run.** Current instructions are in [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run). This backup does not govern the runtime trigger or receipt destination.
 
 Setup sheet row 5 of the School AI Workflow Plan 2026-27.
 

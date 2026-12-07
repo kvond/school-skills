@@ -4,7 +4,7 @@ Skills and prompts for Dr. V's high school science classes (Biology, Anatomy & P
 
 - Each skill is one folder under `skills/` with a `SKILL.md`.
 - `scripts/` holds the Thursday prep's [two-week prep check](scripts/two_week_prep_check.py) and the live deck check it reuses, plus the deck scripts the deck skills run: the [deck linter](scripts/deck_lint.py) (vt-skill's last gate), the [deck link check](scripts/deck_link_check.py) and the [Drive tidy guard](scripts/drive_tidy_guard.py) (drive-tidy). Their tests are in `tests/`. All moved from `kvond/optimized-system` on 2026-12-03; these are the only maintained copies. The deck ID list and the `~delete` folder ID stay in the private `kvond/ai-operations`.
-- Older prompts are in `prompts/school-ai-workflow/`. The School Claude ones are retired (2026-12-03) and kept as history. Steps that need a browser now run in Claude in Chrome in Katherine's UD Chrome on her Windows computer, started by her tap or message.
+- The retired School Claude prompt copies in `prompts/school-ai-workflow/` are history, not startup instructions. For current timing and trigger intent, use the [school schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md); a saved task still needs runtime readback. For the authorized Schoology run, follow [schoology-interface §6](skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run): school days at 2:30 p.m. Eastern with no Go tap, or on Katherine's direct request, in her approved signed-in UD Chrome on Windows.
 - No student information is kept here. Private file IDs and links were removed; open those files by name in the school Drive.
 - Some links point to files in a private repository. Those stay private.
 
@@ -21,13 +21,13 @@ For Loop 2 grading (turned-in work, feedback, revisions and scores), start with 
 | lesson-site-release | Go-lives and the daily check for the Biology Lesson Host, run in Claude in Chrome in Katherine's UD Chrome on Windows. | [SKILL.md](skills/lesson-site-release/SKILL.md) |
 | lesson-style | One short page of visual rules for lessons: tier colors, fonts, pictures, concept maps, guides, prep lists. | [SKILL.md](skills/lesson-style/SKILL.md) |
 | make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
-| parent-notes | Biology parent notes in I-Tracker: daily after Biology, entered without approval first and checked by Katherine afterward; the Friday weekly letter stops at drafts until she approves them. | [SKILL.md](skills/parent-notes/SKILL.md) |
-| renew-lesson-slides | Compatibility alias for the consolidated vt-skill; load vt-skill and select its B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |
-| repaginate-taught-lesson | Compatibility alias for the consolidated vt-skill; load vt-skill and select its E. | [SKILL.md](skills/repaginate-taught-lesson/SKILL.md) |
+| parent-notes | Biology parent notes in I-Tracker: Mon/Wed browser work starts after Katherine replies with attendance; Friday drafts start without a reply after verified posting and require approval before entry. | [SKILL.md](skills/parent-notes/SKILL.md) |
+| renew-lesson-slides | On-demand compatibility alias: for existing deck renewal, use vt-skill B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |
+| repaginate-taught-lesson | On-demand compatibility alias: for repagination of a taught lesson, use vt-skill E. | [SKILL.md](skills/repaginate-taught-lesson/SKILL.md) |
 | scheduled-school-work | Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. | [SKILL.md](skills/scheduled-school-work/SKILL.md) |
 | schoology-interface | Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. | [SKILL.md](skills/schoology-interface/SKILL.md) |
 | simplify-teaching-materials | Create or revise Katherine's student worksheets, lab sheets, handouts, teacher notes and preparation materials using concise plain language  | [SKILL.md](skills/simplify-teaching-materials/SKILL.md) |
-| ste | Write or rewrite text in ASD-STE100 Simplified Technical English. | [SKILL.md](skills/ste/SKILL.md) |
+| ste | On demand: write or rewrite text in ASD-STE100 Simplified Technical English. | [SKILL.md](skills/ste/SKILL.md) |
 | student-feedback | Write students' lesson feedback and science-writing reports for Biology, Forensics and A&P in Katherine's approved formats, and render them  | [SKILL.md](skills/student-feedback/SKILL.md) |
 | sunday-biology-parent-notes | Former name, moved to parent-notes on 2026-12-02. | [SKILL.md](skills/sunday-biology-parent-notes/SKILL.md) |
 | teacher-guide | Write a teacher guide Katherine can teach from for one lesson or unit, her own VT deck or an outside curriculum (Concord SageModeler, HHMI,  | [SKILL.md](skills/teacher-guide/SKILL.md) |
