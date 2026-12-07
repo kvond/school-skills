@@ -30,6 +30,8 @@ The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the st
 
 For a Mon/Wed note, at the scheduled time the AI posts that notes are ready to draft and asks for attendance; the Chrome work starts from her reply. The Friday letter needs no reply to begin drafting once the required posting is verified: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
 
+The Mon/Wed post starts "Your daily Biology notes:", names the lesson and asks who was absent. The Friday post starts "Your Friday parent notes:" and says where the grade-standing letters are: drafted and waiting for her approval, or not drafted yet and why. It asks nothing about attendance. Neither post names a student.
+
 ---
 
 ## 1. Gather
