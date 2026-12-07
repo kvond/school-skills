@@ -1,12 +1,19 @@
 ---
 name: drive-tidy
-description: The one way any file in Katherine's school Drive moves into ~delete or an archive folder. Dot alone runs it. It builds the live-file list first, from the Agenda, the Lesson Host, Schoology, docs/decks_live_ids.csv, current teacher guides and the current-deck rule, refuses every move that touches a live file or a current or unsure deck, moves only into ~delete or a named archive folder, logs every row and reports to Katherine. Any other agent only prepares a proposed move list. Triggers - "tidy the Drive", "clean up the school Drive", "move stale files", "superseded files", "~delete", "archive old decks", "proposed move list".
+description: The one way any file in Katherine's school Drive moves into ~delete or an archive folder. Dot is the one named runner; until its self-check is recorded, or Katherine names another runner, it is report-only. It builds the live-file list first, from the Agenda, the Lesson Host, Schoology, docs/decks_live_ids.csv, current teacher guides and the current-deck rule, refuses every move that touches a live file or a current or unsure deck, moves only into ~delete or a named archive folder, logs every row and reports to Katherine. Any other agent only prepares a proposed move list. Triggers - "tidy the Drive", "clean up the school Drive", "move stale files", "superseded files", "~delete", "archive old decks", "proposed move list".
 ---
 
 # drive-tidy: one Drive tidy, with a live-file check before any move
 
 Katherine chose on 2026-12-01 that one named agent, Dot, may tidy her school Drive on its
 own, but only by following this skill, and that only she empties `~delete`.
+
+**Report-only for now.** Dot is active again only once its self-check is recorded (Katherine,
+2026-12-04; [`schedule/executors/dot.md`](https://github.com/kvond/ai-operations/blob/main/schedule/executors/dot.md)).
+Until then, or until Katherine names another runner, no AI moves a file: every AI, Dot
+included, only prepares a proposed move list (step 2). The
+[System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md) also lists Drive
+tidy as report-only.
 
 Why it exists: on 2026-11-29 a Drive tidy, run by an agent following scattered rules that
 said "stale and superseded files go to `~delete`", moved current lesson decks into
@@ -19,7 +26,7 @@ Lesson Host's live files. This skill applies them and does not restate them.
 
 | Who | What they may do |
 |---|---|
-| Dot | Run every step below and move files, only by this skill. |
+| Dot | Once its self-check is recorded: run every step below and move files, only by this skill. Until then, a proposed move list only, as below. |
 | Any other agent: Claude Duet, Claude Code, Codex, a teacher-guide or vt-skill job | Prepare a proposed move list in the format of step 2 and hand it to Dot or Katherine. Never move, rename or trash a file in the school Drive. |
 | Katherine | Approve or change anything; she is the only one who empties `~delete`. |
 
@@ -106,7 +113,8 @@ Never list any of these, whatever their age or name:
 PowerPoint `.pptx` counterparts of verified native Google Slides decks may be listed, under
 the same checks (vt-skill §17.13).
 
-An agent other than Dot stops here and hands the list to Dot or Katherine.
+An agent other than Dot stops here and hands the list to Dot or Katherine. Until Dot's
+self-check is recorded, Dot stops here too and hands the list to Katherine.
 
 ## 3. Refuse every move that touches a live file
 

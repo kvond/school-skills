@@ -1,5 +1,7 @@
 # Dot's Monday, Wednesday and Thursday overnight runs
 
+> **Retired 2026-12-05. History only; do not run.** These three runs are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md). Its Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the daily 10:53 p.m. nightly maintenance, with the Saturday 8 a.m. review.
+
 Setup sheet row 13 of the School AI Workflow Plan 2026-27.
 
 **Goes to:** Dot, in its scheduler on the home Mac.

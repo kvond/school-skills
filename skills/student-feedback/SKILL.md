@@ -1,15 +1,14 @@
 ---
 name: student-feedback
-description: Write students' lesson feedback and science-writing reports for Biology, Forensics and A&P in Katherine's approved formats, and render them as printable PDFs. Holds the canonical feedback prompt (Prompt 2), the rating scale, the class-by-class report layouts, the teacher-only flag rules and the renderer. Read the Working Agreements in the Project Manager skill (private repo kvond/ai-operations) and the private School Operations Schedule as applicable. This file on GitHub main is the current skill and program entrypoint. Use for any feedback or writing report on student work, a catch-up of lessons without feedback, or a question about which format a class uses. Triggers - "feedback", "writing feedback", "feedback on latest work", "catch up feedback", "science writing report", "which feedback format".
+description: Write students' lesson feedback and science-writing reports for Biology, Forensics and A&P in Katherine's approved formats, and render them as printable PDFs. Holds the canonical feedback prompt (Prompt 2), the rating scale, the class-by-class report layouts, the teacher-only flag rules and the renderer. Read the Working Agreements in the Project Manager skill (private repo kvond/ai-operations) and the System Map, SYSTEM_MAP.md in that repo, as applicable. This file on GitHub main is the current skill and program entrypoint. Use for any feedback or writing report on student work, a catch-up of lessons without feedback, or a question about which format a class uses. Triggers - "feedback", "writing feedback", "feedback on latest work", "catch up feedback", "science writing report", "which feedback format".
 ---
 
 
 # Student feedback and science-writing reports
 
 Revision 2026-10-26. Skills go in GitHub only from 2026-11-22 (Katherine, 2026-11-22: "leave out slack from now on - fix skills with that and only in github is fine.")
-This file is the skill. The earlier
-[Slack CURRENT SKILL — Feedback](https://slack.example/private-thread)
-post is history, not a reference to keep in step.
+This file is the skill. The earlier Slack post "CURRENT SKILL — Feedback" is retired
+history, not a reference to keep in step.
 Agenda Feedback Prompts remains a preserved source and quick reference.
 The six sections below consolidate each unique operative requirement from the
 existing skill, Prompt 2 v4, Agenda A1:B15 and spreadsheet feedback procedure.

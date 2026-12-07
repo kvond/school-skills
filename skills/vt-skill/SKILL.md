@@ -11,7 +11,7 @@ One skill for every job on a VT lesson deck. Katherine merged the deck skills in
 
 Current skills live on GitHub main (Katherine's November 23 source-home decision). Read the
 Working Agreements in the Project Manager skill (private repo `kvond/ai-operations`,
-`skills/project-manager/`) and the private School Operations Schedule as applicable. Use this skill as the consolidated deck entry
+`skills/project-manager/`) and the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md) (`SYSTEM_MAP.md` in `kvond/ai-operations`) as applicable. Use this skill as the consolidated deck entry
 point. Current explicit teacher instructions and their scope govern older procedural copies. The latest retained
 snapshot of the earlier VT Decks Page is
 [`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md) (private `kvond/ai-operations`). Its
@@ -30,7 +30,7 @@ Katherine established this skill on 2026-08-06, on Cycle 2. Its dated revision h
 |---|---|---|---|
 | doesn't exist yet | **A. New deck** | §2; [`authoring.md`](reference/authoring.md); the standard (§5); the applicable current baseline and every What's new row; write the checkpoint (§3) | authorized agent |
 | exists, with a verified checkpoint bound to this exact deck | **B. Catch up** | §2; §3: only the What's new rows after that line, plus rows it lists as open | authorized agent; native Gemini follows its assigned school-browser owner |
-| exists, with no verified baseline/checkpoint, or Katherine asks for a full audit | **C. Full check** | §2; §3; the applicable current baseline (§5), the Page's *Full checklist audit*, and [`renewal.md`](reference/renewal.md) | same as B |
+| exists, with no verified baseline/checkpoint, or Katherine asks for a full audit | **C. Full check** | §2; §3; the applicable current baseline (§5), *Full checklist audit* in the [VT Decks snapshot](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md#full-checklist-audit), and [`renewal.md`](reference/renewal.md) | same as B |
 | was only partly updated: no Gemini enhancement, plain white writing boxes, missing or unpaired codes | **D. Complete** | §2; [`completion.md`](reference/completion.md) | native Gemini: Claude in Chrome in her UD Chrome on Windows, signed in to her Red Clay account, on her message; other bounded checks: authorized agent |
 | was just taught, with slides added or moved, so slide numbers are off | **E. Repaginate** | §2; [`repaginate.md`](reference/repaginate.md) | authorized agent |
 | needs a fusion slide or a teacher note slide diagnosed | **F. Fusion diagnosis** | [`fusion-retrofit.md`](reference/fusion-retrofit.md); §18 | diagnosis alone proposes; insert only within existing task authorization |
@@ -140,7 +140,7 @@ receipt. It cannot inspect a deck, verify a check, write a receipt or establish 
    before any retry.
 
 **No verified baseline (job C).** Audit the applicable current baseline in §5 as well as every
-row from row 1 under the Page's *Full checklist audit*, then write the evidence and line. The
+row from row 1 under *Full checklist audit* in the VT Decks snapshot (linked in §1), then write the evidence and line. The
 list begins with October additions and does not replace earlier core-question, response,
 teacher-note, marker, image or delivery requirements. Do not infer a baseline from a date.
 Katherine's November 10 rule asks for the complete current requirements in every

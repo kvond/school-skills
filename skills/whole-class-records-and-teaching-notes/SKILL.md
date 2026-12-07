@@ -5,7 +5,7 @@ description: Preview the class growth summary after each lesson, its teacher-fac
 
 # Whole-class records and teaching notes
 
-This is a sanitized GitHub copy of the current private skill procedure. Resolve the exact active roster, Agenda, Schoology assignment, approved school Drive source and rubric in the authorized school workspace. Do not use GitHub or Slack as a data source or destination for student records. This skill is separate from [VT Questions Teaching Notes](../vt-teaching-notes/SKILL.md), which explains a lesson deck's design before teaching, and [Student feedback and science-writing reports](../student-feedback/SKILL.md), which supplies the approved dimensions, levels and individual feedback procedure. It adds no rubric, numeric conversion, grades, or posting authority.
+This GitHub file is the skill. GitHub is the only maintained copy of Katherine's rules (`AGENTS.md` in `kvond/ai-operations`). Resolve the exact active roster, Agenda, Schoology assignment, approved school Drive source and rubric in the authorized school workspace. Do not use GitHub or Slack as a data source or destination for student records. This skill is separate from [VT Questions Teaching Notes](../vt-teaching-notes/SKILL.md), which explains a lesson deck's design before teaching, and [Student feedback and science-writing reports](../student-feedback/SKILL.md), which supplies the approved dimensions, levels and individual feedback procedure. It adds no rubric, numeric conversion, grades, or posting authority.
 
 ## Verify scope and evidence
 
