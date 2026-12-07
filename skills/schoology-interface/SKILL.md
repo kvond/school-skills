@@ -173,6 +173,15 @@ in this order:
    with the exact assignment name and its points possible as Schoology shows them. Several
    notifications for the same student and assignment are one item: log it once with the latest
    submission time, and say how many in Notes. Note the new cutoff.
+
+   The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
+   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
+   Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
+   at (NY), Source, Score in Schoology when logged, Status (for example `Scored in Chrome run`,
+   `Held: <reason>`, `Waiting for sweep` or `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
+   (sheet and cell, with the bypass used) and any receipt write failure; leave the student columns
+   blank. Student names and IDs stay on this tab and never go into
+   receipts, posts or this repository.
 3. **Score what you logged, in this same run** (Katherine, December 7, 2026: "several students
    show work they turned into schoology with no grade"). This run is the one that has the work
    open in her Chrome, so it scores each item it logged in step 2; the cloud sweep cannot open
@@ -193,15 +202,6 @@ in this order:
    Status to `Scored in Chrome run` or `Held: <reason>`. Then import those batches as step 1
    does and read every changed cell back in the gradebook before the run moves on; a score is
    posted only after that readback.
-
-   The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
-   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
-   Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
-   at (NY), Source, Score in Schoology when logged, Status (for example `Scored in Chrome run`,
-   `Held: <reason>`, `Waiting for sweep` or `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
-   (sheet and cell, with the bypass used) and any receipt write failure; leave the student columns
-   blank. Student names and IDs stay on this tab and never go into
-   receipts, posts or this repository.
 4. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
    and not done by the end of the day put 0s in right away all classes - remove missing and add 0
    otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
