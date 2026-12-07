@@ -10,7 +10,7 @@ description: >
 
 # GitHub Maintenance
 
-The process itself lives in the private repository `kvond/ai-operations` at `tools/github-maintenance/` (moved from `kvond/optimized-system` on 2026-12-02; until `optimized-system` is archived, its monthly scheduled run still happens there, and the `ai-operations` copy runs only by hand). Read its
+The process itself lives in the private repository `kvond/ai-operations` at `tools/github-maintenance/` (moved from `kvond/optimized-system` on 2026-12-02; until `optimized-system` is archived, its monthly scheduled run still happens there, and the `ai-operations` copy runs only by hand. Archiving it and switching the monthly run on here wait on Katherine's final yes, per `ai-ops/DECISIONS.md`, December 2, 2026). Read its
 `README.md` for the rules and `AGENTS.md` for how an agent behaves inside it. This skill
 is the procedure for a session with Katherine. It is a review-and-approve loop, not an
 automation: the schedule only reports, and every archive or delete action starts with a
@@ -20,11 +20,13 @@ The GitHub connection is the Composio `github` account (`kvond`), which can read
 file in the repository, commit files (including workflow files), start a workflow run,
 and store a secret.
 
-## Thursday backup run receipt
+## Thursday backup run receipt (historical)
 
-Dot's Thursday 11:00 p.m. run that backs up approved, verified changes in GitHub hands in one
-run receipt for each run as job `dot_thursday_backup`, including a run with nothing to back up,
-under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job).
+Historical (2026-12-05): Dot's Thursday 11:00 p.m. backup run, job `dot_thursday_backup`, is
+not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and
+`ai-ops/architecture/expected-receipts.json` keeps it only under `historical_jobs`. The map's
+Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the daily 10:53 p.m. maintenance.
+No `dot_thursday_backup` receipt is due.
 The monthly maintenance workflow reports through its own Maintenance log issue.
 
 ## Where things are
