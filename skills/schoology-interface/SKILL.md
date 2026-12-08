@@ -187,8 +187,8 @@ in this order:
    receipts, posts or this repository.
 3. **Score what you logged, in this same run** (Katherine, December 7, 2026: "several students
    show work they turned into schoology with no grade"). This run is the one that has the work
-   open in her Chrome, so it scores each item it logged in step 2; the cloud sweep cannot open
-   the work and only scores a row this run left unscored. Use the
+   open in her Chrome, so it scores each item it logged in step 2; the 2:15 sweep
+   only scores a row this run left unscored, and only when it can open the work. Use the
    [Grading Manager](../grading-manager/SKILL.md) kind for the assignment: work that is not
    Lesson Host or notes gets a completion score (share of the work done × points possible,
    rounded; a real attempt counts, correctness does not; turning work in alone never earns full
