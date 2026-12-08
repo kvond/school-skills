@@ -61,7 +61,7 @@ When saved evidence conflicts with a report, use [Failure diagnosis and recovery
 Open this skill whenever one of these happens. Each starts at the item's last verified stage.
 
 1. **Katherine's Loop 2 prompt,** "Run Loop 2 for [course, section, assignment]", sent to any authorized AI.
-2. **The 2:15 p.m. weekday sweep** by an AI from the cloud, under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds. It writes no Revision Papers.
+2. **The 2:15 p.m. weekday sweep**, for her 24-hour Loop 2 test by School Claude in her school Chrome (a cloud sweep only reads), under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): every item it reads, scores, stages or holds. It writes no Revision Papers.
 3. **The two weekday 2:30 p.m. Revision Paper runs** by an AI from the cloud, one for the Biology Lesson Host and one for Google Slides decks in Forensics and A&P (`paper.written`, [intake step 3](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). They write every Revision Paper owed and share one all-class packet.
 4. **The [afternoon Chrome run](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run),** at 2:30 p.m. on school days with no Go tap, or when her own message starts it; for now it is School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026): each Ready batch it imports and each turned-in item it records.
 5. **The Morning School Brief,** which runs `waiting-on-katherine` and lists a stage of hers only when a live record shows it is due.

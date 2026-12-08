@@ -17,7 +17,7 @@ No student data in this repository. Standing rules Katherine gives about one stu
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. For Mon/Wed, the scheduled task prompts for attendance; browser work starts from her attendance reply, not from approval of each note. On Friday, the prompt may arrive while the 2:30 import is pending. Draft without waiting for a reply once the required posting is verified, then stop before entry until she approves the drafts.
+Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. Mon/Wed notes start on their own at the scheduled time, with no attendance step and no reply from her. On Friday, the prompt may arrive while the 2:30 import is pending. Draft without waiting for a reply once the required posting is verified, then stop before entry until she approves the drafts.
 
 ## When
 
@@ -28,15 +28,15 @@ Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/m
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
-For a Mon/Wed note, at the scheduled time the AI posts that notes are ready to draft and asks for attendance; the Chrome work starts from her reply. The Friday letter needs no reply to begin drafting once the required posting is verified: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
+A Mon/Wed note starts on its own at the scheduled time, once Biology met. There is no attendance step (Katherine, 2026-12-08: "no it shouldn't ask me but the note should add (if you child was not in attendance today please note they have up to 2 weeks to make up this work)" and "then no attendance step is needed"). The Friday letter needs no reply to begin drafting once the required posting is verified: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
 
-The Mon/Wed post starts "Your daily Biology notes:", names the lesson and asks who was absent. The Friday post starts "Your Friday parent notes:" and says where the grade-standing letters are: drafted and waiting for her approval, or not drafted yet and why. It asks nothing about attendance. Neither post names a student. If this week's Friday letters are already drafted or entered, the Friday run posts nothing and stops.
+The Mon/Wed run posts nothing before it starts; its report comes at the end ([section 6](#6-report)). The Friday post starts "Your Friday parent notes:" and says where the grade-standing letters are: drafted and waiting for her approval, or not drafted yet and why. It asks nothing about attendance. Neither post names a student. If this week's Friday letters are already drafted or entered, the Friday run posts nothing and stops.
 
 ---
 
 ## 1. Gather
 
-1. **Attendance (Mon/Wed note only):** ask her who was absent. Don't check the roster yourself. The Friday letter needs no attendance.
+1. **No attendance.** Don't ask her who was absent and don't check attendance. Every Mon/Wed note ends with her make-up line instead (section 2). The Friday letter needs no attendance either.
 2. **Daily scores:** the lesson site's teacher view, Export CSV. Read each student's answers too.
 3. **Weekly grade:** the current course grade in Schoology. Check that the 2:30 p.m. import posted first.
 4. **Guardians:** each student's SIS Contacts in I-Tracker Pro (ClassLink > Data Service Center > I-Tracker Pro; the Add Note form lists them).
@@ -50,10 +50,10 @@ Every Biology student gets a note, whatever the score, except a student named in
 ### Mon/Wed note
 
 - **Score:** what they did, as "X of Y", and whether it's complete.
-- **Present, did nothing:** say plainly they were here today and chose not to do the work.
-- **Absent:** say they have time to make it up, and by when.
+- **Did nothing:** say plainly that the work isn't done yet. Never say the student was present or absent, because attendance isn't known.
 - **Feedback:** one line on each piece of new work, from their actual answers.
 - **Next step:** what to open in Schoology and the due date.
+- **Make-up line:** end with her line, word for word, before the thank-you and sign-off: "If your child was not in attendance today, please note they have up to 2 weeks to make up this work."
 - **Sign-off:** Dr. V.
 
 ### Friday letter
@@ -83,7 +83,7 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 
 ### Example (daily, did some)
 
-> Hi [Name]'s family, I wanted to share how Monday's Biology class went. We started Cycle 09, Cell Membrane & Transport, and [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] I'd love for [Name] to open "[Schoology assignment]" in Schoology and finish the other 4 by [date]. Thank you for your support! Dr. V
+> Hi [Name]'s family, I wanted to share how Monday's Biology class went. We started Cycle 09, Cell Membrane & Transport, and [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] I'd love for [Name] to open "[Schoology assignment]" in Schoology and finish the other 4 by [date]. If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Thank you for your support! Dr. V
 
 ### Example (Friday letter)
 
@@ -106,7 +106,7 @@ Katherine's standing rules about one student, including who gets no note, are ke
 
 ## 4. Her check, afterward
 
-Don't stop for her yes on each note. Ask her first only for open questions, such as attendance or a student with no guardian on file. After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
+Don't stop for her yes on each note. Ask her first only for open questions, such as a student with no guardian on file. After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
 
 ---
 
