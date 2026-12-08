@@ -21,7 +21,7 @@ For Loop 2 grading (turned-in work, feedback, revisions and scores), start with 
 | lesson-site-release | Go-lives and the daily check for the Biology Lesson Host, run in Claude in Chrome in Katherine's UD Chrome on Windows. | [SKILL.md](skills/lesson-site-release/SKILL.md) |
 | lesson-style | One short page of visual rules for lessons: tier colors, fonts, pictures, concept maps, guides, prep lists. | [SKILL.md](skills/lesson-style/SKILL.md) |
 | make-teaching-materials | Former name, renamed simplify-teaching-materials on 2026-11-23. | [SKILL.md](skills/make-teaching-materials/SKILL.md) |
-| parent-notes | Biology parent notes in I-Tracker: Mon/Wed browser work starts after Katherine replies with attendance; Friday drafts start without a reply after verified posting and require approval before entry. | [SKILL.md](skills/parent-notes/SKILL.md) |
+| parent-notes | Biology parent notes in I-Tracker: Mon/Wed notes start on their own with no attendance step and end with her 2-week make-up line; Friday drafts start without a reply after verified posting and require approval before entry. | [SKILL.md](skills/parent-notes/SKILL.md) |
 | renew-lesson-slides | On-demand compatibility alias: for existing deck renewal, use vt-skill B/C/G. | [SKILL.md](skills/renew-lesson-slides/SKILL.md) |
 | repaginate-taught-lesson | On-demand compatibility alias: for repagination of a taught lesson, use vt-skill E. | [SKILL.md](skills/repaginate-taught-lesson/SKILL.md) |
 | scheduled-school-work | Portable school-only instructions for the Morning School Brief, Two Week Lesson Preparation, and Schoology submission and CSV staging. | [SKILL.md](skills/scheduled-school-work/SKILL.md) |
