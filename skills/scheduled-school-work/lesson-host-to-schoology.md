@@ -53,16 +53,17 @@ Points possible always come from the Schoology assignment itself, never from thi
 5. **The sweep stages a Ready batch.**
    - Who: the sweep. Owner: school-system-map.
    - Where: one column in the `Schoology CSV Upload` sheet per Schoology assignment, titled with its exact name. One batch per section on the **Ready batches** tab of the Grading Checklist.
+   - Check before `Ready`: the batch covers the whole section. Each student on the section's roster in the CSV Upload has a cell for each taught day, a score or a 0. A student the answers sheet shows with answers for a day but no cell is a gap (the December 8, 2026 sweep left three): stage that score when the student matches the roster for sure; otherwise hold only that student's cells, stage the rest, and count the holds in the receipt, with no names. Every Unique User ID must be a Schoology Unique User ID ([intake step 4](SKILL.md#schoology-submission-intake-and-csv-staging)).
    - When: same 2:15 p.m. run. It writes the **Sweep receipts** row and updates **Last run date**.
 
 6. **Claude in Chrome imports it.**
    - Who: the AI that runs the 2:30 p.m. afternoon Chrome run. Owner: school-system-map.
    - Where: for now, School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer, signed in to Schoology (Katherine, December 7, 2026).
-   - How: Gradebook → Import, map Unique User ID and the exact assignment, check Preview, Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
+   - How: Gradebook → Import, map Unique User ID and the exact assignment, check each Preview row against the score Schoology holds now (a higher one, even typed by hand, comes out of the file), Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
    - When: at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
 
 7. **Katherine looks it over.**
-   - Who: Katherine, on the teacher page. The Hub's GROWTH page reads the same answers sheet. Owners: biology-lesson-host and school-hub-work.
+   - Who: Katherine, on the teacher page. Owner: biology-lesson-host. No step here reads from or writes to the Teaching Hub (Katherine, December 9, 2026).
    - When: any time after the import.
 
 ## Why not a snapshot of the teacher page

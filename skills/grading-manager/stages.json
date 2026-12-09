@@ -32,7 +32,7 @@
             "where": "Schoology CSV Upload, the section's tab, the column titled with the exact Schoology assignment name; Grading Checklist, Ready batches tab",
             "proves": "this student's score in that column, read back, and a Ready batches row for its batch"
           },
-          "next_action": "Open the submitted deck (in Schoology or FILES) and score it with its own Notes rule. A `_S` turn-in that is the same file as that student's `_F` is held, not scored a second time (Katherine's rule, relayed 2026-12-07). Keep the higher of this score and any existing one; an existing 0 is a placeholder. Write the score to the CSV Upload column, read it back, and add the batch to Ready batches in the same run.",
+          "next_action": "Open the submitted deck (in Schoology or FILES) and score it with its own Notes rule. A `_S` turn-in that is the same file as that student's `_F` is held, not scored a second time (Katherine's rule, relayed 2026-12-07). A `_S` turn-in that differs from its `_F` is held too, as `Held: no _S scoring rule yet`, until a rule is written (open work, 2026-12-09). Keep the higher of this score and any existing one; an existing 0 is a placeholder. Write the score to the CSV Upload column, read it back, and add the batch to Ready batches in the same run.",
           "owner": "AI, the 2:30 p.m. afternoon Chrome run, which has the work open in her Chrome; the 2:15 p.m. sweep scores any turned-in row still unscored; any authorized run that grades writes the same two records",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",

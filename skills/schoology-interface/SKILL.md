@@ -74,7 +74,7 @@ it moves to Week 11", update the Agenda when she tells you, before the next dail
 
 ## 2. The daily check: apply the changes
 
-The check runs once each school day in the afternoon Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes, and the Hub records scores until two weeks after that due date.
+The check runs once each school day in the afternoon Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes. The Teaching Hub is not part of this check (Katherine, December 9, 2026: "I think you should take the hub out of it").
 
 1. **Read the Agenda** for every current Biology, A&P and Forensics section: each lesson's week,
    teaching dates and first-assigned date.
@@ -153,6 +153,14 @@ families; edit the deck itself (that is `vt-skill`).
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
+**One-time Biology ID check.** Do this first, before the Import step below, in the next run after December 9, 2026, and only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open. The `Biology IDS` tab of the CSV Upload used to hold Infinite Campus student numbers in `unique_user_id`, which Schoology does not match. On December 9, 2026 a helper filled it from Katherine's Biology gradebook export (Katherine: "Yes, copy them", then she uploaded the export): `unique_user_id` holds each student's Schoology ID, and the student numbers moved to a column at the right end headed `student_number (not an assignment; never import)`.
+
+- **Check the IDs.** Read `unique_user_id` for every student row. When each is 32 hexadecimal characters in groups of 8-4-4-4-12, skip the copy below. When any row still holds a short number, copy that student's ID from the Biology section's gradebook export in Schoology, matched by student number (the export's `Username`), or by first and last name only when exactly one student fits. Keep the number in the `student_number (not an assignment; never import)` column first and read it back; never change or delete a student number. A row with no sure match stays held; count it, with no names.
+- **Import the held Biology batches.** The Biology batches set to `Held: import blocked (Biology IDS ids not found in Schoology)` on December 8, 2026 are rebuilt from the tab with the Schoology IDs and rechecked ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 4), then imported in the Import step like a Ready batch, with the current-score check. Their Status goes straight from that hold to `Posted <date time>` or a new `Held:` reason. This is the one exception to never setting a settled batch back to `Ready`, and it does not set them to `Ready`. A held row stays out of the file.
+- **Report.** Write the counts in your Runs row and run report, with no names.
+
+The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
+
 One run, started at 2:30 p.m. on school days after the 2:15 p.m. sweep alert, with no Go tap. For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to
 Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school
 claude using school browser on either machine"), while she checks whether School Claude can complete
@@ -177,6 +185,15 @@ in this order:
    notifications for the same student and assignment are one item: log it once with the latest
    submission time, and say how many in Notes. Note the new cutoff.
 
+   **Write the row before you score the work, with its turn-in time.** Each item gets its
+   Submission audit row as soon as it is verified, before you open the work to score it, with
+   Turned in at (NY) from the notification or the assignment's submissions list. This holds for an
+   item found any other way too (School Drive FILES, a fallback list, a catch-up after a stalled
+   run): read its submission time on that assignment's submissions list and write the row first. If
+   the time can't be read, write `unknown` in Turned in at and the reason in Notes. Never skip the
+   row: the scoring, zero and Revision Paper steps all work from it (School Claude's December 9,
+   2026 run scored six turn-ins but could not write their rows, because it had not kept the times).
+
    The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
    Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
    Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
@@ -194,7 +211,11 @@ in this order:
    rounded; a real attempt counts, correctness does not; turning work in alone never earns full
    points); notes (`_F`) use their own Notes rule. Hold, with the reason in the row's Status,
    work that will not open, a turn-in with no file, link or text, a `_S` turn-in that is the same
-   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), and any item whose
+   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), a `_S` turn-in that
+   differs from that student's `_F` (no `_S` scoring rule is written here yet, so hold it as
+   `Held: no _S scoring rule yet`; keep one **Waiting on you** row for the rule, adding it only if
+   none is open, and count the held turn-ins in it; see
+   [Grading Manager open work](../grading-manager/OPEN-WORK.md#scoring-a-_s-turn-in)), and any item whose
    student or assignment match is unclear. Never score work Katherine keeps for herself, such as
    Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
    already in Schoology; an existing 0 is a placeholder. Write each score to both places at
