@@ -6,11 +6,27 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 ## Decisions only Katherine can make
 
-Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. One question is open:
+Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Three questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids) and [Scoring a `_S` turn-in](#scoring-a-_s-turn-in).
 
 1. **Points for Lesson Host day columns, Cycle 11 on.** Cycle 10's day columns are 10 points each (Katherine, December 5, 2026: "10 ok"), as [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) says. Each later cycle's day columns are added at the points she sets for that cycle; until she sets them, they are a Hold and the report says so. The two extra credit revision columns are 10 points unless she sets otherwise.
 
 Answered December 5, 2026 and removed from this list: where decisions are asked (whichever AI she is talking to reads the Waiting on you tab of the Grading Checklist, Decision 3 in `ai-ops/DECISIONS.md`), and where the two briefs post once the Claude Duet account closes (the Hub, "6 hub").
+
+### Biology Schoology IDs
+
+- **Open:** until December 9, 2026 the `Biology IDS` tab of the Schoology CSV Upload held student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and the three Biology batches were held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The A2 Forensics, A3 Forensics and B3 A&P tabs hold Schoology IDs (checked December 9, 2026). The student numbers are the official Infinite Campus numbers; Katherine checked them against her roster on December 9, 2026, so they are kept.
+- **Decided (Katherine, December 9, 2026: "Yes, copy them"):** copy each Biology student's Schoology ID from the Biology gradebook and keep the student numbers in a column of their own.
+- **Done December 9, 2026:** Katherine uploaded the Biology gradebook export, and a helper filled the tab from it: all 25 students matched by student number and last name, `unique_user_id` read back as Schoology IDs, student numbers kept in the `student_number (not an assignment; never import)` column.
+- **Next action:** School Claude imports the three Biology batches held on December 8, 2026, in [the one-time Biology ID check](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) at the start of its next afternoon Chrome run.
+- **Owner:** School Claude; then the next GitHub helper removes the one-time step and this item once School Claude's run report shows those batches imported.
+- **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
+
+### Scoring a `_S` turn-in
+
+- **Open:** no rule here says how to score a `_S` turn-in that differs from the same student's `_F`. The Notes arithmetic is kept in a private prompt (below), and the only written `_S` rule is to hold one that is the same file as the `_F`. School Claude held one such turn-in on December 9, 2026.
+- **Next action:** an AI that can read the private Notes prompt checks it for a rule for a `_S` that differs from its `_F` and writes that rule here; if it has none, Katherine sets one. The rule goes into the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3.
+- **Owner:** an AI that can read the private Notes prompt, then Katherine if it holds no rule. Until then every such turn-in is held, never guessed.
+- **Closed when:** the rule is written here and held `_S` turn-ins are scored by it.
 
 ## The closing Claude account
 

@@ -27,9 +27,9 @@ The nightly run fixes what is safe to fix, inside the playbook's limits, not onl
 ## 0. Set the scope (one question)
 
 If the invocation doesn't name a scope, ask one question and wait:
-- **Full review:** the whole pipeline (slides → extraction → feedback → Teaching Hub → Schoology → I-Tracker → reports). Infinite Campus fills from the Schoology sync; no AI writes to it.
+- **Full review:** the whole pipeline (slides → extraction → feedback → Schoology → I-Tracker → reports). The Teaching Hub is not part of any loop; its job is to display her agenda (Katherine, 2026-12-09). Infinite Campus fills from the Schoology sync; no AI writes to it.
 - **Orchestrator:** the cheapest reliable route for each scheduled job.
-- **Narrow:** one area, e.g. Teaching Hub, VT decks, Feedback Pipeline, drive and skill cleanup.
+- **Narrow:** one area, e.g. VT decks, Feedback Pipeline, drive and skill cleanup.
 
 For an unattended run, follow only the scope and notification rules already saved for that run. Each AI's standing wake-up only says to read the GitHub map (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`), so these are the run's own job entry, such as `nightly_maintenance` or `weekly_review`, in [`schedule/school-schedule.json`](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json). Do not start, broaden or reschedule a run from this skill. Complete priority student work before optional maintenance.
 
@@ -115,10 +115,10 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
 
 - The review itself proposes only. Each proposal names the stage it touches, what it saves, and what consent it needs.
 - Repo fixes that are routine and reversible, and fall within Katherine's stated goals, follow `ai-ops/review-and-merge.md`:
-  - work on a `claude/` branch and open a draft PR;
+  - work on a `claude/` branch;
   - get an independent review and run the checks;
-  - merge only after that. Never push to main.
-- Sanitized documentation backups follow `ai-ops/review-and-merge.md`: the reviewer merges after an independent review and passing checks (Katherine, 2026-12-01, `ai-ops/DECISIONS.md`). Use a separate capable review session that did not author the change and reviews the exact current head. Neither a particular provider nor a second provider account is required; use [Working Agreements §22](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/working-agreements.md#improving-the-system).
+  - add the fix to that repository's one open batch PR, which Katherine merges once a day; nothing is switched to auto-merge (Katherine, 2026-12-08: "Yes, batch them"). A fix a run needs on `main` right away may go as its own PR, flagged urgent. Never push to main.
+- Sanitized documentation backups follow `ai-ops/review-and-merge.md`: they join the day's batch PR after an independent review and passing checks (Katherine, 2026-12-01 and 2026-12-08, `ai-ops/DECISIONS.md`). Use a separate capable review session that did not author the change and reviews the exact current head. Neither a particular provider nor a second provider account is required; use [Working Agreements §22](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/working-agreements.md#improving-the-system).
 - Use existing scoped approval for bounded follow-through, including approved skill upkeep under Working Agreement 22. Ask only if the change falls outside that scope or requires separate confirmation. Do not assume permission to change schedules, access, spending, or grading policy, or to delete anything.
 - Slack gets no student names, grades or feedback text.
 

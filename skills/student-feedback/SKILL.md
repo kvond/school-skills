@@ -213,7 +213,7 @@ Student reports use approved PDF formats; Prompt2’s “Student Feedback Doc”
 **Printable packet is independent**
 Evaluate existing saved-report packet assembly even if new generation is held. Use one frozen selection and immutable manifest of report versions/page ranges/PDF ID/hash/build date/omitted scopes. Do not package a file another writer is changing.
 Produce or reuse ONE dated private PDF grouped by class/student, with each current student’s latest verified feedback and writing by actual submitted/reviewed chronology—not highest week/file date. Label different lesson/date sources separately. Include actual report content, not links-only. Exclude teacher-only analyses, drafts and proven duplicate representations. Preserve individual files/older packets. Partial coverage must be labeled; one held scope does not block other ready reports.
-Reopen complete packet, check page order/bytes/render/private access, publish correct link in the existing checklist and update the existing Hub link when supported. Hub/Gmail/IC health is not a prerequisite for the saved spreadsheet/PDF result.
+Reopen complete packet, check page order/bytes/render/private access, publish correct link in the existing checklist. Do not update a Teaching Hub link: no loop step writes to the Hub (Katherine, 2026-12-09). Gmail/IC health is not a prerequisite for the saved spreadsheet/PDF result.
 
 **Status and final readback**
 Yellow means exact saved verified report version not yet included in a verified packet. White means that exact version was included in saved/reopened/checked packet. New version→yellow. Failed/interrupted build never clears yellow. Derive from version/manifest evidence, not cell paint. Blank/white is not proof of feedback.
