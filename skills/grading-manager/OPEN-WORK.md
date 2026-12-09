@@ -6,11 +6,25 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 ## Decisions only Katherine can make
 
-Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. One question is open:
+Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Three questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids) and [Scoring a `_S` turn-in](#scoring-a-_s-turn-in).
 
 1. **Points for Lesson Host day columns, Cycle 11 on.** Cycle 10's day columns are 10 points each (Katherine, December 5, 2026: "10 ok"), as [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) says. Each later cycle's day columns are added at the points she sets for that cycle; until she sets them, they are a Hold and the report says so. The two extra credit revision columns are 10 points unless she sets otherwise.
 
 Answered December 5, 2026 and removed from this list: where decisions are asked (whichever AI she is talking to reads the Waiting on you tab of the Grading Checklist, Decision 3 in `ai-ops/DECISIONS.md`), and where the two briefs post once the Claude Duet account closes (the Hub, "6 hub").
+
+### Biology Schoology IDs
+
+- **Open:** the `Biology IDS` tab of the Schoology CSV Upload holds student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and every Biology batch is held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The A2 Forensics, A3 Forensics and B3 A&P tabs hold Schoology IDs (checked December 9, 2026).
+- **Next action:** Katherine decides how School Claude reads the Biology Schoology IDs: export the Biology gradebook in her school Chrome once and copy its Unique User ID column into the tab, or she supplies a roster with those IDs.
+- **Owner:** Katherine decides; then School Claude fills the tab in her school Chrome and reads it back.
+- **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
+
+### Scoring a `_S` turn-in
+
+- **Open:** no rule here says how to score a `_S` turn-in that differs from the same student's `_F`. The Notes arithmetic is kept in a private prompt (below), and the only written `_S` rule is to hold one that is the same file as the `_F`. School Claude held one such turn-in on December 9, 2026.
+- **Next action:** an AI that can read the private Notes prompt checks it for a rule for a `_S` that differs from its `_F` and writes that rule here; if it has none, Katherine sets one. The rule goes into the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3.
+- **Owner:** an AI that can read the private Notes prompt, then Katherine if it holds no rule. Until then every such turn-in is held, never guessed.
+- **Closed when:** the rule is written here and held `_S` turn-ins are scored by it.
 
 ## The closing Claude account
 
@@ -72,20 +86,6 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 - **Next action:** compare the live script with the merged build, as the [known fix](known-fixes.md#lesson-host-follow-ups-posted-on-days-off-and-for-days-not-yet-taught) says.
 - **Owner:** an AI that can work in Katherine's UD Chrome; installing it is a release and waits for her yes.
 - **Closed when:** the live script matches the merged build.
-
-## Biology Schoology IDs
-
-- **Open:** the `Biology IDS` tab of the Schoology CSV Upload holds student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and every Biology batch is held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The Forensics and A&P tabs already hold Schoology IDs.
-- **Next action:** Katherine decides how School Claude reads the Biology Schoology IDs: export the Biology gradebook in her school Chrome once and copy its Unique User ID column into the tab, or she supplies a roster with those IDs.
-- **Owner:** Katherine decides; then School Claude fills the tab in her school Chrome and reads it back.
-- **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
-
-## Scoring a `_S` turn-in
-
-- **Open:** no rule here says how to score a `_S` turn-in that differs from the same student's `_F`. The Notes arithmetic is kept in a private prompt (below), and the only written `_S` rule is to hold one that is the same file as the `_F`. School Claude held one such turn-in on December 9, 2026.
-- **Next action:** Katherine sets the rule; it goes into the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3.
-- **Owner:** Katherine. Until then every such turn-in is held, never guessed.
-- **Closed when:** the rule is written here and held `_S` turn-ins are scored by it.
 
 ## Smaller gaps the stages already work around
 

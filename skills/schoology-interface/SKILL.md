@@ -205,7 +205,8 @@ in this order:
    work that will not open, a turn-in with no file, link or text, a `_S` turn-in that is the same
    file as that student's `_F` (Katherine's rule, relayed December 7, 2026), a `_S` turn-in that
    differs from that student's `_F` (no `_S` scoring rule is written here yet, so hold it as
-   `Held: no _S scoring rule yet` and add it to the **Waiting on you** tab; see
+   `Held: no _S scoring rule yet`; keep one **Waiting on you** row for the rule, adding it only if
+   none is open, and count the held turn-ins in it; see
    [Grading Manager open work](../grading-manager/OPEN-WORK.md#scoring-a-_s-turn-in)), and any item whose
    student or assignment match is unclear. Never score work Katherine keeps for herself, such as
    Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
