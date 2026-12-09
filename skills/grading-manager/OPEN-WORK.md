@@ -6,7 +6,7 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 ## Decisions only Katherine can make
 
-Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Three questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids) and [Scoring a `_S` turn-in](#scoring-a-_s-turn-in).
+Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Two questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids), which waits only on School Claude's import. [Scoring a `_S` turn-in](#scoring-a-_s-turn-in) was answered December 9, 2026.
 
 1. **Points for Lesson Host day columns, Cycle 11 on.** Cycle 10's day columns are 10 points each (Katherine, December 5, 2026: "10 ok"), as [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) says. Each later cycle's day columns are added at the points she sets for that cycle; until she sets them, they are a Hold and the report says so. The two extra credit revision columns are 10 points unless she sets otherwise.
 
@@ -23,10 +23,7 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 
 ### Scoring a `_S` turn-in
 
-- **Open:** no rule here says how to score a `_S` turn-in that differs from the same student's `_F`. The Notes arithmetic is kept in a private prompt (below), and the only written `_S` rule is to hold one that is the same file as the `_F`. School Claude held one such turn-in on December 9, 2026.
-- **Next action:** an AI that can read the private Notes prompt checks it for a rule for a `_S` that differs from its `_F` and writes that rule here; if it has none, Katherine sets one. The rule goes into the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3.
-- **Owner:** an AI that can read the private Notes prompt, then Katherine if it holds no rule. Until then every such turn-in is held, never guessed.
-- **Closed when:** the rule is written here and held `_S` turn-ins are scored by it.
+Answered Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1". A `_S` turn-in that differs from the same student's `_F` is scored in its own `_S` column with the same Notes rule as that lesson's `_F`, on the `_S` column's points possible, and the higher of that score and any score already in that column stays; the `_F` score is unchanged. The rule is in the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3, and School Claude scores the turn-ins held for it in its next run's one-time catch-up. A `_S` that is the same file as its `_F` is still held, as before.
 
 ## The closing Claude account
 
