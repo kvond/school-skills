@@ -153,10 +153,13 @@ families; edit the deck itself (that is `vt-skill`).
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
-**One-time Biology ID check.** Do this first, before the Import step below, in the next run after December 9, 2026, and only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open. The `Biology IDS` tab of the CSV Upload used to hold Infinite Campus student numbers in `unique_user_id`, which Schoology does not match. On December 9, 2026 a helper filled it from Katherine's Biology gradebook export (Katherine: "Yes, copy them", then she uploaded the export): `unique_user_id` holds each student's Schoology ID, and the student numbers moved to a column at the right end headed `student_number (not an assignment; never import)`.
+**One-time catch-up from December 9, 2026.** Do these first, before the Import step below, in the next run after December 9, 2026. The ID check runs only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open. The `Biology IDS` tab of the CSV Upload used to hold Infinite Campus student numbers in `unique_user_id`, which Schoology does not match. On December 9, 2026 a helper filled it from Katherine's Biology gradebook export (Katherine: "Yes, copy them", then she uploaded the export): `unique_user_id` holds each student's Schoology ID, and the student numbers moved to a column at the right end headed `student_number (not an assignment; never import)`.
 
 - **Check the IDs.** Read `unique_user_id` for every student row. When each is 32 hexadecimal characters in groups of 8-4-4-4-12, skip the copy below. When any row still holds a short number, copy that student's ID from the Biology section's gradebook export in Schoology, matched by student number (the export's `Username`), or by first and last name only when exactly one student fits. Keep the number in the `student_number (not an assignment; never import)` column first and read it back; never change or delete a student number. A row with no sure match stays held; count it, with no names.
 - **Import the held Biology batches.** The Biology batches set to `Held: import blocked (Biology IDS ids not found in Schoology)` on December 8, 2026 are rebuilt from the tab with the Schoology IDs and rechecked ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 4), then imported in the Import step like a Ready batch, with the current-score check. Their Status goes straight from that hold to `Posted <date time>` or a new `Held:` reason. This is the one exception to never setting a settled batch back to `Ready`, and it does not set them to `Ready`. A held row stays out of the file.
+- **Score the held changed revisions.** Each `_S` turn-in held because it differs from its `_F` (Status `Held: revision differs …` or `Held: no _S scoring rule yet` on the Submission audit tab; one in A2 Forensics on December 9, 2026) is scored now under step 3's changed-revision rule (Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1"), staged and imported in the Import step with the current-score check.
+- **Rescore the approximate completion score.** The one completion score posted on December 9, 2026 as an approximate estimate (A3 Forensics, Case of the Missing Wife; Submission audit Notes `Approximate completion estimate`) is scored again now with that lesson's answer key in hand, so every part is counted: answered parts ÷ all parts × points possible, rounded to a whole number (Katherine, December 9, 2026, choosing "Rescore it": "2"). Import it only where it is higher than the score Schoology holds. With no answer key found, keep the posted score and list it under Needs Katherine.
+- **Round the cut-off Biology day scores.** Lesson Host day scores imported before December 9, 2026 were cut off at one decimal, not rounded (a 14.29 shows as 14.2). For each Biology `Cycle NN · <title> (Day N)` cell in Schoology, recompute the day score from `Biology answers` as [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md) says, round it to the nearest tenth (Katherine, December 9, 2026, choosing "Round them": "1"), and stage and import it only where it is higher than the score Schoology holds now. A score Schoology holds that is the same or higher stays.
 - **Report.** Write the counts in your Runs row and run report, with no names.
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
@@ -209,16 +212,18 @@ in this order:
    [Grading Manager](../grading-manager/SKILL.md) kind for the assignment: work that is not
    Lesson Host or notes gets a completion score (share of the work done × points possible,
    rounded; a real attempt counts, correctness does not; turning work in alone never earns full
-   points); notes (`_F`) use their own Notes rule. Hold, with the reason in the row's Status,
+   points; when the share done can't be counted for sure, hold it as `Held: share done unclear` and list it under Needs Katherine, never post an approximate score: Katherine, December 9, 2026, choosing "Rescore it": "2"); notes (`_F`) use their own Notes rule. Hold, with the reason in the row's Status,
    work that will not open, a turn-in with no file, link or text, a `_S` turn-in that is the same
-   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), a `_S` turn-in that
-   differs from that student's `_F` (no `_S` scoring rule is written here yet, so hold it as
-   `Held: no _S scoring rule yet`; keep one **Waiting on you** row for the rule, adding it only if
-   none is open, and count the held turn-ins in it; see
-   [Grading Manager open work](../grading-manager/OPEN-WORK.md#scoring-a-_s-turn-in)), and any item whose
-   student or assignment match is unclear. Never score work Katherine keeps for herself, such as
+   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), and any item whose
+   student or assignment match is unclear. A `_S` turn-in that differs from that student's `_F`
+   is a changed revision: score it in its own `_S` column with the same Notes rule as that
+   lesson's `_F`, on the `_S` column's points possible, and keep the higher of that score and
+   any score Schoology already holds there; the `_F` score stays as it is
+   (Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1"). Never score work Katherine keeps for herself, such as
    Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
-   already in Schoology; an existing 0 is a placeholder. Write each score to both places at
+   already in Schoology; an existing 0 is a placeholder. A score that is not a whole number, such as
+   a Lesson Host day score, is rounded to the nearest tenth, never cut off: 14.29 is 14.3, 14.25
+   is 14.3 (Katherine, December 9, 2026, choosing "Round them": "1"). Completion scores stay whole numbers. Write each score to both places at
    once, as [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
    says: the CSV Upload cell in the column titled with the exact Schoology name (add the column at
    the end of the section's tab if it is missing), read back, and one **Ready batches** row per

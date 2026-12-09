@@ -59,7 +59,7 @@ Known effect: a lesson day has few conceptual questions, for example 6 on Cycle 
 ## What is not established
 
 1. **A countable inline revision.** Needs the Lesson Host change in [Proposed Lesson Host change for inline revisions](#proposed-lesson-host-change-for-inline-revisions): one `Biology answers` row per inline revision, written by the Lesson Host itself. No new column, tab or file. It is live only after Katherine's yes under [lesson-site-release](../lesson-site-release/SKILL.md#5-go-live-only-with-a-release-prompt).
-2. **Rounding a day score.** `lesson-host-to-schoology.md` does not say how to round a day score. The script writes two decimal places so nothing is lost before staging.
+2. **Rounding a day score.** Answered Katherine, December 9, 2026, choosing "Round them": "1": a day score is rounded to the nearest tenth when it is staged, never cut off. The script still writes two decimal places so nothing is lost before staging.
 3. **Answer-specific next steps and later cycles.** Follow-ups are written per question, not per answer, and exist only for Cycle 09. Answer-specific follow-ups would need the AI feedback service of [4.19](../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23) and [4.22](../vt-lesson-site/SKILL.md#422-code-lesson-host-answers-by-critical-aspect-2026-12-02), which is not built.
 
 ## Proposed Lesson Host change for inline revisions
