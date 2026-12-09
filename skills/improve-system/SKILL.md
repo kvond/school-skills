@@ -27,9 +27,9 @@ The nightly run fixes what is safe to fix, inside the playbook's limits, not onl
 ## 0. Set the scope (one question)
 
 If the invocation doesn't name a scope, ask one question and wait:
-- **Full review:** the whole pipeline (slides → extraction → feedback → Teaching Hub → Schoology → I-Tracker → reports). Infinite Campus fills from the Schoology sync; no AI writes to it.
+- **Full review:** the whole pipeline (slides → extraction → feedback → Schoology → I-Tracker → reports). The Teaching Hub is not part of any loop; its job is to display her agenda (Katherine, 2026-12-09). Infinite Campus fills from the Schoology sync; no AI writes to it.
 - **Orchestrator:** the cheapest reliable route for each scheduled job.
-- **Narrow:** one area, e.g. Teaching Hub, VT decks, Feedback Pipeline, drive and skill cleanup.
+- **Narrow:** one area, e.g. VT decks, Feedback Pipeline, drive and skill cleanup.
 
 For an unattended run, follow only the scope and notification rules already saved for that run. Each AI's standing wake-up only says to read the GitHub map (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`), so these are the run's own job entry, such as `nightly_maintenance` or `weekly_review`, in [`schedule/school-schedule.json`](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json). Do not start, broaden or reschedule a run from this skill. Complete priority student work before optional maintenance.
 

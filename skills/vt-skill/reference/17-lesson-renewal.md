@@ -401,7 +401,7 @@ audit or a list of links.
   The existing DRAFT-dependent feedback route is not automatically compatible.
   Do not fabricate DRAFT evidence, restore removed boxes to satisfy a parser,
   bypass a hold or claim end-to-end readiness from marker counts alone. Route an
-  integration gap to the existing Teaching Hub owner; keep release status explicit.
+  integration gap to the student-feedback owner; keep release status explicit.
 
 **Access clarification (2026-10-25).** §17.5's default remains: preserve existing
 access unless explicitly authorized otherwise. An explicit user grant to restrict
@@ -415,7 +415,8 @@ not be made public; use their authorized access and licensing conditions.
 render the saved changed slides and inspect the whole instructional sequence.
 Check scientific content, original-element coverage, density, visuals, editability,
 speaker notes, teacher-pack usability, all links, intended-account access and
-Teaching Hub processability. Apply §17.9's existing Agenda/Schoology release order
+that the student-feedback route can read the answers (the Teaching Hub is not
+checked; Katherine, 2026-12-09). Apply §17.9's existing Agenda/Schoology release order
 and permissions. Report each defect as fixed with exact saved/render/readback
 evidence, still open with its repair owner, or awaiting a specific user decision.
 Do not report a plan, linter pass, partial sample or draft link as a released,
