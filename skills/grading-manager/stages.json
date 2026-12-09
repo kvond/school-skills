@@ -338,14 +338,14 @@
           "name": "Batch checked and marked Ready",
           "evidence": {
             "where": "Grading Checklist, Ready batches tab, Status column",
-            "proves": "Status exactly `Ready` for the Revision Paper batch, and that run's Sweep receipts row"
+            "proves": "Status exactly `Ready` for the Revision Paper batch, and that run's Runs row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the lesson's Revision Paper column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the lesson's Revision Paper column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Record the check in the 3:15 run's Runs row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
           "owner": "AI, the weekday 3:15 p.m. feedback run on Opus: for now School Claude in Katherine's school (Red Clay) Chrome, the `loop2-feedback` shortcut, in its scan growth check",
           "owner_kind": "ai",
-          "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
-          "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
-          "receipt": "the run's Sweep receipts row and today's Last run date row",
+          "destination": "Grading Checklist, Ready batches, Runs and Last run date tabs",
+          "verify": "Reopen the Ready batches row and the run's Runs row. Status must read exactly `Ready`.",
+          "receipt": "the 3:15 run's Runs row and today's Last run date row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
         },
