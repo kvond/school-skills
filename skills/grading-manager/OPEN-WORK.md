@@ -14,9 +14,10 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 
 ### Biology Schoology IDs
 
-- **Open:** the `Biology IDS` tab of the Schoology CSV Upload holds student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and every Biology batch is held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The A2 Forensics, A3 Forensics and B3 A&P tabs hold Schoology IDs (checked December 9, 2026).
-- **Next action:** Katherine decides how School Claude reads the Biology Schoology IDs: export the Biology gradebook in her school Chrome once and copy its Unique User ID column into the tab, or she supplies a roster with those IDs.
-- **Owner:** Katherine decides; then School Claude fills the tab in her school Chrome and reads it back.
+- **Open:** the `Biology IDS` tab of the Schoology CSV Upload holds student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and every Biology batch is held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The A2 Forensics, A3 Forensics and B3 A&P tabs hold Schoology IDs (checked December 9, 2026). The student numbers are the official Infinite Campus numbers; Katherine checked them against her roster on December 9, 2026, so they are kept.
+- **Decided (Katherine, December 9, 2026: "Yes, copy them"):** School Claude copies each Biology student's Schoology ID from the Biology gradebook in her school Chrome, once, and keeps the student numbers in a column of their own.
+- **Next action:** School Claude does [the one-time Biology ID copy](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) at the start of its next afternoon Chrome run.
+- **Owner:** School Claude; then the next GitHub helper removes the one-time step and this item once School Claude's run report shows the copy read back.
 - **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
 
 ### Scoring a `_S` turn-in

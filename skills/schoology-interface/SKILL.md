@@ -153,6 +153,16 @@ families; edit the deck itself (that is `vt-skill`).
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
+**One-time Biology ID copy.** Do this first, before the Import step below, in the next run after December 9, 2026, and only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open (Katherine, December 9, 2026: "Yes, copy them"). It fixes the `Biology IDS` tab of the CSV Upload, whose `unique_user_id` column holds Infinite Campus student numbers that Schoology does not match.
+
+- **Keep the student numbers.** Record your claim in the Runs tab. Add one column at the right end of the `Biology IDS` tab headed `student_number`. Copy each student row's current `unique_user_id` value into it, unchanged, and read every copied cell back against the original. If any differs, stop the copy and hold it. Never change or delete a student number.
+- **Read the Schoology IDs.** Open the Biology section's gradebook in Schoology and export it once as a CSV, or read the Unique User ID for each student another way the gradebook offers. The export stays on that computer for this step only; upload it nowhere.
+- **Write each ID.** Match each tab row to the export by the student's school email, or by first and last name only when exactly one student fits. Write that student's Schoology Unique User ID into `unique_user_id`. A row with no sure match keeps its student number and stays held; count it, with no names.
+- **Read back.** Every changed `unique_user_id` is 32 hexadecimal characters in groups of 8-4-4-4-12, and each one sits on the row of the student it belongs to. Count the rows written and the rows still held in the Runs row and in your run report.
+- **Import the held Biology batches.** The Biology batches set to `Held: import blocked (Biology IDS ids not found in Schoology)` on December 8, 2026 are rebuilt from the tab with the new IDs and rechecked ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 4), then imported in the Import step like a Ready batch, with the current-score check. Their Status goes straight from that hold to `Posted <date time>` or a new `Held:` reason. This is the one exception to never setting a settled batch back to `Ready`, and it does not set them to `Ready`. A row still held at the Write step stays out of the file.
+
+The `student_number` column never goes in an import file.
+
 One run, started at 2:30 p.m. on school days after the 2:15 p.m. sweep alert, with no Go tap. For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to
 Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school
 claude using school browser on either machine"), while she checks whether School Claude can complete
