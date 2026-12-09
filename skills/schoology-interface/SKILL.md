@@ -177,6 +177,15 @@ in this order:
    notifications for the same student and assignment are one item: log it once with the latest
    submission time, and say how many in Notes. Note the new cutoff.
 
+   **Write the row before you score the work, with its turn-in time.** Each item gets its
+   Submission audit row as soon as it is verified, before you open the work to score it, with
+   Turned in at (NY) from the notification or the assignment's submissions list. This holds for an
+   item found any other way too (School Drive FILES, a fallback list, a catch-up after a stalled
+   run): read its submission time on that assignment's submissions list and write the row first. If
+   the time can't be read, write `unknown` in Turned in at and the reason in Notes. Never skip the
+   row: the scoring, zero and Revision Paper steps all work from it (School Claude's December 9,
+   2026 run scored six turn-ins but could not write their rows, because it had not kept the times).
+
    The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
    Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
    Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
@@ -194,7 +203,10 @@ in this order:
    rounded; a real attempt counts, correctness does not; turning work in alone never earns full
    points); notes (`_F`) use their own Notes rule. Hold, with the reason in the row's Status,
    work that will not open, a turn-in with no file, link or text, a `_S` turn-in that is the same
-   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), and any item whose
+   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), a `_S` turn-in that
+   differs from that student's `_F` (no `_S` scoring rule is written here yet, so hold it as
+   `Held: no _S scoring rule yet` and add it to the **Waiting on you** tab; see
+   [Grading Manager open work](../grading-manager/OPEN-WORK.md#scoring-a-_s-turn-in)), and any item whose
    student or assignment match is unclear. Never score work Katherine keeps for herself, such as
    Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
    already in Schoology; an existing 0 is a placeholder. Write each score to both places at

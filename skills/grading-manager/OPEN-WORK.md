@@ -73,6 +73,20 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 - **Owner:** an AI that can work in Katherine's UD Chrome; installing it is a release and waits for her yes.
 - **Closed when:** the live script matches the merged build.
 
+## Biology Schoology IDs
+
+- **Open:** the `Biology IDS` tab of the Schoology CSV Upload holds student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and every Biology batch is held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The Forensics and A&P tabs already hold Schoology IDs.
+- **Next action:** Katherine decides how School Claude reads the Biology Schoology IDs: export the Biology gradebook in her school Chrome once and copy its Unique User ID column into the tab, or she supplies a roster with those IDs.
+- **Owner:** Katherine decides; then School Claude fills the tab in her school Chrome and reads it back.
+- **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
+
+## Scoring a `_S` turn-in
+
+- **Open:** no rule here says how to score a `_S` turn-in that differs from the same student's `_F`. The Notes arithmetic is kept in a private prompt (below), and the only written `_S` rule is to hold one that is the same file as the `_F`. School Claude held one such turn-in on December 9, 2026.
+- **Next action:** Katherine sets the rule; it goes into the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3.
+- **Owner:** Katherine. Until then every such turn-in is held, never guessed.
+- **Closed when:** the rule is written here and held `_S` turn-ins are scored by it.
+
 ## Smaller gaps the stages already work around
 
 - **Notes scoring arithmetic.** The `_F` and `_S` Notes completion arithmetic is kept in a private prompt; this skill only points to it through [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
