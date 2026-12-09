@@ -74,7 +74,7 @@ it moves to Week 11", update the Agenda when she tells you, before the next dail
 
 ## 2. The daily check: apply the changes
 
-The check runs once each school day in the afternoon Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes, and the Hub records scores until two weeks after that due date.
+The check runs once each school day in the afternoon Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes. The Teaching Hub is not part of this check (Katherine, December 9, 2026: "I think you should take the hub out of it").
 
 1. **Read the Agenda** for every current Biology, A&P and Forensics section: each lesson's week,
    teaching dates and first-assigned date.

@@ -87,7 +87,7 @@ An entry whose fix is still in an open pull request says so. Until that pull req
 
 - **Date:** seen November 29, 2026; settled the same day.
 - **What went wrong:** One report read an assignment ending in `_S` as Feedback while the Grading Checklist called it Revision, so the score component could have gone to the wrong column.
-- **What fixed it:** Katherine, November 29, 2026: `_S` identifies the summative version of a lesson; the suffix alone never maps Revision, Feedback or extra credit ([Hub grading rules](https://github.com/kvond/school-workflow-hub/blob/main/docs/prompts/GRADING_RULES.md)). Points and columns come from the Schoology assignment itself ([intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), Points).
+- **What fixed it:** Katherine, November 29, 2026: `_S` identifies the summative version of a lesson; the suffix alone never maps Revision, Feedback or extra credit (first recorded in the Hub's grading rules; this line is now the record, so no run reads the Hub, 2026-12-09). Points and columns come from the Schoology assignment itself ([intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), Points).
 - **How the next AI checks:** For any batch into an `_S` column, the **Ready batches** Assignment cell carries the exact Schoology assignment name as read in that section, and the Submission audit row shows its points possible as read in Schoology, not inferred from the suffix.
 
 ## Adding an entry

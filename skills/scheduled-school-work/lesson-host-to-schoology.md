@@ -62,7 +62,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - When: at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
 
 7. **Katherine looks it over.**
-   - Who: Katherine, on the teacher page. The Hub's GROWTH page reads the same answers sheet. Owners: biology-lesson-host and school-hub-work.
+   - Who: Katherine, on the teacher page. Owner: biology-lesson-host. No step here reads from or writes to the Teaching Hub (Katherine, December 9, 2026).
    - When: any time after the import.
 
 ## Why not a snapshot of the teacher page

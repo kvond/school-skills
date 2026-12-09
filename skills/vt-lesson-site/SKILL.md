@@ -503,7 +503,7 @@ Do:
   answer with `code: true`, newest version, from the lesson's `coding_starts` day.
   Codes: `discerned`, `partly`, `not yet`. Rate the relationship the aspect names,
   not vocabulary or length. A blank answer gets no code, never `not yet`. Codes
-  are for her and the Hub; the student sees the feedback and the scores below,
+  are for her; the student sees the feedback and the scores below,
   never the code.
 - **Where codes go:** the private Biology answers spreadsheet in the Red Clay
   Drive, tabs `Critical aspects` and `Critical aspect codes`. Exact columns:
