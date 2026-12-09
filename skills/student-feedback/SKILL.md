@@ -71,6 +71,8 @@ Concepts precede terminology. Rate the relationship, mechanism, distinction, cau
 
 Rate the revised answer when genuinely present. Compare earlier answers only from a genuine earlier submission or explicit teacher timing evidence. A “first answer” box is not proof of pre-instruction thinking, and filling a blank is completion, not conceptual growth. Describe actual changes: causal link, distinction, correction, mechanism, evidence-to-claim connection, limit, persistent misconception or reduced clarity. Longer/polished wording alone is not growth.
 
+**Hold a comparison you are unsure of; never guess** (Katherine, 2026-12-08: "can you write that into the github directions?"). Comparing a revision with the first answer and naming what changed is the judgment step of this skill, and a wrong call feeds straight into the class counts. When you can't tell which change it is, or whether there is a real change at all, don't pick one. Mark that comparison held, leave it out of the class counts, and list it in the run's report and Runs row with the student, lesson and slide so Katherine can spot-check it. Everything else on the paper still goes ahead. School Claude runs this on Sonnet at medium effort ([ai-operations executors rule 4](https://github.com/kvond/ai-operations/blob/main/schedule/executors/README.md#rules-for-every-executor)). Katherine spot-checks a few held and unheld comparisons each week. If the held list stays long, only this comparison step moves to a stronger model, by pull request; the rest of the run stays on Sonnet.
+
 Forensics deliberately uses AI revision coaching. Polish alone is not a flag. If the revised box contains AI feedback rather than the student’s own revision, record that privately and rate the first answer.
 
 ---
