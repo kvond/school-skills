@@ -1,7 +1,7 @@
 # Slides feedback on the API: one-lesson test in Apps Script
 
 Candidate only (2026-12-04). Katherine picked Apps Script for the test, with the key in Script
-Properties like Lesson Host, entered by her. Real 2:30 p.m. runs stay on the current route until
+Properties like Lesson Host, entered by her. Real Revision Paper runs (3:15 p.m.) stay on the current route until
 she says yes after the test.
 
 [SlidesFeedbackTest.gs](SlidesFeedbackTest.gs) does in Apps Script what

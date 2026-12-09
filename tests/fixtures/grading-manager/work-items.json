@@ -175,7 +175,7 @@
       "expected_exit": 0
     },
     {
-      "id": "paper-scanned-not-filed",
+      "id": "paper-scanned-not-growth-checked",
       "kind": "paper_revisions",
       "course": "Biology",
       "section": "Fictional Section A9",
@@ -185,6 +185,21 @@
       "visible": [
         {"where": "Grading Checklist, Last run date tab, Handed out column", "shows": "Katherine's entry for the packet's date", "proves_stage": "paper.handed_out"},
         {"where": "the SCANS folder", "shows": "a scan of the returned Revision Paper", "proves_stage": "paper.scanned"}
+      ],
+      "expected_next_stage": "paper.growth_checked",
+      "expected_owner_kind": "ai",
+      "expected_exit": 0
+    },
+    {
+      "id": "paper-growth-checked-not-filed",
+      "kind": "paper_revisions",
+      "course": "Biology",
+      "section": "Fictional Section A9",
+      "assignment": "Cycle 99 · Fictional Cells",
+      "student": "Fictional Student K",
+      "unique_user_id": "FAKE-0011",
+      "visible": [
+        {"where": "the teacher-only Growth record Doc for the class", "shows": "one row comparing the paper with the answer it was written from", "proves_stage": "paper.growth_checked"}
       ],
       "expected_next_stage": "paper.filed",
       "expected_owner_kind": "ai",
