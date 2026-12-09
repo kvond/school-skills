@@ -155,6 +155,7 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 **One-time catch-up from December 9, 2026.** Do these first, before the Import step below, in the next run after December 9, 2026. The ID check runs only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open. The `Biology IDS` tab of the CSV Upload used to hold Infinite Campus student numbers in `unique_user_id`, which Schoology does not match. On December 9, 2026 a helper filled it from Katherine's Biology gradebook export (Katherine: "Yes, copy them", then she uploaded the export): `unique_user_id` holds each student's Schoology ID, and the student numbers moved to a column at the right end headed `student_number (not an assignment; never import)`.
 
+- **Log and score the turn-ins the December 9 runs skipped.** Before anything else, do step 2 from the Source cutoff of the last Runs row that read Notifications before December 9, 2026 (the December 9 catch-up and 3:15 runs did not read it), and score what it logs under step 3, then import it in the Import step with the current-score check. At least one A2 Forensics turn-in from about 9 a.m. on December 9, 2026 was never logged or graded; log and score it first. Count what this finds in the report, with no names.
 - **Check the IDs.** Read `unique_user_id` for every student row. When each is 32 hexadecimal characters in groups of 8-4-4-4-12, skip the copy below. When any row still holds a short number, copy that student's ID from the Biology section's gradebook export in Schoology, matched by student number (the export's `Username`), or by first and last name only when exactly one student fits. Keep the number in the `student_number (not an assignment; never import)` column first and read it back; never change or delete a student number. A row with no sure match stays held; count it, with no names.
 - **Import the held Biology batches.** The Biology batches set to `Held: import blocked (Biology IDS ids not found in Schoology)` on December 8, 2026 are rebuilt from the tab with the Schoology IDs and rechecked ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 4), then imported in the Import step like a Ready batch, with the current-score check. Their Status goes straight from that hold to `Posted <date time>` or a new `Held:` reason. This is the one exception to never setting a settled batch back to `Ready`, and it does not set them to `Ready`. A held row stays out of the file.
 - **Score the held changed revisions.** Each `_S` turn-in held because it differs from its `_F` (Status `Held: revision differs …` or `Held: no _S scoring rule yet` on the Submission audit tab; one in A2 Forensics on December 9, 2026) is scored now under step 3's changed-revision rule (Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1"), staged and imported in the Import step with the current-score check.
@@ -186,7 +187,18 @@ in this order:
    audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
    with the exact assignment name and its points possible as Schoology shows them. Several
    notifications for the same student and assignment are one item: log it once with the latest
-   submission time, and say how many in Notes. Note the new cutoff.
+   submission time, and say how many in Notes. Note the new cutoff in the Runs row's Source
+   cutoff.
+
+   **Never skip this step.** Every run that does this section's work reads Notifications back to
+   the last verified cutoff before it scores or enters zeros: a run started from Katherine's
+   message, a rerun, a catch-up, a run that picks up a HANDOFF and a run that "resumes" an earlier
+   one alike. The last verified cutoff is the Source cutoff of the latest Runs row that finished
+   this step and read it back, not the time an earlier or stalled run began. A resumed run that
+   finds this step unfinished does it before anything else that depends on it. When Notifications
+   and the fallback lists can't be read, hold step 4 for that section and say so; never enter a
+   zero past the time this step has reached (Katherine, December 9, 2026: a turn-in from 9 a.m.
+   that day was never graded, because two later runs skipped Notifications).
 
    **Write the row before you score the work, with its turn-in time.** Each item gets its
    Submission audit row as soon as it is verified, before you open the work to score it, with
