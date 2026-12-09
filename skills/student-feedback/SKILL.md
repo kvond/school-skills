@@ -56,6 +56,9 @@ Katherine, 2026-12-09: "a 3:15 feedback run on a higher model that provides revi
   5. Last step, Schoology: check the batch and mark it `Ready`, then import it with its readback, as [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) says. If the import can't run, leave it `Ready` for the next 2:30 p.m. Chrome run.
 - Tests and examples use fictional students only. No student work, scan or growth row goes into this repository.
 
+**Dated update — 2026-12-09 (evening): School Claude writes papers as Google Docs.**
+Katherine, 2026-12-09, choosing "Google Docs": "1 easy". School Claude's Chrome has no way to run `render.py` or save a PDF to a Red Clay student folder, so in the 3:15 run it writes each Revision Paper, growth-and-writing paper and Copy Report as a Google Doc, made in that Chrome inside the student's folder, with the same sections in the same order as its layout here and the title the renderer would give it, without `.pdf`. The day's all-class packet is one Google Doc in School Drive `FILES`, each paper starting on a new page, linked in Printables; each student's own Doc is linked on the Grading Checklist (Submission audit and class tab), as [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) says. Katherine prints from the packet Doc. Reopen each Doc to read it back: right student and lesson, every section filled, private access. `render.py` and `copy_report.py` stay for an AI with a shell and a verified route into her Red Clay Drive.
+
 **1/6 — Scope, evidence, identity and conceptual feedback**
 
 This skill prepares lesson feedback, separate science-writing reports, teacher records and printable packets for Biology, Forensics and Anatomy/A&P. It never changes grades, completion scores, IC, Forms, decks or original student work. Conceptual levels are not numeric IC grades.
