@@ -32,6 +32,20 @@ tab `answers`:
    counting a challenge question only if the student answered it. Every
    other taught day carries counts only and is marked held.
 
+3. CYCLE `_S` REVISION COMPLETION, per student per cycle (Katherine,
+   December 10, 2026: "whatever revisions they do for all questions are a
+   completion score for _S"). This replaces the per-day typed-revision
+   columns for Biology from that date. One score per student in the cycle's
+   existing `_S` revision assignment, titled `<topic> (Revision)` in
+   Schoology. Given with --cycle-revision-points and --cycle-revision-column
+   (both, never with the per-day arguments). Score = points possible x
+   questions revised ÷ questions in scope over every taught day of the
+   cycle, counting a challenge question only if the student answered it and
+   each question once. Scope is every scored NOTES: question, or the
+   --conceptual list when the page offers a revision box only on those. A
+   student with no typed revision stays blank, never 0. See
+   ../../student-feedback/SKILL.md#biology-on-site-2026-12-10.
+
 Where the column names come from: the Lesson Host writes the answers sheet
 with the header ANSWERS_HEAD in kvond/lesson-host
 release/Code-golive-2026-11-23-answers-v3.gs (lines 762 to 765), and the
@@ -60,6 +74,14 @@ Example (fictional paths):
     --out-dir /private/school/storage/run-2026-12-03
   Day 1's typed revisions are scored a day after its first answers; Day 2
   stays held until the next run names it.
+
+Since 2026-12-10, Biology's cycle `_S` score instead (fictional title):
+  python3 revision_scores.py --answers answers.csv --questions c99.json \
+    --unit c99 --taught-day "Day 1" --taught-day "Day 2" \
+    --points "Day 1=10" --points "Day 2=10" \
+    --cycle-revision-points 10 \
+    --cycle-revision-column "Fictional Cells_S (Revision)" \
+    --out-dir /private/school/storage/run-2026-12-10
 """
 import argparse
 import csv
@@ -81,12 +103,16 @@ FIRST_RE = re.compile(r"^first answer(, saved again)?$")
 REVISION_RE = re.compile(r"^revision [1-9][0-9]*$")
 
 HELD_REVISION = "held: no typed-revision column given for this day"
+HELD_CYCLE = "held: the cycle score is given with --cycle-revision-points instead"
 
 FIRST_HEADER = ["Unique User ID", "Section", "Unit", "Day", "Answered",
                 "Scored questions", "Points possible", "Day score", "Status"]
 REVISION_HEADER = ["Unique User ID", "Section", "Unit", "Day", "Conceptual questions",
                    "Conceptual answered", "Revised on page", "Revised inline", "Revised",
                    "Revision column", "Revision points possible", "Revision score", "Status"]
+CYCLE_HEADER = ["Unique User ID", "Section", "Unit", "Taught days", "Questions in scope",
+                "Answered in scope", "Revised on page", "Revised inline", "Revised",
+                "Revision column", "Revision points possible", "Revision score", "Status"]
 
 
 class InputError(ValueError):
@@ -239,13 +265,15 @@ def read_inline(path):
 
 def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=None,
             revision_points=None, revision_column=None, school_year=None, section=None,
-            cutoff=None, decimals=2, question_checks=()):
+            cutoff=None, decimals=2, question_checks=(), cycle_points=None, cycle_column=None):
     """Return {'first': [...], 'revision': [...], 'summary': {...}, 'checks': [...]}.
 
     `points` maps each taught day to its Schoology points possible (required).
     `revision_points` and `revision_column` are both None (every day held), or
     both a {day: value} mapping naming the same taught days. Days they do not
-    name stay held.
+    name stay held. `cycle_points` and `cycle_column` (both or neither, and
+    never with the per-day pair) score one `_S` column for the whole cycle
+    (Katherine, December 10, 2026); the per-day rows then carry counts only.
     """
     checks = list(question_checks)
     taught = list(dict.fromkeys(d.strip() for d in taught_days if d and d.strip()))
@@ -286,6 +314,19 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             rev_column[day] = str(revision_column[day]).strip()
             if not rev_column[day]:
                 raise InputError("The typed-revision column for %s is blank." % day)
+
+    # The cycle `_S` score: both or neither, and never with the per-day pair.
+    if (cycle_points is None) != (cycle_column is None):
+        raise InputError("Give both --cycle-revision-points and --cycle-revision-column, or neither.")
+    cyc_points = cyc_column = None
+    if cycle_points is not None:
+        if revision_points is not None:
+            raise InputError("Score typed revisions either per lesson day or once for the cycle's _S "
+                             "assignment, never both. Since December 10, 2026 Biology uses the cycle's _S.")
+        cyc_points = _positive(cycle_points, "Cycle revision points")
+        cyc_column = str(cycle_column).strip()
+        if not cyc_column:
+            raise InputError("The cycle's _S revision column is blank.")
 
     # Rows for this unit and school year.
     unit_rows = [r for r in answers if r["Unit"].strip() == unit]
@@ -362,7 +403,7 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
         if scored[code]["day"] in taught:
             checks.append("a revision with no saved first answer for its question; not counted")
 
-    first_table, revision_table = [], []
+    first_table, revision_table, cycle_table, cycle_totals = [], [], [], {}
     for sid in sorted(students, key=lambda s: (_natural(students[s]), _natural(s))):
         sec = students[sid]
         for day in taught:
@@ -399,8 +440,19 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
                                            rev_column[day], decimals))
             else:
                 row.update({"Revision column": "", "Revision points possible": "",
-                            "Revision score": "", "Status": HELD_REVISION})
+                            "Revision score": "", "Status": HELD_CYCLE if cyc_points else HELD_REVISION})
             revision_table.append(row)
+            totals = cycle_totals.setdefault(sid, [0, 0, 0, 0, 0])
+            for i, n in enumerate((rev_questions, len(rev_answered), len(on_page),
+                                   len(inline_codes), len(revised))):
+                totals[i] += n
+        if cyc_points is not None:
+            q, a, page, inl, rev = cycle_totals[sid]
+            row = {"Unique User ID": sid, "Section": sec, "Unit": unit,
+                   "Taught days": len(taught), "Questions in scope": q, "Answered in scope": a,
+                   "Revised on page": page, "Revised inline": inl, "Revised": rev}
+            row.update(_revision_score(rev, q, cyc_points, cyc_column, decimals))
+            cycle_table.append(row)
 
     summary = {
         "unit": unit, "school_year": year, "section": section or "all",
@@ -409,6 +461,7 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
         "first_answer_zero_not_started": sum(1 for r in first_table if r["Status"] == NOT_STARTED),
         "revision_days_scored": [d for d in taught if d in rev_points],
         "revision_days_held": [d for d in taught if d not in rev_points],
+        "cycle_s_scores": sum(1 for r in cycle_table if r["Status"] == "scored"),
         "revision_scope": scope_note,
         "page_revisions_counted": len({p for p in page_revised if p in first_answered and p[1] in scope}),
         "inline_revisions_counted": len(inline_revised & first_answered),
@@ -416,7 +469,8 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
         "rows_with_unknown_version": unknown_versions,
         "checks": len(checks),
     }
-    return {"first": first_table, "revision": revision_table, "summary": summary, "checks": checks}
+    return {"first": first_table, "revision": revision_table, "cycle": cycle_table,
+            "summary": summary, "checks": checks}
 
 
 def _revision_score(revised, questions, points, column, decimals):
@@ -442,8 +496,11 @@ def write_tables(result, out_dir):
         raise InputError("Refusing to write student scores inside a git working tree (%s). Use approved "
                          "private school storage." % out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    for name, header, rows in (("first-answer-day-scores.csv", FIRST_HEADER, result["first"]),
-                               ("typed-revision-completion.csv", REVISION_HEADER, result["revision"])):
+    tables = [("first-answer-day-scores.csv", FIRST_HEADER, result["first"]),
+              ("typed-revision-completion.csv", REVISION_HEADER, result["revision"])]
+    if result.get("cycle"):
+        tables.append(("cycle-s-revision-completion.csv", CYCLE_HEADER, result["cycle"]))
+    for name, header, rows in tables:
         with open(os.path.join(out_dir, name), "w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=header)
             writer.writeheader()
@@ -474,6 +531,10 @@ def main(argv=None):
                    help='"DAY=POINTS" from that day\'s typed-revision Schoology assignment; repeat per day to score')
     p.add_argument("--revision-column", action="append",
                    help='"DAY=COLUMN", the exact typed-revision Schoology column for that day; repeat per day')
+    p.add_argument("--cycle-revision-points",
+                   help="points possible read from the cycle's _S revision assignment (since 2026-12-10)")
+    p.add_argument("--cycle-revision-column",
+                   help="the exact Schoology title of the cycle's _S revision assignment")
     p.add_argument("--school-year", help="default: the newest school year in the export for this unit")
     p.add_argument("--section", help="one Section value; default: every section")
     p.add_argument("--cutoff", help="count only rows saved at or before this ISO time")
@@ -491,7 +552,8 @@ def main(argv=None):
             inline=read_inline(args.inline_revisions) if args.inline_revisions else None,
             revision_points=rp, revision_column=rc, school_year=args.school_year,
             section=args.section, cutoff=_parse_cutoff(args.cutoff), decimals=args.decimals,
-            question_checks=qchecks)
+            question_checks=qchecks, cycle_points=args.cycle_revision_points,
+            cycle_column=args.cycle_revision_column)
         write_tables(result, args.out_dir)
     except (InputError, OSError, json.JSONDecodeError) as err:
         print("HELD: %s" % err, file=sys.stderr)

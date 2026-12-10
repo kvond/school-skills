@@ -168,6 +168,42 @@ class TypedRevisionCompletion(unittest.TestCase):
             run(revision_points={"Day 9": "10"}, revision_column={"Day 9": "Fictional Day 9 column"})
 
 
+class CycleSRevisionCompletion(unittest.TestCase):
+    # Katherine, December 10, 2026: "whatever revisions they do for all questions
+    # are a completion score for _S".
+    def test_one_s_score_per_student_for_the_whole_cycle(self):
+        result = run(inline=rs.read_inline(INLINE), cycle_points="10",
+                     cycle_column="Fictional Cells_S (Revision)")
+        per_day = run(inline=rs.read_inline(INLINE))
+        sids = sorted({r["Unique User ID"] for r in result["first"]})
+        self.assertEqual(sorted(r["Unique User ID"] for r in result["cycle"]), sids)
+        for row in result["cycle"]:
+            days = [r for r in per_day["revision"] if r["Unique User ID"] == row["Unique User ID"]]
+            questions = sum(r["Conceptual questions"] for r in days)
+            revised = sum(r["Revised"] for r in days)
+            self.assertEqual((row["Questions in scope"], row["Revised"]), (questions, revised))
+            self.assertEqual(row["Revision column"], "Fictional Cells_S (Revision)")
+            if revised:
+                self.assertEqual(row["Revision score"], rs.fmt(10 * revised / questions))
+                self.assertEqual(row["Status"], "scored")
+            else:
+                self.assertEqual((row["Revision score"], row["Status"]),
+                                 ("", "blank: no typed revision yet"))
+        self.assertTrue(any(r["Status"] == "scored" for r in result["cycle"]))
+        self.assertTrue(all(r["Status"] == rs.HELD_CYCLE for r in result["revision"]))
+        self.assertEqual(result["first"], run()["first"])
+
+    def test_never_both_per_day_and_cycle(self):
+        with self.assertRaises(rs.InputError):
+            run(cycle_points="10", cycle_column="Fictional Cells_S (Revision)",
+                revision_points={"Day 1": "10"}, revision_column={"Day 1": "Fictional Day 1 column"})
+        with self.assertRaises(rs.InputError):
+            run(cycle_points="10")
+        with self.assertRaises(rs.InputError):
+            run(cycle_points="0", cycle_column="Fictional Cells_S (Revision)")
+        self.assertEqual(run()["cycle"], [])
+
+
 class CommandLine(unittest.TestCase):
     def test_writes_two_tables_and_prints_counts_only(self):
         with tempfile.TemporaryDirectory() as tmp:
