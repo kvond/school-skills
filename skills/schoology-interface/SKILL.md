@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the afternoon Chrome run, for now School Claude in her school (Red Clay) Chrome on her Mac or Windows computer, which starts at 2:30 p.m. on school days with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the morning Chrome run, for now School Claude in her school (Red Clay) Chrome on her Mac or Windows computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -23,7 +23,7 @@ claude does come back but not as school claude on the map - it should be AI"). T
 Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **afternoon
 Chrome run** (§6): for now, School Claude in Katherine's school (Red Clay) Chrome on either her Mac or
 her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either
-machine"), signed in to Schoology, started at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no
+machine"), signed in to Schoology, started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
 The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
 key available to her (Katherine, 2026-12-03); never plan or suggest one. Any assigned AI may write
@@ -32,7 +32,7 @@ the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). 
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026); an eligible replacement uses that same signed-in Chrome profile, starts at 2:30 p.m. on school days with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same School Claude: the 3:15 p.m. `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same School Claude: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
 
 ## 0. Sources, and the older rules this replaces
 
@@ -74,7 +74,7 @@ it moves to Week 11", update the Agenda when she tells you, before the next dail
 
 ## 2. The daily check: apply the changes
 
-The check runs once each school day in the afternoon Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes. The Teaching Hub is not part of this check (Katherine, December 9, 2026: "I think you should take the hub out of it").
+The check runs once each school day in the morning Chrome run (§6), after the import. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes. The Teaching Hub is not part of this check (Katherine, December 9, 2026: "I think you should take the hub out of it").
 
 1. **Read the Agenda** for every current Biology, A&P and Forensics section: each lesson's week,
    teaching dates and first-assigned date.
@@ -149,7 +149,9 @@ Change scores, grades or submissions, apart from the scores and end-of-day zeros
 change sharing beyond the copy the Google Drive Assignments app makes; message students or
 families; edit the deck itself (that is `vt-skill`).
 
-## 6. The afternoon Chrome run
+<a id="6-the-afternoon-chrome-run"></a>
+
+## 6. The morning Chrome run
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
@@ -165,7 +167,7 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
 
-One run, started at 2:30 p.m. on school days after the 2:15 p.m. sweep alert, with no Go tap. For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to
+One run, started on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap. For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to
 Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school
 claude using school browser on either machine"), while she checks whether School Claude can complete
 one full 24-hour Loop 2 cycle. If Chrome is not connected or
@@ -219,7 +221,7 @@ in this order:
    receipts, posts or this repository.
 3. **Score what you logged, in this same run** (Katherine, December 7, 2026: "several students
    show work they turned into schoology with no grade"). This run is the one that has the work
-   open in her Chrome, so it scores each item it logged in step 2; the 2:15 sweep
+   open in her Chrome, so it scores each item it logged in step 2; the morning sweep
    only scores a row this run left unscored, and only when it can open the work. Use the
    [Grading Manager](../grading-manager/SKILL.md) kind for the assignment: work that is not
    Lesson Host or notes gets a completion score (share of the work done × points possible,
@@ -246,8 +248,9 @@ in this order:
 4. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
    and not done by the end of the day put 0s in right away all classes - remove missing and add 0
    otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
-   section, take each native assignment the Agenda gave that section today or earlier in the
-   current grading period. Skip the Lesson Host `(Day N)` columns; the 2:15 sweep stages those.
+   section, take each native assignment the Agenda gave that section on an earlier school day in
+   the current grading period. Never today's: the run is in the morning, before today's class
+   (2026-12-10, after Katherine moved Loop 2 to the morning, December 9, 2026: "1 split"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those.
    Every student with no turn-in (in Schoology from steps 2 and 3, on the Submission audit tab, or a
    paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
@@ -263,7 +266,7 @@ with the due-date and turned-in counts in the Notes of the first row, and post o
 batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
 Course, section and lesson only; no student names, work or grades.
 
-A run started from Katherine's message instead of at 2:30 p.m. is this same run. If any run scores work, it
+A run started from Katherine's message instead of in the morning run is this same run. If any run scores work, it
 first writes each score to the CSV Upload and a Ready batches row, then imports it; it never types a
 score into a gradebook cell, and it notes the posting in the Posted log, today's Last run date row
 and the Posted tab ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging),

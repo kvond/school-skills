@@ -27,7 +27,7 @@
       "unique_user_id": "FAKE-0002",
       "visible": [
         {"where": "the Schoology Notifications page", "shows": "a turned-in notification", "proves_stage": null},
-        {"where": "Grading Checklist, Posted log tab", "shows": "a row from today's 2:30 p.m. run, Batch ID `none`, but no `Turned in` row for this item", "proves_stage": null}
+        {"where": "Grading Checklist, Posted log tab", "shows": "a row from today's morning run, Batch ID `none`, but no `Turned in` row for this item", "proves_stage": null}
       ],
       "expected_next_stage": "notes.turned_in",
       "expected_owner_kind": "ai",

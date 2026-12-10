@@ -164,7 +164,7 @@ class StageTableTest(unittest.TestCase):
 
     def test_no_go_tap_stage(self):
         # Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it".
-        # The 2:30 p.m. afternoon Chrome run imports Ready batches with no Go tap.
+        # The morning Chrome run imports Ready batches with no Go tap.
         texts = []
         for kind in self.data["kinds"]:
             for stage in kind["stages"]:

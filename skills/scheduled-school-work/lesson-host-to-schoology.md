@@ -21,7 +21,7 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 - Each day scores on its own: that day's scored notes questions only.
 - A day gets a score only once it has been taught.
 - **No day columns yet: wait.** If a cycle's Schoology gradebook has no day columns, hold its Lesson Host scores until the day columns exist. Never put them in the cycle's single `_F` or `_S` column instead (Katherine, December 3, 2026, on Cycle 10, which had only `Enzymes_F` and `_S`: "Wait for day columns").
-- **Who makes the columns: the daily check in the afternoon Chrome run** ([schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes)), the same step that already adds Schoology assignments for scheduled decks. For a Lesson Host cycle the Agenda schedules, each column the cycle needs and Schoology does not have yet is an **Add**: each day's `Cycle NN · <title> (Day N)` column, at the points Katherine sets for that cycle's day columns: 10 points each for Cycle 10 (Katherine, December 5, 2026: "10 ok"); for a later cycle whose points she has not set, the day columns are a Hold and the report says so; each day's extra credit `Cycle NN · <title> (Day N) · Typed revisions` column; and the lesson's extra credit `<lesson> · Revision Paper` column. The two revision columns are extra credit worth 10 points unless Katherine sets otherwise ([biology revision path](../grading-manager/biology-revision-path.md)). Each new column is read back and counted with the other Adds. A column that already has student scores is never re-created. A batch held for a missing column goes ahead at the next import once the column exists. (Named December 4, 2026, closing the Grading Manager's open item.)
+- **Who makes the columns: the daily check in the morning Chrome run** ([schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes)), the same step that already adds Schoology assignments for scheduled decks. For a Lesson Host cycle the Agenda schedules, each column the cycle needs and Schoology does not have yet is an **Add**: each day's `Cycle NN · <title> (Day N)` column, at the points Katherine sets for that cycle's day columns: 10 points each for Cycle 10 (Katherine, December 5, 2026: "10 ok"); for a later cycle whose points she has not set, the day columns are a Hold and the report says so; each day's extra credit `Cycle NN · <title> (Day N) · Typed revisions` column; and the lesson's extra credit `<lesson> · Revision Paper` column. The two revision columns are extra credit worth 10 points unless Katherine sets otherwise ([biology revision path](../grading-manager/biology-revision-path.md)). Each new column is read back and counted with the other Adds. A column that already has student scores is never re-created. A batch held for a missing column goes ahead at the next import once the column exists. (Named December 4, 2026, closing the Grading Manager's open item.)
 
 Points possible always come from the Schoology assignment itself, never from this page.
 
@@ -37,13 +37,13 @@ Points possible always come from the Schoology assignment itself, never from thi
    - Where: the cycle's lesson page. Each scored notes question has a response code that starts `NOTES:` and a day.
    - When: before the cycle's first class. Until a cycle has this list, its Lesson Host grades are held.
 
-3. **The 2:15 p.m. sweep counts answers.**
+3. **The morning sweep counts answers.**
    - Who: the sweep. Owner: school-system-map.
    - Where: reads `Biology answers`. Reads the Agenda for which days of the cycle have been taught.
    - How: for each student and each taught day, count first answers to that day's scored `NOTES:` questions, one per question. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
    - Day score = that day's points possible × answered ÷ that day's scored questions. Round it to the nearest tenth, never cut it off: 14.29 is 14.3 (Katherine, December 9, 2026, choosing "Round them": "1"). Challenge questions count only if answered: an unanswered one is left out of that day's total.
-   - The 2:15 p.m. sweep counts a day taught today as ended. A student with no first answer to any of that day's scored questions gets 0 for the day, including a student with no row in the sheet at all (taken from the section's roster in the CSV Upload). If the answers sheet can't be read, stage no zeros.
-   - When: the one weekday sweep at 2:15 p.m.
+   - The morning sweep counts a lesson day taught on an earlier school day as ended, so a student has until the next morning's sweep to save a first answer (2026-12-10: the sweep moved from 2:15 p.m. to the morning, Katherine, December 9, 2026: "1 split"; it used to count a day taught that same day). A day taught today is not ended yet. A student with no first answer to any of that day's scored questions gets 0 for the day, including a student with no row in the sheet at all (taken from the section's roster in the CSV Upload). If the answers sheet can't be read, stage no zeros.
+   - When: the one weekday morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now
 
 4. **The higher score is kept.**
    - Who: the sweep, then the AI that runs the import. Owner: school-system-map.
@@ -54,13 +54,13 @@ Points possible always come from the Schoology assignment itself, never from thi
    - Who: the sweep. Owner: school-system-map.
    - Where: one column in the `Schoology CSV Upload` sheet per Schoology assignment, titled with its exact name. One batch per section on the **Ready batches** tab of the Grading Checklist.
    - Check before `Ready`: the batch covers the whole section. Each student on the section's roster in the CSV Upload has a cell for each taught day, a score or a 0. A student the answers sheet shows with answers for a day but no cell is a gap (the December 8, 2026 sweep left three): stage that score when the student matches the roster for sure; otherwise hold only that student's cells, stage the rest, and count the holds in the receipt, with no names. Every Unique User ID must be a Schoology Unique User ID ([intake step 4](SKILL.md#schoology-submission-intake-and-csv-staging)).
-   - When: same 2:15 p.m. run. It writes the **Sweep receipts** row and updates **Last run date**.
+   - When: same morning run. It writes the **Sweep receipts** row and updates **Last run date**.
 
 6. **Claude in Chrome imports it.**
-   - Who: the AI that runs the 2:30 p.m. afternoon Chrome run. Owner: school-system-map.
+   - Who: the AI that runs the morning Chrome run. Owner: school-system-map.
    - Where: for now, School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer, signed in to Schoology (Katherine, December 7, 2026).
    - How: Gradebook → Import, map Unique User ID and the exact assignment, check each Preview row against the score Schoology holds now (a higher one, even typed by hand, comes out of the file), Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
-   - When: at 2:30 p.m. on school days, after the 2:15 p.m. sweep alert, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
+   - When: on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
 
 7. **Katherine looks it over.**
    - Who: Katherine, on the teacher page. Owner: biology-lesson-host. No step here reads from or writes to the Teaching Hub (Katherine, December 9, 2026).
