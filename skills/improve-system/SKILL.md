@@ -1,6 +1,6 @@
 ---
 name: improve-system
-description: Run the School Operations Weekly Review, on demand or on Saturday, and the nightly maintenance troubleshooting. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "a job is Missing or Partial".
+description: Run the School Operations Weekly Review, on demand or as Saturday's part of the 11 PM overnight review, the nightly troubleshooting and the monthly skill prune. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "overnight review", "skill prune", "a job is Missing or Partial".
 ---
 
 # improve-system (School Operations Weekly Review, on demand)
@@ -10,13 +10,14 @@ This skill runs the **School Operations Weekly Review** for the scope Katherine 
 This GitHub main skill governs the review procedure. Katherine's private
 **School Operations Weekly Review** Page records this on-demand route (November 19, 2026)
 and may hold operational evidence and outcomes; it is not a skill source.
-The scheduled run is `weekly_review`, Saturday 8:00 a.m. Eastern on the
-[System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md). The older saved
+The scheduled run is Part C of `overnight_review`, the 11 p.m. Eastern overnight review on Saturdays, on the
+[System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md). The old `weekly_review` job (Saturday 8 a.m.) is folded into it
+(Katherine, December 10, 2026: "Yes, build it"; `ai-ops/DECISIONS.md`). The older saved
 automation "Review school and book systems" is not the schedule; no AI holds the timetable
 (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`).
 The finding sort and cost-route table do not add work to that run.
 
-The nightly maintenance job (`nightly_maintenance`, 10:53 p.m. Eastern on the map) and
+The nightly overnight review (`overnight_review`, 11 p.m. Eastern on the map; it replaced `nightly_maintenance`) and
 any AI that wakes and sees a run labeled Missing or Partial use **Stopped parts: the
 troubleshooting playbook** below. The weekly review uses **The weekly cost review** in
 section 4. Both come from the system design Katherine approved on December 5, 2026
@@ -31,7 +32,7 @@ If the invocation doesn't name a scope, ask one question and wait:
 - **Orchestrator:** the cheapest reliable route for each scheduled job.
 - **Narrow:** one area, e.g. VT decks, Feedback Pipeline, drive and skill cleanup.
 
-For an unattended run, follow only the scope and notification rules already saved for that run. Each AI's standing wake-up only says to read the GitHub map (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`), so these are the run's own job entry, such as `nightly_maintenance` or `weekly_review`, in [`schedule/school-schedule.json`](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json). Do not start, broaden or reschedule a run from this skill. Complete priority student work before optional maintenance.
+For an unattended run, follow only the scope and notification rules already saved for that run. Each AI's standing wake-up only says to read the GitHub map (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`), so these are the run's own job entry, such as `overnight_review`, in [`schedule/school-schedule.json`](https://github.com/kvond/ai-operations/blob/main/schedule/school-schedule.json). Do not start, broaden or reschedule a run from this skill. Complete priority student work before optional maintenance.
 
 ## 1. Read the rules BEFORE starting
 
@@ -60,9 +61,9 @@ Use this section for a failure found in the requested review or an existing scho
 
 ### Stopped parts: the troubleshooting playbook
 
-Use this when a run is labeled Missing or Partial, or nightly maintenance finds an expected run with no finished receipt. The record is the Grading Checklist: its **Runs** tab holds claims and receipts, and its **Waiting on you** tab holds what only Katherine can do (Decisions 1 and 2, December 5, 2026).
+Use this when a run is labeled Missing or Partial, or the overnight review finds an expected run with no finished receipt. The record is the Grading Checklist: its **Runs** tab holds claims and receipts, and its **Waiting on you** tab holds what only Katherine can do (Decisions 1 and 2, December 5, 2026).
 
-1. **Claim first.** The first AI that sees the label, or the 10:53 p.m. nightly maintenance run, whichever comes first, writes its own claim row in the Runs tab, reads it back, and stops if another AI's open claim for the same fix is already there.
+1. **Claim first.** The first AI that sees the label, or the 11 p.m. overnight review, whichever comes first, writes its own claim row in the Runs tab, reads it back, and stops if another AI's open claim for the same fix is already there.
 2. **Read.** The occurrence's claim and receipt rows, the job's skill, the job's `catch_up` and `idempotency` rules in `schedule/school-schedule.json`, and the last verified run.
 3. **Sort the cause** into one of five kinds, then diagnose with steps 1 to 4 of Failure diagnosis and recovery above:
 
@@ -125,15 +126,15 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
 ## 6. Re-check, then report
 
 1. Re-read the Current Working Agreements and the assigned skill on GitHub `main` for a newer revision. Reconcile anything that changed.
-2. Report in this order (a scheduled Saturday run's report starts with the line "Your Saturday review:"):
+2. Report in this order (a scheduled Saturday run puts a one-line summary of the review in its LAST NIGHT row and links the batch pull requests there):
    - scope line;
    - sources read, with revision dates;
    - the Redundancy, Contradiction and Necessary complexity tables;
    - the cost-route table (job | current route | estimated cost this week, with price dates | table estimate | proposed route | estimated savings);
    - draft PR links;
    - decisions Katherine needs to make, numbered, one per line.
-3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the Saturday review as job `weekly_review` and the nightly maintenance run as job `nightly_maintenance`. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the daily 10:53 p.m. maintenance.
-4. Report in the requesting conversation or follow the saved run’s notification rules. The nightly maintenance run posts nothing at night (quiet hours); its findings go in the next morning brief. Only if something can't wait until morning, such as a run about to send something wrong, it posts one short line starting "Nightly maintenance:". Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
+3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the overnight review as job `overnight_review`, one row a night, Saturday's review and the 1st's prune included. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the nightly 11 p.m. overnight review.
+4. Report in the requesting conversation or follow the saved run’s notification rules. The overnight review posts nothing at night (quiet hours); its findings go in its LAST NIGHT Runs row, which the next morning brief shows. Only if something can't wait until morning, such as a run about to send something wrong, it posts one short line starting "Overnight review:". Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
 
 ## 7. Close the loop (Working Agreement 22)
 
@@ -142,3 +143,15 @@ When Katherine approves a procedure change, update the canonical GitHub skill th
 Before adding another rule, check the previous skill improvement against its observed outcome. Rehearse the proposed correction against the sanitized failing case and a relevant alternative cause, using existing checks or fixtures where useful; do not replay live school actions. Change only the step that evidence shows was missing or misleading. Record the causal finding, counterevidence, correction, verification, skill version, owner and next applicable actual-use check in the existing record. A rehearsal or merged skill is not operational success: keep recurrence verification pending until that real result supports keeping, revising or reversing the improvement. Do not let maintenance displace priority student work.
 
 Do not post, pin or thread skill changes in Slack (Katherine, 2026-11-22: "leave out slack from now on - fix skills with that and only in github is fine.") Log the evidence, expected benefit, owner and next actual-use check in the existing record. Keep unverified synchronization pending. Do not change a schedule to measure an improvement.
+
+## 8. Monthly skill prune
+
+On the 1st of each month, the overnight review adds this as its Part D (Katherine, December 10, 2026: "Yes, build it"; it replaces the old Monthly skill prune routine). On demand, run it when Katherine asks to prune the skills.
+
+1. **Read first:** the Project Manager skill and its Working Agreements in `kvond/ai-operations`, then `skills/how-i-teach` on `main` if it exists. If it doesn't, list that as a gap and leave teaching principles where they are.
+2. **Scope:** the skills under `skills/` in this repo, on `main`.
+3. **Keep each skill short and airy.** Where one rule is said in two places, keep the latest dated instruction in the skill that owns it and point to it from the other. Move provenance and history paragraphs to `archive/<skill>/`; move teaching principles to `how-i-teach` only if it exists.
+4. **Never delete a file.** A superseded skill becomes a short pointer to the skill that replaced it. Never renumber the vt-skill What's-new rows. No student names or data anywhere.
+5. **Write the rule map:** `archive/PRUNE-YYYY-MM-rule-map.md`, one line per moved or merged rule: where it was, where it lives now.
+6. **Check and hand in:** run the repo's tests (`python -m pytest -q` and the grading manager check), then put the prune in the day's batch pull request as its own commits, through independent review. Katherine merges it; no auto-merge.
+7. **Report** the skills' total bytes before and after, in the LAST NIGHT row on a scheduled run, or in the requesting conversation on demand.
