@@ -233,7 +233,7 @@ offer a revision box. Do not require this for mechanical tasks, such as recall,
 links, or raw measurements. This exception changes no grading rules or other
 courses' feedback and revisions. From Cycle 09 Day 2, each follow-up run also
 codes the answer by critical aspect (§4.22). Biology Lesson Host lessons also
-get a printed Revision Paper, written by the weekday 2:30 p.m. Biology Lesson
+get a printed Revision Paper, written by the weekday morning feedback run's Biology Lesson
 Host paper run from `Biology answers` (Katherine, 2026-12-04: "revision papers,
 all classes get those"; steps in
 [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
@@ -260,7 +260,7 @@ treat that file as unverified.
   Don't look for it there, and don't count it.
 - **No access, no count.** Cloud runs open `Biology answers` through the
   Composio Google Sheets connection on her Red Clay account (verified December
-  3 and 4, 2026: the 2:15 p.m. sweep counted its rows, and the December 4
+  3 and 4, 2026: the morning sweep counted its rows, and the December 4
   Biology Lesson Host paper run wrote papers from them). If `Biology answers`
   can't be opened or verified, hold Lesson Host. If only the follow-up file can't, leave its count blank. Either way,
   the receipt's Result is `partial` and Notes names the unchecked file, as

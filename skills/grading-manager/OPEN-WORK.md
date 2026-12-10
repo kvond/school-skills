@@ -17,7 +17,7 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 - **Open:** until December 9, 2026 the `Biology IDS` tab of the Schoology CSV Upload held student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and the three Biology batches were held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The A2 Forensics, A3 Forensics and B3 A&P tabs hold Schoology IDs (checked December 9, 2026). The student numbers are the official Infinite Campus numbers; Katherine checked them against her roster on December 9, 2026, so they are kept.
 - **Decided (Katherine, December 9, 2026: "Yes, copy them"):** copy each Biology student's Schoology ID from the Biology gradebook and keep the student numbers in a column of their own.
 - **Done December 9, 2026:** Katherine uploaded the Biology gradebook export, and a helper filled the tab from it: all 25 students matched by student number and last name, `unique_user_id` read back as Schoology IDs, student numbers kept in the `student_number (not an assignment; never import)` column.
-- **Next action:** School Claude imports the three Biology batches held on December 8, 2026, in [the one-time Biology ID check](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) at the start of its next afternoon Chrome run.
+- **Next action:** School Claude imports the three Biology batches held on December 8, 2026, in [the one-time Biology ID check](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) at the start of its next morning Chrome run.
 - **Owner:** School Claude; then the next GitHub helper removes the one-time step and this item once School Claude's run report shows those batches imported.
 - **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
 
@@ -33,7 +33,7 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 - **Checked:** at about 9:30 p.m. Eastern on December 4, 2026, that account held no recurring routine for a school job. It held only Claude Duet's own morning brief and check-ins, though whether the 4:27 a.m. Morning School Brief is that morning brief was not checked, an hourly watch for a data-export email that ends December 6, and two one-time runs that night: a report-only nightly maintenance and the morning report.
 - **Next action:** each AI that may run school jobs keeps its one standing wake-up, under "Each AI checks" on the [School System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), in its own account. Add no school routine to the closing account. Whether each such AI already holds its wake-up was not checked.
 - **Owner:** each AI that may run school jobs.
-- **Closed when:** after the account has closed, the next school day's Morning School Brief has posted in its new place, and its 2:15 p.m. sweep and 2:30 p.m. afternoon Chrome run have receipts in the Grading Checklist.
+- **Closed when:** after the account has closed, the next school day's Morning School Brief has posted in its new place, and its morning sweep and Chrome run have receipts in the Grading Checklist.
 
 ## Work other owners can do now
 
@@ -47,8 +47,8 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 ### Who makes a cycle's Schoology columns
 
 - **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist ([PR #25](https://github.com/kvond/school-skills/pull/25)). Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
-- **Next action:** owner named on December 4, 2026 in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns): the daily check in the afternoon Chrome run adds each missing column as an Add. What is left is for that run to create Cycle 10's columns and read them back.
-- **Owner:** the AI running the afternoon Chrome run.
+- **Next action:** owner named on December 4, 2026 in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns): the daily check in the morning Chrome run adds each missing column as an Add. What is left is for that run to create Cycle 10's columns and read them back.
+- **Owner:** the AI running the morning Chrome run.
 - **Closed when:** Cycle 10's day, typed-revision and Revision Paper columns exist and have been read back. The day columns also wait on decision 1 above.
 
 ### The student line about Revision Paper points
@@ -76,7 +76,7 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 
 - **Open:** since [PR #23](https://github.com/kvond/school-skills/pull/23) merged on the evening of December 3, 2026, the posting steps in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (**Note when it was posted**, step 7 and the lines around them) tell runs to refresh or write the **Posted** tab, while `ai-ops/NAMES.md` in kvond/ai-operations says that page is built by formula and nobody types on it. The Grading Manager leaves the Posted page out of every receipt.
 - **Next action:** open the Grading Checklist's Posted tab and see whether its counts are formulas, then correct whichever of the posting steps or NAMES.md is wrong, in a pull request in its own repository.
-- **Owner:** the next AI that runs the afternoon Chrome run or edits the posting steps.
+- **Owner:** the next AI that runs the morning Chrome run or edits the posting steps.
 - **Closed when:** the posting steps and NAMES.md agree.
 
 ### The Lesson Host follow-up timer fix going live

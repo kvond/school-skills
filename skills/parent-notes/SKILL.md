@@ -38,7 +38,7 @@ The Mon/Wed run posts nothing before it starts; its report comes at the end ([se
 
 1. **No attendance.** Don't ask her who was absent and don't check attendance. Every Mon/Wed note ends with her make-up line instead (section 2). The Friday letter needs no attendance either.
 2. **Daily scores:** the lesson site's teacher view, Export CSV. Read each student's answers too.
-3. **Weekly grade:** the current course grade in Schoology. Check that the 2:30 p.m. import posted first.
+3. **Weekly grade:** the current course grade in Schoology. Check that the morning import posted first.
 4. **Guardians:** each student's SIS Contacts in I-Tracker Pro (ClassLink > Data Service Center > I-Tracker Pro; the Add Note form lists them).
 
 ---
