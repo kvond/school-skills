@@ -100,13 +100,13 @@ Katherine's standing rules about one student, including who gets no note, are ke
 - Only guardians listed in SIS Contacts.
 - Never guess, use a household label or an emergency contact.
 - Earlier notes are not a guardian source.
-- No guardian on file: ask her, student only or skip.
+- **No guardian on file: send the note to the student, don't hold it (Katherine, 2026-12-10).** Select only Self as the contact, and write the note to the student: open with the student's own name ("Hi [Name],") and say "you" and "your", in the same warm first person. Her words: "do't hold them send them to students - note that for the future skill".
 
 ---
 
 ## 4. Her check, afterward
 
-Don't stop for her yes on each note. Ask her first only for open questions, such as a student with no guardian on file. After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
+Don't stop for her yes on each note. Ask her first only for open questions. A student with no guardian on file is not one: the note goes to the student (section 3). After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
 
 ---
 
