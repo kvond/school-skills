@@ -43,7 +43,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - How: for each student and each taught day, count first answers to that day's scored `NOTES:` questions, one per question. Revisions don't count here. A row with a blank Day takes its day from the scored-question list in step 2.
    - Day score = that day's points possible × answered ÷ that day's scored questions. Round it to the nearest tenth, never cut it off: 14.29 is 14.3 (Katherine, December 9, 2026, choosing "Round them": "1"). Challenge questions count only if answered: an unanswered one is left out of that day's total.
    - The morning sweep counts a lesson day taught on an earlier school day as ended, so a student has until the next morning's sweep to save a first answer (2026-12-10: the sweep moved from 2:15 p.m. to the morning, Katherine, December 9, 2026: "1 split"; it used to count a day taught that same day). A day taught today is not ended yet. A student with no first answer to any of that day's scored questions gets 0 for the day, including a student with no row in the sheet at all (taken from the section's roster in the CSV Upload). If the answers sheet can't be read, stage no zeros.
-   - When: the one weekday morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now
+   - When: the one weekday morning sweep, which Katherine starts by hand at 7:30 a.m., or earlier
 
 4. **The higher score is kept.**
    - Who: the sweep, then the AI that runs the import. Owner: school-system-map.
@@ -60,7 +60,7 @@ Points possible always come from the Schoology assignment itself, never from thi
    - Who: the AI that runs the morning Chrome run. Owner: school-system-map.
    - Where: for now, UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026).
    - How: Gradebook → Import, map Unique User ID and the exact assignment, check each Preview row against the score Schoology holds now (a higher one, even typed by hand, comes out of the file), Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
-   - When: on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
+   - When: on school days, right after the morning sweep, which Katherine starts by hand at 7:30 a.m., or earlier, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
 
 7. **Katherine looks it over.**
    - Who: Katherine, on the teacher page. Owner: biology-lesson-host. No step here reads from or writes to the Teaching Hub (Katherine, December 9, 2026).
