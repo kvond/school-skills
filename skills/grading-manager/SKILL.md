@@ -104,7 +104,7 @@ A stage marked not established stops the router until Katherine or the owning sk
 ## Related
 
 - School System Map: Katherine's overview of the three loops, times and owners.
-- [Project Manager skill](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md) in the private kvond/ai-operations: the method this skill was built with, and its Working Agreements.
+- [Project Manager skill](https://github.com/kvond/ai-operations/blob/main/skills/project-manager/SKILL.md) in the public kvond/ai-operations (checked 2026-12-10): the method this skill was built with, and its Working Agreements.
 - [scheduled-school-work](../scheduled-school-work/SKILL.md): intake, CSV staging, import, receipts.
 - [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md): the Lesson Host day-column route.
 - [schoology-interface](../schoology-interface/SKILL.md): the morning Chrome run.

@@ -13,7 +13,7 @@ three active web app deployments instead of one.
 
 This skill is for **Claude Duet**, working in Claude in Chrome in Katherine's UD
 (udel) Chrome on her Windows computer (Katherine, 2026-12-03: School Claude is
-retired). The Apps Script editor and the class site open only for her Red Clay
+retired). School Claude is paused (2026-12-10). The Apps Script editor and the class site open only for her Red Clay
 Google account, so that Chrome must be signed in to it. If the editor or the
 class site shows a sign-in page or a "no access" page there, stop and tell her
 which; never type a password and never switch to another profile. A scheduled
