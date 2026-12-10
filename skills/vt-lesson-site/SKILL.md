@@ -352,6 +352,14 @@ she sets otherwise. The route, owners and proof are in the
 [Grading Manager](../grading-manager/SKILL.md); the evidence and defaults are in
 [Katherine's decision](../grading-manager/biology-revision-path.md#katherines-decision-december-3-2026).
 
+Update (2026-12-10): for Biology this per-day rule is replaced. Her words:
+"but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones". Do: every typed revision a student makes on the site, for all
+questions, counts toward one completion score per student and cycle in that
+cycle's existing `_S` revision assignment. The only printed Biology papers are
+the end-of-cycle conceptual growth and writing growth papers, scored as extra
+credit (she approved, 2026-12-10). See
+[Katherine's December 10 decision](../grading-manager/biology-revision-path.md#katherines-decision-december-10-2026).
+
 ### 4.20 Visual explanations between activities (2026-11-30)
 Katherine's classroom feedback: "there is too much doing and not enough explanation"
 and "in between should be more like normal slides image and text." She asked for

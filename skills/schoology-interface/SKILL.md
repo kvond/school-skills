@@ -83,7 +83,8 @@ The check runs once each school day in the morning Chrome run (§6), after the i
    similar title or a new date alone does not make a new item.
    - **Keep** — Schoology already matches.
    - **Add** — a lesson deck the Agenda schedules has no Schoology assignment yet (§3). A Lesson
-     Host cycle's missing day, typed-revision or Revision Paper column is an Add too
+     Host cycle's missing day or end-of-cycle Revision Paper column is an Add too (typed revisions
+     use the cycle's existing `_S` column since 2026-12-10, so no typed-revision column is added)
      ([Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns)).
    - **Update** — the lesson moved: change the same saved item's week folder, title date and due
      date (§4). Never re-create an assignment that already has student work.

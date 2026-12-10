@@ -46,10 +46,10 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 
 ### Who makes a cycle's Schoology columns
 
-- **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist ([PR #25](https://github.com/kvond/school-skills/pull/25)). Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead.
+- **Open:** a Lesson Host cycle waits until its `Cycle NN · <title> (Day N)` columns exist ([PR #25](https://github.com/kvond/school-skills/pull/25)). Cycle 10 has only its `_F` and `_S` columns. Since December 3, 2026, each lesson day also needs an extra credit typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`, and each lesson with a Revision Paper needs an extra credit `<lesson> · Revision Paper` column, 10 points unless Katherine sets otherwise. Until a column exists, its batch is held as `Held: no typed-revision column` or `Held: no Revision Paper column`, and first-answer day scores go ahead. Since December 10, 2026 Biology typed revisions score once per cycle in the cycle's existing `_S` column and the only Biology paper is the end-of-cycle growth paper, in `Cycle NN · Revision Paper` ([her decision](biology-revision-path.md#katherines-decision-december-10-2026)), so no per-day typed-revision column is needed.
 - **Next action:** owner named on December 4, 2026 in [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns): the daily check in the morning Chrome run adds each missing column as an Add. What is left is for that run to create Cycle 10's columns and read them back.
 - **Owner:** the AI running the morning Chrome run.
-- **Closed when:** Cycle 10's day, typed-revision and Revision Paper columns exist and have been read back. The day columns also wait on decision 1 above.
+- **Closed when:** Cycle 10's day and Revision Paper columns exist and have been read back, and its `_S` column is mapped. The day columns also wait on decision 1 above.
 
 ### The student line about Revision Paper points
 

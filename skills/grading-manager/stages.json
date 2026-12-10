@@ -160,10 +160,10 @@
             "where": "`Biology answers`, tab `answers`: a row with Version `revision N` and Answer text that is not blank, for a question the same student has a first answer to",
             "proves": "the student's own typed revision on the page, kept apart from the follow-up, which is a feedback suggestion and never a revision. A typed revision under a Cycle 09 follow-up, called an inline revision, is saved only inside Protected JSON and does not show here yet."
           },
-          "next_action": "Count each revised conceptual question once, per lesson day, with `scripts/revision_scores.py`, writing only to approved private school storage. First-answer day scores go ahead without it.",
-          "owner": "AI, the morning sweep",
+          "next_action": "Count each revised question once with `scripts/revision_scores.py`, writing only to approved private school storage: since 2026-12-10, once for the whole cycle with `--cycle-revision-points` and `--cycle-revision-column`. First-answer day scores go ahead without it.",
+          "owner": "AI, the morning feedback run (its end-of-cycle step)",
           "owner_kind": "ai",
-          "destination": "the typed-revision completion table in approved private school storage",
+          "destination": "the cycle `_S` revision completion table in approved private school storage",
           "verify": "Reopen `Biology answers`, tab `answers`, and find the row by Unit, Unique User ID, Response code and Version. It never changes the first-answer day score. Say in the run report that Cycle 09 inline revisions were not counted.",
           "receipt": null,
           "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
@@ -171,18 +171,18 @@
         },
         {
           "id": "lh_revision.staged",
-          "name": "Day's typed-revision score staged",
+          "name": "Cycle's _S revision score staged",
           "evidence": {
-            "where": "Schoology CSV Upload, the section's tab, the lesson day's typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`; Grading Checklist, Ready batches tab",
-            "proves": "this student's typed-revision score for that lesson day, read back, in its own column and its own batch, apart from the same day's first-answer score"
+            "where": "Schoology CSV Upload, the section's tab, the cycle's existing `_S` revision column, titled `<topic> (Revision)` in Schoology; Grading Checklist, Ready batches tab",
+            "proves": "this student's typed-revision completion score for the cycle, read back, in the `_S` column and its own batch, apart from the cycle's first-answer day scores"
           },
-          "next_action": "A day later: on the morning sweep the next school day after a lesson day's first-answer scores were staged, score that day's typed revisions with `scripts/revision_scores.py`, passing the day's typed-revision column and its points possible read from that Schoology assignment. Score = points possible × that day's conceptual questions the student revised ÷ that day's conceptual questions, counting a challenge question only if the student answered it. No typed revision yet stays blank, never 0. Stage it in a batch of its own, never in the first-answer batch, and never change the first-answer score. A later revision may raise a staged or posted score under the higher-score rule, never lower it. The column title above is the name to give a new assignment; once the assignment exists, its exact Schoology title is the mapping, whatever it is called, as intake and CSV staging says. If that lesson day has no typed-revision assignment in Schoology yet, hold the batch as `Held: no typed-revision column` and say which day. Say in the run report that Cycle 09 inline revisions were not counted until the Lesson Host change is released.",
-          "owner": "AI, the morning sweep",
+          "next_action": "Since 2026-12-10 (Katherine: \"whatever revisions they do for all questions are a completion score for _S\"): in the first feedback run after the cycle's last taught day on the verified Agenda, the same run that writes the end-of-cycle growth papers, score the cycle's typed revisions with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, passing the points possible and exact title read from the cycle's `_S` assignment. Score = points possible × questions the student revised ÷ questions in scope over every taught day of the cycle, counting a challenge question only if the student answered it, each question once; pass the conceptual list when the page offers a revision box only on those. No typed revision yet stays blank, never 0. Stage it in a batch of its own, never with first-answer scores, and never change a first-answer score. A later revision may raise a staged or posted score under the higher-score rule, never lower it. If the `_S` assignment has no verified mapping, hold the batch as `Held: no _S mapping` and add one line to the Waiting on you tab. Only readable `revision N` rows count: a cycle whose revisions are inline, such as Cycle 09, is held as `Held: inline revisions not countable` until the Lesson Host change is released. No per-day typed-revision column is used from 2026-12-10.",
+          "owner": "AI, the morning feedback run (its end-of-cycle step)",
           "owner_kind": "ai",
-          "destination": "Schoology CSV Upload, the lesson day's typed-revision column, `Cycle NN · <title> (Day N) · Typed revisions`; Grading Checklist, Ready batches tab",
-          "verify": "Reopen the CSV Upload cells for the day's typed-revision column and the Ready batches row. The same day's first-answer column is unchanged.",
-          "receipt": "a Ready batches row for the typed-revision batch",
-          "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
+          "destination": "Schoology CSV Upload, the cycle's `_S` revision column; Grading Checklist, Ready batches tab",
+          "verify": "Reopen the CSV Upload cells for the cycle's `_S` column and the Ready batches row. The cycle's first-answer day columns are unchanged.",
+          "receipt": "a Ready batches row for the `_S` revision batch",
+          "rule_link": "biology-revision-path.md#katherines-decision-december-10-2026",
           "established": true
         },
         {
@@ -190,10 +190,10 @@
           "name": "Batch checked and marked Ready",
           "evidence": {
             "where": "Grading Checklist, Ready batches tab, Status column",
-            "proves": "Status exactly `Ready` for the typed-revision batch, and that run's Sweep receipts row"
+            "proves": "Status exactly `Ready` for the `_S` revision batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the day's typed-revision column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "AI, the morning sweep",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the cycle's `_S` column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "owner": "AI, the morning feedback run (its end-of-cycle step)",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -203,18 +203,18 @@
         },
         {
           "id": "lh_revision.posted",
-          "name": "Day's typed-revision score posted and read back",
+          "name": "Cycle's _S revision score posted and read back",
           "evidence": {
-            "where": "the Schoology gradebook for the exact section and the day's typed-revision column; Grading Checklist, Posted log tab",
-            "proves": "the intended typed-revision score in the student's gradebook cell, separate from the day's first-answer score, and a Posted log row for the batch"
+            "where": "the Schoology gradebook for the exact section and the cycle's `_S` column; Grading Checklist, Posted log tab",
+            "proves": "the intended `_S` revision score in the student's gradebook cell, separate from the day scores, and a Posted log row for the batch"
           },
-          "next_action": "On school days the morning Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact typed-revision column, check Preview, then Confirm. Reopen the gradebook and read back every intended change. This is its own posting, apart from the first-answer import.",
+          "next_action": "On school days the morning Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact `_S` column, check Preview, then Confirm. Reopen the gradebook and read back every intended change. This is its own posting, apart from the first-answer import.",
           "owner": "AI, the morning Chrome run: for now School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer",
           "owner_kind": "ai",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended typed-revision cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
+          "verify": "Reopen the exact section gradebook and read back every intended `_S` cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
           "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
-          "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
+          "rule_link": "biology-revision-path.md#katherines-decision-december-10-2026",
           "established": true
         }
       ]
@@ -324,7 +324,7 @@
             "where": "Schoology CSV Upload, the section's tab, the lesson's Revision Paper column, `<lesson> · Revision Paper`; Grading Checklist, Ready batches tab",
             "proves": "this student's Revision Paper score, read back, in its own extra credit column, apart from the lesson's Notes or day scores"
           },
-          "next_action": "Open the filed scan and estimate the share of the Revision Paper's revision the student completed, multiply by the points possible read from the Schoology assignment and round, as the completion rule says. This is completion, not correctness. A returned page with nothing written is a share of 0 and scores 0; a scan that cannot be read is held, not scored. Keep the higher score. Stage it in a batch of its own. The column title above is the name to give a new assignment; once the assignment exists, its exact Schoology title is the mapping, whatever it is called. If the lesson has no Revision Paper assignment in Schoology yet, hold the batch as `Held: no Revision Paper column` and say which lesson.",
+          "next_action": "Open the filed scan and estimate the share of the Revision Paper's revision the student completed, multiply by the points possible read from the Schoology assignment and round, as the completion rule says. This is completion, not correctness. A returned page with nothing written is a share of 0 and scores 0; a scan that cannot be read is held, not scored. Keep the higher score. Stage it in a batch of its own. The column title above is the name to give a new assignment; once the assignment exists, its exact Schoology title is the mapping, whatever it is called. If the lesson has no Revision Paper assignment in Schoology yet, hold the batch as `Held: no Revision Paper column` and say which lesson. Since 2026-12-10 the only Biology paper is the end-of-cycle conceptual growth and writing growth paper: it scores the same way, as extra credit, in the cycle's `Cycle NN · Revision Paper` column, never in `_S` (Katherine approved, 2026-12-10).",
           "owner": "AI, the weekday morning feedback run on Opus: for now School Claude in Katherine's school (Red Clay) Chrome, the `loop2-feedback` shortcut, in its scan growth check",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload, the lesson's Revision Paper column, `<lesson> · Revision Paper`; Grading Checklist, Ready batches tab",
