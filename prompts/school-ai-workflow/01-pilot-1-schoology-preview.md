@@ -1,6 +1,8 @@
 # Pilot 1: Schoology CSV preview in one Biology section
 
 > **Retired 2026-12-03. Kept as history; do not run.** This prompt was written for School Claude, which no longer runs school jobs (Katherine, 2026-12-03). Schoology imports now run in the afternoon Chrome run in her UD Chrome on Windows: see [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run).
+>
+> 2026-12-09: the Chrome run moved to the morning. It starts right after the 7:30 a.m. sweep (Katherine, December 9, 2026: "1 split"). The line above is kept as history.
 
 Setup sheet row 1 of the School AI Workflow Plan 2026-27.
 
