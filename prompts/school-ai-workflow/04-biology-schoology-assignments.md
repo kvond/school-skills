@@ -1,6 +1,8 @@
 # Build or update Biology Schoology assignments from the full lesson
 
 > **Retired 2026-12-03. Kept as history; do not run.** This prompt was written for School Claude, which no longer runs school jobs (Katherine, 2026-12-03). Schoology assignments and due dates are now made in the afternoon Chrome run in her UD Chrome on Windows: see [schoology-interface](../../skills/schoology-interface/SKILL.md) §2, §3 and §6.
+>
+> 2026-12-09: the Chrome run moved to the morning. It starts right after the 7:30 a.m. sweep (Katherine, December 9, 2026: "1 split"). The line above is kept as history.
 
 Setup sheet row 4 of the School AI Workflow Plan 2026-27.
 

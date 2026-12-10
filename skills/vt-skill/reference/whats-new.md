@@ -10,7 +10,7 @@ needs the applicable current baseline as well as every row. File modified time i
 
 Each row is a pointer, not the rule: read the linked section before changing anything. Section
 numbers (§16–§20) are files in this folder; "Page" means the VT Decks Page (repository snapshot:
-[`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md) in the private `kvond/ai-operations`,
+[`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md) in the public `kvond/ai-operations` (checked 2026-12-10),
 section named in italics). Known dates are the ones Katherine gave each rule; §17.1–17.10 carry
 "October 16–20" because §17 records them as her specifications of those days.
 

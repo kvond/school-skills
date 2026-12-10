@@ -11,6 +11,12 @@
 //   DECKS              one lesson's decks: a Drive folder link, or deck links, separated by spaces
 //   LESSON             the lesson name; optional when DECKS is a folder (the folder's name is used)
 //   COURSE             optional; otherwise "Science"
+//   ASPECTS            the lesson's critical aspects, her exact names, separated by | (needed when
+//                      the decks have no "Critical Aspect" labels, as the Forensics decks from Wk 13
+//                      on; when set, every paper in the lesson rates these, in this order)
+//
+// DECKS can hold several folders, one for each section: each folder's decks are read against
+// each other, so two sections whose slides differ a little can go in one run.
 //
 // Run startSlidesFeedbackTest once. It sends the batch and checks back every 30 minutes by
 // itself; when the batch is done it fills the sheet, emails you the totals (counts and cost
@@ -358,7 +364,29 @@ function sftAspectOf_(title, boxes) {
     var l = boxes[i].match(/^critical aspect:\s*(.+)$/im);
     if (l) return l[1].trim();
   }
-  return 'The lesson idea';
+  return SFT_FALLBACK_ASPECT_;
+}
+var SFT_FALLBACK_ASPECT_ = 'The lesson idea';
+// Shown for a slide with no aspect of its own when ASPECTS gives the lesson's aspects.
+var SFT_ANY_ASPECT_ = 'any (rate it under each critical aspect it shows)';
+// The ASPECTS script property: her names for the lesson's critical aspects, separated by | or
+// new lines, in order. Empty gives [].
+function sftAspectList_(raw) {
+  var out = [];
+  String(raw || '').split(/\s*(?:\||\n)\s*/).forEach(function (a) {
+    a = a.replace(/\s+/g, ' ').trim();
+    if (a && out.indexOf(a) < 0) out.push(a);
+  });
+  return out;
+}
+// With ASPECTS (LIST), every paper rates the lesson's aspects in her order. A slide labelled with
+// one of them keeps it; any other slide (unlabelled, or labelled another way) has no aspect of its
+// own and is evidence for whichever aspect it shows. Without ASPECTS the paper is as read.
+function sftUseAspects_(p, list) {
+  if (!list || !list.length) return p;
+  p.aspects = list.slice();
+  p.answers.forEach(function (a) { if (list.indexOf(a.aspect) < 0) a.aspect = ''; });
+  return p;
 }
 
 // ---------- the request ----------
@@ -372,7 +400,7 @@ function sftLessonBlock_(p) {
   p.aspects.forEach(function (a) { lines.push('- ' + a); });
   lines.push('RESPONSE QUESTIONS:');
   p.answers.forEach(function (a) {
-    lines.push('[' + a.code + '] aspect: ' + a.aspect + ' | question: ' + b(a.question || ''));
+    lines.push('[' + a.code + '] aspect: ' + (a.aspect || SFT_ANY_ASPECT_) + ' | question: ' + b(a.question || ''));
   });
   return lines.join('\n');
 }
@@ -530,10 +558,14 @@ function sftTidy_(p, out) {
 
 function sftCheck_(p, out) {
   var problems = [];
-  var byAspect = {};
+  var byAspect = {}, open = {};
+  // A slide with no aspect of its own (ASPECTS) is evidence for any aspect, and an aspect that
+  // only such slides could show may be Evidence unavailable even when they are answered.
   p.aspects.forEach(function (a) {
-    byAspect[a] = p.answers.filter(function (x) { return x.aspect === a; })
-      .map(function (x) { return sftBlankStudent_(x.answer, p); });
+    var own = p.answers.filter(function (x) { return x.aspect === a; });
+    var any = p.answers.filter(function (x) { return !x.aspect; });
+    byAspect[a] = own.concat(any).map(function (x) { return sftBlankStudent_(x.answer, p); });
+    open[a] = own.every(function (x) { return sftIsBlank_(x.answer); }) && any.length > 0;
   });
   var got = (out.aspects || []).map(function (a) { return a.name; });
   if (JSON.stringify(got) !== JSON.stringify(p.aspects)) problems.push('aspect names or order differ from the deck');
@@ -541,7 +573,7 @@ function sftCheck_(p, out) {
     var answers = byAspect[a.name] || [], allBlank = answers.every(sftIsBlank_);
     if (SFT_LEVELS_.indexOf(a.level) < 0) problems.push('level outside the scale');
     else if (allBlank && a.level !== 'Evidence unavailable') problems.push('blank aspect rated ' + a.level);
-    else if (!allBlank && a.level === 'Evidence unavailable') problems.push('answered aspect marked Evidence unavailable');
+    else if (!allBlank && !open[a.name] && a.level === 'Evidence unavailable') problems.push('answered aspect marked Evidence unavailable');
     if (a.level !== 'Evidence unavailable') {
       if (!a.evidence || !answers.some(function (x) { return sftNorm_(x).indexOf(sftNorm_(a.evidence)) >= 0; }))
         problems.push("evidence is not the student's own words");
@@ -648,10 +680,11 @@ function sftIds_(raw) {
   });
 }
 // Every Slides deck in DECKS: decks as given, and the Slides files directly inside a folder.
+// GROUPS gives each deck's folder (or 'links' for a deck given by its own link).
 function sftDeckFiles_() {
   var raw = sftProps_().getProperty('DECKS');
   if (!raw) throw Error('Add script property DECKS: a Drive folder link, or deck links, for one lesson.');
-  var files = [], seen = {}, folderName = '';
+  var files = [], seen = {}, folderName = '', groups = {};
   sftIds_(raw).forEach(function (link) {
     var id = link.id, kind = link.kind;
     if (kind === 'unknown') kind = DriveApp.getFileById(id).getMimeType() === MimeType.FOLDER ? 'folder' : 'file';
@@ -659,14 +692,17 @@ function sftDeckFiles_() {
       var folder = DriveApp.getFolderById(id);
       folderName = folderName || folder.getName();
       var it = folder.getFilesByType(MimeType.GOOGLE_SLIDES);
-      while (it.hasNext()) { var f = it.next(); if (!seen[f.getId()]) { seen[f.getId()] = true; files.push(f); } }
+      while (it.hasNext()) {
+        var f = it.next();
+        if (!seen[f.getId()]) { seen[f.getId()] = true; files.push(f); groups[f.getId()] = id; }
+      }
     } else if (!seen[id]) {
       var file = DriveApp.getFileById(id);
       if (file.getMimeType() !== MimeType.GOOGLE_SLIDES) throw Error('Not a Google Slides deck: ' + file.getName());
-      seen[id] = true; files.push(file);
+      seen[id] = true; files.push(file); groups[id] = 'links';
     }
   });
-  return { files: files, folderName: folderName };
+  return { files: files, folderName: folderName, groups: groups };
 }
 // True when every part of NAME is a word in FILENAME.
 function sftNameIn_(name, fileName) {
@@ -769,8 +805,10 @@ function sftPapers_() {
   if (!lesson) throw Error('Add script property LESSON with the lesson name (it is taken from the folder name only when DECKS is a folder).');
   var papers = [], skipped = [];
   var decks = got.files.map(function (f) {
-    return { file: f, slides: sftSlidesOf_(SlidesApp.openById(f.getId())), sharers: sftSharers_(f) };
+    return { file: f, group: got.groups[f.getId()] || 'links',
+      slides: sftSlidesOf_(SlidesApp.openById(f.getId())), sharers: sftSharers_(f) };
   });
+  var aspectList = sftAspectList_(sftProps_().getProperty('ASPECTS'));
   var full = sftPickAll_(decks.map(function (d) {
     return { fileName: d.file.getName(), owner: d.sharers.owner, people: d.sharers.people };
   }), sftMe_());
@@ -778,20 +816,39 @@ function sftPapers_() {
   var roster = [];
   decks.forEach(function (d) { d.who.allNames.forEach(function (n) { if (roster.indexOf(n) < 0) roster.push(n); }); });
   course = sftBlankClass_(course, roster); lesson = sftBlankClass_(lesson, roster);
-  var common = sftCommon_(decks.filter(function (d) { return !sftMarked_(d.slides); }).map(function (d) { return d.slides; }));
+  var commons = sftCommonByGroup_(decks);
   decks.forEach(function (d) {
-    var f = d.file, read = sftReadDeck_(d.slides, common), who = d.who;
+    var f = d.file, read = sftReadDeck_(d.slides, commons[d.group]), who = d.who;
     if (!read.answers.length) { skipped.push(f.getName()); return; }
     if (read.extra) { skipped.push(f.getName() + ' (not sent: typed on a slide the other decks do not have)'); return; }
     if (read.together && !who.names.length) { skipped.push(f.getName() + ' (not sent: student name not found)'); return; }
     var p = { deck: f.getId(), display: who.display, names: who.names, allNames: who.allNames,
       course: course, lesson: lesson, aspects: read.aspects, answers: sftClassQuestions_(read.answers, roster) };
+    sftUseAspects_(p, aspectList);
     var held = sftHold_(p);
     if (held) { skipped.push(f.getName() + ' (not sent: ' + held + ')'); return; }
     papers.push(p);
   });
   return { papers: papers, skipped: skipped };
 }
+// Unmarked decks are read against the others in their own folder (one folder for each section),
+// so two sections whose copies differ a little do not hold each other's decks back. Decks given by
+// their own links are one group.
+function sftCommonByGroup_(decks) {
+  var byGroup = {}, out = {};
+  decks.forEach(function (d) {
+    if (sftMarked_(d.slides)) return;
+    (byGroup[d.group] = byGroup[d.group] || []).push(d.slides);
+  });
+  Object.keys(byGroup).forEach(function (g) { out[g] = sftCommon_(byGroup[g]); });
+  return out;
+}
+// Papers still on the fallback aspect: their decks name no critical aspects and ASPECTS is empty.
+function sftNoAspects_(papers) {
+  return papers.filter(function (p) { return p.aspects.indexOf(SFT_FALLBACK_ASPECT_) >= 0; }).length;
+}
+var SFT_NO_ASPECTS_ = 'Add script property ASPECTS: the lesson\'s critical aspects, her exact names, ' +
+  'separated by |. These decks name none, so the papers would rate one general idea.';
 function sftDropFallback_(p) {
   if (!(p.names || []).length) p.answers.forEach(function (a) { if (!a.fromNotes) a.question = ''; });
   return p;
@@ -810,6 +867,8 @@ function estimateSlidesFeedbackTest() {
   var msg = got.papers.length + ' answer decks found (' + got.skipped.length + ' skipped: ' + (got.skipped.join('; ') || 'none') + '). ' +
     'Estimated cost on ' + SFT_MODEL_ + ' at half price: $' + est.usd.toFixed(3) + ' (about $' +
     (est.usd / Math.max(1, got.papers.length)).toFixed(4) + ' a paper). Nothing was sent.';
+  var bare = sftNoAspects_(got.papers);
+  if (bare) msg += ' ' + bare + ' of these papers name no critical aspects. ' + SFT_NO_ASPECTS_;
   console.log(msg);
   return msg;
 }
@@ -832,6 +891,7 @@ function startSlidesFeedbackTest() {
     if (sftProps_().getProperty(SFT_STATE_)) throw Error('A test batch is already out. Run collectSlidesFeedbackTest, or resetSlidesFeedbackTest to start over.');
     var got = sftPapers_();
     if (!got.papers.length) throw Error('No answer slides found in DECKS.');
+    if (sftNoAspects_(got.papers)) throw Error(SFT_NO_ASPECTS_ + ' Nothing was sent.');
     if (got.papers.length > SFT_MAX_PAPERS_) throw Error(got.papers.length + ' decks is more than one lesson; point DECKS at one lesson.');
     var lessonName = got.papers[0].lesson;
     var book = SpreadsheetApp.create('Slides feedback test (private) ' + lessonName);
@@ -977,5 +1037,6 @@ if (typeof module !== 'undefined') {
     sftFitEvidence_: sftFitEvidence_, sftFixAsk_: sftFixAsk_, sftCommon_: sftCommon_, sftMarked_: sftMarked_,
     sftLev_: sftLev_, sftBlankClass_: sftBlankClass_, sftClassQuestions_: sftClassQuestions_,
     sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_, sftTeachers_: sftTeachers_,
-    sftPickAll_: sftPickAll_, sftStudent_: sftStudent_ };
+    sftPickAll_: sftPickAll_, sftStudent_: sftStudent_, sftAspectList_: sftAspectList_,
+    sftUseAspects_: sftUseAspects_, sftCommonByGroup_: sftCommonByGroup_, sftNoAspects_: sftNoAspects_ };
 }

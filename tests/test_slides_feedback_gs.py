@@ -513,6 +513,71 @@ class SlidesFeedbackGs(unittest.TestCase):
         self.assertEqual([a["question"] for a in dropped["answers"]], ["", "From the notes?"])
         self.assertEqual(kept["answers"][0]["question"], "Avery Quill")
 
+    def test_aspects_property_gives_every_paper_her_aspects(self):
+        # Katherine, 2026-12-10 ("Approve", then "today"): the Wk 13 Blood Evidence test rated one
+        # general idea because the Forensics decks name no critical aspects. ASPECTS gives hers.
+        raw = " Screening is a clue, not proof |A different type rules out\nA match does not identify | |Screening is a clue, not proof"
+        names, = gs(["sftAspectList_", [raw]])[:-1]
+        self.assertEqual(names, ["Screening is a clue, not proof", "A different type rules out",
+                                 "A match does not identify"])
+        p = {"course": "Forensics", "lesson": "Blood Evidence", "names": [], "allNames": [],
+             "aspects": ["The lesson idea"],
+             "answers": [{"code": "AUTO:3", "aspect": "The lesson idea", "question": "What does a positive screen show?",
+                          "answer": "it might be blood"},
+                         {"code": "AUTO:4", "aspect": "A match does not identify", "question": "Does a match prove it?",
+                          "answer": "no, many people share a type"},
+                         {"code": "AUTO:5", "aspect": "The lesson idea", "question": "Read the wells.", "answer": ""}]}
+        used, none, bare = gs(["sftUseAspects_", [json.loads(json.dumps(p)), names]],
+                              ["sftUseAspects_", [json.loads(json.dumps(p)), []]],
+                              ["sftNoAspects_", [[p]]])[:-1]
+        self.assertEqual(used["aspects"], names)
+        self.assertEqual([a["aspect"] for a in used["answers"]], ["", "A match does not identify", ""])
+        self.assertEqual(none["aspects"], ["The lesson idea"])
+        self.assertEqual(bare, 1)
+        block, = gs(["sftLessonBlock_", [used]])[:-1]
+        self.assertIn("- A different type rules out", block)
+        self.assertIn("[AUTO:3] aspect: any (rate it under each critical aspect it shows)", block)
+        self.assertIn("[AUTO:4] aspect: A match does not identify", block)
+        out = {"aspects": [{"name": names[0], "level": "Developing", "evidence": "it might be blood"},
+                           {"name": names[1], "level": "Evidence unavailable", "evidence": ""},
+                           {"name": names[2], "level": "Proficient", "evidence": "many people share a type"}],
+               "how_you_did": "You see that a match is shared by many people.",
+               "question": "What else could make a screening test turn pink?",
+               "revision_questions": [{"code": "AUTO:3", "question": "What else could cause that result?"},
+                                      {"code": "AUTO:4", "question": "What would a different type tell you?"}],
+               "possible_ai": "no", "ai_reason": "", "teacher_notes": ""}
+        ok, = gs(["sftCheck_", [used, out]])[:-1]
+        self.assertEqual(ok, [])
+        # Evidence must still be the student's own words, from a slide that can show that aspect.
+        bad = json.loads(json.dumps(out))
+        bad["aspects"][2]["evidence"] = "it might be blood and more"
+        bad["aspects"][0]["level"] = "Evidence unavailable"
+        bad["aspects"][0]["evidence"] = ""
+        problems, = gs(["sftCheck_", [used, bad]])[:-1]
+        self.assertEqual(problems, ["evidence is not the student's own words"])
+
+    def test_each_section_folder_is_read_on_its_own(self):
+        # Wk 13 Blood Evidence, 2026-12-10: two sections in one run held back 13 of 17 decks,
+        # because each section's copies have slides the other's do not. Each folder is read alone.
+        def deck(name, section, answer):
+            extra = "Section A warm-up" if section == "A" else "Section B exit ticket"
+            return [
+                {"title": "Blood evidence", "boxes": ["Blood evidence", "Name: " + name], "notes": ""},
+                {"title": "Screening", "boxes": ["Screening", "What does a positive screen show?", "Your answer", answer], "notes": ""},
+                {"title": extra, "boxes": [extra, "Write one thing you know.", "Your answer", answer + " too"], "notes": ""},
+            ]
+        a = [dict(group="FOLDER_A", slides=deck(n, "A", "a clue " + n[0])) for n in ("Avery Q.", "Jordan T.", "Riley S.")]
+        b = [dict(group="FOLDER_B", slides=deck(n, "B", "maybe blood " + n[0])) for n in ("Sam L.", "Pat K.", "Lee M.")]
+        both, = gs(["sftCommon_", [[d["slides"] for d in a + b]]])[:-1]
+        mixed = gs(*[["sftReadDeck_", [d["slides"], both]] for d in a + b])[:-1]
+        self.assertTrue(all(g["extra"] for g in mixed))
+        commons, = gs(["sftCommonByGroup_", [a + b]])[:-1]
+        self.assertEqual(sorted(commons), ["FOLDER_A", "FOLDER_B"])
+        got = gs(*[["sftReadDeck_", [d["slides"], commons[d["group"]]]] for d in a + b])[:-1]
+        self.assertEqual([g["extra"] for g in got], [0] * 6)
+        self.assertEqual([[a_["code"] for a_ in g["answers"]] for g in got], [["AUTO:2", "AUTO:3"]] * 6)
+        self.assertEqual(got[3]["answers"][1]["question"], "Write one thing you know.")
+
     def test_name_box_left_out_of_the_question_fallback(self):
         slides = [
             {"title": "", "boxes": ["Name: Avery Q.", "Where does a tree's mass come from?"], "notes": ""},
