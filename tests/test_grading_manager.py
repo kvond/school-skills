@@ -96,8 +96,10 @@ class StageTableTest(unittest.TestCase):
     def test_revisions_route_to_their_own_columns(self):
         result = run("next", "lesson_host_inline_revisions", "--verified", "lh_revision.saved")
         self.assertEqual(result.returncode, 0)
-        self.assertIn("Typed revisions", result.stdout)
-        self.assertIn("A day later", result.stdout)
+        # Katherine, 2026-12-10: typed revisions score once per cycle in its _S column.
+        self.assertIn("_S", result.stdout)
+        self.assertIn("last taught day", result.stdout)
+        self.assertNotIn("Typed revisions`", result.stdout)
         result = run("next", "paper_revisions", "--verified", "paper.filed")
         self.assertEqual(result.returncode, 0)
         self.assertIn("Revision Paper", result.stdout)
