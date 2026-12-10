@@ -221,7 +221,7 @@ Schoology as extra credit; see the dated update at the end of 4.19.
 Replace the paper-only direction for eligible Cycle 09 conceptual writing. Every
 saved conceptual written response gets its own question-specific follow-up,
 posted by the Lesson Host's own timer (an Apps Script trigger). Since 2026-12-09
-School Claude writes each note in the private follow-ups sheet, in the morning
+the Loop 2 Chrome worker (UD Chrome since 2026-12-10) writes each note in the private follow-ups sheet, in the morning
 feedback run ([student-feedback, 2026-12-10](../student-feedback/SKILL.md#biology-on-site-2026-12-10)),
 and the timer posts it; the fixed 2:15 p.m. line posts only when that mode is off. This is not a Schoology grade import.
 For a qualified shared [run receipt](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job),

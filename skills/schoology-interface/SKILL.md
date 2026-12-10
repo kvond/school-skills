@@ -21,9 +21,9 @@ students will tell me and I'll change it."
 claude does come back but not as school claude on the map - it should be AI"). This replaces her
 2026-12-02 rule that everything runs on her main Claude account and her 2026-12-03 rule that School
 Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **afternoon
-Chrome run** (§6): for now, UD Chrome, on her work computer on either her Mac or
-her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either
-machine"), signed in to Schoology, started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
+Chrome run** (§6): for now, UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
+Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from my
+work computer"), started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
 The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
 key available to her (Katherine, 2026-12-03); never plan or suggest one. Any assigned AI may write
