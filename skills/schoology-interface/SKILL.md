@@ -170,7 +170,7 @@ families; edit the deck itself (that is `vt-skill`).
 
 Route each Ready batch and each turned-in item from its last verified stage in [Grading Manager](../grading-manager/SKILL.md), and call a score posted only after the gradebook readback it names.
 
-**One-time catch-up from December 9, 2026.** Do these first, before the Import step below, in the next run after December 9, 2026. The ID check runs only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open. The `Biology IDS` tab of the CSV Upload used to hold Infinite Campus student numbers in `unique_user_id`, which Schoology does not match. On December 9, 2026 a helper filled it from Katherine's Biology gradebook export (Katherine: "Yes, copy them", then she uploaded the export): `unique_user_id` holds each student's Schoology ID, and the student numbers moved to a column at the right end headed `student_number (not an assignment; never import)`.
+**One-time catch-up from December 9, 2026.** Do these first, before the Import step below, in the next run after December 9, 2026. The ID check runs only while [Biology Schoology IDs](../grading-manager/OPEN-WORK.md#biology-schoology-ids) is open. Its step numbers are the ones this section had before December 10, 2026 (step 2 read Notifications, step 3 scored); since then the logging is step 5 below and every scoring part of this catch-up is done by the Loop 2 cloud run, not this Chrome run. The `Biology IDS` tab of the CSV Upload used to hold Infinite Campus student numbers in `unique_user_id`, which Schoology does not match. On December 9, 2026 a helper filled it from Katherine's Biology gradebook export (Katherine: "Yes, copy them", then she uploaded the export): `unique_user_id` holds each student's Schoology ID, and the student numbers moved to a column at the right end headed `student_number (not an assignment; never import)`.
 
 - **Log and score the turn-ins the December 9 runs skipped.** Before anything else, do step 2 from the Source cutoff of the last Runs row that read Notifications before December 9, 2026 (the December 9 catch-up and 3:15 runs did not read it), and score what it logs under step 3, then import it in the Import step with the current-score check. At least one A2 Forensics turn-in from about 9 a.m. on December 9, 2026 was never logged or graded; log and score it first. Count what this finds in the report, with no names.
 - **Check the IDs.** Read `unique_user_id` for every student row. When each is 32 hexadecimal characters in groups of 8-4-4-4-12, skip the copy below. When any row still holds a short number, copy that student's ID from the Biology section's gradebook export in Schoology, matched by student number (the export's `Username`), or by first and last name only when exactly one student fits. Keep the number in the `student_number (not an assignment; never import)` column first and read it back; never change or delete a student number. A row with no sure match stays held; count it, with no names.
@@ -182,51 +182,20 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
 
-One run, started on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap. For now it is UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
-Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from
-my work computer"), while she checks whether UD Chrome can complete
-one full 24-hour Loop 2 cycle. Unchecked: nobody has confirmed that the district allows Red Clay
-sign-ins in a personal Chrome profile; if a page refuses or warns about the sign-in, stop and say so,
-as below. If Chrome is not connected or
-Schoology shows a sign-in page, stop and say which; never type a password. It does five things,
-in this order:
+**Since December 10, 2026 this is UD Chrome's one short run, and it scores only turn-ins that are not in Drive** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "UD Chrome extension, one short run: import Ready batches into Schoology, read the gradebook back, mark them Posted. Add an extension step to list turn-ins only if some exist only in Schoology and not in Drive"; then "the district allows Red Clay student data in my UD Claude account" and "approve"; ai-operations [DECISIONS](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md), "December 10, 2026: Loop 2 work moves to the cloud; UD Chrome does the Schoology step"). The Loop 2 cloud run (weekdays 6:30 a.m., Opus) does intake, scoring, staging, Revision Papers and the scan growth check, and marks batches Ready ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). This run starts when Katherine starts the `loop2-daily` shortcut in UD Chrome, after the cloud run's Runs rows for today are finished (target about 8:30 a.m.); if one is still open, wait and recheck every 5 minutes for up to 45 minutes, then import what is Ready and say what was still open. It is UD Chrome, Claude in Chrome in her UD Chrome profile on either computer, signed in to Red Clay Schoology. If Chrome is not connected or Schoology shows a sign-in page, stop and say which; never type a password. It does five things, with step 5's Notifications read done before step 2:
 
 1. **Import.** Import each Ready CSV and read it back
-   ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake steps 6 and 7).
-2. **Read turned-in work.** Starting from the last verified cutoff, open
-   [Schoology Notifications](https://redclayschools.schoology.com/home/notifications?from_popup),
-   which shows turned-in work by date. Open each notification and verify the exact course section,
-   assignment, student, submitted version and submission time. Confirm each notified item on that
-   assignment's submissions list. Find new work on Notifications only: do not go through other
-   assignments' submissions lists, the course pages or the Drive turn-in folders looking for it.
-   Open the assignment lists only as a recorded fallback, when Notifications will not load or does
-   not reach back to the last verified cutoff, and say so in the run's Posted log row (Katherine,
-   December 1, 2026: "When school hub looks for assignments - it only needs to go here";
-   [decisions log](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md)). Write one turned-in row on the **Submission
-   audit** tab in the Grading Checklist for each verified item, marked as from the Chrome run,
-   with the exact assignment name and its points possible as Schoology shows them. Several
-   notifications for the same student and assignment are one item: log it once with the latest
-   submission time, and say how many in Notes. Note the new cutoff in the Runs row's Source
-   cutoff.
+   ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake steps 6 and 7). Set each batch's Status and write the Posted log.
+2. **Zeros for undone work.** Step 4 below, unchanged: it is Schoology-side work.
+3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
+4. **Copy the staged Biology follow-ups.** For each **Submission audit** row with Row type `Biology follow-up` and Status `Staged`, copy its follow-up text, exactly as written, into its row in the private Lesson Host follow-ups sheet (the sheet and its Status label are in [vt-lesson-site](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision)), read it back, and set the Submission audit row to `Copied <date time>`. Change no wording and judge nothing. This is the one step that is not Schoology: it stays in this Chrome only because that sheet must stay private to her Red Clay account, so the cloud cannot write it.
+5. **Score the turn-ins that are only in Schoology.** Checked December 10, 2026: A&P turn-ins are not in her Drive; only student Slides copies for Forensics and Biology show up there, so the cloud run cannot see A&P work. Read [Schoology Notifications](https://redclayschools.schoology.com/home/notifications?from_popup) back to the last verified cutoff, and also each current A&P assignment's submissions list. For each turned-in item, verify the exact course section, assignment, student, submitted version and submission time, and look for its Drive copy (a matching **Submission audit** row from the cloud run, or the file in that course's FILES folder). For any turn-in with no Drive copy:
+   - write its **Submission audit** row first: Row type `Turned in`, Source `Schoology only`, the exact assignment name and points possible as Schoology shows them, and Turned in at (NY);
+   - open the work on screen and score it by the existing rules ([Grading Manager](../grading-manager/SKILL.md) kind for the assignment; completion is the share of the work done × points possible, rounded to the nearest tenth, a real attempt counts, correctness does not, turning work in alone never earns full points; when the share done can't be counted for sure, hold it as `Held: share done unclear`, never post an approximate score: Katherine, December 9, 2026, "Rescore it": "2"; notes `_F` and changed `_S` revisions keep their own rules). Never download the file;
+   - write the score to both places, the CSV Upload cell and a **Ready batches** row ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), "Every score goes to two places"), then import it as step 1 does and read the gradebook back in this same run. Keep the higher score; never lower one.
+   Note the new cutoff in the Runs row's Source cutoff. This step stays only while it finds some (Katherine's condition: "only if some exist only in Schoology and not in Drive"): when five school days in a row find none, the overnight review proposes removing it by pull request.
 
-   **Never skip this step.** Every run that does this section's work reads Notifications back to
-   the last verified cutoff before it scores or enters zeros: a run started from Katherine's
-   message, a rerun, a catch-up, a run that picks up a HANDOFF and a run that "resumes" an earlier
-   one alike. The last verified cutoff is the Source cutoff of the latest Runs row that finished
-   this step and read it back, not the time an earlier or stalled run began. A resumed run that
-   finds this step unfinished does it before anything else that depends on it. When Notifications
-   and the fallback lists can't be read, hold step 4 for that section and say so; never enter a
-   zero past the time this step has reached (Katherine, December 9, 2026: a turn-in from 9 a.m.
-   that day was never graded, because two later runs skipped Notifications).
-
-   **Write the row before you score the work, with its turn-in time.** Each item gets its
-   Submission audit row as soon as it is verified, before you open the work to score it, with
-   Turned in at (NY) from the notification or the assignment's submissions list. This holds for an
-   item found any other way too (School Drive FILES, a fallback list, a catch-up after a stalled
-   run): read its submission time on that assignment's submissions list and write the row first. If
-   the time can't be read, write `unknown` in Turned in at and the reason in Notes. Never skip the
-   row: the scoring, zero and Revision Paper steps all work from it (School Claude's December 9,
-   2026 run scored six turn-ins but could not write their rows, because it had not kept the times).
+**Notifications.** Katherine's December 9, 2026 rule that every run reads Notifications back to the last verified cutoff before it scores or enters zeros (a turn-in from 9 a.m. that day was never graded, because two later runs skipped it) now applies to this run only: do step 5's Notifications read before step 2's zeros, never enter a zero past the time step 5's read has reached, and when Notifications and the A&P submissions lists can't be read, hold step 2 for that section and say so. The cloud run finds turn-ins in Drive instead.
 
    The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
    Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
@@ -236,39 +205,16 @@ in this order:
    (sheet and cell, with the bypass used) and any receipt write failure; leave the student columns
    blank. Student names and IDs stay on this tab and never go into
    receipts, posts or this repository.
-3. **Score what you logged, in this same run** (Katherine, December 7, 2026: "several students
-   show work they turned into schoology with no grade"). This run is the one that has the work
-   open in her Chrome, so it scores each item it logged in step 2; the morning sweep
-   only scores a row this run left unscored, and only when it can open the work. Use the
-   [Grading Manager](../grading-manager/SKILL.md) kind for the assignment: work that is not
-   Lesson Host or notes gets a completion score (share of the work done × points possible,
-   rounded; a real attempt counts, correctness does not; turning work in alone never earns full
-   points; when the share done can't be counted for sure, hold it as `Held: share done unclear` and list it under Needs Katherine, never post an approximate score: Katherine, December 9, 2026, choosing "Rescore it": "2"); notes (`_F`) use their own Notes rule. Hold, with the reason in the row's Status,
-   work that will not open, a turn-in with no file, link or text, a `_S` turn-in that is the same
-   file as that student's `_F` (Katherine's rule, relayed December 7, 2026), and any item whose
-   student or assignment match is unclear. A `_S` turn-in that differs from that student's `_F`
-   is a changed revision: score it in its own `_S` column with the same Notes rule as that
-   lesson's `_F`, on the `_S` column's points possible, and keep the higher of that score and
-   any score Schoology already holds there; the `_F` score stays as it is
-   (Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1"). Never score work Katherine keeps for herself, such as
-   Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
-   already in Schoology; an existing 0 is a placeholder. A score that is not a whole number, such as
-   a Lesson Host day score, is rounded to the nearest tenth, never cut off: 14.29 is 14.3, 14.25
-   is 14.3 (Katherine, December 9, 2026, choosing "Round them": "1"). Completion scores are rounded to the nearest tenth the same way (Katherine, December 9, 2026, approving "round to the nearest tenth" for completion scores). Write each score to both places at
-   once, as [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
-   says: the CSV Upload cell in the column titled with the exact Schoology name (add the column at
-   the end of the section's tab if it is missing), read back, and one **Ready batches** row per
-   course and assignment, Status `Ready` after the CSV check. Set the Submission audit row's
-   Status to `Scored in Chrome run` or `Held: <reason>`. Then import those batches as step 1
-   does and read every changed cell back in the gradebook before the run moves on; a score is
-   posted only after that readback.
+
+Before December 10, 2026 this run scored all the work it logged (Katherine, December 7, 2026: "several students show work they turned into schoology with no grade"); since then it scores only step 5's Schoology-only turn-ins, and the rest of that scoring lives in the cloud run, under [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) and [Grading Manager](../grading-manager/SKILL.md), with every rule it had (completion share, `_S` changed revisions, rounding to the nearest tenth, no approximate scores, keep the higher score).
+
 4. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
    and not done by the end of the day put 0s in right away all classes - remove missing and add 0
    otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
    section, take each native assignment the Agenda gave that section on an earlier school day in
    the current grading period. Never today's: the run is in the morning, before today's class
    (2026-12-10, after Katherine moved Loop 2 to the morning, December 9, 2026: "1 split"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those.
-   Every student with no turn-in (in Schoology from steps 2 and 3, on the Submission audit tab, or a
+   Every student with no turn-in (in Schoology from Notifications in step 5, on the Submission audit tab, or a
    paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
    Missing mark is still on a cell that now shows 0, remove the mark. Leave alone any score, a
@@ -283,24 +229,22 @@ with the due-date and turned-in counts in the Notes of the first row, and post o
 batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
 Course, section and lesson only; no student names, work or grades.
 
-A run started from Katherine's message instead of in the morning run is this same run. If any run scores work, it
+A run started from Katherine's message is this same run. If any run scores work (the cloud run, or this run's step 5), it
 first writes each score to the CSV Upload and a Ready batches row, then imports it; it never types a
 score into a gradebook cell, and it notes the posting in the Posted log, today's Last run date row
 and the Posted tab ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging),
 "Every score goes to two places", Katherine, December 3, 2026).
 
-Model: Sonnet, medium effort, for the whole run. It is part of the 7:30 a.m. `loop2-daily` shortcut,
-and one chat keeps one model ([Scheduled shortcuts](https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md#scheduled-shortcuts)
-in `schedule/executors/school-claude.md`; `ai-ops/DECISIONS.md`, December 10, 2026). The feedback
-run's own Revision Paper import is on Opus, in `loop2-feedback`.
+Model: Sonnet, medium effort, for the whole run: it judges no growth and writes no papers; step 5's completion scores follow the counting rules above. It is the `loop2-daily` shortcut
+([Scheduled shortcuts](https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md#scheduled-shortcuts)
+in `schedule/executors/school-claude.md`; `ai-ops/DECISIONS.md`, December 10, 2026). The cloud run, on Opus, does all scoring and judgment.
 
 ```
-Morning Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
-kvond/school-skills and do its five steps in order: import each Ready CSV and read it back,
-record turned-in work from Schoology Notifications on the Submission audit tab, score what you
-recorded and import it with a gradebook readback (step 3), enter 0 and remove Missing for work
-given out and not turned in (step 4), then do §2 for
-every current Biology, A&P and Forensics section. Write the Posted log row and post one short
+Morning Chrome run. In my UD Chrome, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
+kvond/school-skills and do its five steps in order: import each Ready CSV and read it back and write
+the Posted log, enter 0 and remove Missing for work given out and not turned in, do §2 for every current
+Biology, A&P and Forensics section, copy the staged Biology follow-ups into the private follow-ups sheet,
+then score, stage, import and read back each turn-in that is only in Schoology (Notifications plus every A&P
+submissions list), logged with Source `Schoology only`. Never download a file. Post one short
 list. Course, section and lesson only; no student names, work or grades.
 ```
-
