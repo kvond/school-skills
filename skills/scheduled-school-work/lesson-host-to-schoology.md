@@ -58,7 +58,7 @@ Points possible always come from the Schoology assignment itself, never from thi
 
 6. **Claude in Chrome imports it.**
    - Who: the AI that runs the morning Chrome run. Owner: school-system-map.
-   - Where: for now, School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer, signed in to Schoology (Katherine, December 7, 2026).
+   - Where: for now, UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026).
    - How: Gradebook → Import, map Unique User ID and the exact assignment, check each Preview row against the score Schoology holds now (a higher one, even typed by hand, comes out of the file), Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
    - When: on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
 

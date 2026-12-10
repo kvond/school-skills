@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the morning Chrome run, for now School Claude in her school (Red Clay) Chrome on her Mac or Windows computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the morning Chrome run, for now UD Chrome, on her work computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -21,9 +21,9 @@ students will tell me and I'll change it."
 claude does come back but not as school claude on the map - it should be AI"). This replaces her
 2026-12-02 rule that everything runs on her main Claude account and her 2026-12-03 rule that School
 Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **afternoon
-Chrome run** (§6): for now, School Claude in Katherine's school (Red Clay) Chrome on either her Mac or
-her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either
-machine"), signed in to Schoology, started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
+Chrome run** (§6): for now, UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
+Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from my
+work computer"), started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
 The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
 key available to her (Katherine, 2026-12-03); never plan or suggest one. Any assigned AI may write
@@ -32,7 +32,7 @@ the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). 
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same School Claude: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same UD Chrome: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
 
 ## 0. Sources, and the older rules this replaces
 
@@ -162,16 +162,18 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 - **Check the IDs.** Read `unique_user_id` for every student row. When each is 32 hexadecimal characters in groups of 8-4-4-4-12, skip the copy below. When any row still holds a short number, copy that student's ID from the Biology section's gradebook export in Schoology, matched by student number (the export's `Username`), or by first and last name only when exactly one student fits. Keep the number in the `student_number (not an assignment; never import)` column first and read it back; never change or delete a student number. A row with no sure match stays held; count it, with no names.
 - **Import the held Biology batches.** The Biology batches set to `Held: import blocked (Biology IDS ids not found in Schoology)` on December 8, 2026 are rebuilt from the tab with the Schoology IDs and rechecked ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake step 4), then imported in the Import step like a Ready batch, with the current-score check. Their Status goes straight from that hold to `Posted <date time>` or a new `Held:` reason. This is the one exception to never setting a settled batch back to `Ready`, and it does not set them to `Ready`. A held row stays out of the file.
 - **Score the held changed revisions.** Each `_S` turn-in held because it differs from its `_F` (Status `Held: revision differs …` or `Held: no _S scoring rule yet` on the Submission audit tab; one in A2 Forensics on December 9, 2026) is scored now under step 3's changed-revision rule (Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1"), staged and imported in the Import step with the current-score check.
-- **Rescore the approximate completion score.** The one completion score posted on December 9, 2026 as an approximate estimate (A3 Forensics, Case of the Missing Wife; Submission audit Notes `Approximate completion estimate`) is scored again now with that lesson's answer key in hand, so every part is counted: answered parts ÷ all parts × points possible, rounded to a whole number (Katherine, December 9, 2026, choosing "Rescore it": "2"). Import it only where it is higher than the score Schoology holds. With no answer key found, keep the posted score and list it under Needs Katherine.
+- **Rescore the approximate completion score.** The one completion score posted on December 9, 2026 as an approximate estimate (A3 Forensics, Case of the Missing Wife; Submission audit Notes `Approximate completion estimate`) is scored again now with that lesson's answer key in hand, so every part is counted: answered parts ÷ all parts × points possible, rounded to the nearest tenth (Katherine, December 9, 2026, choosing "Rescore it": "2"; tenth rule Katherine, December 9, 2026, approving "round to the nearest tenth" for completion scores). Import it only where it is higher than the score Schoology holds. With no answer key found, keep the posted score and list it under Needs Katherine.
 - **Round the cut-off Biology day scores.** Lesson Host day scores imported before December 9, 2026 were cut off at one decimal, not rounded (a 14.29 shows as 14.2). For each Biology `Cycle NN · <title> (Day N)` cell in Schoology, recompute the day score from `Biology answers` as [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md) says, round it to the nearest tenth (Katherine, December 9, 2026, choosing "Round them": "1"), and stage and import it only where it is higher than the score Schoology holds now. A score Schoology holds that is the same or higher stays.
 - **Report.** Write the counts in your Runs row and run report, with no names.
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
 
-One run, started on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap. For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to
-Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school
-claude using school browser on either machine"), while she checks whether School Claude can complete
-one full 24-hour Loop 2 cycle. If Chrome is not connected or
+One run, started on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap. For now it is UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
+Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from
+my work computer"), while she checks whether UD Chrome can complete
+one full 24-hour Loop 2 cycle. Unchecked: nobody has confirmed that the district allows Red Clay
+sign-ins in a personal Chrome profile; if a page refuses or warns about the sign-in, stop and say so,
+as below. If Chrome is not connected or
 Schoology shows a sign-in page, stop and say which; never type a password. It does five things,
 in this order:
 
@@ -238,7 +240,7 @@ in this order:
    Crime Scene Processing, or Sage Modeling. Keep the higher of the new score and any score
    already in Schoology; an existing 0 is a placeholder. A score that is not a whole number, such as
    a Lesson Host day score, is rounded to the nearest tenth, never cut off: 14.29 is 14.3, 14.25
-   is 14.3 (Katherine, December 9, 2026, choosing "Round them": "1"). Completion scores stay whole numbers. Write each score to both places at
+   is 14.3 (Katherine, December 9, 2026, choosing "Round them": "1"). Completion scores are rounded to the nearest tenth the same way (Katherine, December 9, 2026, approving "round to the nearest tenth" for completion scores). Write each score to both places at
    once, as [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
    says: the CSV Upload cell in the column titled with the exact Schoology name (add the column at
    the end of the section's tab if it is missing), read back, and one **Ready batches** row per
@@ -277,7 +279,7 @@ Models: Opus for the import checks, matching turned-in work and the due-date com
 for the Posted log and Submission audit rows.
 
 ```
-Afternoon Chrome run. In my school (Red Clay) Chrome, on my Mac or Windows computer, read skills/schoology-interface/SKILL.md §6 in
+Afternoon Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
 kvond/school-skills and do its five steps in order: import each Ready CSV and read it back,
 record turned-in work from Schoology Notifications on the Submission audit tab, score what you
 recorded and import it with a gradebook readback (step 3), enter 0 and remove Missing for work
