@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, keeps the due dates already set and moves one only when the Agenda moves its lesson. Schoology steps run in UD Chrome's short morning Chrome run, on school days at about 8:30 a.m., when Katherine starts it after the 6:30 a.m. Loop 2 cloud run's rows are finished, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, keeps the due dates already set and moves one only when the Agenda moves its lesson. Schoology steps run in the short morning Chrome run, on school days when Katherine sends "run loop2" after the Loop 2 cloud run she starts by hand has finished its rows, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -21,9 +21,9 @@ students will tell me and I'll change it."
 claude does come back but not as school claude on the map - it should be AI"). This replaces her
 2026-12-02 rule that everything runs on her main Claude account and her 2026-12-03 rule that School
 Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **morning
-Chrome run** (§6): for now, UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
-Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from my
-work computer"), started on school days at about 8:30 a.m., when Katherine starts it after the 6:30 a.m. Loop 2 cloud run's rows are finished (Katherine, 2026-12-10), with no
+Chrome run** (§6): for now, the Loop 2 helper, which drives her connected Chrome through Claude in Chrome (her UD Chrome on the work computer or her home Mac's Chrome, whichever is open and signed in to
+Red Clay Schoology; Katherine, December 10, 2026: "I can access the ud claude and browser from my
+work computer"). It starts on school days when Katherine sends `run loop2` in her Claude Duet main chat, after the Loop 2 cloud run she starts by hand each morning has finished its rows. Nothing in Loop 2 starts on its own (Katherine, December 10, 2026: "id rather manually rin them the  ask you"; that night, her "Approve" to no 6:30 a.m. run). No
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
 The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
 key available to her (Katherine, 2026-12-03); never plan or suggest one. Any assigned AI may write
@@ -32,7 +32,7 @@ the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). 
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days at about 8:30 a.m., when Katherine starts it after the 6:30 a.m. Loop 2 cloud run's rows are finished, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. There is no second importer: since December 10, 2026 the cloud run's Revision Paper batches are imported by this same run like every other Ready batch.
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days when Katherine sends `run loop2`, after the Loop 2 cloud run she starts by hand has finished its rows, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. There is no second importer: since December 10, 2026 the cloud run's Revision Paper batches are imported by this same run like every other Ready batch.
 
 ## 0. Sources, and the older rules this replaces
 
@@ -182,7 +182,7 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
 
-**Since December 10, 2026 this is UD Chrome's one short run, and it scores only turn-ins that have no Drive copy** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "UD Chrome extension, one short run: import Ready batches into Schoology, read the gradebook back, mark them Posted. Add an extension step to list turn-ins only if some exist only in Schoology and not in Drive"; then "the district allows Red Clay student data in my UD Claude account" and "approve"; ai-operations [DECISIONS](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md), "December 10, 2026: Loop 2 work moves to the cloud; UD Chrome does the Schoology step"). The Loop 2 cloud run (weekdays 6:30 a.m., Opus) does intake, scoring, staging, Revision Papers and the scan growth check, and marks batches Ready ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). This run starts when Katherine starts the `loop2-daily` shortcut in UD Chrome, after the cloud run's Runs rows for today are finished (target about 8:30 a.m.); if one is still open, wait and recheck every 5 minutes for up to 45 minutes, then import what is Ready and say what was still open. It is UD Chrome, Claude in Chrome in her UD Chrome profile on either computer, signed in to Red Clay Schoology. If Chrome is not connected or Schoology shows a sign-in page, stop and say which; never type a password. It does five things, with step 5's Notifications read done before step 2:
+**Since December 10, 2026 this is UD Chrome's one short run, and it scores only turn-ins that have no Drive copy** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "UD Chrome extension, one short run: import Ready batches into Schoology, read the gradebook back, mark them Posted. Add an extension step to list turn-ins only if some exist only in Schoology and not in Drive"; then "the district allows Red Clay student data in my UD Claude account" and "approve"; ai-operations [DECISIONS](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md), "December 10, 2026: Loop 2 work moves to the cloud; UD Chrome does the Schoology step"). The Loop 2 cloud run (Scheduled task `loop 2 grading`, Opus, which Katherine runs by hand each school morning) does intake, scoring, staging, Revision Papers and the scan growth check, and marks batches Ready ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). This run starts when Katherine sends `run loop2` in her Claude Duet main chat, after the cloud run's Runs rows for today are finished: her main chat starts the Loop 2 helper, which drives her connected Chrome and attaches each CSV in Schoology's Import wizard by file upload. The fallback is the `loop2-daily` shortcut in the UD Chrome side panel, which cannot attach a file, so it stages its batch `Ready` and stops before the import. A Scheduled task is a cloud routine and cannot reach Chrome; if one is still open, wait and recheck every 5 minutes for up to 45 minutes, then import what is Ready and say what was still open. It runs in Claude in Chrome on either computer, signed in to Red Clay Schoology. Katherine chose not to ask the district whether Red Clay sign-ins are allowed in a personal Chrome profile (December 10, 2026); if a Red Clay page refuses or warns about the sign-in, stop at that step, say so, and bring her one decision. If Chrome is not connected or Schoology shows a sign-in page, stop and say which; never type a password. It does five things, with step 5's Notifications read done before step 2:
 
 1. **Import.** Import each Ready CSV and read it back
    ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake steps 6 and 7). Set each batch's Status and write the Posted log.
@@ -201,7 +201,7 @@ The `student_number (not an assignment; never import)` column is not an assignme
 **Notifications.** Katherine's December 9, 2026 rule that every run reads Notifications back to the last verified cutoff before it scores or enters zeros (a turn-in from 9 a.m. that day was never graded, because two later runs skipped it) now applies to this run only: do step 5's Notifications read before step 2's zeros, never enter a zero past the time step 5's read has reached, and when Notifications can't be read, hold step 2 for that section and say so. The cloud run finds turn-ins in Drive instead.
 
    The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
-   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
+   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row, `Roster` for the Friday roster check in step 6), CSV Upload tab,
    Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
    at (NY), Source, Score in Schoology when logged, Status (for example `Scored in Chrome run`,
    `Held: <reason>`, `Waiting for sweep` or `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
@@ -226,10 +226,46 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
    ("Not done by the end of the day it was assigned"). Put the counts (zeros entered, Missing
    marks removed) in the Notes of the first Posted log row and in the report; no student names.
 5. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
+6. **Roster check, Fridays only** (Katherine, December 10, 2026, approving "Friday step in the
+   7:30 run: compare Schoology and IC enrollment with the Grading Checklist and CSV Upload, add new
+   students, flag any who left, remove no one"). On a Friday, after step 5, and on the next
+   school day when Friday has no school, do this for every current Biology, A&P and Forensics
+   section:
+   - **Read the two rosters.** Read the section's member list in Schoology. Read the same class's
+     roster in Infinite Campus, read only; never change anything there. When Infinite Campus shows
+     a sign-in page or won't open, use Schoology alone, never type a password, and say in the Runs
+     row that Infinite Campus wasn't read.
+   - **Compare** them with the section's course tab in the Grading Checklist (`Student` column,
+     `Last, First`) and its tab in the CSV Upload (`email`, `unique_user_id`, `first_name`,
+     `last_name`, `section`). Match by Schoology ID where the tab has one, otherwise by first and
+     last name only when exactly one student fits.
+   - **Add a new student** who is on the Schoology roster and missing from a tab: one row on the
+     Grading Checklist course tab, in alphabetical order, with the other cells blank, and one row
+     on the CSV Upload tab with the email and Unique User ID from that section's gradebook export
+     in Schoology (the ID format the tab already uses), first and last name and section. Read both
+     rows back. When the ID can't be found for sure, add the row with `unique_user_id` blank and
+     count it as held; a row with no ID never goes into an import file. Enter no zeros and no
+     scores for the new student in this step; step 4 starts with them on the next run, for work
+     given after the day they joined.
+   - **Write one Submission audit row per student added, flagged or mismatched**, with Row type
+     `Roster`, the CSV Upload tab, Section, Student, Unique User ID, Status (`Added`, `Held: no ID`,
+     `Left: row kept` or `Rosters disagree`) and Notes. Names stay on that tab only.
+   - **Flag a student who left**, one on a tab and on neither roster (or on Infinite Campus as
+     withdrawn): a `Roster` row with Status `Left: row kept`, once per student. Remove no row,
+     score or column, and enter no new zeros for that student until Katherine answers.
+   - **A student on Infinite Campus but not in Schoology**, or the other way round: add no row on
+     the course tabs; write the `Roster` row with Status `Rosters disagree`, once.
+   - **Bring it to Katherine** as one **Waiting on you** row per section with any `Left` or
+     `Rosters disagree` row: Item `Roster: <N> to check in <course, section>`, with no student
+     names, and a Link to the Submission audit tab. Skip a section already open there.
+   - **Log it.** Put the counts in the Runs row's What it did (sections checked, students added,
+     held for an ID, flagged as left, rosters that disagreed, whether Infinite Campus was read)
+     and in the report, with no student names.
 
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
 with the due-date and turned-in counts in the Notes of the first row, and post one short report:
-batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
+batches posted, turned-in items recorded, due dates added, updated and on hold with the reason,
+and on Fridays the roster counts.
 Course, section and lesson only; no student names, work or grades.
 
 A run started from Katherine's message is this same run. If any run scores work (the cloud run, or this run's step 5), it
