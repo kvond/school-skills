@@ -10,7 +10,7 @@ description: >
 
 # GitHub Maintenance
 
-The process itself lives in the private repository `kvond/ai-operations` at `tools/github-maintenance/` (moved from `kvond/optimized-system` on 2026-12-02; until `optimized-system` is archived, its monthly scheduled run still happens there, and the `ai-operations` copy runs only by hand. Archiving it and switching the monthly run on here wait on Katherine's final yes, per `ai-ops/DECISIONS.md`, December 2, 2026). Read its
+The process itself lives in the public repository `kvond/ai-operations` (checked 2026-12-10) at `tools/github-maintenance/` (moved from `kvond/optimized-system` on 2026-12-02; until `optimized-system` is archived, its monthly scheduled run still happens there, and the `ai-operations` copy runs only by hand. Archiving it and switching the monthly run on here wait on Katherine's final yes, per `ai-ops/DECISIONS.md`, December 2, 2026). Read its
 `README.md` for the rules and `AGENTS.md` for how an agent behaves inside it. This skill
 is the procedure for a session with Katherine. It is a review-and-approve loop, not an
 automation: the schedule only reports, and every archive or delete action starts with a
