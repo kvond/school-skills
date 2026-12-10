@@ -144,7 +144,7 @@
             "where": "`Cycle 09 feedback and revisions (private)`, tab `C09 Feedback`",
             "proves": "one row for each follow-up posted and read back; rows are counted only, and Protected JSON is never opened"
           },
-          "next_action": "Nothing for an AI to write. The timer posts one question-specific follow-up under each saved conceptual answer around 2:15 p.m. on school days, and offers the revision box only after the post is verified. A run only counts the rows for its receipt.",
+          "next_action": "Since 2026-12-10 School Claude writes each note in Your edit of the private Lesson Host follow-ups sheet in the morning feedback run (student-feedback, 2026-12-10); the timer posts it on its next run, falls back to the fixed follow-up only when School Claude mode is off, and offers the revision box only after the post is verified. A run only counts the rows for its receipt.",
           "owner": "Lesson Host dismissal timer, an Apps Script trigger in Katherine's Red Clay account",
           "owner_kind": "lesson_host_timer",
           "destination": "the student's Lesson Host page, under the first answer; the follow-up file",

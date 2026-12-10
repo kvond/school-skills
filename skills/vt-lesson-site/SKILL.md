@@ -219,9 +219,11 @@ Schoology as extra credit; see the dated update at the end of 4.19.
 #### Cycle 09 Biology Lesson Host: feedback and inline revision
 
 Replace the paper-only direction for eligible Cycle 09 conceptual writing. Every
-saved conceptual written response gets its own question-specific follow-up from
-the Lesson Host's own dismissal timer (an Apps Script trigger, not a Claude run)
-around 2:15 p.m. Eastern on school days. This is not a Schoology grade import.
+saved conceptual written response gets its own question-specific follow-up,
+posted by the Lesson Host's own timer (an Apps Script trigger). Since 2026-12-09
+School Claude writes each note in the private follow-ups sheet, in the morning
+feedback run ([student-feedback, 2026-12-10](../student-feedback/SKILL.md#biology-on-site-2026-12-10)),
+and the timer posts it; the fixed 2:15 p.m. line posts only when that mode is off. This is not a Schoology grade import.
 For a qualified shared [run receipt](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job),
 use job `lesson_host_dismissal_feedback`; keep counts only. Until shared delivery and readback are
 verified, use the current private feedback evidence and do not flag a missing clock receipt.
@@ -232,11 +234,12 @@ feedback or a revision cannot be matched, hold it; do not say it was posted or
 offer a revision box. Do not require this for mechanical tasks, such as recall,
 links, or raw measurements. This exception changes no grading rules or other
 courses' feedback and revisions. From Cycle 09 Day 2, each follow-up run also
-codes the answer by critical aspect (§4.22). Biology Lesson Host lessons also
-get a printed Revision Paper, written by the weekday morning feedback run's Biology Lesson
-Host paper run from `Biology answers` (Katherine, 2026-12-04: "revision papers,
-all classes get those"; steps in
-[scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
+codes the answer by critical aspect (§4.22). Since 2026-12-10 Biology Lesson Host lessons get no per-lesson
+Revision Paper: the follow-up on the site is the revision question, and the only
+paper is one growth-and-writing paper per student at the end of each cycle
+(Katherine, 2026-12-10: "what I want is for biology kids to get revision questions
+on the site"; steps in [student-feedback](../student-feedback/SKILL.md#biology-on-site-2026-12-10)
+and [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
 
 **Where to count it (checked 2026-12-03).** Both files are in Katherine's Red
 Clay Drive and open only in her Red Clay account. Find each by its exact name.
