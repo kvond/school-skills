@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the morning Chrome run, for now UD Chrome, on her work computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, keeps the due dates already set and moves one only when the Agenda moves its lesson. Schoology steps run in the morning Chrome run, for now UD Chrome, on her work computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -135,12 +135,26 @@ Google's separate Assignments LTI is a different tool; do not switch to it witho
 
 ## 4. Due dates
 
-- **Fourteen calendar days after the lesson is first assigned** (Grading and Roster 8a,
-  2026-11-08; Katherine 2026-11-23: "approximately 2 weeks after that").
+**A due date already in Schoology stays** (Katherine, 2026-12-10: "fix 14 day rule"). Never reset an
+existing due date to a rule-made date, whoever set it. Her own pattern stands, for example Forensics
+Notes due at the end of the lesson and Paper a few days later, and Biology Notes 7 days and Revision
+14 days after the cycle starts. The daily check (§2) moves a due date only when the Agenda moves the
+lesson:
+
+- **The lesson moved.** When the Agenda moves a lesson's first-assigned date before students were
+  given it, move each of that lesson's due dates by the same number of calendar days the
+  first-assigned date moved, so her spacing is kept. Once it has been assigned, moving a later class
+  meeting does not move the due date.
+- **The lesson left the Agenda's dates.** When a Schoology due date belongs to a lesson the Agenda
+  no longer schedules on a date (moved to a flex or catch-up week, or to a later unit), Hold it and
+  report it; do not guess a date.
+- **New assignments only.** An assignment this skill creates (§3) gets the due date of that
+  course's matching existing items, following her pattern above. With no pattern to follow, use
+  fourteen calendar days after the lesson is first assigned (Grading and Roster 8a, 2026-11-08;
+  Katherine 2026-11-23: "approximately 2 weeks after that").
 - The first-assigned date comes from the Agenda for that exact section and lesson.
-- If the Agenda moves a lesson before it was assigned, count from the new date. Once it has been
-  assigned, moving a later class meeting does not restart the fourteen days.
-- A deadline Katherine set herself stays.
+- A difference between an existing due date and fourteen days is not a reason to change it.
+- **No due date: leave it without one** (Katherine, 2026-12-10: "missing leave without a date"). Never add a due date to an existing assignment that has none, past or future; count it as Keep.
 - Set the date in Schoology. Infinite Campus copies it through the Schoology sync; do not change
   Infinite Campus directly.
 
