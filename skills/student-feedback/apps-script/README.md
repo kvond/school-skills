@@ -61,6 +61,14 @@ Nothing goes to students, Schoology, the Grading Checklist or a print packet.
    - `ANTHROPIC_API_KEY`: a key from the [Anthropic console](https://console.anthropic.com/settings/keys).
      A new key named "Slides feedback" keeps this cost on its own line in the console.
    - `DECKS`: the link to one lesson's folder of turned-in decks (or deck links, separated by spaces).
+     For both sections in one run, give both sections' folders, separated by a space. Each
+     folder's decks are read against each other, so slides that differ between sections don't
+     hold decks back.
+   - `ASPECTS`: the lesson's critical aspects, her exact names, separated by `|`. Needed when the
+     decks name no critical aspects (the Forensics decks from Wk 13 on). When it is set, every
+     paper in the lesson rates these aspects in this order. A slide labelled with one of them keeps
+     it, and any other slide counts as evidence for whichever aspect it shows. Without it,
+     `startSlidesFeedbackTest` refuses decks that name no aspects, and the estimate says so.
 3. Back in the editor, choose `startSlidesFeedbackTest` and press Run. Allow access when asked
    (Drive, Slides, Sheets, outside requests, triggers, and email to yourself).
 
