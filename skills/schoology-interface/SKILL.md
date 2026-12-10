@@ -20,7 +20,7 @@ students will tell me and I'll change it."
 **Where it runs.** An AI runs this skill; the skill names no specific AI (Katherine, 2026-12-05: "school
 claude does come back but not as school claude on the map - it should be AI"). This replaces her
 2026-12-02 rule that everything runs on her main Claude account and her 2026-12-03 rule that School
-Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **afternoon
+Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **morning
 Chrome run** (§6): for now, UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
 Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from my
 work computer"), started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
@@ -32,7 +32,7 @@ the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). 
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same UD Chrome: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same UD Chrome: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs from 8:30 a.m., or earlier when Katherine presses Run now, and only after the 7:30 a.m. grade run (the sweep, then this Chrome run) has finished, so there is still one grade writer at a time ([Run order](https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md#run-order) in `schedule/executors/school-claude.md`; Katherine, December 9, 2026: "1 split").
 
 ## 0. Sources, and the older rules this replaces
 
@@ -293,7 +293,7 @@ Models: Opus for the import checks, matching turned-in work and the due-date com
 for the Posted log and Submission audit rows.
 
 ```
-Afternoon Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
+Morning Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
 kvond/school-skills and do its five steps in order: import each Ready CSV and read it back,
 record turned-in work from Schoology Notifications on the Submission audit tab, score what you
 recorded and import it with a gradebook readback (step 3), enter 0 and remove Missing for work
