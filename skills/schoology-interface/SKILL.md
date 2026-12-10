@@ -171,11 +171,11 @@ The `student_number (not an assignment; never import)` column is not an assignme
 One run, started on school days right after the morning sweep, which Katherine starts by hand at 7:30 a.m., or earlier, with no Go tap. For now it is UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
 Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from
 my work computer"), while she checks whether UD Chrome can complete
-one full 24-hour Loop 2 cycle. Unchecked: nobody has confirmed that the district allows Red Clay
-sign-ins in a personal Chrome profile; if a page refuses or warns about the sign-in, stop and say so,
-as below. If Chrome is not connected or
+one full 24-hour Loop 2 cycle. Katherine chose not to ask the district whether Red Clay sign-ins
+are allowed in a personal Chrome profile (December 10, 2026). If a Red Clay page refuses or warns
+about the sign-in, stop at that step, say so, and bring her one decision. If Chrome is not connected or
 Schoology shows a sign-in page, stop and say which; never type a password. It does five things,
-in this order:
+in this order, and on Fridays a sixth, the roster check:
 
 1. **Import.** Import each Ready CSV and read it back
    ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake steps 6 and 7).
@@ -215,7 +215,7 @@ in this order:
    2026 run scored six turn-ins but could not write their rows, because it had not kept the times).
 
    The Submission audit tab (made December 3, 2026) has these columns, in order: Logged at (NY),
-   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row), CSV Upload tab,
+   Row type (`Turned in` for these rows, `Sweep run` for the sweep's own row, `Roster` for the Friday roster check in step 6), CSV Upload tab,
    Section, Student, Unique User ID, Assignment (exact Schoology name), Points possible, Turned in
    at (NY), Source, Score in Schoology when logged, Status (for example `Scored in Chrome run`,
    `Held: <reason>`, `Waiting for sweep` or `Already scored in Schoology`), Notes. On a `Sweep run` row, Notes lists the cells cleaned
@@ -263,10 +263,46 @@ in this order:
    ("Not done by the end of the day it was assigned"). Put the counts (zeros entered, Missing
    marks removed) in the Notes of the first Posted log row and in the report; no student names.
 5. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
+6. **Roster check, Fridays only** (Katherine, December 10, 2026, approving "Friday step in the
+   7:30 run: compare Schoology and IC enrollment with the Grading Checklist and CSV Upload, add new
+   students, flag any who left, remove no one"). On a Friday, after step 5, and on the next
+   school day when Friday has no school, do this for every current Biology, A&P and Forensics
+   section:
+   - **Read the two rosters.** Read the section's member list in Schoology. Read the same class's
+     roster in Infinite Campus, read only; never change anything there. When Infinite Campus shows
+     a sign-in page or won't open, use Schoology alone, never type a password, and say in the Runs
+     row that Infinite Campus wasn't read.
+   - **Compare** them with the section's course tab in the Grading Checklist (`Student` column,
+     `Last, First`) and its tab in the CSV Upload (`email`, `unique_user_id`, `first_name`,
+     `last_name`, `section`). Match by Schoology ID where the tab has one, otherwise by first and
+     last name only when exactly one student fits.
+   - **Add a new student** who is on the Schoology roster and missing from a tab: one row on the
+     Grading Checklist course tab, in alphabetical order, with the other cells blank, and one row
+     on the CSV Upload tab with the email and Unique User ID from that section's gradebook export
+     in Schoology (the ID format the tab already uses), first and last name and section. Read both
+     rows back. When the ID can't be found for sure, add the row with `unique_user_id` blank and
+     count it as held; a row with no ID never goes into an import file. Enter no zeros and no
+     scores for the new student in this step; step 4 starts with them on the next run, for work
+     given after the day they joined.
+   - **Write one Submission audit row per student added, flagged or mismatched**, with Row type
+     `Roster`, the CSV Upload tab, Section, Student, Unique User ID, Status (`Added`, `Held: no ID`,
+     `Left: row kept` or `Rosters disagree`) and Notes. Names stay on that tab only.
+   - **Flag a student who left**, one on a tab and on neither roster (or on Infinite Campus as
+     withdrawn): a `Roster` row with Status `Left: row kept`, once per student. Remove no row,
+     score or column, and enter no new zeros for that student until Katherine answers.
+   - **A student on Infinite Campus but not in Schoology**, or the other way round: add no row on
+     the course tabs; write the `Roster` row with Status `Rosters disagree`, once.
+   - **Bring it to Katherine** as one **Waiting on you** row per section with any `Left` or
+     `Rosters disagree` row: Item `Roster: <N> to check in <course, section>`, with no student
+     names, and a Link to the Submission audit tab. Skip a section already open there.
+   - **Log it.** Put the counts in the Runs row's What it did (sections checked, students added,
+     held for an ID, flagged as left, rosters that disagreed, whether Infinite Campus was read)
+     and in the report, with no student names.
 
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
 with the due-date and turned-in counts in the Notes of the first row, and post one short report:
-batches posted, turned-in items recorded, due dates added, updated and on hold with the reason.
+batches posted, turned-in items recorded, due dates added, updated and on hold with the reason,
+and on Fridays the roster counts.
 Course, section and lesson only; no student names, work or grades.
 
 A run started from Katherine's message instead of in the morning run is this same run. If any run scores work, it
@@ -280,11 +316,13 @@ for the Posted log and Submission audit rows.
 
 ```
 Afternoon Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
-kvond/school-skills and do its five steps in order: import each Ready CSV and read it back,
+kvond/school-skills and do its steps in order: import each Ready CSV and read it back,
 record turned-in work from Schoology Notifications on the Submission audit tab, score what you
 recorded and import it with a gradebook readback (step 3), enter 0 and remove Missing for work
 given out and not turned in (step 4), then do §2 for
-every current Biology, A&P and Forensics section. Write the Posted log row and post one short
+every current Biology, A&P and Forensics section. On Fridays, also do step 6, the roster check:
+compare Schoology and Infinite Campus with the Grading Checklist and CSV Upload, add new
+students, flag any who left and remove no one. Write the Posted log row and post one short
 list. Course, section and lesson only; no student names, work or grades.
 ```
 
