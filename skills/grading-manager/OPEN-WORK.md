@@ -29,11 +29,11 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 
 ### No school job may depend on the closing Claude account
 
-- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, was expected to close about December 5, 2026. On December 7, 2026 it was still running her main chat and school routines, so no close date is known now. Whenever it closes, any routine, wake-up or saved task held in that account stops with it. Two school jobs also post into that account: the Morning School Brief (Operating Map step 1.9) in her morning-school-brief channel, and the after-school brief (step 1.10) in her main chat. After that account closes, both post to the Hub (Katherine, December 5, 2026: "6 hub"); the Hub has no place for the after-school brief yet.
+- **Open:** the Claude account that runs Claude Duet, Katherine's main chat, was expected to close about December 5, 2026. On December 7, 2026 it was still running her main chat and school routines, so no close date is known now. Whenever it closes, any routine, wake-up or saved task held in that account stops with it. Two school jobs also post into that account: the Morning School Brief (Operating Map step 1.9) in her morning-school-brief channel, and, until Katherine dropped it on December 9, 2026, the after-school brief (step 1.10) in her main chat. After that account closes, the Morning School Brief posts to the Hub (Katherine, December 5, 2026: "6 hub").
 - **Checked:** at about 9:30 p.m. Eastern on December 4, 2026, that account held no recurring routine for a school job. It held only Claude Duet's own morning brief and check-ins, though whether the 4:27 a.m. Morning School Brief is that morning brief was not checked, an hourly watch for a data-export email that ends December 6, and two one-time runs that night: a report-only nightly maintenance and the morning report.
 - **Next action:** each AI that may run school jobs keeps its one standing wake-up, under "Each AI checks" on the [School System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), in its own account. Add no school routine to the closing account. Whether each such AI already holds its wake-up was not checked.
 - **Owner:** each AI that may run school jobs.
-- **Closed when:** after the account has closed, the next school day's Morning School Brief and after-school brief have posted in their new places, and its 2:15 p.m. sweep and 2:30 p.m. afternoon Chrome run have receipts in the Grading Checklist.
+- **Closed when:** after the account has closed, the next school day's Morning School Brief has posted in its new place, and its 2:15 p.m. sweep and 2:30 p.m. afternoon Chrome run have receipts in the Grading Checklist.
 
 ## Work other owners can do now
 
