@@ -1,5 +1,10 @@
 # School AI workflow prompts, 2026-27
 
+**2026-12-10:** School Claude is paused. The Loop 2 worker is UD Chrome: Claude in Chrome in
+Katherine's UD Chrome profile on her work computer, signed in to Red Clay Schoology and Drive (see
+[`schedule/executors/school-claude.md`](https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md)).
+The retired prompts below still name School Claude. They are history; do not run them.
+
 These are the eight prompts the School AI Workflow Plan 2026-27 marked "Not in GitHub yet". Each
 file says who the prompt goes to, when it runs, what it waits on, and the limits the plan sets for
 it, with the prompt itself in a box to paste. The plan itself stays private.
@@ -18,14 +23,14 @@ that account is what actually runs.
 | 16 | [Image set for one VT deck](16-gemini-deck-images.md) | School Gemini | When a deck job needs images |
 | 17 | [Video notes with a timestamp for each point](17-gemini-video-notes.md) | School Gemini | When a guide or deck draws on a video |
 | 18 | [NotebookLM notebook for one unit](18-gemini-notebooklm-unit.md) | School Gemini | Before the unit's first Teacher Guide |
-| — | [Schoology: Import CSV](schoology-import-csv.md) (drafted December 1, 2026) | Retired 2026-12-03 | History only; now the afternoon Chrome run, [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) |
+| — | [Schoology: Import CSV](schoology-import-csv.md) (drafted December 1, 2026) | Retired 2026-12-03 | History only; now the morning Chrome run, [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) |
 
 Limits every prompt keeps:
 
-- One writer per live destination per batch. The only Schoology writer is the afternoon Chrome run,
-  for now School Claude in Katherine's school (Red Clay) Chrome on her Mac or Windows computer
-  (Katherine, 2026-12-07; this replaces her 2026-12-03 rule naming Claude Duet). Agenda writing
-  follows the [schoology-interface](../../skills/schoology-interface/SKILL.md) skill. No AI writes to Infinite Campus, which fills from the Schoology sync.
+- One writer per live destination per batch. The only Schoology writer is the morning Chrome run,
+  for now UD Chrome on Katherine's work computer, signed in to Red Clay Schoology (Katherine,
+  2026-12-10). It replaces School Claude in her Red Clay Chrome (Katherine, 2026-12-07), which is
+  paused. Agenda writing follows the [schoology-interface](../../skills/schoology-interface/SKILL.md) skill. No AI writes to Infinite Campus, which fills from the Schoology sync.
   If the writer is blocked, the batch waits; no second writer starts.
 - Student and family records stay in approved school tools, never in Slack, GitHub or personal AI
   accounts. Reports use batch row numbers, never student names.
