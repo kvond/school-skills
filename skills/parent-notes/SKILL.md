@@ -24,7 +24,7 @@ Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/m
 | Note | When |
 |---|---|
 | Daily lesson note | After each Biology class: Mon, Wed, 2:15 PM |
-| Friday letter | Friday 2:30 PM; starts on its own once grade posting is verified, and stops at drafts for Katherine's approval |
+| Friday letter | Friday 2:15 PM; starts on its own once grade posting is verified, and stops at drafts for Katherine's approval |
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 

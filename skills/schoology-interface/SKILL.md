@@ -289,8 +289,10 @@ score into a gradebook cell, and it notes the posting in the Posted log, today's
 and the Posted tab ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging),
 "Every score goes to two places", Katherine, December 3, 2026).
 
-Models: Opus for the import checks, matching turned-in work and the due-date comparison; Haiku
-for the Posted log and Submission audit rows.
+Model: Sonnet, medium effort, for the whole run. It is part of the 7:30 a.m. `loop2-daily` shortcut,
+and one chat keeps one model ([Scheduled shortcuts](https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md#scheduled-shortcuts)
+in `schedule/executors/school-claude.md`; `ai-ops/DECISIONS.md`, December 10, 2026). The feedback
+run's own Revision Paper import is on Opus, in `loop2-feedback`.
 
 ```
 Morning Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in

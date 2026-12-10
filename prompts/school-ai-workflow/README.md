@@ -29,8 +29,8 @@ Limits every prompt keeps:
 
 - One writer per live destination per batch. The only Schoology writer is the morning Chrome run,
   for now UD Chrome on Katherine's work computer, signed in to Red Clay Schoology (Katherine,
-  2026-12-10). It replaces School Claude in her Red Clay Chrome (Katherine, 2026-12-07), which is
-  paused. Agenda writing follows the [schoology-interface](../../skills/schoology-interface/SKILL.md) skill. No AI writes to Infinite Campus, which fills from the Schoology sync.
+  2026-12-10). It replaces School Claude in her Red Clay Chrome (Katherine, 2026-12-07; this replaces her
+  2026-12-03 rule naming Claude Duet), which is paused. Agenda writing follows the [schoology-interface](../../skills/schoology-interface/SKILL.md) skill. No AI writes to Infinite Campus, which fills from the Schoology sync.
   If the writer is blocked, the batch waits; no second writer starts.
 - Student and family records stay in approved school tools, never in Slack, GitHub or personal AI
   accounts. Reports use batch row numbers, never student names.
