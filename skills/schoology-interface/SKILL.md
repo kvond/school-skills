@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the morning Chrome run, for now School Claude in her school (Red Clay) Chrome on her Mac or Windows computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check that applies the changes itself, creates each new lesson deck's Google Drive assignment so every student gets an editable copy, and sets due dates fourteen days after the lesson is first assigned. Schoology steps run in the morning Chrome run, for now UD Chrome, on her work computer, which starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her message. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -21,7 +21,7 @@ students will tell me and I'll change it."
 claude does come back but not as school claude on the map - it should be AI"). This replaces her
 2026-12-02 rule that everything runs on her main Claude account and her 2026-12-03 rule that School
 Claude and Dot no longer run this skill. Every step that reads or changes Schoology runs in the **afternoon
-Chrome run** (§6): for now, School Claude in Katherine's school (Red Clay) Chrome on either her Mac or
+Chrome run** (§6): for now, UD Chrome, on her work computer on either her Mac or
 her Windows computer (Katherine, December 7, 2026: "for now school claude using school browser on either
 machine"), signed in to Schoology, started on school days, right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
@@ -32,7 +32,7 @@ the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). 
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is School Claude in Katherine's school (Red Clay) Chrome on either her Mac or her Windows computer (Katherine, December 7, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same School Claude: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
+Katherine wants the school schedule to be runnable by an authorized AI, without requiring Claude Duet as the provider. Follow the [portable schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for the current assignment and intended trigger. Provider-specific names below describe the last reported implementation; they do not grant another AI access or require a particular AI brand. For now the run is UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026); an eligible replacement uses that same signed-in Chrome profile, starts on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap, or from her direct request, and remains the sole browser/grade writer. Her current request or standing delegation can assign the executor; reconcile any active owner and old saved trigger before a replacement takes over. Do not create a second importer, use a different account/profile as a fallback, bypass an unavailable browser integration, or change the five-step procedure in section 6. One exception, in the same signed-in Chrome by the same UD Chrome: the morning `loop2-feedback` run imports its own Revision Paper batch at the end of its scan growth check, with the same readback ([student-feedback, 2026-12-09](../student-feedback/SKILL.md#feedback-run-2026-12-09)). It runs after the 2:30 run has finished, so there is still one grade writer at a time.
 
 ## 0. Sources, and the older rules this replaces
 
@@ -168,10 +168,12 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
 
-One run, started on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap. For now it is School Claude in Katherine's school (Red Clay) Chrome, signed in to
-Schoology, on either her Mac or her Windows computer (Katherine, December 7, 2026: "for now school
-claude using school browser on either machine"), while she checks whether School Claude can complete
-one full 24-hour Loop 2 cycle. If Chrome is not connected or
+One run, started on school days right after the morning sweep, which runs at 7:30 a.m. or earlier when Katherine presses Run now, with no Go tap. For now it is UD Chrome, Claude in Chrome in her UD Chrome profile on her work computer, signed in to
+Red Clay Schoology (Katherine, December 10, 2026: "I can access the ud claude and browser from
+my work computer"), while she checks whether UD Chrome can complete
+one full 24-hour Loop 2 cycle. Unchecked: nobody has confirmed that the district allows Red Clay
+sign-ins in a personal Chrome profile; if a page refuses or warns about the sign-in, stop and say so,
+as below. If Chrome is not connected or
 Schoology shows a sign-in page, stop and say which; never type a password. It does five things,
 in this order:
 
@@ -277,7 +279,7 @@ Models: Opus for the import checks, matching turned-in work and the due-date com
 for the Posted log and Submission audit rows.
 
 ```
-Afternoon Chrome run. In my school (Red Clay) Chrome, on my Mac or Windows computer, read skills/schoology-interface/SKILL.md §6 in
+Afternoon Chrome run. In my UD Chrome on my work computer, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
 kvond/school-skills and do its five steps in order: import each Ready CSV and read it back,
 record turned-in work from Schoology Notifications on the Submission audit tab, score what you
 recorded and import it with a gradebook readback (step 3), enter 0 and remove Missing for work

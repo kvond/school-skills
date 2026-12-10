@@ -6,7 +6,7 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 ## Decisions only Katherine can make
 
-Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Two questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids), which waits only on School Claude's import. [Scoring a `_S` turn-in](#scoring-a-_s-turn-in) was answered December 9, 2026.
+Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Two questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids), which waits only on UD Chrome's import. [Scoring a `_S` turn-in](#scoring-a-_s-turn-in) was answered December 9, 2026.
 
 1. **Points for Lesson Host day columns, Cycle 11 on.** Cycle 10's day columns are 10 points each (Katherine, December 5, 2026: "10 ok"), as [Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns) says. Each later cycle's day columns are added at the points she sets for that cycle; until she sets them, they are a Hold and the report says so. The two extra credit revision columns are 10 points unless she sets otherwise.
 
@@ -17,13 +17,13 @@ Answered December 5, 2026 and removed from this list: where decisions are asked 
 - **Open:** until December 9, 2026 the `Biology IDS` tab of the Schoology CSV Upload held student numbers in its `unique_user_id` column, not Schoology Unique User IDs, so School Claude's December 9, 2026 Biology import found no student and the three Biology batches were held ([intake step 4](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The A2 Forensics, A3 Forensics and B3 A&P tabs hold Schoology IDs (checked December 9, 2026). The student numbers are the official Infinite Campus numbers; Katherine checked them against her roster on December 9, 2026, so they are kept.
 - **Decided (Katherine, December 9, 2026: "Yes, copy them"):** copy each Biology student's Schoology ID from the Biology gradebook and keep the student numbers in a column of their own.
 - **Done December 9, 2026:** Katherine uploaded the Biology gradebook export, and a helper filled the tab from it: all 25 students matched by student number and last name, `unique_user_id` read back as Schoology IDs, student numbers kept in the `student_number (not an assignment; never import)` column.
-- **Next action:** School Claude imports the three Biology batches held on December 8, 2026, in [the one-time Biology ID check](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) at the start of its next morning Chrome run.
-- **Owner:** School Claude; then the next GitHub helper removes the one-time step and this item once School Claude's run report shows those batches imported.
+- **Next action:** UD Chrome imports the three Biology batches held on December 8, 2026, in [the one-time Biology ID check](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) at the start of its next morning Chrome run.
+- **Owner:** UD Chrome; then the next GitHub helper removes the one-time step and this item once UD Chrome's run report shows those batches imported.
 - **Closed when:** every Biology row's ID is a Schoology Unique User ID and a held Biology batch imports with every student found.
 
 ### Scoring a `_S` turn-in
 
-Answered Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1". A `_S` turn-in that differs from the same student's `_F` is scored in its own `_S` column with the same Notes rule as that lesson's `_F`, on the `_S` column's points possible, and the higher of that score and any score already in that column stays; the `_F` score is unchanged. The rule is in the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3, and School Claude scores the turn-ins held for it in its next run's one-time catch-up. A `_S` that is the same file as its `_F` is still held, as before.
+Answered Katherine, December 9, 2026, choosing "Score the revision, keep the higher score": "1". A `_S` turn-in that differs from the same student's `_F` is scored in its own `_S` column with the same Notes rule as that lesson's `_F`, on the `_S` column's points possible, and the higher of that score and any score already in that column stays; the `_F` score is unchanged. The rule is in the `notes.staged` stage and [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) step 3, and UD Chrome scores the turn-ins held for it in its next run's one-time catch-up. A `_S` that is the same file as its `_F` is still held, as before.
 
 ## The closing Claude account
 
