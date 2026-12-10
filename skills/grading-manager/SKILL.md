@@ -85,7 +85,7 @@ A problem with one student's work is recorded in a private record that already e
 
 ## Individual students
 
-Katherine's standing rules about one student are kept privately in `records/student-standing-rules.md` in kvond/school-workflow-hub, because this repository is public (Katherine, December 7, 2026). Read that file before acting on any student's work. No student's name goes in this repository.
+Katherine's standing rules about one student are kept privately in the **Student standing rules** tab of the Grading Checklist, because this repository is public (Katherine, December 7, 2026; Katherine, December 9, 2026, approving the Grading Checklist tab). Read that tab before acting on any student's work. No student's name goes in this repository.
 
 ## Where a teacher handoff is sent
 
