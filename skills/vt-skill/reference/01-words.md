@@ -75,8 +75,15 @@ Katherine, 2026-12-11: "this is the school goal across subjects. they all start 
 Every student prompt on a VT slide opens with one of the active task verbs in
 [`how-i-teach/task-verbs.md`](../../how-i-teach/task-verbs.md), and asks for what that
 verb means. Never open with a crossed-out verb (Complete, Describe, Identify, Classify,
-Circle, State). Every slide rule in this file and in §3 stays as it is: the verb only
-opens the prompt.
+Circle, State). "Complete a Diagram" and "Indicate" on a graph stay active through their
+own rows.
+
+Every other slide rule stays as it is: the verb only opens the ask.
+
+- Situation lines from §17.10 come first; the task verb opens the ask after them.
+- §3's fixed response and revision text ("Write your first answer now…") is not the ask
+  and stays word for word.
+- Marking directions inside a task (box, trace, underline) may follow the opening verb.
 
 Pick the verb that fits what the slide asks. Usual fits, all courses:
 

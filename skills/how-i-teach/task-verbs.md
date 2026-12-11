@@ -2,7 +2,11 @@
 
 Katherine, 2026-12-11: "this is the school goal across subjects. they all start with a verb."
 
-From her printed teacher reference, *AP Exam Task Verbs*. It keeps College Board wording; quotation marks mark verbatim definitions.
+From her printed teacher reference, *AP Exam Task Verbs*:
+
+- The task verbs keep College Board wording.
+- Definitions in quotation marks are verbatim; the rest are paraphrased.
+- It is a selected cross-course list, not the full official glossary.
 
 ---
 
@@ -29,7 +33,7 @@ From her printed teacher reference, *AP Exam Task Verbs*. It keeps College Board
 | Represent/Draw/Write an Equation/Complete a Diagram | Use the requested symbols, model, graph or equation to show the information. |
 | Show/Label/Plot/Indicate | Mark the requested information on a graph and label it clearly. |
 | Support or Refute | Explain why evidence or a claim should be accepted or rejected. |
-| Synthesize | Combine different perspectives from sources to form a support of a coherent position. |
+| Synthesize | Combine different perspectives from sources to form a support of a coherent position. (College Board wording) |
 | Use Evidence | Choose specific, relevant information from a study. |
 
 ---
@@ -37,6 +41,7 @@ From her printed teacher reference, *AP Exam Task Verbs*. It keeps College Board
 ## Crossed out
 
 She crossed these out on her copy. Don't open a task with them.
+"Complete a Diagram" and "Indicate" on a graph stay active through their own rows above.
 
 - Complete
 - Describe
