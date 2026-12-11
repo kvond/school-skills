@@ -7,7 +7,7 @@ description: Build, renew, complete, inspect and repaginate Biology, Forensics a
 
 One skill for every job on a VT lesson deck. Katherine merged the deck skills into it on
 2026-11-23 so an agent reads only what its job needs and skips what an older deck already has.
-**Pick the job in §1 before reading anything else.**
+**Read [`how-i-teach`](../how-i-teach/SKILL.md) first, then pick the job in §1.**
 
 Current skills live on GitHub main (Katherine's November 23 source-home decision). Read the
 Working Agreements in the Project Manager skill (public repo `kvond/ai-operations` (checked 2026-12-10),

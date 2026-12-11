@@ -67,3 +67,34 @@ slide it already had. See §2.2 and §3.
 required companion to whichever coordination structure a cycle carries. This file
 treats it as a companion, which is why it sits in the end-of-deck order in §2.2
 rather than in the list above.]
+
+### Task verbs on student prompts (added 2026-12-11)
+
+Katherine, 2026-12-11: "this is the school goal across subjects. they all start with a verb. vt deck should rrflect these".
+
+Every student prompt on a VT slide opens with one of the active task verbs in
+[`how-i-teach/task-verbs.md`](../../how-i-teach/task-verbs.md), and asks for what that
+verb means. Never open with a crossed-out verb (Complete, Describe, Identify, Classify,
+Circle, State). Every slide rule in this file and in §3 stays as it is: the verb only
+opens the prompt.
+
+Pick the verb that fits what the slide asks. Usual fits, all courses:
+
+| Slide | Usual verb |
+|---|---|
+| Critical Aspect question | Predict, Make a claim |
+| Contrast Set | Compare |
+| Build a Rule | Propose (the rule sentence frame stays) |
+| Pattern Break | Explain, Evaluate |
+| Quick check | Evaluate (the "Always, sometimes or never?" wording stays) |
+| 3-Tier: Getting Started | Use Evidence, Determine |
+| 3-Tier: Working On It | Explain, Interpret |
+| 3-Tier: Mastery | Justify, Evaluate |
+| What if | Predict |
+| Continuity question | Predict |
+| Stock-and-flow model | Construct/Draw, Represent |
+| Compensatory pair | Compare, Explain |
+| Conflict case | Support or Refute, Evaluate |
+
+An original slide of Katherine's keeps its own words (SKILL.md §2 step 6). If its prompt
+lacks a task verb, propose the new wording; don't change it.
