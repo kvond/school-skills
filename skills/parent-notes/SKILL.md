@@ -36,7 +36,7 @@ The Mon/Wed run posts nothing before it starts; its report comes at the end ([se
 
 ## 1. Gather
 
-1. **Attendance (Mon/Wed note only; Katherine, 2026-12-14).** Find who was in that day's Biology class yourself, in her UDEL Chrome. Don't ask her. Read it from the school's attendance record for that section and date. The source is not named yet: Infinite Campus is off limits to every AI (November 28, 2026), so until Katherine names the source, attendance counts as not confirmed. Attendance only matters for a student who did no work (section 2). The Friday letter needs no attendance.
+1. **Attendance (Mon/Wed note only; Katherine, 2026-12-14).** Find who was in that day's Biology class yourself, in her UDEL Chrome. Don't ask her. Read it in Infinite Campus, reached through ClassLink: that section's attendance for that date. **Read only:** change nothing in Infinite Campus, ever (Katherine, 2026-12-15, answering whether the notes run may read Biology attendance in Infinite Campus, read only: "Read it", then "Add it to the PRs"). This is the one exception to the rule that no AI acts in Infinite Campus. If the attendance can't be read, attendance counts as not confirmed. Attendance only matters for a student who did no work (section 2). The Friday letter needs no attendance.
 2. **Daily scores:** the lesson site's teacher view, Export CSV. Read each student's answers too.
 3. **Weekly grade:** the current course grade in Schoology. Check that the morning import posted first.
 4. **Guardians:** each student's SIS Contacts in I-Tracker Pro (ClassLink > Data Service Center > I-Tracker Pro; the Add Note form lists them).
@@ -117,7 +117,7 @@ Don't stop for her yes on each note. Ask her first only for open questions; atte
 
 ## 5. Enter and check
 
-Her UDEL Chrome is deviceId `0a895ba4-b816-42b5-967b-2e4e2e1edb10`, for these steps and the section 1 CSV export and SIS Contacts (from the saved tasks, December 7, 2026).
+Her UDEL Chrome is deviceId `0a895ba4-b816-42b5-967b-2e4e2e1edb10`, for these steps and the section 1 attendance, CSV export and SIS Contacts (from the saved tasks, December 7, 2026).
 
 For each note, in her UDEL Chrome (for the Friday letter, only the letters she approved, exactly as approved):
 
@@ -131,7 +131,7 @@ For each note, in her UDEL Chrome (for the Friday letter, only the letters she a
 
 ## 6. Report
 
-One short line to her: entered and checked, held (with why), so she knows what to look over. While the attendance source is not named (section 1), end the report with one decision for her: which attendance record the run should read, with your recommended source. No student details in Slack or GitHub.
+One short line to her: entered and checked, held (with why), so she knows what to look over. If Infinite Campus attendance couldn't be read, say so and end the report with one decision for her, the recommended next step. No student details in Slack or GitHub.
 
 No grade, guardian record or sharing changes.
 
