@@ -70,6 +70,8 @@ An existing private record may have more detail; do not replace useful history j
 this minimal form. The readable line and JSON must agree. Baseline evidence, native Enhance,
 interactive operations, extraction and classroom release are distinct claims.
 
+[Row 31](21-instructional-quality.md) is due again for each preflight even at the same revision. Its private evidence must cover all three results for this review. A justified absence of simulations applies only to that part. Record unresolved findings or unverified tests as `open` and keep them in `open_rows`.
+
 ## Changes after the receipt
 
 The optional [planner](../scripts/plan_updates.py) reads this JSON and the dated index:

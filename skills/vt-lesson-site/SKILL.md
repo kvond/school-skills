@@ -162,6 +162,8 @@ a `BANKLINK` is in `BANK_TERMS`; keep existing term names exactly, because saved
 definitions are keyed by the name.
 
 ### 4.11 Every lesson is built like Cycle 09 (2026-11-20)
+
+At each hosted lesson preflight and readiness review, apply the [shared instructional quality questions](../vt-skill/reference/21-instructional-quality.md) to the actual student pages, including linked simulations and transitions across days. Report day and page for each finding. Keep staged and live evidence separate.
 Her words: "you have all the day one, day two, day three, everything is right
 there. So yeah, that's awesome. Leave it as it is and have them all be like that."
 Do: one lesson page per cycle holds every day (Day 1, Day 2, Day 3 and the

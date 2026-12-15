@@ -29,7 +29,7 @@ Katherine established this skill on 2026-08-06, on Cycle 2. Its dated revision h
 | The deck... | Job | Read, in this order | Where it runs |
 |---|---|---|---|
 | doesn't exist yet | **A. New deck** | §2; [`authoring.md`](reference/authoring.md); the standard (§5); the applicable current baseline and every What's new row; write the checkpoint (§3) | authorized agent |
-| exists, with a verified checkpoint bound to this exact deck | **B. Catch up** | §2; §3: only the What's new rows after that line, plus rows it lists as open | authorized agent; native Gemini follows its assigned school-browser owner |
+| exists, with a verified checkpoint bound to this exact deck | **B. Catch up** | §2; §3: new, open and invalidated rows plus recurring row 31 | authorized agent; native Gemini follows its assigned school-browser owner |
 | exists, with no verified baseline/checkpoint, or Katherine asks for a full audit | **C. Full check** | §2; §3; the applicable current baseline (§5), *Full checklist audit* in the [VT Decks snapshot](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md#full-checklist-audit), and [`renewal.md`](reference/renewal.md) | same as B |
 | was only partly updated: no Gemini enhancement, plain white writing boxes, missing or unpaired codes | **D. Complete** | §2; [`completion.md`](reference/completion.md) | native Gemini: Claude in Chrome in her UD Chrome on Windows, signed in to her Red Clay account, on her message; other bounded checks: authorized agent |
 | was just taught, with slides added or moved, so slide numbers are off | **E. Repaginate** | §2; [`repaginate.md`](reference/repaginate.md) | authorized agent |
@@ -96,6 +96,8 @@ reread the whole standard on every bounded catch-up.
    applicable with its slide or object; remaining owner and next step. A ready deck is not a
    released lesson (§17.9).
 
+9. **Review teaching quality every time.** For every lesson preflight, new build, renewal, catch-up or readiness check, follow the [§21 instructional quality review](reference/21-instructional-quality.md). Inspect visuals, operate each simulation against the student task and trace conceptual sequencing across the whole lesson. Record the three outcomes and any slide-specific fixes. A checkpoint never waives this review. A narrow repair alone leaves whole-lesson readiness unverified.
+
 ## 3. Catch up from the last-checked line
 
 Katherine, 2026-11-23: "If it's an older deck that's already done, rather than have the agent
@@ -122,7 +124,7 @@ receipt. It cannot inspect a deck, verify a check, write a receipt or establish 
 1. Read the line and its [receipt](reference/check-receipts.md). Confirm the exact native deck ID,
    baseline evidence and saved revision. A title, copied guide, file modified time or unverified
    'done' claim is not a checkpoint. Open the [What's new list](reference/whats-new.md).
-2. Check the rows numbered after the checkpoint, its open rows, and earlier checks whose
+2. Always include recurring row 31, even at an unchanged revision. Check the rows numbered after the checkpoint, its open rows, and earlier checks whose
    evidence is invalidated by established subsequent edits. Compare current source changes
    with the receipt; recheck affected requirements without discarding unrelated verified work.
    A revision change alone calls for reconciliation, not an automatic full rebuild. Skip a row
@@ -195,6 +197,7 @@ The one-page visual rules (tier colors, fonts, pictures, concept maps) are in
 | 18 | [`18-dynamic-fusion.md`](reference/18-dynamic-fusion.md) | Dynamic fusion |
 | 19 | [`19-fiddle-sims.md`](reference/19-fiddle-sims.md) | Fiddle sims, the Biology opening, finding activities |
 | 20 | [`20-phenomenon-why.md`](reference/20-phenomenon-why.md) | Phenomenon, the Why and the concept map |
+| 21 | [`21-instructional-quality.md`](reference/21-instructional-quality.md) | Visuals, simulations and conceptual sequencing on every preflight |
 | — | [`whats-new.md`](reference/whats-new.md) | The dated What's new list |
 | — | [`check-receipts.md`](reference/check-receipts.md) | Exact-deck checkpoints and private per-row evidence |
 | I | [`post-import-history.md`](reference/post-import-history.md) | Explicit legacy import repair; historical facts require current verification |
