@@ -17,7 +17,7 @@ No student data in this repository. Standing rules Katherine gives about one stu
 
 ## Executor portability (Katherine, December 4, 2026)
 
-Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. Mon/Wed notes start on their own at the scheduled time, with no attendance step and no reply from her. On Friday, the prompt may arrive while the 2:30 import is pending. Draft without waiting for a reply once the required posting is verified, then stop before entry until she approves the drafts.
+Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/main/schedule/README.md) for intended timing and assignment. Any assigned AI with the already approved school and browser access may follow this skill; named AI products describe the last reported implementation. Katherine's current request or standing delegation may assign the executor. Reconcile the current owner before a handoff and keep one writer; do not create duplicate timed jobs or obtain new access through this rule. Mon/Wed notes start on their own at the scheduled time, with no reply from her; the AI finds that day's attendance itself ([section 1](#1-gather)). On Friday, the prompt may arrive while the 2:30 import is pending. Draft without waiting for a reply once the required posting is verified, then stop before entry until she approves the drafts.
 
 ## When
 
@@ -28,7 +28,7 @@ Use the [portable GitHub schedule](https://github.com/kvond/ai-operations/blob/m
 
 The two are different (Katherine, 2026-12-04). The Mon/Wed note says what the student did or didn't do in class. The Friday letter never says the student was present; it says where their grades stand. It goes out in its standard form every Friday, even when Biology met that day ("even if they did, the Friday message can go out standard").
 
-A Mon/Wed note starts on its own at the scheduled time, once Biology met. There is no attendance step (Katherine, 2026-12-08: "no it shouldn't ask me but the note should add (if you child was not in attendance today please note they have up to 2 weeks to make up this work)" and "then no attendance step is needed"). The Friday letter needs no reply to begin drafting once the required posting is verified: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
+A Mon/Wed note starts on its own at the scheduled time, once Biology met. The AI finds that day's attendance itself, without asking her, and a student who was in class but did no work gets a note saying so in her words (Katherine, 2026-12-14: "can you change the schedule daily biology notes to back to finding attendance and then letting parents know there child was in class but chose not to work - that wording is important"). This replaces the December 8 rule of no attendance step and a make-up line on every note. The Friday letter needs no reply to begin drafting once the required posting is verified: the AI drafts the letters, keeps the drafts where drafts stay (Red Clay Drive), adds one row to the Waiting on you tab of the Grading Checklist, and enters nothing until she approves.
 
 The Mon/Wed run posts nothing before it starts; its report comes at the end ([section 6](#6-report)). The Friday post starts "Your Friday parent notes:" and says where the grade-standing letters are: drafted and waiting for her approval, or not drafted yet and why. It asks nothing about attendance. Neither post names a student. If this week's Friday letters are already drafted or entered, the Friday run posts nothing and stops.
 
@@ -36,7 +36,7 @@ The Mon/Wed run posts nothing before it starts; its report comes at the end ([se
 
 ## 1. Gather
 
-1. **No attendance.** Don't ask her who was absent and don't check attendance. Every Mon/Wed note ends with her make-up line instead (section 2). The Friday letter needs no attendance either.
+1. **Attendance (Mon/Wed note only; Katherine, 2026-12-14).** Find who was in that day's Biology class yourself, in her UDEL Chrome. Don't ask her. Read it in Infinite Campus, reached through ClassLink: that section's attendance for that date. **Read only:** change nothing in Infinite Campus, ever (Katherine, 2026-12-15, answering whether the notes run may read Biology attendance in Infinite Campus, read only: "Read it", then "Add it to the PRs"). This is one of two read-only exceptions to the rule that no AI acts in Infinite Campus; the other is the roster read in [schoology-interface](../schoology-interface/SKILL.md). If Infinite Campus shows a sign-in page or won't open, never type a password; attendance then counts as not confirmed. Attendance only matters for a student who did no work (section 2). The Friday letter needs no attendance.
 2. **Daily scores:** the lesson site's teacher view, Export CSV. Read each student's answers too.
 3. **Weekly grade:** the current course grade in Schoology. Check that the morning import posted first.
 4. **Guardians:** each student's SIS Contacts in I-Tracker Pro (ClassLink > Data Service Center > I-Tracker Pro; the Add Note form lists them).
@@ -50,10 +50,11 @@ Every Biology student gets a note, whatever the score, except a student named in
 ### Mon/Wed note
 
 - **Score:** what they did, as "X of Y", and whether it's complete.
-- **Did nothing:** say plainly that the work isn't done yet. Never say the student was present or absent, because attendance isn't known.
+- **In class, did nothing:** say it in her words, exactly: "[Name] was in class but chose not to work today." Use this only when the attendance record shows the student present (Katherine, 2026-12-14: "letting parents know there child was in class but chose not to work - that wording is important").
+- **Absent:** no "chose not to work" line. Say they have up to 2 weeks to make up the work, and give the date.
+- **Attendance not confirmed, did nothing:** hold that student's note and list it in the report. Never guess present or absent.
 - **Feedback:** one line on each piece of new work, from their actual answers.
 - **Next step:** what to open in Schoology and the due date.
-- **Make-up line:** end with her line, word for word, before the thank-you and sign-off: "If your child was not in attendance today, please note they have up to 2 weeks to make up this work."
 - **Sign-off:** Dr. V.
 
 ### Friday letter
@@ -83,7 +84,11 @@ Parents see the note as one run-on line: line breaks disappear, and symbols such
 
 ### Example (daily, did some)
 
-> Hi [Name]'s family, I wanted to share how Monday's Biology class went. We started Cycle 09, Cell Membrane & Transport, and [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] I'd love for [Name] to open "[Schoology assignment]" in Schoology and finish the other 4 by [date]. If your child was not in attendance today, please note they have up to 2 weeks to make up this work. Thank you for your support! Dr. V
+> Hi [Name]'s family, I wanted to share how Monday's Biology class went. We started Cycle 09, Cell Membrane & Transport, and [Name] answered 3 of 7 Day 1 questions on our lesson site, so it isn't complete yet. [One line of feedback on what they wrote.] I'd love for [Name] to open "[Schoology assignment]" in Schoology and finish the other 4 by [date]. Thank you for your support! Dr. V
+
+### Example (daily, in class, did nothing)
+
+> Hi [Name]'s family, I wanted to share how Monday's Biology class went. We started Cycle 09, Cell Membrane & Transport. [Name] was in class but chose not to work today, so the 7 Day 1 questions on our lesson site are still open. I'd love for [Name] to open "[Schoology assignment]" in Schoology and finish them by [date], and I'm glad to help in class. Thank you for your support! Dr. V
 
 ### Example (Friday letter)
 
@@ -106,13 +111,13 @@ Katherine's standing rules about one student, including who gets no note, are ke
 
 ## 4. Her check, afterward
 
-Don't stop for her yes on each note. Ask her first only for open questions. A student with no guardian on file is not one: the note goes to the student (section 3). After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
+Don't stop for her yes on each note. Ask her first only for open questions; attendance is not one (section 1). A student with no guardian on file is not one: the note goes to the student (section 3). After the run, she checks the saved notes and deletes any that are wrong. The Friday letter is the exception: she approves the drafts before any letter is entered.
 
 ---
 
 ## 5. Enter and check
 
-Her UDEL Chrome is deviceId `0a895ba4-b816-42b5-967b-2e4e2e1edb10`, for these steps and the section 1 CSV export and SIS Contacts (from the saved tasks, December 7, 2026).
+Her UDEL Chrome is deviceId `0a895ba4-b816-42b5-967b-2e4e2e1edb10`, for these steps and the section 1 attendance, CSV export and SIS Contacts (from the saved tasks, December 7, 2026).
 
 For each note, in her UDEL Chrome (for the Friday letter, only the letters she approved, exactly as approved):
 
@@ -126,7 +131,7 @@ For each note, in her UDEL Chrome (for the Friday letter, only the letters she a
 
 ## 6. Report
 
-One short line to her: entered and checked, held (with why), so she knows what to look over. No student details in Slack or GitHub.
+One short line to her: entered and checked, held (with why), so she knows what to look over. If Infinite Campus attendance couldn't be read, say so and end the report with one decision for her, the recommended next step. No student details in Slack or GitHub.
 
 No grade, guardian record or sharing changes.
 
