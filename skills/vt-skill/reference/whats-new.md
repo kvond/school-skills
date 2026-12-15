@@ -3,13 +3,13 @@
 # What's new: deck rules by date
 
 Use this with vt-skill SKILL.md §3. An older deck that already has a last-checked line is checked
-against rows after that checkpoint, its Open rows, and earlier checks whose evidence is
+against recurring row 31 on every review, rows after that checkpoint, its Open rows, and earlier checks whose evidence is
 invalidated by established later edits. The checkpoint must match the exact native deck ID
 and a verified baseline; see [receipt rules](check-receipts.md). A deck without that evidence
 needs the applicable current baseline as well as every row. File modified time is not evidence.
 
 Each row is a pointer, not the rule: read the linked section before changing anything. Section
-numbers (§16–§20) are files in this folder; "Page" means the VT Decks Page (repository snapshot:
+numbers (§16–§21) are files in this folder; "Page" means the VT Decks Page (repository snapshot:
 [`reference/pages/2026-11-21/vt-decks.md`](https://github.com/kvond/ai-operations/blob/main/reference/pages/2026-11-21/vt-decks.md) in the public `kvond/ai-operations` (checked 2026-12-10),
 section named in italics). Known dates are the ones Katherine gave each rule; §17.1–17.10 carry
 "October 16–20" because §17 records them as her specifications of those days.
@@ -53,6 +53,7 @@ Rules for teacher guides, worksheets, lab sheets and Schoology are not deck rows
 | 28 | 2026-12-03 | All | Before each Build a Rule, two or three generalisation cases keep the critical aspect the same and change only surface details, on the Build a Rule slide or one picture slide right before it. The rule sentence, its marker and its binding are unchanged. | [Authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03); §2.1; §7 | any |
 | 29 | 2026-12-03 | All | After each Pattern Break, an unscored "Always, sometimes or never?" check: two or three statements about the aspect, a choice and one example or counterexample each, answers in the teacher guide; no writing box, code or slide-type marker. | [Authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03); §2.1; §7 | any |
 | 30 | 2026-12-04 | All | A generated picture is allowed only where Biology Corner and Commons had none; it carries no text labels, and its record names Gemini, the date and who checked it for scientific accuracy. Replaces §6's ban on generated images. | [§6](06-images.md) | any |
+| 31 | 2026-12-15 | All | Every preflight, including catch-up at the same revision. Inspect visuals, test simulations against student directions and trace conceptual sequencing. Record all three results with slide evidence and fixes. | [§21](21-instructional-quality.md) | any |
 
 ## Adding a row
 
