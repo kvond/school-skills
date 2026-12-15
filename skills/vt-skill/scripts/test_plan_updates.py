@@ -94,6 +94,25 @@ class UpdatePlanning(unittest.TestCase):
         self.assertEqual(before, self.receipt)
         self.assertFalse(out["may_mark_complete"])
 
+    def test_quality_review_recurs_after_a_full_unchanged_checkpoint(self):
+        base = Path(__file__).resolve().parents[1] / "reference"
+        self.rows = read_index(base / "whats-new.md")
+        quality = next(row for row in self.rows if row["row"] == 31)
+        self.assertIn("21-instructional-quality.md", quality["read"])
+        self.assertTrue((base / "21-instructional-quality.md").is_file())
+        for course in ("Biology", "A&P", "Forensics"):
+            with self.subTest(course=course):
+                receipt = dict(self.receipt, course=course, through_row=len(self.rows),
+                               rows={str(r["row"]): dict(self.receipt["rows"]["1"])
+                                     for r in self.rows}, open_rows=[])
+                result = self.run_plan(receipt, course=course)
+                self.assertEqual(result["pending"], [quality])
+                self.assertFalse(result["may_mark_complete"])
+                receipt["rows"]["1"]["status"] = "open"
+                receipt["open_rows"] = [1]
+                self.assertEqual([row["row"] for row in self.run_plan(
+                    receipt, course=course)["pending"]], [1, 31])
+
     def test_real_index_has_stable_consecutive_rows(self):
         rows = read_index(Path(__file__).resolve().parents[1] / "reference/whats-new.md")
         self.assertGreaterEqual(len(rows), 19)

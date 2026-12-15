@@ -2,6 +2,8 @@
 
 ## 11. Checks before delivery
 
+Include the [§21 instructional quality review](21-instructional-quality.md) on the saved lesson. Report visuals, simulations and conceptual sequencing separately. A link opening alone leaves operation and task fit unverified.
+
 1. Make a text dump with `markitdown`. Check the content, the order, and that no
    placeholder text is left.
 2. Compare the text against the source deck. Name the reason for each difference.

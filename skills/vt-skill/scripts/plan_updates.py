@@ -7,6 +7,10 @@ import re
 from pathlib import Path
 
 
+# Section 21 is repeated on every review, even for an unchanged deck.
+RECURRING_ROWS = {31}
+
+
 def course_name(value):
     aliases = {"biology": "Biology", "bio": "Biology", "forensics": "Forensics",
                "a&p": "A&P", "anatomy": "A&P", "anatomy and physiology": "A&P"}
@@ -96,7 +100,7 @@ def plan(rows, deck_id, course, current_revision, receipt=None):
     if receipt["deck_revision"] != current_revision:
         result.update(job="reconcile_revision", reason="Deck changed since verification; compare saved versions and invalidate affected checks", baseline_required=False)
         return result
-    pending_ids = {r["row"] for r in applicable if r["row"] > through} | set(open_rows)
+    pending_ids = {r["row"] for r in applicable if r["row"] > through} | set(open_rows) | RECURRING_ROWS
     result.update(job="catch_up", reason="Verified baseline at this saved native revision",
                   baseline_required=False, checked_at=receipt["checked_at"],
                   through_row=through, pending=[r for r in applicable if r["row"] in pending_ids])
