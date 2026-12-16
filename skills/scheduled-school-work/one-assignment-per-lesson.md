@@ -30,6 +30,16 @@ Katherine's decision, December 16, 2026: "Use share of points".
 - Extra credit, such as a Revision Paper, adds earned points only. The score stops at 100.
 - Each piece of work counts once. Where an old item and a part hold the same work (for example an old `_F` notes score and Biology's notes days), keep the higher and count it once.
 
+## How the combined lesson is graded
+
+Katherine, December 16, 2026, in her school-reflections channel (relayed): the formative and summative versions of the notes (the old `_F` and `_S`) are now one, "so that has to be reflected when you grade". Grade in two passes, adding to one count:
+
+1. **Notes pass.** Students put in their notes. Give the feedback the course already uses (Lesson Host follow-ups for Biology, slide comments for A&P and Forensics) and count the notes answers they put in. That count is the notes part.
+2. **Revision pass.** Students then revise. Add each revision to the count; this is the revision part. Completion, not correctness, as before.
+3. **Follow-up paper.** After the revisions, each student gets the growth report with its graphs, on their understanding and their writing: the growth-and-writing paper already in [Student feedback](../student-feedback/SKILL.md). It is not a separate first-revision paper.
+
+The two parts make the 100 by share of points, as above. The zero rule and the Cycle 09 revision hold (no Cycle 09 revision zeros before December 23, 2026) still stand.
+
 ## Where the parts are kept
 
 - In the Schoology CSV Upload, on the class's tab: one column per part, titled `<part> (part of <assignment>)`. These columns are never imported.
