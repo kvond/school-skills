@@ -32,6 +32,8 @@ History input is an actual verified tab readback, not a guessed empty history:
 {"tab":"Slides answer history","readback_verified":true,"headers":["the exact 25 headers above"],"rows":[]}
 ```
 
+Rows with Entry type `comment reply` (2026-12-16) are a student's reply to a revision comment, appended by the run itself with an Event key starting `reply:` and the reply in Revised answer. The planner checks they are well formed and unique, then leaves them out of baselines and comparisons.
+
 Use the module's `HEADERS` list for the actual header array. Rows contain raw string values in that order; trailing empty cells may be omitted. Existing baseline/event hashes are validated. No history row is rewritten.
 
 ## Input schema
