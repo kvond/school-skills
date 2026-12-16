@@ -23,7 +23,7 @@ This page is the rule. Other skills point here.
 
 ## How the parts make the 100
 
-Default until Katherine answers, December 16, 2026 ([open decision](../grading-manager/OPEN-WORK.md#decisions-only-katherine-can-make)):
+Katherine's decision, December 16, 2026: "Use share of points".
 
 - Every graded part keeps its own points: a Biology notes day is 10. Any other part (a notes deck, a lab, an activity, the lesson's revisions) takes the points of the course's existing Schoology item of that kind, such as its `_F` notes deck. A part with no such item is held until Katherine sets its points.
 - Score = points earned ÷ points possible on the required parts × 100, rounded to the nearest tenth.
