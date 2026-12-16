@@ -88,7 +88,7 @@ def history_index(history):
     if (history.get('tab') != TAB or history.get('headers') != HEADERS or
             history.get('readback_verified') is not True):
         raise ValueError('verified history tab/header readback required')
-    first, events = {}, {}
+    first, events, replies = {}, {}, set()
     for values in history.get('rows', []):
         if not isinstance(values, list) or len(values) > len(HEADERS) or any(type(v) is not str for v in values):
             raise ValueError('history must contain raw string rows')
@@ -96,8 +96,18 @@ def history_index(history):
             continue
         row = dict(zip(HEADERS, values + [''] * (len(HEADERS) - len(values))))
         event, key = row['Event key'], row['Baseline key']
-        if event in events:
+        if event in events or event in replies:
             raise ValueError('duplicate history event requires reconciliation')
+        if row['Entry type'] == 'comment reply':
+            # A student's reply to a revision comment (Katherine, 2026-12-16: "Read replies too").
+            # The run appends these itself; they are growth evidence, never a baseline or comparison.
+            parts = event.split(':')
+            needed = ('Revised answer', 'Student key', 'Course', 'Section', 'Baseline key', 'Question code', 'Source file')
+            if (len(parts) != 4 or parts[0] != 'reply' or not all(parts[1:]) or parts[1] != row['Source file'] or
+                    any(not row[h].strip() for h in needed)):
+                raise ValueError('comment reply readback mismatch')
+            replies.add(event)
+            continue
         evidence = json.loads(row['Source evidence'])
         if baseline_key(row['Student key'], row['Course'], row['Section'], evidence['assignment_pair'], row['Question code']) != key:
             raise ValueError('history identity mismatch')
