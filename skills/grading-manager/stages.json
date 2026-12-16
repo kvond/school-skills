@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "done_note": "Done. Katherine reviews posted grades afterward and may ask for a revert. Nothing waits on her for this item.",
   "kinds": [
     {
       "id": "notes",
       "name": "Schoology slide Notes",
-      "matches": "A weekly lesson assignment whose Schoology name ends `_F` or `_S`, for example `Wk 13 · Blood Evidence (Part 1)_F`, turned in natively in Schoology: Forensics, A&P, and Biology before Cycle 09. A Biology Lesson Host cycle, Cycle 09 on, is never Notes, even when its Schoology name ends `_F` or `_S`.",
+      "matches": "A weekly lesson assignment whose Schoology name ends `_F` or `_S`, for example `Wk 13 · Blood Evidence (Part 1)_F`, turned in natively in Schoology: Forensics, A&P, and Biology before Cycle 09. Since 2026-12-16, also the student deck turned in to a one-per-lesson Forensics or A&P assignment, scored as its notes part. A Biology Lesson Host cycle, Cycle 09 on, is never Notes, even when its Schoology name ends `_F` or `_S`. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
       "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
       "stages": [
         {
@@ -78,7 +78,7 @@
     {
       "id": "lesson_host_first_answers",
       "name": "Biology Lesson Host first answers",
-      "matches": "Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day into the Schoology columns named `Cycle NN · <title> (Day N)`. Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2.",
+      "matches": "Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day. Cycle 09 goes into the Schoology columns named `Cycle NN · <title> (Day N)`; from Cycle 10 on, each day score is a 10-point part in its CSV Upload part column, and only the cycle's combined 100-point `Cycle NN · <title>` score is staged and imported (Katherine, 2026-12-16; one-assignment-per-lesson.md in scheduled-school-work). Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
       "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
       "stages": [
         {
@@ -134,7 +134,7 @@
     {
       "id": "lesson_host_inline_revisions",
       "name": "Biology Lesson Host inline revisions",
-      "matches": "Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit.",
+      "matches": "Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
       "rule_link": "../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision",
       "stages": [
         {
@@ -222,7 +222,7 @@
     {
       "id": "paper_revisions",
       "name": "Paper revisions",
-      "matches": "A Revision Paper: the printed student-feedback paper (a Google Doc when the cloud run writes it, otherwise a PDF) with a targeted revision question and writing room, handed out, written on by the student, collected and scanned into SCANS. Any course. Kept apart from typed Lesson Host revisions.",
+      "matches": "A Revision Paper: the printed student-feedback paper (a Google Doc when the cloud run writes it, otherwise a PDF) with a targeted revision question and writing room, handed out, written on by the student, collected and scanned into SCANS. Any course. Kept apart from typed Lesson Host revisions. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
       "rule_link": "../student-feedback/SKILL.md",
       "stages": [
         {
@@ -370,7 +370,7 @@
     {
       "id": "completion",
       "name": "Completion work",
-      "matches": "Every other assignment, in every course: worksheets, case studies, labs, webquests, review activities and other written work, turned in natively in Schoology or returned on paper to SCANS. Not Crime Scene Processing, which Katherine grades herself, and never Sage Modeling, which is dropped.",
+      "matches": "Every other assignment, in every course: worksheets, case studies, labs, webquests, review activities and other written work, turned in natively in Schoology or returned on paper to SCANS. Not Crime Scene Processing, which Katherine grades herself, and never Sage Modeling, which is dropped. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
       "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
       "stages": [
         {

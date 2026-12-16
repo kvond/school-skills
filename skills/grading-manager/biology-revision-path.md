@@ -6,6 +6,8 @@ Traced December 3, 2026 against `main` of kvond/school-skills (commit `b3c6055`)
 
 ## Three kinds of revision, kept apart
 
+From Cycle 10 on, the destinations in this table are part columns of the cycle's one assignment ([Katherine's decision, December 16, 2026](#katherines-decision-december-16-2026)).
+
 A follow-up is the question the Lesson Host posts under a student's answer. It is a feedback suggestion, not a revision. A revision is the student's own new text, saved by the student.
 
 | Kind | Where it is saved | What it earns under current rules | Rule |
@@ -35,6 +37,10 @@ Status means: exists (runs today with its evidence), partly (the rule exists but
 Since December 10, 2026, Biology passes `--cycle-revision-points` and `--cycle-revision-column` instead, read from the cycle's `_S` assignment, and the script writes one more table, `cycle-s-revision-completion.csv`, with one score per student for the cycle; the per-day rows then carry counts only. It refuses the per-day pair and the cycle pair together.
 
 Write the output only to approved private school storage. It holds student IDs and scores, so it never goes to GitHub, and the script refuses to write inside a git folder. Staging the day scores into `Schoology CSV Upload` and Ready batches stays the sweep's job under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging); the higher score is kept there, as [the route](../scheduled-school-work/lesson-host-to-schoology.md#the-steps) step 4 says.
+
+## Katherine's decision, December 16, 2026
+
+From Cycle 10 on, every graded part of a Biology cycle goes into one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"). The cycle's typed revisions and its Revision Paper are parts of that score, in part columns of the CSV Upload, not in a `_S` or `Cycle NN · Revision Paper` column. How the parts add up: [one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md). The table above and the December 10 decision below still hold for Cycle 09.
 
 ## Katherine's decision, December 10, 2026
 

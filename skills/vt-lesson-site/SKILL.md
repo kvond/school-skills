@@ -357,7 +357,9 @@ she sets otherwise. The route, owners and proof are in the
 Update (2026-12-10): for Biology this per-day rule is replaced. Her words:
 "but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones". Do: every typed revision a student makes on the site, for all
 questions, counts toward one completion score per student and cycle in that
-cycle's existing `_S` revision assignment. The only printed Biology papers are
+cycle's existing `_S` revision assignment (Cycle 09 only; from Cycle 10 the
+revision part column of `Cycle NN · <title>`, see
+[one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#where-the-parts-are-kept)). The only printed Biology papers are
 the end-of-cycle conceptual growth and writing growth papers, scored as extra
 credit (she approved, 2026-12-10). See
 [Katherine's December 10 decision](../grading-manager/biology-revision-path.md#katherines-decision-december-10-2026).

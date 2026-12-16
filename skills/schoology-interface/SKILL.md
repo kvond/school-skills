@@ -86,11 +86,15 @@ The check runs once each school day in the morning Chrome run (§6), after the i
      Host cycle's missing day or end-of-cycle Revision Paper column is an Add too (typed revisions
      use the cycle's existing `_S` column since 2026-12-10, so no typed-revision column is added)
      ([Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns)).
+     Since 2026-12-16 the only Add for a lesson in any class is its one 100-point Formative
+     assignment (Biology from Cycle 10; A&P and Forensics from the first lesson not yet made on
+     2026-12-16); no day, `_F`, `_S`, lab or Revision Paper column is added
+     ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).
    - **Update** — the lesson moved: change the same saved item's week folder, title date and due
      date (§4). Never re-create an assignment that already has student work.
    - **Hold** — only when the match itself is unclear: two candidate items, the wrong section,
      no deck found for the lesson, a blank or contradictory Agenda date, or a Lesson Host
-     day column whose points Katherine has not set yet.
+     day column whose points Katherine has not set yet (Cycle 09 only).
 4. **Apply every Add and Update.** No approval list. If something is wrong, students will tell
    Katherine and she will change it.
 5. **Read back** each changed item: folder and position, title, due date, attachment. A second run
@@ -104,6 +108,12 @@ The check runs once each school day in the morning Chrome run (§6), after the i
 ## 3. Create a lesson's assignment
 
 For each lesson deck the Agenda schedules that Schoology does not have yet:
+
+**Since 2026-12-16, one assignment per lesson in every class** ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md);
+Katherine: "do it for ALL assignments moving forward in all classes"): 100 points, Formative,
+titled with the lesson's name, due the lesson's last class day, carrying the lesson's student deck.
+That replaces the category, points and title in steps 4 and 5 below. A part that needs its own
+Google copy is held and named in the report.
 
 1. **Place it.** Course, section, marking period and week folder from the Agenda; the lesson
    page in Agenda order, its activities right after it.
@@ -224,7 +234,7 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
    morning. A zero stays open for 2 weeks: work turned in within 14 calendar days of the due date
    is scored and the higher score replaces the 0. The Cycle 09 revision hold still stands: no
    Cycle 09 revision zeros before December 23, 2026 (Katherine, December 10, 2026: "no they can do
-   revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those.
+   revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those. Skip too every one-per-lesson 100-point assignment made since 2026-12-16 (Biology `Cycle NN · <title>` from Cycle 10 on, and A&P and Forensics lessons): the cloud run stages its combined score, its zero included, for its due date ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#when-it-posts)).
    Every student with no turn-in (in Schoology from Notifications in step 5, on the Submission audit tab, or a
    paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
