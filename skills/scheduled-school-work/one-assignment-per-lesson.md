@@ -62,7 +62,9 @@ The two parts make the 100 by share of points, as above. The zero rule and the C
 
 ## Turn-ins
 
-- A part that needs its own Schoology turn-in (a second Google copy, a lab file) is held until Katherine says where students turn it in ([open decision](../grading-manager/OPEN-WORK.md#decisions-only-katherine-can-make)). The run names the held part.
+- **A&P and Forensics: everything goes in the one student deck** (Katherine, December 16, 2026: "Put them in the deck"). A lesson's lab and revision pages are slides inside its student deck. Students turn in one copy to the one assignment and revise in that same copy (yellow boxes, or a reply to a slide comment). The morning run scores each part from that copy: notes slides, lab slides, then revisions as changed answers in the same file.
+- A lesson already built with its lab or revision pages in a separate file gets those pages added to its student deck before its assignment is made ([vt-skill row 32](../vt-skill/reference/whats-new.md)). Until then that part is held and the run names it.
+- **Biology:** revisions stay typed on the Lesson Host page. A Biology part that needs its own Schoology turn-in (a lab file, for example) is held and named in the run report, and asked about the first time one comes up.
 
 ## Not in force yet
 

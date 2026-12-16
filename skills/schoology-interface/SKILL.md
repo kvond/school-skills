@@ -112,8 +112,10 @@ For each lesson deck the Agenda schedules that Schoology does not have yet:
 **Since 2026-12-16, one assignment per lesson in every class** ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md);
 Katherine: "do it for ALL assignments moving forward in all classes"): 100 points, Formative,
 titled with the lesson's name, due the lesson's last class day, carrying the lesson's student deck.
-That replaces the category, points and title in steps 4 and 5 below. A part that needs its own
-Google copy is held and named in the report.
+That replaces the category, points and title in steps 4 and 5 below. In A&P and Forensics the
+lab and revision pages are slides in that one deck, so students turn in one copy (Katherine,
+December 16, 2026: "Put them in the deck"); a lesson whose lab is still a separate file waits for
+it to be added to the deck, and is named in the report.
 
 1. **Place it.** Course, section, marking period and week folder from the Agenda; the lesson
    page in Agenda order, its activities right after it.

@@ -54,6 +54,7 @@ Rules for teacher guides, worksheets, lab sheets and Schoology are not deck rows
 | 29 | 2026-12-03 | All | After each Pattern Break, an unscored "Always, sometimes or never?" check: two or three statements about the aspect, a choice and one example or counterexample each, answers in the teacher guide; no writing box, code or slide-type marker. | [Authoring §2a](authoring.md#2a-two-additions-to-each-aspects-block-2026-12-03); §2.1; §7 | any |
 | 30 | 2026-12-04 | All | A generated picture is allowed only where Biology Corner and Commons had none; it carries no text labels, and its record names Gemini, the date and who checked it for scientific accuracy. Replaces §6's ban on generated images. | [§6](06-images.md) | any |
 | 31 | 2026-12-15 | All | Every preflight, including catch-up at the same revision. Inspect visuals, test simulations against student directions and trace conceptual sequencing. Record all three results with slide evidence and fixes. | [§21](21-instructional-quality.md) | any |
+| 32 | 2026-12-16 | A&P, Forensics | The lesson's lab and revision pages are slides inside its one student deck, each with an answer box students type in; no separate lab or revision file for students to turn in (Katherine: "Put them in the deck"). | [One assignment per lesson, turn-ins](../../scheduled-school-work/one-assignment-per-lesson.md#turn-ins) | any |
 
 ## Adding a row
 
