@@ -119,6 +119,8 @@ Don't stop for her yes on each note. Ask her first only for open questions; atte
 
 Her UDEL Chrome is deviceId `0a895ba4-b816-42b5-967b-2e4e2e1edb10`, for these steps and the section 1 attendance, CSV export and SIS Contacts (from the saved tasks, December 7, 2026).
 
+**Mon/Wed notes: re-read answers first (Katherine, 2026-12-15).** Right before entering the notes, re-read each student's Lesson Host answers. Work saved since the draft, overnight included, is acknowledged in that student's note and credited. A student who now has work is written up from that work, not with the "chose not to work" line. Her words: "did you read their answers in lesson host again? some might have worked last night - those have to be acknowledged".
+
 For each note, in her UDEL Chrome (for the Friday letter, only the letters she approved, exactly as approved):
 
 1. Check no note for this student was already saved today (or this week, for Friday).
