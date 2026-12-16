@@ -36,6 +36,10 @@ Since December 10, 2026, Biology passes `--cycle-revision-points` and `--cycle-r
 
 Write the output only to approved private school storage. It holds student IDs and scores, so it never goes to GitHub, and the script refuses to write inside a git folder. Staging the day scores into `Schoology CSV Upload` and Ready batches stays the sweep's job under [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging); the higher score is kept there, as [the route](../scheduled-school-work/lesson-host-to-schoology.md#the-steps) step 4 says.
 
+## Katherine's decision, December 16, 2026
+
+From Cycle 10 on, every graded part of a Biology cycle goes into one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"). The cycle's typed revisions and its Revision Paper are parts of that score, counted on the Grading Checklist's Biology tab, not in a `_S` or `Cycle NN · Revision Paper` column. How the parts add up: [one assignment per cycle](../scheduled-school-work/lesson-host-to-schoology.md#one-assignment-per-cycle-from-cycle-10-on). The December 10 decision below still holds for Cycle 09.
+
 ## Katherine's decision, December 10, 2026
 
 Her words: "but now whatever revisions they do for all wuestions are a completion score for _S then the only papers that need to be printed is the conceptual growth and writing growth ones"; she approved that the end-of-cycle growth papers score as extra credit, the way growth papers score now, so a student who skips one loses nothing. Earlier the same night: "I already tag these with _S".

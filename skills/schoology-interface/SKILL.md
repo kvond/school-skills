@@ -86,11 +86,14 @@ The check runs once each school day in the morning Chrome run (§6), after the i
      Host cycle's missing day or end-of-cycle Revision Paper column is an Add too (typed revisions
      use the cycle's existing `_S` column since 2026-12-10, so no typed-revision column is added)
      ([Lesson Host grades into Schoology](../scheduled-school-work/lesson-host-to-schoology.md#schoology-columns)).
+     From Cycle 10 on, the only Add for a Biology cycle is its one `Cycle NN · <title>` assignment,
+     100 points, Formative, due the cycle's last class day; no day, `_F`, `_S`, lab or Revision
+     Paper column is added (Katherine, 2026-12-16; [one assignment per cycle](../scheduled-school-work/lesson-host-to-schoology.md#one-assignment-per-cycle-from-cycle-10-on)).
    - **Update** — the lesson moved: change the same saved item's week folder, title date and due
      date (§4). Never re-create an assignment that already has student work.
    - **Hold** — only when the match itself is unclear: two candidate items, the wrong section,
      no deck found for the lesson, a blank or contradictory Agenda date, or a Lesson Host
-     day column whose points Katherine has not set yet.
+     day column whose points Katherine has not set yet (Cycle 09 only).
 4. **Apply every Add and Update.** No approval list. If something is wrong, students will tell
    Katherine and she will change it.
 5. **Read back** each changed item: folder and position, title, due date, attachment. A second run

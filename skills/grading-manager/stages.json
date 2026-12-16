@@ -78,7 +78,7 @@
     {
       "id": "lesson_host_first_answers",
       "name": "Biology Lesson Host first answers",
-      "matches": "Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day into the Schoology columns named `Cycle NN · <title> (Day N)`. Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2.",
+      "matches": "Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day. Cycle 09 goes into the Schoology columns named `Cycle NN · <title> (Day N)`; from Cycle 10 on, each day score is a part of the cycle's one 100-point `Cycle NN · <title>` assignment (Katherine, 2026-12-16). Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2.",
       "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
       "stages": [
         {

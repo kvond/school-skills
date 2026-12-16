@@ -21,7 +21,7 @@ After the last stage: Done. Katherine reviews posted grades afterward and may as
 
 ## Biology Lesson Host first answers
 
-Kind `lesson_host_first_answers`. Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day into the Schoology columns named `Cycle NN · <title> (Day N)`. Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2. [Governing rule](../scheduled-school-work/lesson-host-to-schoology.md#the-steps).
+Kind `lesson_host_first_answers`. Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day. Cycle 09 goes into the Schoology columns named `Cycle NN · <title> (Day N)`; from Cycle 10 on, each day score is a part of the cycle's one 100-point `Cycle NN · <title>` assignment (Katherine, 2026-12-16). Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2. [Governing rule](../scheduled-school-work/lesson-host-to-schoology.md#the-steps).
 
 | Stage | Evidence: where | Evidence: must show | Next action | Owner | Destination | Reopen to verify | Receipt | Rule |
 |---|---|---|---|---|---|---|---|---|
