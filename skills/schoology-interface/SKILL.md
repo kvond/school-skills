@@ -215,10 +215,16 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
 
 4. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
    and not done by the end of the day put 0s in right away all classes - remove missing and add 0
-   otherwise they don't know what grades are doing"). In every current Biology, A&P and Forensics
-   section, take each native assignment the Agenda gave that section on an earlier school day in
-   the current grading period. Never today's: the run is in the morning, before today's class
-   (2026-12-10, after Katherine moved Loop 2 to the morning, December 9, 2026: "1 split"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those.
+   otherwise they don't know what grades are doing"). **Zeros go in on the due date**
+   (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be
+   upgraded if they turn the work in within 2 weeks"). In every current Biology, A&P and Forensics
+   section, take each native assignment in the current grading period whose Schoology due date is
+   today or earlier. When this step runs before an assignment's due time on its due date, leave
+   that one for the next run that day (the `loop2 closure` run after school) and never for the next
+   morning. A zero stays open for 2 weeks: work turned in within 14 calendar days of the due date
+   is scored and the higher score replaces the 0. The Cycle 09 revision hold still stands: no
+   Cycle 09 revision zeros before December 23, 2026 (Katherine, December 10, 2026: "no they can do
+   revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those.
    Every student with no turn-in (in Schoology from Notifications in step 5, on the Submission audit tab, or a
    paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
@@ -233,10 +239,11 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
    students, flag any who left, remove no one"). On a Friday, after step 5, and on the next
    school day when Friday has no school, do this for every current Biology, A&P and Forensics
    section:
-   - **Read the two rosters.** Read the section's member list in Schoology. Read the same class's
-     roster in Infinite Campus, read only; never change anything there. When Infinite Campus shows
-     a sign-in page or won't open, use Schoology alone, never type a password, and say in the Runs
-     row that Infinite Campus wasn't read.
+   - **Read the roster in Schoology only.** Read the section's member list in Schoology, both
+     the active members and the Inactive filter. Don't open Infinite Campus for a roster: Schoology
+     holds the same roster (Katherine, December 16, 2026: "you don't need to read infinite campus -
+     the same roster information is in schoology note it"). This holds for every roster, the B4
+     Study Hall tab of her Rosters sheet included. A student on the Inactive list has left.
    - **Compare** them with the section's course tab in the Grading Checklist (`Student` column,
      `Last, First`) and its tab in the CSV Upload (`email`, `unique_user_id`, `first_name`,
      `last_name`, `section`). Match by Schoology ID where the tab has one, otherwise by first and
@@ -250,18 +257,15 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
      scores for the new student in this step; step 4 starts with them on the next run, for work
      given after the day they joined.
    - **Write one Submission audit row per student added, flagged or mismatched**, with Row type
-     `Roster`, the CSV Upload tab, Section, Student, Unique User ID, Status (`Added`, `Held: no ID`,
-     `Left: row kept` or `Rosters disagree`) and Notes. Names stay on that tab only.
-   - **Flag a student who left**, one on a tab and on neither roster (or on Infinite Campus as
-     withdrawn): a `Roster` row with Status `Left: row kept`, once per student. Remove no row,
+     `Roster`, the CSV Upload tab, Section, Student, Unique User ID, Status (`Added`, `Held: no ID` or
+     `Left: row kept`) and Notes. Names stay on that tab only.
+   - **Flag a student who left**, one on a tab who is on Schoology's Inactive list or not in the
+     section at all: a `Roster` row with Status `Left: row kept`, once per student. Remove no row,
      score or column, and enter no new zeros for that student until Katherine answers.
-   - **A student on Infinite Campus but not in Schoology**, or the other way round: add no row on
-     the course tabs; write the `Roster` row with Status `Rosters disagree`, once.
-   - **Bring it to Katherine** as one **Waiting on you** row per section with any `Left` or
-     `Rosters disagree` row: Item `Roster: <N> to check in <course, section>`, with no student
-     names, and a Link to the Submission audit tab. Skip a section already open there.
+   - **Bring it to Katherine** as one **Waiting on you** row per section with any `Left` row:
+     Item `Roster: <N> to check in <course, section>`, with no student names, and a Link to the Submission audit tab. Skip a section already open there.
    - **Log it.** Put the counts in the Runs row's What it did (sections checked, students added,
-     held for an ID, flagged as left, rosters that disagreed, whether Infinite Campus was read)
+     held for an ID, flagged as left)
      and in the report, with no student names.
 
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
