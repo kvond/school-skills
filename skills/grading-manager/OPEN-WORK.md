@@ -6,9 +6,9 @@ Nothing here holds student details. Decisions are asked of Katherine one at a ti
 
 ## Decisions only Katherine can make
 
-Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. Two questions are open: the one below, then [Biology Schoology IDs](#biology-schoology-ids), which waits only on UD Chrome's import. [Scoring a `_S` turn-in](#scoring-a-_s-turn-in) was answered December 9, 2026.
+Her December 3, 2026 answers on typed revisions and Revision Papers are recorded in [Katherine's decision, December 3, 2026](biology-revision-path.md#katherines-decision-december-3-2026) and in `ai-ops/DECISIONS.md` in kvond/ai-operations, and every stage in [stages.json](stages.json) is established. One question is open: [Biology Schoology IDs](#biology-schoology-ids), which waits only on UD Chrome's import. [Scoring a `_S` turn-in](#scoring-a-_s-turn-in) was answered December 9, 2026.
 
-1. **Where students turn in a part that needs its own Schoology turn-in** (a second Google copy, a lab file, a `_S` revision turn-in), now that each lesson has one assignment ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#turn-ins)). Until she answers, such a part is held and the run names it. Asked December 16, 2026.
+Answered December 16, 2026 and removed from this list: where students turn in a part that needs its own turn-in (Katherine: "Put them in the deck"). A&P and Forensics lab and revision pages go inside the lesson's one student deck ([turn-ins](../scheduled-school-work/one-assignment-per-lesson.md#turn-ins)).
 
 Answered December 16, 2026 and removed from this list: how a lesson's parts make its 100 points (Katherine: "Use share of points"). Each part keeps its own points, score = earned ÷ possible × 100 to the tenth, extra credit up to 100 ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#how-the-parts-make-the-100)). This replaces the question on day-column points for Cycle 11 on.
 
