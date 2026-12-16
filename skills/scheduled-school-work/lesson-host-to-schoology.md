@@ -35,7 +35,7 @@ For Cycle 09, points possible always come from the Schoology assignment itself, 
 
 ## The steps
 
-From Cycle 10 on, step 3 writes each day score to its part column in the CSV Upload, and steps 5 and 6 stage and import only the combined `Cycle NN · <title>` score, in the first morning run after the cycle's due date ([one assignment per lesson](one-assignment-per-lesson.md#when-it-posts)).
+From Cycle 10 on, step 3 writes each day score to its part column in the CSV Upload, and steps 5 and 6 stage and import only the combined `Cycle NN · <title>` score, for the cycle's due date ([one assignment per lesson](one-assignment-per-lesson.md#when-it-posts)).
 
 1. **Students answer on Lesson Host.**
    - Who: students. Owner: biology-lesson-host.

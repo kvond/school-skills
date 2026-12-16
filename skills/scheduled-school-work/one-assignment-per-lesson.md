@@ -25,7 +25,7 @@ This page is the rule. Other skills point here.
 
 Default until Katherine answers, December 16, 2026 ([open decision](../grading-manager/OPEN-WORK.md#decisions-only-katherine-can-make)):
 
-- Every graded part keeps its own points: a notes deck or a Biology notes day (10 each), a lab, an activity, the lesson's revisions.
+- Every graded part keeps its own points: a Biology notes day is 10. Any other part (a notes deck, a lab, an activity, the lesson's revisions) takes the points of the course's existing Schoology item of that kind, such as its `_F` notes deck. A part with no such item is held until Katherine sets its points.
 - Score = points earned ÷ points possible on the required parts × 100, rounded to the nearest tenth.
 - Extra credit, such as a Revision Paper, adds earned points only. The score stops at 100.
 - Each piece of work counts once. Where an old item and a part hold the same work (for example an old `_F` notes score and Biology's notes days), keep the higher and count it once.
@@ -38,8 +38,8 @@ Default until Katherine answers, December 16, 2026 ([open decision](../grading-m
 
 ## When it posts
 
-- In the first morning Loop 2 cloud run after the due date, once every part's day has ended. The cloud run stages it; UD Chrome imports it.
-- That run is also the zero: a student with nothing done gets 0, upgradable if the work comes in within 2 weeks (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks").
+- For the due date, once that day's classes have ended: the first Loop 2 run after school that day stages it (a `loop2 closure` she starts that afternoon), and if none runs, the next morning's cloud run. The cloud run stages; UD Chrome imports and reads back.
+- That score is also the due date's zero: a student with nothing done gets 0, upgradable if the work comes in within 2 weeks (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks").
 - Later work and revisions raise it. Never lower it.
 - Before then, parts are counted in the CSV Upload only. Nothing partial goes into Schoology.
 

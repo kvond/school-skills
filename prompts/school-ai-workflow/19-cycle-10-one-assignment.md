@@ -19,7 +19,7 @@ Steps:
 1. For each class and section, list the assignments for the current and next lesson: title, points, category, due date, how many grades are in it, and whether students turn work in to it.
 2. Show me that list, with how you'd group them, and stop so I can confirm before you change anything.
 3. After I confirm: for each lesson, make one assignment named for it, Formative category, 100 points, due on the lesson's last class day for that section on the Master Agenda (docs.google.com/spreadsheets/d/1m4qhXb5M7y0nMNJHeuxu2J4eFXokIKYxiGVyOfpg-uY). Biology links the cycle's Lesson Host page; A&P and Forensics carry the lesson's student deck. If no category says Formative, or two do, stop and ask me. Enter no scores.
-4. Unpublish an old separate assignment only if it has no grades and students don't turn work in to it. Leave the rest as they are, and list them.
+4. Unpublish nothing. List each old separate assignment for me, with its grade count and whether students still turn work in to it. I'll decide later which to turn off.
 5. If any old assignment already has grades, don't move or combine them. List the students and scores, and I'll decide how they count toward the 100.
 6. Save, reload and read back each new assignment: name, points, category, due date, folder, link.
 

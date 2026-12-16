@@ -6,7 +6,7 @@
     {
       "id": "notes",
       "name": "Schoology slide Notes",
-      "matches": "A weekly lesson assignment whose Schoology name ends `_F` or `_S`, for example `Wk 13 · Blood Evidence (Part 1)_F`, turned in natively in Schoology: Forensics, A&P, and Biology before Cycle 09. A Biology Lesson Host cycle, Cycle 09 on, is never Notes, even when its Schoology name ends `_F` or `_S`. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
+      "matches": "A weekly lesson assignment whose Schoology name ends `_F` or `_S`, for example `Wk 13 · Blood Evidence (Part 1)_F`, turned in natively in Schoology: Forensics, A&P, and Biology before Cycle 09. Since 2026-12-16, also the student deck turned in to a one-per-lesson Forensics or A&P assignment, scored as its notes part. A Biology Lesson Host cycle, Cycle 09 on, is never Notes, even when its Schoology name ends `_F` or `_S`. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)).",
       "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
       "stages": [
         {
