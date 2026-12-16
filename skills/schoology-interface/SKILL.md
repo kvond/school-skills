@@ -254,6 +254,11 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
      holds the same roster (Katherine, December 16, 2026: "you don't need to read infinite campus -
      the same roster information is in schoology note it"). This holds for every roster, the B4
      Study Hall tab of her Rosters sheet included. A student on the Inactive list has left.
+   - **Biology this year is the A-day section only** (Katherine, December 16, 2026: "I only have
+     A day this year"). There is no B-day Biology section in 2026-27. A B-day Biology tab, file or
+     student is from last year: never build a roster, a growth record or a report from it. Any job
+     that lists a class's students (growth reports, printables, notes) takes them from this year's
+     Schoology section, not from older Drive folders or records.
    - **Compare** them with the section's course tab in the Grading Checklist (`Student` column,
      `Last, First`) and its tab in the CSV Upload (`email`, `unique_user_id`, `first_name`,
      `last_name`, `section`). Match by Schoology ID where the tab has one, otherwise by first and
