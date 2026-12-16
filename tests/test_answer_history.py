@@ -171,14 +171,18 @@ def test_comment_reply_rows_do_not_break_planning_and_must_be_well_formed():
     # Katherine, 2026-12-16: "Read replies too". Reply rows share the tab but are never baselines.
     first = saved()
     reply = dict.fromkeys(history.HEADERS, '')
-    reply.update({'Event key':'reply:fictional-comment:fictional-reply','Entry type':'comment reply',
-                  'Revised answer':'Because the blood dried first.'})
+    reply.update({'Event key':'reply:same-copy:fictional-comment:fictional-reply','Entry type':'comment reply',
+                  'Revised answer':'Because the blood dried first.','Student key':'fictional-001',
+                  'Course':'Forensics','Section':'fictional-section','Baseline key':first[2],
+                  'Question code':'NOTES:FW14:CA2-Q','Source file':'same-copy'})
     reply_row = [reply[h] for h in history.HEADERS]
     plan = history.plan([item()], readback([first, reply_row]))
     assert plan['counts'] == {'planned':0,'skipped':1,'held':0}
     plan = history.plan([revision()], readback([first, reply_row]))
     assert plan['counts']['planned'] == 1
-    for bad in ({'Event key':'fictional-comment'}, {'Revised answer':'  '}):
+    for bad in ({'Event key':'fictional-comment'}, {'Revised answer':'  '}, {'Student key':''},
+                {'Event key':'reply:other-copy:fictional-comment:fictional-reply'},
+                {'Event key':'reply:same-copy::fictional-reply'}):
         broken = dict(reply, **bad)
         try:
             history.plan([item()], readback([first, [broken[h] for h in history.HEADERS]]))

@@ -101,7 +101,10 @@ def history_index(history):
         if row['Entry type'] == 'comment reply':
             # A student's reply to a revision comment (Katherine, 2026-12-16: "Read replies too").
             # The run appends these itself; they are growth evidence, never a baseline or comparison.
-            if not event.startswith('reply:') or not row['Revised answer'].strip():
+            parts = event.split(':')
+            needed = ('Revised answer', 'Student key', 'Course', 'Section', 'Baseline key', 'Question code', 'Source file')
+            if (len(parts) != 4 or parts[0] != 'reply' or not all(parts[1:]) or parts[1] != row['Source file'] or
+                    any(not row[h].strip() for h in needed)):
                 raise ValueError('comment reply readback mismatch')
             replies.add(event)
             continue
