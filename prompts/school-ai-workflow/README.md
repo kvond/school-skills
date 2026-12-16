@@ -23,7 +23,7 @@ that account is what actually runs.
 | 16 | [Image set for one VT deck](16-gemini-deck-images.md) | School Gemini | When a deck job needs images |
 | 17 | [Video notes with a timestamp for each point](17-gemini-video-notes.md) | School Gemini | When a guide or deck draws on a video |
 | 18 | [NotebookLM notebook for one unit](18-gemini-notebooklm-unit.md) | School Gemini | Before the unit's first Teacher Guide |
-| 19 | [Make Cycle 10's one 100-point assignment](19-cycle-10-one-assignment.md) | Claude extension in the Chrome signed in to Red Clay Schoology | Once, when Katherine pastes it (Dec 16, 2026) |
+| 19 | [One 100-point assignment per lesson, all classes](19-cycle-10-one-assignment.md) | Claude extension in the Chrome signed in to Red Clay Schoology | Once, when Katherine pastes it (Dec 16, 2026) |
 | — | [Schoology: Import CSV](schoology-import-csv.md) (drafted December 1, 2026) | Retired 2026-12-03 | History only; now the morning Chrome run, [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) |
 
 Limits every prompt keeps:

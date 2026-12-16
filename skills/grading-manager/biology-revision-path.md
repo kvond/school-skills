@@ -6,6 +6,8 @@ Traced December 3, 2026 against `main` of kvond/school-skills (commit `b3c6055`)
 
 ## Three kinds of revision, kept apart
 
+From Cycle 10 on, the destinations in this table are part columns of the cycle's one assignment ([Katherine's decision, December 16, 2026](#katherines-decision-december-16-2026)).
+
 A follow-up is the question the Lesson Host posts under a student's answer. It is a feedback suggestion, not a revision. A revision is the student's own new text, saved by the student.
 
 | Kind | Where it is saved | What it earns under current rules | Rule |
@@ -38,7 +40,7 @@ Write the output only to approved private school storage. It holds student IDs a
 
 ## Katherine's decision, December 16, 2026
 
-From Cycle 10 on, every graded part of a Biology cycle goes into one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"). The cycle's typed revisions and its Revision Paper are parts of that score, counted on the Grading Checklist's Biology tab, not in a `_S` or `Cycle NN · Revision Paper` column. How the parts add up: [one assignment per cycle](../scheduled-school-work/lesson-host-to-schoology.md#one-assignment-per-cycle-from-cycle-10-on). The December 10 decision below still holds for Cycle 09.
+From Cycle 10 on, every graded part of a Biology cycle goes into one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"). The cycle's typed revisions and its Revision Paper are parts of that score, in part columns of the CSV Upload, not in a `_S` or `Cycle NN · Revision Paper` column. How the parts add up: [one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md). The table above and the December 10 decision below still hold for Cycle 09.
 
 ## Katherine's decision, December 10, 2026
 

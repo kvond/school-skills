@@ -2,13 +2,13 @@
 
 # Grading Manager stages
 
-Generated from [stages.json](stages.json) (version 1, updated 2026-12-15). Do not edit this page by hand: change stages.json, then run `python3 skills/grading-manager/scripts/grading_manager.py render`.
+Generated from [stages.json](stages.json) (version 1, updated 2026-12-16). Do not edit this page by hand: change stages.json, then run `python3 skills/grading-manager/scripts/grading_manager.py render`.
 
 Each row is one stage, in order. Find the latest stage whose evidence you can see, then do the next one only if you own it. How to use this page is in [SKILL.md](SKILL.md).
 
 ## Schoology slide Notes
 
-Kind `notes`. A weekly lesson assignment whose Schoology name ends `_F` or `_S`, for example `Wk 13 · Blood Evidence (Part 1)_F`, turned in natively in Schoology: Forensics, A&P, and Biology before Cycle 09. A Biology Lesson Host cycle, Cycle 09 on, is never Notes, even when its Schoology name ends `_F` or `_S`. [Governing rule](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
+Kind `notes`. A weekly lesson assignment whose Schoology name ends `_F` or `_S`, for example `Wk 13 · Blood Evidence (Part 1)_F`, turned in natively in Schoology: Forensics, A&P, and Biology before Cycle 09. A Biology Lesson Host cycle, Cycle 09 on, is never Notes, even when its Schoology name ends `_F` or `_S`. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). [Governing rule](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
 
 | Stage | Evidence: where | Evidence: must show | Next action | Owner | Destination | Reopen to verify | Receipt | Rule |
 |---|---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ After the last stage: Done. Katherine reviews posted grades afterward and may as
 
 ## Biology Lesson Host first answers
 
-Kind `lesson_host_first_answers`. Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day. Cycle 09 goes into the Schoology columns named `Cycle NN · <title> (Day N)`; from Cycle 10 on, each day score is a part of the cycle's one 100-point `Cycle NN · <title>` assignment (Katherine, 2026-12-16). Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2. [Governing rule](../scheduled-school-work/lesson-host-to-schoology.md#the-steps).
+Kind `lesson_host_first_answers`. Biology, Cycle 09 on: notes answers students save on the Lesson Host, scored per taught day. Cycle 09 goes into the Schoology columns named `Cycle NN · <title> (Day N)`; from Cycle 10 on, each day score is a 10-point part in its CSV Upload part column, and only the cycle's combined 100-point `Cycle NN · <title>` score is staged and imported (Katherine, 2026-12-16; one-assignment-per-lesson.md in scheduled-school-work). Never into the cycle's `_F` or `_S` column. Which cycles a sweep checks is set by intake step 2. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). [Governing rule](../scheduled-school-work/lesson-host-to-schoology.md#the-steps).
 
 | Stage | Evidence: where | Evidence: must show | Next action | Owner | Destination | Reopen to verify | Receipt | Rule |
 |---|---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ After the last stage: Done. Katherine reviews posted grades afterward and may as
 
 ## Biology Lesson Host inline revisions
 
-Kind `lesson_host_inline_revisions`. Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. [Governing rule](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision).
+Kind `lesson_host_inline_revisions`. Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). [Governing rule](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision).
 
 | Stage | Evidence: where | Evidence: must show | Next action | Owner | Destination | Reopen to verify | Receipt | Rule |
 |---|---|---|---|---|---|---|---|---|
@@ -47,7 +47,7 @@ After the last stage: Done. Katherine reviews posted grades afterward and may as
 
 ## Paper revisions
 
-Kind `paper_revisions`. A Revision Paper: the printed student-feedback paper (a Google Doc when the cloud run writes it, otherwise a PDF) with a targeted revision question and writing room, handed out, written on by the student, collected and scanned into SCANS. Any course. Kept apart from typed Lesson Host revisions. [Governing rule](../student-feedback/SKILL.md).
+Kind `paper_revisions`. A Revision Paper: the printed student-feedback paper (a Google Doc when the cloud run writes it, otherwise a PDF) with a targeted revision question and writing room, handed out, written on by the student, collected and scanned into SCANS. Any course. Kept apart from typed Lesson Host revisions. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). [Governing rule](../student-feedback/SKILL.md).
 
 | Stage | Evidence: where | Evidence: must show | Next action | Owner | Destination | Reopen to verify | Receipt | Rule |
 |---|---|---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ After the last stage: Done. Katherine reviews posted grades afterward and may as
 
 ## Completion work
 
-Kind `completion`. Every other assignment, in every course: worksheets, case studies, labs, webquests, review activities and other written work, turned in natively in Schoology or returned on paper to SCANS. Not Crime Scene Processing, which Katherine grades herself, and never Sage Modeling, which is dropped. [Governing rule](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
+Kind `completion`. Every other assignment, in every course: worksheets, case studies, labs, webquests, review activities and other written work, turned in natively in Schoology or returned on paper to SCANS. Not Crime Scene Processing, which Katherine grades herself, and never Sage Modeling, which is dropped. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). [Governing rule](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
 
 | Stage | Evidence: where | Evidence: must show | Next action | Owner | Destination | Reopen to verify | Receipt | Rule |
 |---|---|---|---|---|---|---|---|---|

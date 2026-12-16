@@ -1,0 +1,59 @@
+# One Schoology assignment per lesson, all classes
+
+Katherine, December 16, 2026, in her Claude Duet main chat:
+
+- "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"
+- "also update relevant skills in github"
+- "do it for ALL assignments moving forward in all classes"
+
+This page is the rule. Other skills point here.
+
+## What a lesson is
+
+- **Biology:** one cycle, from Cycle 10 on: `Cycle NN · <title>`, such as `Cycle 10 · Enzymes`. Cycle 09 keeps its day columns.
+- **A&P and Forensics:** one lesson as the Agenda names it, such as `Wk 15 · DNA Profiling`, from the first lesson whose Schoology items were not yet made on December 16, 2026. Lessons made before then keep their items unless Katherine merges them.
+
+## The one assignment
+
+- 100 points, in the Formative grading category, in every section that has the lesson.
+- Named as above. If Schoology already has the assignment under another name she gave it, use that exact name everywhere.
+- Due date: the lesson's last class day for that section on the Agenda.
+- It carries the lesson's student page: the Lesson Host page for Biology, the lesson's student deck as its Google Drive file for A&P and Forensics ([schoology-interface §3](../schoology-interface/SKILL.md#3-create-a-lessons-assignment)).
+- No separate Schoology item is made for any part: no `_F`, `_S`, day, lab, activity or Revision Paper column.
+
+## How the parts make the 100
+
+Default until Katherine answers, December 16, 2026 ([open decision](../grading-manager/OPEN-WORK.md#decisions-only-katherine-can-make)):
+
+- Every graded part keeps its own points: a notes deck or a Biology notes day (10 each), a lab, an activity, the lesson's revisions.
+- Score = points earned ÷ points possible on the required parts × 100, rounded to the nearest tenth.
+- Extra credit, such as a Revision Paper, adds earned points only. The score stops at 100.
+- Each piece of work counts once. Where an old item and a part hold the same work (for example an old `_F` notes score and Biology's notes days), keep the higher and count it once.
+
+## Where the parts are kept
+
+- In the Schoology CSV Upload, on the class's tab: one column per part, titled `<part> (part of <assignment>)`. These columns are never imported.
+- One more column, titled with the assignment's exact Schoology name, holds the combined score. Only that column is imported.
+- The Grading Checklist class tabs stay links only, as [intake](SKILL.md#schoology-submission-intake-and-csv-staging) says.
+
+## When it posts
+
+- In the first morning Loop 2 cloud run after the due date, once every part's day has ended. The cloud run stages it; UD Chrome imports it.
+- That run is also the zero: a student with nothing done gets 0, upgradable if the work comes in within 2 weeks (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks").
+- Later work and revisions raise it. Never lower it.
+- Before then, parts are counted in the CSV Upload only. Nothing partial goes into Schoology.
+
+## Old separate items
+
+- Items made before December 16 keep their scores, and those scores are parts.
+- Turning an old item off (unpublishing it, or its own Schoology setting that stops it counting) waits for Katherine's yes. Ask it once the combined score is posted and read back.
+- Never unpublish an item students still turn work into.
+- Never delete an assignment or a score without her yes.
+
+## Turn-ins
+
+- A part that needs its own Schoology turn-in (a second Google copy, a lab file) is held until Katherine says where students turn it in ([open decision](../grading-manager/OPEN-WORK.md#decisions-only-katherine-can-make)). The run names the held part.
+
+## Not in force yet
+
+Katherine said that later every other Biology assignment will be summative. Change nothing for it until she says so.
