@@ -158,7 +158,7 @@ Label “POSSIBLE SHARED/COPIED LANGUAGE — TEACHER REVIEW.” Similarity does 
 **A pasted-back question or "idk" is not an answer** (Katherine, 2026-12-17: "tell them why an answer was not accepted and idk counts as a no answer"). Every class: Biology follow-ups and Forensics and A&P Slides comments. The API paper scripts (`batch_feedback.py`, `SlidesFeedbackTest.gs`) still treat "idk" as a blank until they are changed.
 
 - **What counts:** the answer is the question pasted back (all or most of it), or "idk", "I don't know" or the like, with nothing else.
-- **No credit.** It counts as not answered wherever answers are counted: Notes, Lesson Host day scores, typed revisions and completion scores. For rating, it is Evidence unavailable. `revision_scores.py` already leaves these out of Biology day and revision counts.
+- **No credit.** It counts as not answered wherever answers are counted: Notes, Lesson Host day scores, typed revisions and completion scores. For rating, it is Evidence unavailable. `revision_scores.py` leaves these out of Biology day and revision counts; a real answer typed after the note counts as the first answer, as a later answer replaces a 0.
 - **No Copy Report.** Pasting the question back is not copying a source or a classmate.
 - **Say why.** The note or comment says in one short sentence why the answer was not accepted, then asks for an answer in the student's own words. No quote of the pasted question. Same limits as any note: under 45 words, no dashes. A Slides slide with such an answer still gets this comment, with its closing line. For example:
   - `{first_name}, your answer repeats the question, so it doesn't count yet. Can you answer it in your own words?`

@@ -115,7 +115,9 @@ NO_ANSWER_WORDS = {"idk", "i dk", "i dont know", "i do not know", "dont know", "
 
 
 def _norm_words(text):
-    text = str(text or "").lower().replace("\u2019", "'").replace("'", "")
+    text = str(text or "").lower()
+    for mark in ("\u2019", "\u2018", "\u02bc", "`", "'"):
+        text = text.replace(mark, "")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
 
 
@@ -128,7 +130,10 @@ def not_an_answer(answer, *questions):
         return True
     for question in questions:
         q = _norm_words(question)
-        if len(q) >= 12 and SequenceMatcher(None, words, q).ratio() >= 0.9:
+        # A pasted question adds no word the question lacks, so a filled-in
+        # blank or a "Yes, ..." answer keeps its credit.
+        if (len(q) >= 12 and set(words.split()) <= set(q.split())
+                and SequenceMatcher(None, words, q).ratio() >= 0.9):
             return True
     return False
 
@@ -384,6 +389,7 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
     page_revised = set()            # (sid, code)
     unknown_versions = 0
     not_answers = 0
+    first_not_answer = set()
     for r in rows:
         sid, code = r["Unique User ID"].strip(), r["Response code"].strip()
         if not sid or not code:
@@ -394,10 +400,11 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             students[sid] = r["Section"].strip()
         version = " ".join(r["Version"].strip().lower().split())
         has_text = bool(r["Answer text"].strip())
-        if has_text and code in scored and not_an_answer(
-                r["Answer text"], scored[code].get("q", ""), r.get("Question text", "")):
+        if has_text and code in scored and not_an_answer(r["Answer text"], scored[code].get("q", "")):
             has_text = False
             not_answers += 1
+            if FIRST_RE.match(version):
+                first_not_answer.add((sid, code))
             checks.append("row %d: answer is \"idk\" or the question pasted back; counted as not answered" %
                           (r["_order"] + 2))
         if code in scored and r["Day"].strip() and r["Day"].strip() != scored[code]["day"]:
@@ -415,6 +422,15 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             unknown_versions += 1
             checks.append("row %d: Version %r is not a Lesson Host answer version; not counted" %
                           (r["_order"] + 2, r["Version"].strip()))
+
+    # A real answer typed after an "idk" or pasted question (the note asks for
+    # one) is that question's first answer, not a revision: a later answer
+    # replaces a 0 (lesson-host-to-schoology.md; Katherine, 2026-12-17).
+    late = {p for p in page_revised if p in first_not_answer and p not in first_answered}
+    for pair in sorted(late):
+        first_answered.add(pair)
+        page_revised.discard(pair)
+        checks.append("a real answer saved after \"idk\" or a pasted question; counted as the first answer")
 
     # Revision scope: scored NOTES: questions that are conceptual.
     if conceptual is not None:
