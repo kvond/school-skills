@@ -49,6 +49,66 @@ class FirstAnswerDayScores(unittest.TestCase):
         self.assertTrue(all(r["Status"] == rs.HELD_REVISION for r in result["revision"]))
         self.assertEqual(result["summary"]["first_answer_scores"], 9)
 
+    def test_idk_or_pasted_question_is_not_an_answer(self):
+        # Katherine, 2026-12-17: "idk counts as a no answer".
+        self.assertTrue(rs.not_an_answer("IDK", "Fictional scored question 1A."))
+        self.assertTrue(rs.not_an_answer("i don\u2019t know.", ""))
+        self.assertTrue(rs.not_an_answer("fictional scored question 1A", "Fictional scored question 1A."))
+        self.assertFalse(rs.not_an_answer("Fictional answer.", "Fictional scored question 1A."))
+        self.assertFalse(rs.not_an_answer("", "Fictional scored question 1A."))
+        self.assertFalse(rs.not_an_answer("I don't know, but the cell gets bigger.", ""))
+        self.assertTrue(rs.not_an_answer("I don\u2018t know", ""))
+        # A filled-in blank or a yes/no answer that reuses the question keeps credit.
+        self.assertFalse(rs.not_an_answer("osmosis is the diffusion of water", "Osmosis is the diffusion of ____."))
+        self.assertFalse(rs.not_an_answer("A new variant can be transmitted to a child through sexual reproduction when in sperm",
+                                          "A new variant can be transmitted to a child through sexual reproduction when ____________."))
+        self.assertFalse(rs.not_an_answer("Yes, enzymes speed up reactions by lowering activation energy.",
+                                          "Do enzymes speed up reactions by lowering activation energy?"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "answers.csv"
+            with open(ANSWERS, encoding="utf-8") as src:
+                rows = list(csv.DictReader(src))
+                fields = list(rows[0].keys())
+            for r in rows:
+                if r["Unique User ID"] == "FAKE-0001" and r["Response code"] == "NOTES:C99:D1-A":
+                    r["Answer text"] = "idk"
+                if r["Unique User ID"] == "FAKE-0001" and r["Response code"] == "NOTES:C99:D1-B":
+                    r["Answer text"] = "Fictional scored question 1B."
+            with open(path, "w", encoding="utf-8", newline="") as out:
+                writer = csv.DictWriter(out, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+            scored, checks = rs.read_questions(QUESTIONS)
+            result = rs.compute(rs.read_answers(path), scored, "c99", TAUGHT, POINTS,
+                                conceptual=rs.read_conceptual(CONCEPTUAL), question_checks=checks)
+        row = cell(result["first"], "FAKE-0001", "Day 1")
+        self.assertEqual(row["Answered"], 1)
+        self.assertEqual(result["summary"]["rows_not_an_answer"], 2)
+
+    def test_real_answer_after_idk_counts_as_the_first_answer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "answers.csv"
+            with open(ANSWERS, encoding="utf-8") as src:
+                rows = list(csv.DictReader(src))
+                fields = list(rows[0].keys())
+            late = None
+            for r in rows:
+                if (late is None and r["Unique User ID"] == "FAKE-0001" and r["School year"] == "2026-27"
+                        and r["Response code"] == "NOTES:C99:D1-A" and r["Version"] == "first answer"):
+                    r["Answer text"] = "idk"
+                    late = dict(r, Version="revision 1", **{"Saved at": "2026-12-01T15:00:00Z",
+                                                            "Answer text": "Fictional later answer."})
+            rows.append(late)
+            with open(path, "w", encoding="utf-8", newline="") as out:
+                writer = csv.DictWriter(out, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+            scored, checks = rs.read_questions(QUESTIONS)
+            result = rs.compute(rs.read_answers(path), scored, "c99", TAUGHT, POINTS,
+                                conceptual=rs.read_conceptual(CONCEPTUAL), question_checks=checks)
+        self.assertEqual(cell(result["first"], "FAKE-0001", "Day 1")["Answered"], 3)
+        self.assertTrue(any("counted as the first answer" in c for c in result["checks"]))
+
     def test_revision_row_does_not_raise_a_day_score(self):
         # FAKE-0002: 2 of 3 first answers, one saved again, one revision row.
         row = cell(run()["first"], "FAKE-0002", "Day 1")
