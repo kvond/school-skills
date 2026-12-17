@@ -205,3 +205,11 @@ def test_feedback_column_is_last_and_not_hashed():
     row = dict(zip(history.HEADERS, posted['append_rows'][0]['values']))
     assert row['Feedback'] == with_fb['feedback']
     assert row['Baseline hash'] == dict(zip(history.HEADERS, plain['append_rows'][0]['values']))['Baseline hash']
+
+
+def test_feedback_must_be_text_and_old_rows_still_read():
+    bad = item(); bad['feedback'] = ['not text']
+    assert history.plan([bad], readback([]))['holds']
+    first = history.plan([item()], readback([]))['append_rows'][0]['values']
+    replay = history.plan([item()], readback([first[:-1]]))  # a 25-value row from before Feedback
+    assert replay['counts'] == {'planned': 0, 'skipped': 1, 'held': 0}
