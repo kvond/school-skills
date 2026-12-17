@@ -49,6 +49,35 @@ class FirstAnswerDayScores(unittest.TestCase):
         self.assertTrue(all(r["Status"] == rs.HELD_REVISION for r in result["revision"]))
         self.assertEqual(result["summary"]["first_answer_scores"], 9)
 
+    def test_idk_or_pasted_question_is_not_an_answer(self):
+        # Katherine, 2026-12-17: "idk counts as a no answer".
+        self.assertTrue(rs.not_an_answer("IDK", "Fictional scored question 1A."))
+        self.assertTrue(rs.not_an_answer("i don\u2019t know.", ""))
+        self.assertTrue(rs.not_an_answer("fictional scored question 1A", "Fictional scored question 1A."))
+        self.assertFalse(rs.not_an_answer("Fictional answer.", "Fictional scored question 1A."))
+        self.assertFalse(rs.not_an_answer("", "Fictional scored question 1A."))
+        self.assertFalse(rs.not_an_answer("I don't know, but the cell gets bigger.", ""))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "answers.csv"
+            with open(ANSWERS, encoding="utf-8") as src:
+                rows = list(csv.DictReader(src))
+                fields = list(rows[0].keys())
+            for r in rows:
+                if r["Unique User ID"] == "FAKE-0001" and r["Response code"] == "NOTES:C99:D1-A":
+                    r["Answer text"] = "idk"
+                if r["Unique User ID"] == "FAKE-0001" and r["Response code"] == "NOTES:C99:D1-B":
+                    r["Answer text"] = "Fictional scored question 1B."
+            with open(path, "w", encoding="utf-8", newline="") as out:
+                writer = csv.DictWriter(out, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+            scored, checks = rs.read_questions(QUESTIONS)
+            result = rs.compute(rs.read_answers(path), scored, "c99", TAUGHT, POINTS,
+                                conceptual=rs.read_conceptual(CONCEPTUAL), question_checks=checks)
+        row = cell(result["first"], "FAKE-0001", "Day 1")
+        self.assertEqual(row["Answered"], 1)
+        self.assertEqual(result["summary"]["rows_not_an_answer"], 2)
+
     def test_revision_row_does_not_raise_a_day_score(self):
         # FAKE-0002: 2 of 3 first answers, one saved again, one revision row.
         row = cell(run()["first"], "FAKE-0002", "Day 1")
