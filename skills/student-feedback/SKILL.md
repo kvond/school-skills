@@ -163,7 +163,7 @@ Label “POSSIBLE SHARED/COPIED LANGUAGE — TEACHER REVIEW.” Similarity does 
 - **Say why.** The note or comment says in one short sentence why the answer was not accepted, then asks for an answer in the student's own words. No quote of the pasted question. Same limits as any note: under 45 words, no dashes. A Slides slide with such an answer still gets this comment, with its closing line. For example:
   - `{first_name}, your answer repeats the question, so it doesn't count yet. Can you answer it in your own words?`
   - `{first_name}, saying you don't know doesn't count as an answer yet. Can you answer in your own words, starting with [lesson word]?`
-- This replaces the "one easy way in" for these two cases, also where lesson-host `voice.md` still says otherwise. A blank answer keeps its usual question.
+- This replaces the "one easy way in" for these two cases. Lesson-host `voice.md` says the same once lesson-host PR 21 is merged; until then this rule wins. A blank answer keeps its usual question.
 
 **Possible AI/web/borrowed language**
 Compare with established prior writing only when sufficient evidence exists. Consider multiple signals together: major style/complexity/vocabulary change; generic definitions disconnected from the case; sophisticated terms without the relationship; unsupported conceptual jumps; close match to identifiable lesson/web text; radically different revision language; formulaic patterns. Grammar, spelling, brevity, improvement or a single unusual phrase is insufficient.
