@@ -194,3 +194,14 @@ def test_comment_reply_rows_do_not_break_planning_and_must_be_well_formed():
         raise AssertionError('duplicate reply row accepted')
     except ValueError:
         pass
+
+
+def test_feedback_column_is_last_and_not_hashed():
+    assert history.HEADERS[-1] == 'Feedback' and len(history.HEADERS) == 26
+    assert 'Feedback' not in history.BASE_FIELDS
+    plain = history.plan([item()], readback([]))
+    with_fb = item(); with_fb['feedback'] = 'Can you say the same thing using the word mist?'
+    posted = history.plan([with_fb], readback([]))
+    row = dict(zip(history.HEADERS, posted['append_rows'][0]['values']))
+    assert row['Feedback'] == with_fb['feedback']
+    assert row['Baseline hash'] == dict(zip(history.HEADERS, plain['append_rows'][0]['values']))['Baseline hash']

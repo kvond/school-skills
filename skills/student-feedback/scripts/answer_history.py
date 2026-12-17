@@ -15,11 +15,11 @@ HEADERS = ['Event key', 'Entry type', 'Baseline key', 'Baseline hash', 'Student 
            'First answer', 'Revised answer', 'What changed', 'Source file',
            'Source revision', 'Source read at', 'Template binding', 'Native selectors',
            'Answer hash', 'First graded at', 'Compared at', 'Evidence status',
-           'Review status', 'Source evidence']
+           'Review status', 'Source evidence', 'Feedback']
 CODE = re.compile(r'(NOTES|DRAFT|OPTIONAL|BANK|CHALLENGE):([^:\]\s]+):([^:\]\r\n]+)\Z')
 HASH = re.compile(r'[a-f0-9]{64}\Z')
 BASE_FIELDS = [h for h in HEADERS if h not in {'Event key', 'Baseline hash',
-              'Revised answer', 'What changed', 'Compared at', 'Review status'}]
+              'Revised answer', 'What changed', 'Compared at', 'Review status', 'Feedback'}]
 
 
 class Hold(ValueError):
@@ -195,6 +195,10 @@ def make_row(item, first):
                 'Native selectors': packed(item['native_selectors']), 'Answer hash': sha(raw),
                 'Evidence status': item['evidence_status'],
                 'Source evidence': packed({'assignment_pair': item['assignment_pair'], 'source': source, 'timing': timing})})
+    feedback = item.get('feedback', '')
+    if not isinstance(feedback, str):
+        raise Hold('feedback must be the posted comment text')
+    row['Feedback'] = feedback  # same text as Submission audit column M; never hashed
     if mode == 'first':
         if (timing.get('stage') != 'first_grading' or timing.get('prior_grading_exists') is not False or
                 timing.get('feedback_or_revision_started') is not False):

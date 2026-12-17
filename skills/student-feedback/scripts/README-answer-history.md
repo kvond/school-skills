@@ -16,11 +16,13 @@ Before applying a plan, re-read the intended tab and reconcile its event/baselin
 
 ## Fixed tab contract
 
-The tab has these exact 25 columns in this order:
+The tab has these exact 26 columns in this order:
 
 ```text
-Event key | Entry type | Baseline key | Baseline hash | Student key | Course | Section | Assignment pair | Question code | Slide | Prompt | First answer | Revised answer | What changed | Source file | Source revision | Source read at | Template binding | Native selectors | Answer hash | First graded at | Compared at | Evidence status | Review status | Source evidence
+Event key | Entry type | Baseline key | Baseline hash | Student key | Course | Section | Assignment pair | Question code | Slide | Prompt | First answer | Revised answer | What changed | Source file | Source revision | Source read at | Template binding | Native selectors | Answer hash | First graded at | Compared at | Evidence status | Review status | Source evidence | Feedback
 ```
+
+**Prompt and Feedback are always filled** (Katherine, 2026-12-17: "yes I'd rather you put in both places"). Prompt is the question text as it reads on the slide, never left blank or replaced by a note that it wasn't copied. Feedback is the Slides comment text exactly as posted for that question, the same text Submission audit keeps in its Comment text; pass it as the item's optional `feedback` string, or write it into that row's Feedback cell right after the comment posts. Feedback is left out of the baseline hash and the comparison key, so adding it never changes a saved baseline. A row with no comment (a verified blank, for example) leaves Feedback empty.
 
 The baseline key hashes student key, course, section, the verified first/revision assignment pair's key and IDs, and the full canonical question code. Source revision is evidence, not part of that identity. `NOTES:FW14:CA2-Q` and `NOTES:FW15:CA2-Q` stay distinct; so do different response categories. A DRAFT field maps to a NOTES identity only through its explicit verified same-cycle/same-ID partner binding. Native slide and object/table selectors and assigned-template ID/revision/checksum remain in the row. All supplied binding, selector, source and timing metadata is retained in JSON cells.
 
@@ -29,7 +31,7 @@ The baseline key hashes student key, course, section, the verified first/revisio
 History input is an actual verified tab readback, not a guessed empty history:
 
 ```json
-{"tab":"Slides answer history","readback_verified":true,"headers":["the exact 25 headers above"],"rows":[]}
+{"tab":"Slides answer history","readback_verified":true,"headers":["the exact 26 headers above"],"rows":[]}
 ```
 
 Rows with Entry type `comment reply` (2026-12-16) are a student's reply to a revision comment, appended by the run itself with Event key `reply:<file id>:<comment id>:<reply id>`, the question's Student key, Course, Section, Baseline key, Question code and Source file, and the reply in Revised answer. The planner checks they are well formed and unique, then leaves them out of baselines and comparisons.
