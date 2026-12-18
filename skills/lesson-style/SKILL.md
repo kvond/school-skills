@@ -82,6 +82,8 @@ Decks and Lesson Host pages use **two different sets**. Use the set for what you
 
 - A TLDR at the top: critical aspect, what you're teaching, what you're teaching it with (Dec 2).
 
+- For her VT decks: a colored box per critical aspect, then one table per day in slide order, each slide linked. Her words: "I need to visually quickly get to the information I need to teach and workthrough the slides" (Dec 18). Details: [teacher-guide](../teacher-guide/SKILL.md#visual-and-it-follows-the-slides-katherine-2026-12-18).
+
 
 ## Lessons
 

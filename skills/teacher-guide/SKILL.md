@@ -52,6 +52,44 @@ Three lines, first thing under the title:
 
 - **With:** the phenomenon, demo, activity or sim she teaches it with.
 
+## Visual, and it follows the slides (Katherine, 2026-12-18)
+
+Her words, about the Cycle 10 VT guide: "sorry its too complicated - I don't
+clearly see the critical ascpects its too much text - remember I need to
+visually quickly get to the information I need to teach and workthrough the
+slides".
+
+How that applies to a guide for one of her VT decks. Where it differs from
+the rest of this skill, this section wins, because it is her newest word.
+
+- **Use the deck she teaches from.** Slide numbers and links come from the
+  LIVE deck that the Master Agenda names, not a draft or master copy. (The
+  Cycle 10 guide was hard to use partly because it followed an 82-slide draft.)
+
+- **Order:** last-checked lines (if any), title, where she starts today,
+  TLDR, the critical-aspect boxes, one table per day, then prep basics with no
+  links, then any stale-file list (§7) and sources read, so the slides come
+  before the shopping list. A unit's Day 1 overview,
+  when there is one, goes right after the TLDR.
+
+- **Answers and checks go in the rows.** The short answer, the likely
+  misconception and any science check sit in the row of the slide they belong
+  to.
+
+- **Critical aspects in colored boxes.** One box each: what changes, what
+  stays the same, the misconception to watch for. One color per aspect.
+
+- **Each day's table in slide order.** Columns: linked slide number, VT move,
+  what students should notice → the short answer, plus a likely misconception
+  or science check when there is one. Color each row with its
+  aspect's color. This replaces the per-aspect move lists in the next section
+  for these guides; the moves are the same, only grouped by slide.
+
+- **Where she starts today,** when the Agenda's schedule notes say where she
+  stopped.
+
+- **One line per cell.** No paragraphs anywhere.
+
 ## Critical aspects → Variation Theory questions (2026-12-04)
 
 In every lesson guide, give each critical aspect its own heading. State the
@@ -73,7 +111,7 @@ with one without evidence. Mark a missing planned move in one line; omit unused
 conditional moves. Keep this in the teacher guide, not on student slides.
 
 Refresh existing guides in place from the current linked lesson, not an old
-copy. Keep prep links and the brief at the top. Before delivery, open each
+copy. Keep prep links and the brief at the top (for her VT deck guides, see [Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18)). Before delivery, open each
 question link and compare the wording with the actual student prompt.
 For the move names and meanings, see [VT question types](../vt-skill/reference/01-words.md)
 and [Dynamic fusion](../vt-skill/reference/18-dynamic-fusion.md).
@@ -101,7 +139,7 @@ concise VT Questions Teaching Notes."
   misconception; an answer key matched to the actual slides; the what-if and
   conflict-case decision (vt-skill §17.7: say whether a real conflict case is used or
   intentionally absent); and science checks with slide numbers. Leave out slide-by-slide
-  narration and a Visibility section (Page, November 10).
+  narration (a one-line slide row is not narration) and a Visibility section (Page, November 10).
 - **Stale files** are listed for the drive tidy (§7).
 
 ## Unit opening: the Day 1 linked overview
@@ -208,9 +246,10 @@ stopped.
 
 - Every link opens the intended target. Check each one; list any that did not open.
 - For Katherine's own units, verify the Day 1 linked overview against the lesson divisions, and check that tentative choices and stale files are labeled separately.
-- Every critical aspect has its linked prompts grouped under the real moves, with combined prompts listed once under Together.
+- Every critical aspect has its linked prompts grouped under the real moves, with combined prompts listed once under Together. For her VT deck guides, check instead that every slide row is linked and colored by its aspect ([Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18)).
 - Every section has all the parts in §2.4. A section without critical aspects or a
-  print/project line is not finished.
+  print/project line is not finished. (Her VT deck guides follow the checks in
+  [Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18) instead of this one and the Pick check below.)
 - Claims about the science or the software match the publisher's documents.
 - The prose reads as directions to a person: defined terms, full sentences, no
   metaphors where a domain term exists, no stacked hyphenated coinages, and
@@ -224,7 +263,7 @@ stopped.
 
 ## 5. Format and delivery
 
-When Katherine asks for a guide, deliver in her requested format and destination. Update an existing guide in place when requested. File names contain no parentheses. For her own decks the guide is a native Google Doc in the lesson's week or cycle folder, owned by the school account with sharing inherited from the folder; read it back after saving. Never leave it in the `ChatGPT` folder or at the top of My Drive ([where new school files are saved](../vt-skill/reference/04-organization.md#4c-where-new-school-files-are-saved-2026-11-29)). Do not turn it into slide-by-slide narration.
+When Katherine asks for a guide, deliver in her requested format and destination. Update an existing guide in place when requested. File names contain no parentheses. For her own decks the guide is a native Google Doc in the lesson's week or cycle folder, owned by the school account with sharing inherited from the folder; read it back after saving. Never leave it in the `ChatGPT` folder or at the top of My Drive ([where new school files are saved](../vt-skill/reference/04-organization.md#4c-where-new-school-files-are-saved-2026-11-29)). Do not turn it into slide-by-slide narration: a slide row is one line of what students should notice, as [Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18) says.
 
 ## 6. The failure this skill exists to prevent
 
