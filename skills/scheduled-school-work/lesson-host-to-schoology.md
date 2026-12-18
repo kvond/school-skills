@@ -19,6 +19,7 @@ From Cycle 10 on, each Biology cycle is one 100-point Formative Schoology assign
 
 - Each taught day's Lesson Host notes is a 10-point part, scored as in step 3 below.
 - Typed revisions and the end-of-cycle Revision Paper are parts too, not `_S` or `Cycle NN · Revision Paper` columns.
+- The typed-revision points are added to the notes days' points in the one score (Katherine, December 18, 2026: "so I am combining notes and revision of notes into ONE score so I want to add notes AND revisions together for points"). A revision never replaces or re-scores a day score ([notes and revisions add](one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)).
 - Cycle 09 keeps its day columns and the rest of this page as it was.
 
 ## Schoology columns
@@ -58,7 +59,7 @@ From Cycle 10 on, step 3 writes each day score to its part column in the CSV Upl
 4. **The higher score is kept.**
    - Who: the sweep, then the AI that runs the import. Owner: school-system-map.
    - Where: the sweep compares with the value already in that `Schoology CSV Upload` column. At import, Preview shows Schoology's current score.
-   - How: keep the higher one, and leave out any row that would lower a score. An existing 0 is a placeholder and gets replaced. If the scales differ and it can't tell which is higher, hold that score.
+   - How: keep the higher one, and leave out any row that would lower a score. An existing 0 is a placeholder and gets replaced. If the scales differ and it can't tell which is higher, hold that score. From Cycle 10 on, this compares the cycle's combined score with the score Schoology holds; it never compares the notes part with the revision part, which add.
 
 5. **The sweep stages a Ready batch.**
    - Who: the sweep. Owner: school-system-map.

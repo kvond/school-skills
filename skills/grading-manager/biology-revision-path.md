@@ -40,7 +40,7 @@ Write the output only to approved private school storage. It holds student IDs a
 
 ## Katherine's decision, December 16, 2026
 
-From Cycle 10 on, every graded part of a Biology cycle goes into one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"). The cycle's typed revisions and its Revision Paper are parts of that score, in part columns of the CSV Upload, not in a `_S` or `Cycle NN · Revision Paper` column. How the parts add up: [one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md). The table above and the December 10 decision below still hold for Cycle 09.
+From Cycle 10 on, every graded part of a Biology cycle goes into one Schoology assignment, `Cycle NN · <title>`, 100 points, Formative (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"). The cycle's typed revisions and its Revision Paper are parts of that score, in part columns of the CSV Upload, not in a `_S` or `Cycle NN · Revision Paper` column. How the parts add up: [one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md). The cycle's typed-revision points are added to its notes days' points, never in place of them (Katherine, December 18, 2026: "so I am combining notes and revision of notes into ONE score so I want to add notes AND revisions together for points"; [notes and revisions add](../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)). The table above and the December 10 decision below still hold for Cycle 09.
 
 ## Katherine's decision, December 10, 2026
 
