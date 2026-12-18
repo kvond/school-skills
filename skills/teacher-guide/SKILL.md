@@ -59,19 +59,29 @@ clearly see the critical ascpects its too much text - remember I need to
 visually quickly get to the information I need to teach and workthrough the
 slides".
 
-- **Build from the deck she teaches from.** Check the slide count and slide ids
-  against the LIVE deck named on the Master Agenda, not a draft or master copy.
+How that applies to a guide for one of her VT decks. Where it differs from
+the sections below, this section wins, because it is her newest word.
 
-- **Critical aspects first, in colored boxes.** One box each: what changes,
-  what stays the same, the misconception to watch for. One color per aspect.
+- **Use the deck she teaches from.** Slide numbers and links come from the
+  LIVE deck that the Master Agenda names, not a draft or master copy. (The
+  Cycle 10 guide was hard to use partly because it followed an 82-slide draft.)
 
-- **Then one table per day, in slide order.** Columns: linked slide number,
-  VT move, what students should notice → the short answer. Color each row
-  with its aspect's color.
+- **Order:** last-checked lines (if any), title, TLDR, the critical-aspect
+  boxes, one table per day, then prep basics with no links, so the slides come
+  before the shopping list.
 
-- **Mark where she starts today** from the Agenda's schedule notes.
+- **Critical aspects in colored boxes.** One box each: what changes, what
+  stays the same, the misconception to watch for. One color per aspect.
 
-- **One line per cell.** No paragraphs anywhere. Prep goes last.
+- **Each day's table in slide order.** Columns: linked slide number, VT move,
+  what students should notice → the short answer. Color each row with its
+  aspect's color. This replaces the per-aspect move lists in the next section
+  for these guides; the moves are the same, only grouped by slide.
+
+- **Where she starts today,** when the Agenda's schedule notes say where she
+  stopped.
+
+- **One line per cell.** No paragraphs anywhere.
 
 ## Critical aspects → Variation Theory questions (2026-12-04)
 
@@ -94,7 +104,7 @@ with one without evidence. Mark a missing planned move in one line; omit unused
 conditional moves. Keep this in the teacher guide, not on student slides.
 
 Refresh existing guides in place from the current linked lesson, not an old
-copy. Keep prep links and the brief at the top. Before delivery, open each
+copy. Keep prep links and the brief at the top (for her VT deck guides, see [Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18)). Before delivery, open each
 question link and compare the wording with the actual student prompt.
 For the move names and meanings, see [VT question types](../vt-skill/reference/01-words.md)
 and [Dynamic fusion](../vt-skill/reference/18-dynamic-fusion.md).
@@ -122,7 +132,7 @@ concise VT Questions Teaching Notes."
   misconception; an answer key matched to the actual slides; the what-if and
   conflict-case decision (vt-skill §17.7: say whether a real conflict case is used or
   intentionally absent); and science checks with slide numbers. Leave out slide-by-slide
-  narration and a Visibility section (Page, November 10).
+  narration (a one-line slide row is not narration) and a Visibility section (Page, November 10).
 - **Stale files** are listed for the drive tidy (§7).
 
 ## Unit opening: the Day 1 linked overview
