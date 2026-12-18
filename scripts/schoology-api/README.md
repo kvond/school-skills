@@ -15,9 +15,16 @@ Tested live 2026-12-18 on one A2 Forensics score that was already in Schoology (
 
 ## Using it in a run
 
+Since Katherine's 2026-12-18 pick ("Switch after merge"), `loop2 closure` posts each Ready batch this way ([schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-morning-chrome-run), step 1).
+
 1. Claim the Runs tab row, as for any import.
-2. Call `schoologyPostScores_(sectionId, assignmentTitle, [{school_uid, score}, ...])` (dry run) and compare the log with the Ready batch.
-3. Call it again with `{apply: true}`. Only rows reading `posted, read back X` count as posted; log them in the Posted log and mark the Ready batch.
+2. Open the [project editor](https://script.google.com/home/projects/1BFHZoVLphYSoF8T59oovcdmjEvYCX9fr526aqv9I02kan9iPhOl9-7OI/edit) in her Chrome signed in to Red Clay. Never open its Settings page: it shows the key and secret in plain text.
+3. Add a temporary file with one function that calls `schoologyPostScores_(sectionId, assignmentTitle, rows)`. `rows` is the batch's Unique User IDs and scores, `[{school_uid, score}, ...]`, copied from the verified CSV; one call per assignment column. `testListMySections` in `Code.gs` lists the section ids.
+4. Run it (dry run) and compare the Execution log with the Ready batch. Stop on any row the batch doesn't expect.
+5. Change the call to `{apply: true}` and run it once. Only rows reading `posted, read back X` count as posted; log them in the Posted log (Posted by `UD Chrome (Schoology API)`; rows reading `skipped: Schoology already holds X` count as `higher in Schoology` in its Notes) and mark the Ready batch. A row reading `NOT CONFIRMED` is never re-sent: read that gradebook cell first.
+6. Delete the temporary file and check the project holds only `Code.gs` and `Grades.gs`.
+
+If the project won't run, the key is refused, or an assignment isn't found by its exact title, import that batch with the CSV Import wizard instead and say why in the Posted log Notes. If an apply was already sent for the batch, first read its cells in the gradebook and import only the rows not yet posted, so nothing is sent twice.
 
 ## Key and secret
 
