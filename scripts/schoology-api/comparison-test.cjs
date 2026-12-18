@@ -59,6 +59,15 @@ const ctx = {
     assert.equal(gid, String(30 + idx));
     assert.equal(endpoint.searchParams.get('all_revisions'), '1');
     assert.notEqual(idx, 2, 'never assume Drive/LTI work is available through Dropbox');
+    if (mode === 'same-path-redirect' && idx === 0) return res(303, {}, {
+      Location: base + 'sections/10/submissions/30/?start=100&with_attachments=1'
+    });
+    if (mode === 'encoded-next' && idx === 0) return res(200, {
+      revision: [], links: { next: base + 'sections/10/submissions/30/?start=100&%61ll_revisions=0' }
+    });
+    if (mode === 'duplicate-next' && idx === 0) return res(200, {
+      revision: [], links: { next: base + 'sections/10/submissions/30/?start=100&start=101' }
+    });
     if (mode === 'auth' && idx === 0) return res(401, { detail: 'PRIVATE_MARKER' });
     if (mode === 'ambiguous' && idx === 0) return res(200, { revision: [{ uid: '777777' }] });
     if (mode === 'malformed' && idx === 0) return res(200, { revisions: [] });
@@ -92,13 +101,15 @@ config.sections.biology.baseline.activeMemberCount = 2;
 assert.deepEqual(run().sections[0].comparison, { status: 'mismatch', differences: ['activeMemberCount'] });
 delete config.sections.biology.baseline;
 assert.equal(run().sections[0].comparison.status, 'baseline_required');
-['auth', 'ambiguous', 'malformed', 'truncated', 'mapping'].forEach(next => {
+['auth', 'ambiguous', 'malformed', 'truncated', 'mapping', 'same-path-redirect', 'encoded-next', 'duplicate-next'].forEach(next => {
   mode = next;
   const before = calls.length;
   const b = run().sections[0];
   assert.equal(b.submissions.status, 'unverified');
   assert.equal(b.submissions.value, undefined);
-  if (next === 'mapping') assert.ok(!calls.slice(before).some(c => c.url.includes('/10/submissions/')));
+  const reads = calls.slice(before).filter(c => c.url.includes('/10/submissions/'));
+  if (next === 'mapping') assert.equal(reads.length, 0);
+  if (/redirect|next/.test(next)) assert.equal(reads.length, 1);
 });
 ['cross-redirect', 'cycle', 'page-cap'].forEach(next => {
   mode = next;
