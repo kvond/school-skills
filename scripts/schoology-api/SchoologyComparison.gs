@@ -86,6 +86,12 @@ function schoologyPilotList_(path, member, params) {
   for (var page = 0; next; page++) {
     if (page >= SCHOOLOGY_MAX_PAGES_) throw new Error('Pilot page limit reached.');
     var url = schoologyUrl_(next);
+    var queryNames = Object.create(null);
+    (url.split('?')[1] || '').split('&').filter(Boolean).forEach(function (part) {
+      var name = part.split('=')[0];
+      if (!/^[a-z_]+$/.test(name) || queryNames[name]) throw new Error('Invalid or duplicate pilot query name.');
+      queryNames[name] = true;
+    });
     // Reassert invariant filters when a pagination link carries only offset/limit.
     var required = (params || '').split('&').filter(Boolean);
     required.forEach(function (filter) {
