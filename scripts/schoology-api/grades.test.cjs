@@ -6,7 +6,7 @@ const gr = fs.readFileSync(__dirname + '/SchoologyGrades.gs', 'utf8');
 function world(opts = {}) {
   const calls = []; const props = { SCHOOLOGY_KEY: 'k', SCHOOLOGY_SECRET: 's' };
   // Gradebook state: enrollment id -> grade
-  const book = { '901': { grade: 50 }, '902': { grade: null }, '903': { grade: 0 }, '904': { grade: null, exception: 1 } };
+  const book = Object.assign({ '901': { grade: 50 }, '902': { grade: null }, '903': { grade: 0 }, '904': { grade: null, exception: 1 } }, opts.book || {});
   const enroll = [
     { id: '900', uid: '1', school_uid: 'T1', admin: '1', status: '1' },
     { id: '901', uid: '11', school_uid: 'S1', admin: '0', status: '1' },
@@ -35,7 +35,20 @@ function world(opts = {}) {
       }
       if (url.includes('/sections/77/assignments')) return r(200, { assignment: [{ id: '500', title: 'Lab A', max_points: '100' }, { id: '501', title: 'Dup', max_points: '10' }, { id: '502', title: 'Dup', max_points: '10' }], links: {} });
       if (url.includes('/sections/77/enrollments')) return r(200, { enrollment: enroll, links: {} });
-      if (url.includes('/sections/77/grades?assignment_id=500')) return r(200, { grades: { grade: Object.keys(book).map(e => Object.assign({ assignment_id: 500, enrollment_id: Number(e) }, book[e])) } });
+      if (url.includes('/sections/77/grades?assignment_id=500')) {
+        let rows = Object.keys(book).map(e => Object.assign({ assignment_id: 500, enrollment_id: Number(e) }, book[e]));
+        const one = url.match(/&enrollment_id=(\d+)/);
+        if (one) return r(200, { grades: { grade: rows.filter(x => String(x.enrollment_id) === one[1]) } });
+        // opts.pageSize: answer in pages with links.next, like a long section would.
+        if (opts.pageSize) {
+          const start = Number((url.match(/start=(\d+)/) || [0, 0])[1]);
+          const next = start + opts.pageSize < rows.length ? 'https://api.schoology.com/v1/sections/77/grades?assignment_id=500&start=' + (start + opts.pageSize) + '&limit=' + opts.pageSize : null;
+          rows = rows.slice(start, start + opts.pageSize);
+          if (opts.dropNext) return r(200, { grades: { grade: rows } });
+          return r(200, { grades: { grade: rows }, links: next ? { next } : {} });
+        }
+        return r(200, { grades: { grade: rows } });
+      }
       if (url.includes('/sections/77/submissions/500')) return r(200, { revision: [{ uid: '11', created: 1766000000, late: 0, draft: 0, num_items: 1 }, { uid: '99', created: 1 }], links: {} });
       return r(404, {});
     } },
@@ -59,7 +72,7 @@ let out = w.ctx.schoologyPostScores_('77', 'Lab A', [
 const o = out.results.map(x => x.outcome);
 assert.deepStrictEqual(JSON.parse(JSON.stringify(o)), [
   'would post (dry run)', 'would post (dry run)', 'held: score not rounded to the nearest tenth',
-  'skipped: excused or incomplete in Schoology', 'held: 0 active students match this ID', 'held: student listed twice', 'held: student listed twice']);
+  'skipped: cell marked excused, incomplete or missing in Schoology (exception 1)', 'held: 0 active students match this ID', 'held: student listed twice', 'held: student listed twice']);
 assert.ok(w.calls.every(c => c.opt.method === 'get'), 'dry run sends no write');
 
 // Apply: posts, never lowers, reads back.
@@ -87,6 +100,23 @@ w = world({ putStatus: 400 });
 assert.throws(() => w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S2', score: 100 }], { apply: true }), /answered 400/);
 w = world({ putStatus: 207, putBody: { grades: { grade: [] } } });
 assert.throws(() => w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S2', score: 100 }], { apply: true }), /without one result per grade/);
+
+// Over points, a non-number cell and a missing-flagged cell are never written.
+w = world({ book: { '903': { grade: 'A' }, '902': { grade: null, exception: 3 } } });
+out = w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S1', score: 120 }, { school_uid: 'S3', score: 90 }, { school_uid: 'S2', score: 80 }], { apply: true });
+assert.deepStrictEqual(JSON.parse(JSON.stringify(out.results.map(x => x.outcome))), ['held: score outside 0 to 100', 'held: Schoology cell holds something that is not a number', 'skipped: cell marked excused, incomplete or missing in Schoology (exception 3)']);
+assert.ok(!w.calls.some(c => c.opt.method === 'put'));
+
+// Grades come in pages: a higher score on a later page is still seen and kept.
+w = world({ pageSize: 2, book: { '904': { grade: 95 } } });
+out = w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S4', score: 80 }], { apply: true });
+assert.strictEqual(out.results[0].outcome, 'skipped: Schoology already holds 95');
+// Even if Schoology cuts the list off with no next link, the student is read on their own.
+w = world({ pageSize: 2, dropNext: true, book: { '904': { grade: 95 } } });
+out = w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S4', score: 80 }], { apply: true });
+assert.strictEqual(out.results[0].outcome, 'skipped: Schoology already holds 95');
+assert.ok(w.calls.some(c => /&enrollment_id=904$/.test(c.url)));
+assert.ok(!w.calls.some(c => c.opt.method === 'put'));
 
 // Lower score never sent.
 w = world();

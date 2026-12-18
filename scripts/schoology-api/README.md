@@ -11,7 +11,7 @@ Katherine, 2026-12-18: "I was able to get an API key for Schoology!" then "build
 
 "Schoology API read-only test" in her Red Clay Apps Script holds `Code.gs` (= `SchoologyReadOnly.gs`) and `Grades.gs` (= `SchoologyGrades.gs`). Copy changes from here into those files and check the SHA-256 matches.
 
-Tested live 2026-12-18 on one A2 Forensics score that was already in Schoology (Runs tab row 130): dry run skipped it as already held; a same-score write for that one student read back unchanged. Schoology answers a grade write with **207** and one `response_code` per grade (204 = written); the code reads those.
+Tested live 2026-12-18 on one A2 Forensics score that was already in Schoology (Runs tab row 130): dry run skipped it as already held; a same-score write for that one student read back unchanged. Schoology answers a grade write with **207** and one `response_code` per grade (204 = written); the code reads those. After an independent review, the grade read was made to page through the whole section (and to read one student alone if the bulk read misses them), and a cell holding something that is not a number is held, never overwritten; a dry run the same afternoon read the same score correctly.
 
 ## Using it in a run
 

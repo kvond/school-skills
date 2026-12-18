@@ -15,7 +15,7 @@
  *   - Only a score the run already computed is posted. This file never estimates.
  *   - The score must already be rounded to the nearest tenth, and 0 <= score <= points possible.
  *   - Never lower a grade: a cell that already holds an equal or higher score is skipped,
- *     and so is a cell marked Excused or Incomplete.
+ *     and so is a cell marked excused, incomplete or missing. A cell holding a non-number is held.
  *   - Only an active student enrollment whose Unique User ID (school_uid) matches exactly one
  *     student. Students who left the class are not active and are skipped.
  *   - Every posted cell is read back from Schoology. Only a read-back match counts as posted.
@@ -61,15 +61,32 @@ function schoologyStudents_(sectionId) {
     .filter(function (e) { return String(e.admin) === '0' && String(e.status) === '1'; });
 }
 
-/** Current grades for one assignment, by enrollment id. */
+/** Current grades for one assignment, by enrollment id. Follows links.next like schoologyList_. */
 function schoologyGradesFor_(sectionId, assignmentId) {
-  var data = schoologyGet_('sections/' + schoologyId_(sectionId) + '/grades?assignment_id=' + schoologyId_(assignmentId));
-  var list = (data.grades && data.grades.grade) || [];
   var byEnrollment = {};
-  list.forEach(function (g) {
-    if (String(g.assignment_id) === String(assignmentId)) byEnrollment[String(g.enrollment_id)] = g;
-  });
+  var next = 'sections/' + schoologyId_(sectionId) + '/grades?assignment_id=' + schoologyId_(assignmentId) + '&start=0&limit=200';
+  for (var page = 0; next && page < SCHOOLOGY_MAX_PAGES_; page++) {
+    var data = schoologyGet_(next);
+    ((data.grades && data.grades.grade) || []).forEach(function (g) {
+      if (String(g.assignment_id) === String(assignmentId)) byEnrollment[String(g.enrollment_id)] = g;
+    });
+    next = data.links && data.links.next ? data.links.next : null;
+  }
   return byEnrollment;
+}
+
+/**
+ * One student's grade record, from the bulk read or, if it is not there, read on its own,
+ * so a cut-off list can never make a cell look blank. Undefined means Schoology has no record.
+ */
+function schoologyGradeOf_(byEnrollment, sectionId, assignmentId, enrollmentId) {
+  var g = byEnrollment[String(enrollmentId)];
+  if (g) return g;
+  var data = schoologyGet_('sections/' + schoologyId_(sectionId) + '/grades?assignment_id=' + schoologyId_(assignmentId) + '&enrollment_id=' + schoologyId_(enrollmentId));
+  var hit = ((data.grades && data.grades.grade) || []).filter(function (x) {
+    return String(x.assignment_id) === String(assignmentId) && String(x.enrollment_id) === String(enrollmentId);
+  });
+  return hit[0];
 }
 
 /**
@@ -159,9 +176,10 @@ function schoologyPostScores_(sectionId, assignmentTitleOrId, rows, opts) {
     var match = students.filter(function (e) { return String(e.school_uid || '').trim() === sid; });
     if (match.length !== 1) { r.outcome = 'held: ' + match.length + ' active students match this ID'; return; }
     var enrollmentId = String(match[0].id);
-    var g = current[enrollmentId];
-    if (g && Number(g.exception) > 0) { r.outcome = 'skipped: excused or incomplete in Schoology'; return; }
+    var g = schoologyGradeOf_(current, sectionId, a.id, enrollmentId);
+    if (g && Number(g.exception) > 0) { r.outcome = 'skipped: cell marked excused, incomplete or missing in Schoology (exception ' + g.exception + ')'; return; }
     var has = g && g.grade !== null && g.grade !== undefined && String(g.grade).trim() !== '';
+    if (has && !isFinite(Number(g.grade))) { r.outcome = 'held: Schoology cell holds something that is not a number'; return; }
     if (has) r.was = Number(g.grade);
     if (has && Number(g.grade) >= score) { r.outcome = 'skipped: Schoology already holds ' + Number(g.grade); return; }
     r.enrollment_id = enrollmentId;
@@ -177,7 +195,7 @@ function schoologyPostScores_(sectionId, assignmentTitleOrId, rows, opts) {
     results.forEach(function (r) {
       if (r.outcome !== 'writing') return;
       var c = codes[i++];
-      var g = after[r.enrollment_id];
+      var g = schoologyGradeOf_(after, sectionId, a.id, r.enrollment_id);
       var now = g && g.grade !== null && g.grade !== undefined && String(g.grade).trim() !== '' ? Number(g.grade) : null;
       r.outcome = now === r.score ? 'posted, read back ' + now : 'NOT CONFIRMED: Schoology answered ' + c + ', read back ' + now;
     });
