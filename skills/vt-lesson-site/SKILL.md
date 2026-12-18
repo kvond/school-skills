@@ -593,6 +593,19 @@ phenomenon page before every doing page.
 - **Page 1:** suggest a demo she could run, like the Bubble Lab membrane demo. It goes with the Day 1 main points in §4.20, not in place of them.
 - **The why:** one interesting phenomenon, whiteboarded, before the doing.
 
+### 4.24 Every question has an answer box, and typing stays until Save (2026-12-18)
+From Cycle 10, in class. Her words: "the question showed up but now she has no text
+box", then "yes make sure all the days have answer boxes", then "Day 2 deleted answers
+on p 21", "Keep typing saved" and "add it to the skill".
+
+- **A box for every question:** any page whose text asks students a question gets a
+  `Q(...)` box under it, practice if it isn't scored, and the day's start page lists it.
+  A question in a `T(...)` block alone is a fail.
+- **Typing stays until Save:** moving to another page redraws the site, so the answer
+  box code keeps what a student typed but hasn't saved (`window.__lhTyped`) and puts it
+  back when they return. Saved answers are never changed by this. Cycle 10 has it from
+  Dec 18 (lesson-host `release/c10-keep-typing`); every new cycle's page carries it.
+
 ## 5. Checks before staging
 
 Run all of them on every day, including the Challenge Studio.
@@ -662,6 +675,9 @@ Run all of them on every day, including the Challenge Studio.
     the zip stays byte for byte as it was. Background: on Dec 1 2026, 41 Cycle
     09 rows had blank cells because every Cycle 09 import that day left the
     question list out.
+15. **Answer boxes (§4.24):** list every page whose text asks a question; each has
+    a `Q(...)` box and shows on its day's start page. Type in a box, go to another
+    page and back: the typing is still there.
 
 Report what each check found and what changed, in a short list. Changes to
 Katherine's own wording are suggestions in brackets, not edits.
