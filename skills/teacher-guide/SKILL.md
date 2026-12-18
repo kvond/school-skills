@@ -66,9 +66,14 @@ the sections below, this section wins, because it is her newest word.
   LIVE deck that the Master Agenda names, not a draft or master copy. (The
   Cycle 10 guide was hard to use partly because it followed an 82-slide draft.)
 
-- **Order:** last-checked lines (if any), title, TLDR, the critical-aspect
-  boxes, one table per day, then prep basics with no links, so the slides come
-  before the shopping list.
+- **Order:** last-checked lines (if any), title, where she starts today,
+  TLDR, the critical-aspect boxes, one table per day, then prep basics with no
+  links, so the slides come before the shopping list. A unit's Day 1 overview,
+  when there is one, goes right after the TLDR.
+
+- **Answers and checks go in the rows.** The short answer, the likely
+  misconception and any science check sit in the row of the slide they belong
+  to. The What if row says whether a real conflict case is used.
 
 - **Critical aspects in colored boxes.** One box each: what changes, what
   stays the same, the misconception to watch for. One color per aspect.
@@ -239,7 +244,7 @@ stopped.
 
 - Every link opens the intended target. Check each one; list any that did not open.
 - For Katherine's own units, verify the Day 1 linked overview against the lesson divisions, and check that tentative choices and stale files are labeled separately.
-- Every critical aspect has its linked prompts grouped under the real moves, with combined prompts listed once under Together.
+- Every critical aspect has its linked prompts grouped under the real moves, with combined prompts listed once under Together. For her VT deck guides, check instead that every slide row is linked and colored by its aspect ([Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18)).
 - Every section has all the parts in §2.4. A section without critical aspects or a
   print/project line is not finished.
 - Claims about the science or the software match the publisher's documents.
