@@ -25,8 +25,12 @@ Chrome run** (§6): for now, the Loop 2 helper, which drives her connected Chrom
 Red Clay Schoology; Katherine, December 10, 2026: "I can access the ud claude and browser from my
 work computer"). It starts on school days when Katherine sends `run loop2` in her Claude Duet main chat, after the 6:30 a.m. Loop 2 cloud run has finished its rows. The cloud run starts on its own at 6:30 a.m. on weekdays (Katherine, December 10, 2026, later that night: "on its own at 6:30"; this replaces her earlier "id rather manually rin them the  ask you" and that night's "Approve" to no 6:30 a.m. run). No
 Go tap (Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it").
-The AI that runs it must be able to work in that Chrome; her own message can also start it. There is no Schoology API
-key available to her (Katherine, 2026-12-03); never plan or suggest one. Any assigned AI may write
+The AI that runs it must be able to work in that Chrome; her own message can also start it. Schoology API (Katherine, 2026-12-18: "I was able to get an API key for Schoology!" and "let it read
+and post grades (remember I can fix these) build it"): her Apps Script project holds the key and the
+grade code ([scripts/schoology-api](../../scripts/schoology-api/README.md)). It may read turn-ins and
+grades and post a Ready score in place of the CSV import, with the same rules: claim the Runs tab first,
+dry run before apply, keep any higher score, read every cell back. Nothing else (deleting, messaging,
+comments). Until she picks how the scheduled runs use it, the CSV import below stays the usual route. Any assigned AI may write
 the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). One browser worker at a time.
 
 
