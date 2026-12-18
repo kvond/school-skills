@@ -90,6 +90,7 @@ function schoologyGet_(pathOrUrl, exactCollection) {
     });
     var code = resp.getResponseCode();
     if (code >= 300 && code < 400) {
+      if (exactCollection) throw new Error('Pilot collection redirected; scope cannot be verified.');
       var headers = resp.getAllHeaders();
       var location = headers.Location || headers.location;
       if (!location) throw new Error('Schoology sent ' + code + ' with no Location.');
