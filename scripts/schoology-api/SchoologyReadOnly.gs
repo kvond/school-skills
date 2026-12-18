@@ -75,10 +75,13 @@ function schoologyUrl_(pathOrUrl) {
  * GET only. Signs each request, follows 3xx redirects by hand with a new
  * signature, and returns parsed JSON. There is deliberately no method argument.
  */
-function schoologyGet_(pathOrUrl) {
+function schoologyGet_(pathOrUrl, exactCollection) {
   var creds = schoologyCredentials_();
   var url = schoologyUrl_(pathOrUrl);
   for (var hop = 0; hop <= SCHOOLOGY_MAX_REDIRECTS_; hop++) {
+    if (exactCollection && (url.split('?')[0].replace(/\/$/, '') !== exactCollection || /#/.test(url))) {
+      throw new Error('Refusing a redirect outside the approved collection.');
+    }
     var resp = UrlFetchApp.fetch(url, {
       method: 'get',
       headers: { Authorization: schoologyAuthHeader_(creds), Accept: 'application/json' },
@@ -94,11 +97,13 @@ function schoologyGet_(pathOrUrl) {
       Utilities.sleep(1100); // keep the next timestamp strictly newer
       continue;
     }
-    var body = resp.getContentText();
     if (code !== 200) {
-      throw new Error('Schoology answered ' + code + ' for ' + url.replace(/\?.*$/, '') + ': ' + body.slice(0, 200));
+      var error = new Error('Schoology answered HTTP ' + code + '.');
+      error.schoologyHttpStatus = code;
+      throw error;
     }
-    return JSON.parse(body);
+    try { return JSON.parse(resp.getContentText()); }
+    catch (e) { throw new Error('Schoology returned invalid JSON.'); }
   }
   throw new Error('Too many redirects from Schoology.');
 }
