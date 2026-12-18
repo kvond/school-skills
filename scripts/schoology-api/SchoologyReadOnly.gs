@@ -32,9 +32,14 @@ var SCHOOLOGY_MAX_PAGES_ = 10;
 
 /** Reads the key and secret from Script Properties. Throws (without values) if missing. */
 function schoologyCredentials_() {
-  var props = PropertiesService.getScriptProperties();
-  var key = props.getProperty('SCHOOLOGY_KEY');
-  var secret = props.getProperty('SCHOOLOGY_SECRET');
+  // Names match in any case and with spaces trimmed (Schoology_Key works too).
+  var all = PropertiesService.getScriptProperties().getProperties();
+  var key = null, secret = null;
+  Object.keys(all).forEach(function (name) {
+    var n = String(name).trim().toUpperCase().replace(/[\s-]+/g, '_');
+    if (n === 'SCHOOLOGY_KEY') key = all[name];
+    if (n === 'SCHOOLOGY_SECRET') secret = all[name];
+  });
   if (!key || !secret) {
     throw new Error('Add SCHOOLOGY_KEY and SCHOOLOGY_SECRET in Project Settings > Script Properties first.');
   }

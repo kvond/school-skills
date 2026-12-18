@@ -1,10 +1,10 @@
 // Offline test with fake Apps Script services. No network, no real key.
 const fs = require('fs'); const vm = require('vm'); const assert = require('assert');
 const src = fs.readFileSync(__dirname + '/SchoologyReadOnly.gs', 'utf8');
-const calls = []; const props = { SCHOOLOGY_KEY: 'fake-key', SCHOOLOGY_SECRET: 'fake&secret' };
+const calls = []; const props = { Schoology_Key: 'fake-key', ' schoology_secret ': 'fake&secret' };
 let uuid = 0;
 const ctx = {
-  PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null }) },
+  PropertiesService: { getScriptProperties: () => ({ getProperties: () => Object.assign({}, props) }) },
   Utilities: { getUuid: () => 'uuid-' + (++uuid), sleep: () => {} },
   Logger: { log: m => { ctx.logs.push(String(m)); } }, logs: [],
   UrlFetchApp: { fetch(url, opt) {
