@@ -52,6 +52,27 @@ Three lines, first thing under the title:
 
 - **With:** the phenomenon, demo, activity or sim she teaches it with.
 
+## Visual, and it follows the slides (Katherine, 2026-12-18)
+
+Her words, about the Cycle 10 VT guide: "sorry its too complicated - I don't
+clearly see the critical ascpects its too much text - remember I need to
+visually quickly get to the information I need to teach and workthrough the
+slides".
+
+- **Build from the deck she teaches from.** Check the slide count and slide ids
+  against the LIVE deck named on the Master Agenda, not a draft or master copy.
+
+- **Critical aspects first, in colored boxes.** One box each: what changes,
+  what stays the same, the misconception to watch for. One color per aspect.
+
+- **Then one table per day, in slide order.** Columns: linked slide number,
+  VT move, what students should notice → the short answer. Color each row
+  with its aspect's color.
+
+- **Mark where she starts today** from the Agenda's schedule notes.
+
+- **One line per cell.** No paragraphs anywhere. Prep goes last.
+
 ## Critical aspects → Variation Theory questions (2026-12-04)
 
 In every lesson guide, give each critical aspect its own heading. State the
@@ -224,7 +245,7 @@ stopped.
 
 ## 5. Format and delivery
 
-When Katherine asks for a guide, deliver in her requested format and destination. Update an existing guide in place when requested. File names contain no parentheses. For her own decks the guide is a native Google Doc in the lesson's week or cycle folder, owned by the school account with sharing inherited from the folder; read it back after saving. Never leave it in the `ChatGPT` folder or at the top of My Drive ([where new school files are saved](../vt-skill/reference/04-organization.md#4c-where-new-school-files-are-saved-2026-11-29)). Do not turn it into slide-by-slide narration.
+When Katherine asks for a guide, deliver in her requested format and destination. Update an existing guide in place when requested. File names contain no parentheses. For her own decks the guide is a native Google Doc in the lesson's week or cycle folder, owned by the school account with sharing inherited from the folder; read it back after saving. Never leave it in the `ChatGPT` folder or at the top of My Drive ([where new school files are saved](../vt-skill/reference/04-organization.md#4c-where-new-school-files-are-saved-2026-11-29)). Do not turn it into slide-by-slide narration: a slide row is one line of what students should notice, as [Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18) says.
 
 ## 6. The failure this skill exists to prevent
 
