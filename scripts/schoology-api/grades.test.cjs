@@ -111,6 +111,7 @@ assert.ok(!w.calls.some(c => c.opt.method === 'put'));
 w = world({ pageSize: 2, book: { '904': { grade: 95 } } });
 out = w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S4', score: 80 }], { apply: true });
 assert.strictEqual(out.results[0].outcome, 'skipped: Schoology already holds 95');
+assert.ok(!w.calls.some(c => /&enrollment_id=/.test(c.url)), 'found through paging, not the one-student read');
 // Even if Schoology cuts the list off with no next link, the student is read on their own.
 w = world({ pageSize: 2, dropNext: true, book: { '904': { grade: 95 } } });
 out = w.ctx.schoologyPostScores_('77', 'Lab A', [{ school_uid: 'S4', score: 80 }], { apply: true });
