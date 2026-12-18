@@ -79,7 +79,9 @@ now saves new school files this way:
    on Windows when it is signed in to her Red Clay account and she started the run, or report
    that the save is blocked.
 5. **Student work is not filed by this rule.** It follows the existing intake filing
-   (shortcut in the student's folder, original kept in place).
+   (original kept in place in the Schoology folder, linked from the student's
+   `Student record` sheet;
+   [scheduled-school-work](../../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
 6. **Stale and superseded files move only by the drive-tidy skill**
    ([`skills/drive-tidy/SKILL.md`](../../drive-tidy/SKILL.md)). Dot runs it; any other
    worker lists them for Dot or Katherine (Katherine, 2026-12-01).
