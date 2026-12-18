@@ -60,7 +60,7 @@ visually quickly get to the information I need to teach and workthrough the
 slides".
 
 How that applies to a guide for one of her VT decks. Where it differs from
-the sections below, this section wins, because it is her newest word.
+the rest of this skill, this section wins, because it is her newest word.
 
 - **Use the deck she teaches from.** Slide numbers and links come from the
   LIVE deck that the Master Agenda names, not a draft or master copy. (The
@@ -73,13 +73,14 @@ the sections below, this section wins, because it is her newest word.
 
 - **Answers and checks go in the rows.** The short answer, the likely
   misconception and any science check sit in the row of the slide they belong
-  to. The What if row says whether a real conflict case is used.
+  to.
 
 - **Critical aspects in colored boxes.** One box each: what changes, what
   stays the same, the misconception to watch for. One color per aspect.
 
 - **Each day's table in slide order.** Columns: linked slide number, VT move,
-  what students should notice → the short answer. Color each row with its
+  what students should notice → the short answer, plus a likely misconception
+  or science check when there is one. Color each row with its
   aspect's color. This replaces the per-aspect move lists in the next section
   for these guides; the moves are the same, only grouped by slide.
 
@@ -246,7 +247,8 @@ stopped.
 - For Katherine's own units, verify the Day 1 linked overview against the lesson divisions, and check that tentative choices and stale files are labeled separately.
 - Every critical aspect has its linked prompts grouped under the real moves, with combined prompts listed once under Together. For her VT deck guides, check instead that every slide row is linked and colored by its aspect ([Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18)).
 - Every section has all the parts in §2.4. A section without critical aspects or a
-  print/project line is not finished.
+  print/project line is not finished. (Her VT deck guides follow the checks in
+  [Visual, and it follows the slides](#visual-and-it-follows-the-slides-katherine-2026-12-18) instead of this one and the Pick check below.)
 - Claims about the science or the software match the publisher's documents.
 - The prose reads as directions to a person: defined terms, full sentences, no
   metaphors where a domain term exists, no stacked hyphenated coinages, and
