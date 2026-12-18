@@ -68,7 +68,8 @@ the rest of this skill, this section wins, because it is her newest word.
 
 - **Order:** last-checked lines (if any), title, where she starts today,
   TLDR, the critical-aspect boxes, one table per day, then prep basics with no
-  links, so the slides come before the shopping list. A unit's Day 1 overview,
+  links, then any stale-file list (§7) and sources read, so the slides come
+  before the shopping list. A unit's Day 1 overview,
   when there is one, goes right after the TLDR.
 
 - **Answers and checks go in the rows.** The short answer, the likely
