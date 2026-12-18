@@ -28,7 +28,7 @@ Katherine's decision, December 16, 2026: "Use share of points".
 - Every graded part keeps its own points: a Biology notes day is 10. Any other part (a notes deck, a lab, an activity, the lesson's revisions) takes the points of the course's existing Schoology item of that kind, such as its `_F` notes deck. A part with no such item is held until Katherine sets its points.
 - Score = points earned ÷ points possible on the required parts × 100, rounded to the nearest tenth.
 - Extra credit, such as a Revision Paper, adds earned points only. The score stops at 100.
-- Each piece of work counts once. Where an old item and a part hold the same work (for example an old `_F` notes score and Biology's notes days), keep the higher and count it once.
+- Each piece of work counts once. Where an old item and a part hold the same work (for example an old `_F` notes score and Biology's notes days), keep the higher and count it once. This is only for two records of the same work. Notes and revisions are different work: their points add, as the next section says.
 
 ## How the combined lesson is graded
 
@@ -38,7 +38,19 @@ Katherine, December 16, 2026, in her school-reflections channel (relayed): the f
 2. **Revision pass.** Students then revise. Add each revision to the count; this is the revision part. Completion, not correctness, as before.
 3. **Follow-up paper.** After the revisions, each student gets the growth report with its graphs, on their understanding and their writing: the growth-and-writing paper already in [Student feedback](../student-feedback/SKILL.md). It is not a separate first-revision paper.
 
-The two parts make the 100 by share of points, as above. The zero rule and the Cycle 09 revision hold (no Cycle 09 revision zeros before December 23, 2026) still stand.
+The two parts make the 100 by share of points, as above, and their points add, as the next section says. The zero rule and the Cycle 09 revision hold (no Cycle 09 revision zeros before December 23, 2026) still stand.
+
+## Notes and revisions add into one score
+
+Katherine, December 18, 2026, in her Claude Duet main chat: "so I am combining notes and revision of notes into ONE score so I want to add notes AND revisions together for points".
+
+- **The lesson's one score is notes points plus revision points.** Score = (notes points earned + revision points earned + any other part's points earned) ÷ points possible on the required parts × 100, rounded to the nearest tenth. Never take the higher of the notes part and the revision part.
+- **The notes part is the first-graded answers.** For A&P and Forensics, count the answers saved at first grading ([Slides answer history](SKILL.md#slides-first-grading-history-2026-12-15)). For Biology, count the first answers on the Lesson Host. A revised answer never re-scores the notes part, up or down.
+- **The revision part is the changed answers.** Each answer the student changed from its first-graded version (A&P and Forensics), or each typed revision on the Lesson Host (Biology), counts once in the revision part. Completion, not correctness. Its points are added to the notes points.
+- **A blank filled in later is notes work, not a revision.** An answer left blank at first grading and filled in later is late notes work: it counts in the notes part under the zero rule's late-work window, not as a revision.
+- **Higher score kept only against Schoology.** The one place a higher score is kept is the combined score against the score Schoology already holds for that assignment: a new combined score that is lower is left out of the import. Adding revision points can only raise the score.
+- **Before students revise, the score is the notes share.** At the due date a student with every notes answer and no revisions yet has only the notes part's share of the points. Revisions bring it up.
+- **Not changed by this:** lessons made before December 16, 2026 keep their separate `_F` and `_S` items, scored as before. The zero rule, the Cycle 09 revision hold (no Cycle 09 revision zeros before December 23, 2026), never posting an estimated score, and rounding to the nearest tenth all still stand.
 
 ## Where the parts are kept
 
@@ -50,7 +62,7 @@ The two parts make the 100 by share of points, as above. The zero rule and the C
 
 - For the due date, once that day's classes have ended: the first Loop 2 run after school that day stages it (a `loop2 closure` she starts that afternoon), and if none runs, the next morning's cloud run. The cloud run stages; UD Chrome imports and reads back.
 - That score is also the due date's zero: a student with nothing done gets 0, upgradable if the work comes in within 2 weeks (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks").
-- Later work and revisions raise it. Never lower it.
+- Later work raises it: a late notes answer adds to the notes part, and each revision adds its points to the revision part. Never lower it.
 - Before then, parts are counted in the CSV Upload only. Nothing partial goes into Schoology.
 
 ## Old separate items
@@ -62,7 +74,7 @@ The two parts make the 100 by share of points, as above. The zero rule and the C
 
 ## Turn-ins
 
-- **A&P and Forensics: everything goes in the one student deck** (Katherine, December 16, 2026: "Put them in the deck"). A lesson's lab and revision pages are slides inside its student deck. Students turn in one copy to the one assignment and revise in that same copy (yellow boxes, or a reply to a slide comment). The morning run scores each part from that copy: notes slides, lab slides, then revisions as changed answers in the same file.
+- **A&P and Forensics: everything goes in the one student deck** (Katherine, December 16, 2026: "Put them in the deck"). A lesson's lab and revision pages are slides inside its student deck. Students turn in one copy to the one assignment and revise in that same copy (yellow boxes, or a reply to a slide comment). The morning run scores each part from that copy: notes slides, lab slides, then revisions as changed answers in the same file. The revision points are added to the notes points, never in place of them ([notes and revisions add](#notes-and-revisions-add-into-one-score)).
 - A lesson already built with its lab or revision pages in a separate file gets those pages added to its student deck before its assignment is made ([vt-skill row 32](../vt-skill/reference/whats-new.md)). Until then that part is held and the run names it.
 - **Biology:** revisions stay typed on the Lesson Host page. A Biology part that needs its own Schoology turn-in (a lab file, for example) is held and named in the run report, and asked about the first time one comes up.
 
