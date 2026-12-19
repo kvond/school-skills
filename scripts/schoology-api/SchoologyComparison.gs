@@ -149,6 +149,9 @@ function schoologyPilotSection_(cfg) {
   row.gradeItem = schoologyPilotCheck_(function () {
     var seen = Object.create(null), found = false;
     schoologyPilotList_(realm + '/grade_items', 'assignment').forEach(function (a) {
+      // Only the configured item is validated. Unrelated rows may legitimately carry
+      // grade_item_id 0 (a manually added grade column) and must not fail the read.
+      if (String(a.id) !== cfg.assignmentId && String(a.grade_item_id) !== cfg.gradeItemId) return;
       var id = schoologyPilotId_(a.id), grade = schoologyPilotId_(a.grade_item_id);
       if (id === cfg.assignmentId || grade === cfg.gradeItemId) {
         if (id !== cfg.assignmentId || grade !== cfg.gradeItemId || seen[grade] || a.type !== 'assignment') {

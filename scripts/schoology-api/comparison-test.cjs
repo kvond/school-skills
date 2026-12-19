@@ -54,7 +54,11 @@ const ctx = {
       return res(200, { enrollment: [{ id: '91', status: 1, admin: 1 }], total: 2,
         links: { next: base + 'sections/' + sid + '/enrollments?start=100' } });
     }
-    if (kind === 'grade_items') return res(200, { assignment: [{ type: 'assignment',
+    if (kind === 'grade_items') return res(200, { assignment: [
+      // A manually added grade column carries grade_item_id 0; it is not the configured
+      // item and must never fail the read (Katherine's Biology and Forensics A2 each have one).
+      { type: 'grade_column', id: 86899401 + idx, grade_item_id: 0 },
+      { type: 'assignment',
       id: 20 + idx, grade_item_id: 30 + idx + (mode === 'mapping' && idx === 0 ? 1 : 0), allow_dropbox: 1 }] });
     assert.equal(gid, String(30 + idx));
     assert.equal(endpoint.searchParams.get('all_revisions'), '1');

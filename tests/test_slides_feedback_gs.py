@@ -19,6 +19,7 @@ bf = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(bf)
 
 from test_batch_feedback import PAPERS, GOOD_1, BAD_2, GOOD_2  # noqa: E402
+from test_paper_not_an_answer import CASES, QUESTION, paper as na_paper, reply as na_reply  # noqa: E402
 
 NODE = shutil.which("node")
 
@@ -586,6 +587,67 @@ class SlidesFeedbackGs(unittest.TestCase):
         ]
         got, = gs(["sftReadDeck_", [slides]])[:-1]
         self.assertEqual(got["answers"][0]["question"], "Where does a tree's mass come from?")
+
+
+    def test_not_an_answer_matches_python(self):
+        # Katherine, 2026-12-17: "idk counts as a no answer". Same words, same pasted-question test.
+        with tempfile.TemporaryDirectory() as d:
+            mod = Path(d) / "sft.cjs"
+            mod.write_text(GS.read_text(encoding="utf-8"), encoding="utf-8")
+            out = subprocess.run([NODE, "-e", "const m = require(process.argv[1]); process.stdout.write("
+                                  "JSON.stringify([m.SFT_NO_ANSWER_WORDS_, m.SFT_NOT_AN_ANSWER_NOTES_]))", str(mod)],
+                                 capture_output=True, text=True, check=True).stdout
+        words, notes = json.loads(out)
+        self.assertEqual(set(words), bf.NO_ANSWER_WORDS)
+        self.assertEqual(notes, bf.NOT_AN_ANSWER_NOTES)
+        long_q = ("When a fictional enzyme is heated a little at a time, its reaction speeds up and then "
+                  "suddenly slows down. Explain what happens to the active site and to the bonds that hold "
+                  "the fictional protein in its folded shape once the temperature passes the best point.")
+        pairs = [(a, QUESTION) for _, a in CASES] + [
+            ("IDK!!", ""), ("i\u2018m not sure", ""), ("I don't know, but it speeds up.", ""), (None, QUESTION),
+            ("why does a catalyst make the reaction go faster", QUESTION),
+            ("why does a fictional catalyst make the reaction go faster at the same", QUESTION),
+            ("Osmosis is the diffusion of water", "Osmosis is the diffusion of ____."),
+            (long_q, long_q), (long_q[:150], long_q), (long_q.replace("suddenly ", ""), long_q)]
+        calls = ([["sftNotAnAnswer_", [a, q]] for a, q in pairs]
+                 + [["sftNotAnswerNote_", [{"answer": a, "question": q}]] for a, q in pairs]
+                 + [["sftNormWords_", [a]] for a, _ in pairs])
+        got = gs(*calls)[:-1]
+        n = len(pairs)
+        self.assertEqual(got[:n], [bf.not_an_answer(a, q) for a, q in pairs])
+        self.assertEqual(got[n:2 * n], [bf.not_an_answer_note({"answer": a, "question": q}) for a, q in pairs])
+        self.assertEqual(got[2 * n:], [bf._norm_words(a) for a, _ in pairs])
+        self.assertEqual(got[:5], [False, True, True, True, False])
+
+    def test_ratio_matches_difflib(self):
+        import random
+        from difflib import SequenceMatcher
+        rng = random.Random(20261218)
+        pairs = []
+        for _ in range(150):
+            b = "".join(rng.choice("abcde ") for _ in range(rng.choice([0, 5, 40, 199, 200, 260, 450])))
+            a = "".join(c for c in b if rng.random() > 0.1) + "".join(rng.choice("abxyz ") for _ in range(rng.randint(0, 8)))
+            pairs.append((a, b))
+        got = gs(*[["sftRatio_", [a, b]] for a, b in pairs])[:-1]
+        self.assertEqual(got, [SequenceMatcher(None, a, b).ratio() for a, b in pairs])
+
+    def test_not_an_answer_paper_matches_python(self):
+        p = na_paper()
+        r = na_reply()
+        bad = na_reply()
+        bad["revision_questions"][bf.question_key("NOTES:99:CA4", 3)] = "What does the catalyst change?"
+        only = dict(p, answers=p["answers"][:4])
+        got = gs(["sftStudentBlock_", [js_paper(p)]], ["sftTidy_", [js_paper(p), r]], ["sftTidy_", [js_paper(p), bad]],
+                 ["sftTidy_", [js_paper(only), na_reply(revision_questions={})]])[:-1]
+        self.assertEqual(got, [bf.student_block(p), bf.tidy(p, r), bf.tidy(p, bad),
+                               bf.tidy(only, na_reply(revision_questions={}))])
+        wrong = json.loads(json.dumps(got[1]))
+        wrong["revision_questions"][0]["question"] = "What does a catalyst change?"
+        cases = [(p, got[1]), (p, wrong), (only, got[3])]
+        checks = gs(*[["sftCheck_", [js_paper(x), o]] for x, o in cases])[:-1]
+        self.assertEqual(checks, [bf.check_paper(x, o) for x, o in cases])
+        self.assertEqual(checks[0], [])
+        self.assertIn("NOTES:99:CA2 is not an answer and needs the not-an-answer note", checks[1])
 
 
 if __name__ == "__main__":
