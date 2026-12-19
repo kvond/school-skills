@@ -30,8 +30,17 @@ and post grades (remember I can fix these) build it"): her Apps Script project h
 grade code ([scripts/schoology-api](../../scripts/schoology-api/README.md)). It may read turn-ins and
 grades and post a Ready score in place of the CSV import, with the same rules: claim the Runs tab first,
 dry run before apply, keep any higher score, read every cell back. Nothing else (deleting, messaging,
-comments). Katherine, 2026-12-18, picking API posting for `loop2 closure`: "Switch after merge". So §6 posts each Ready batch
-through the API, and the CSV Import wizard is its fallback. Any assigned AI may write
+comments). Katherine, 2026-12-18, picking API posting for `loop2 closure`: "Switch after merge".
+
+**Superseded 2026-12-19.** Katherine moved posting off the Chrome run entirely: "approve", to taking grade posting
+off the morning Chrome run and giving it to a scheduled Apps Script trigger at 6:30 a.m. and 2:30 p.m., so the
+loop needs no computer open (her words that day: "read for work at 6:30 am and 2:30 pm, instant scores"). She then
+approved folding the gradebook readback and the Posted log row into the same trigger, because they are the same
+API reads and doing them twice risks two different answers about what posted. **One writer:** the trigger posts;
+§6 does not. §6 keeps only what needs a browser or the work itself — the Notifications read and scoring turn-ins
+that exist only in Schoology with no Drive copy — and the CSV Import wizard stays as the fallback for a batch the
+trigger could not post. The trigger function does not exist yet; until it does, §6 still posts, and this note says
+which way it is going, not that it has arrived. Any assigned AI may write
 the Agenda (§1), one at a time (Katherine, 2026-12-04, `ai-ops/DECISIONS.md`). One browser worker at a time.
 
 
