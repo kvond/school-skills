@@ -246,7 +246,7 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
    whenever it comes in, and the higher score replaces the 0 (Katherine, 2026-12-18: "Im still
    accepting any work from blood spatter"). The Cycle 09 revision hold still stands: no
    Cycle 09 revision zeros before December 23, 2026 (Katherine, December 10, 2026: "no they can do
-   revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those. Skip too every one-per-lesson 100-point assignment made since 2026-12-16 (Biology `Cycle NN · <title>` from Cycle 10 on, and A&P and Forensics lessons): the cloud run stages its combined score, its zero included, for its due date ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#when-it-posts)).
+   revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those. Skip too every one-per-lesson 100-point assignment made since 2026-12-16 (Biology `Cycle NN · <title>` from Cycle 10 on, and A&P and Forensics lessons): the cloud run stages its combined score as turn-ins arrive, and its zero at its due date ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#when-it-posts)).
    Every student with no turn-in (in Schoology from Notifications in step 5, on the Submission audit tab, or a
    paper return in SCANS) and no score gets 0: write it in that column of the CSV
    Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
