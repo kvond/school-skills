@@ -158,7 +158,7 @@ Label “POSSIBLE SHARED/COPIED LANGUAGE — TEACHER REVIEW.” Similarity does 
 - **Say nothing about the match** in the question. It never names or hints at the other student and changes no score. A Copy Report, when the rules below call for one, is the only place a student hears about it.
 
 <a id="not-an-answer-2026-12-17"></a>
-**A pasted-back question or "idk" is not an answer** (Katherine, 2026-12-17: "tell them why an answer was not accepted and idk counts as a no answer"). Every class: Biology follow-ups and Forensics and A&P Slides comments. The API paper scripts (`batch_feedback.py`, `SlidesFeedbackTest.gs`) still treat "idk" as a blank until they are changed.
+**A pasted-back question or "idk" is not an answer** (Katherine, 2026-12-17: "tell them why an answer was not accepted and idk counts as a no answer"). Every class: Biology follow-ups and Forensics and A&P Slides comments.
 
 - **What counts:** the answer is the question pasted back (all or most of it), or "idk", "I don't know" or the like, with nothing else.
 - **No credit.** It counts as not answered wherever answers are counted: Notes, Lesson Host day scores, typed revisions and completion scores. For rating, it is Evidence unavailable. `revision_scores.py` leaves these out of Biology day and revision counts; a real answer typed after the note counts as the first answer, as a later answer replaces a 0.
