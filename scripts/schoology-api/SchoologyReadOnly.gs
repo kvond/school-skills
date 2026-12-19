@@ -99,7 +99,9 @@ function schoologyGet_(pathOrUrl, exactCollection) {
       continue;
     }
     if (code !== 200) {
-      var error = new Error('Schoology answered HTTP ' + code + '.');
+      // Path only, query stripped: it names the endpoint for a grade run's log
+      // without carrying a response body, enrollment_id or any other query value.
+      var error = new Error('Schoology answered HTTP ' + code + ' for ' + url.replace(/\?.*$/, '') + '.');
       error.schoologyHttpStatus = code;
       throw error;
     }

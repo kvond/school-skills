@@ -54,12 +54,23 @@ const ctx = {
       return res(200, { enrollment: [{ id: '91', status: 1, admin: 1 }], total: 2,
         links: { next: base + 'sections/' + sid + '/enrollments?start=100' } });
     }
-    if (kind === 'grade_items') return res(200, { assignment: [
+    if (kind === 'grade_items') {
+      // Two assignments claiming the configured grade item: the submissions read is keyed on
+      // gradeItemId, so matching either one would count another assignment's work as this one's.
+      if (mode === 'grade-item-collision' && idx === 0) return res(200, { assignment: [
+        { type: 'assignment', id: 20, grade_item_id: 30, allow_dropbox: 1 },
+        { type: 'assignment', id: 55, grade_item_id: 30, allow_dropbox: 1 }] });
+      // Two rows claiming the configured assignment id, one with a different grade item.
+      if (mode === 'assignment-collision' && idx === 0) return res(200, { assignment: [
+        { type: 'assignment', id: 20, grade_item_id: 30, allow_dropbox: 1 },
+        { type: 'assignment', id: 20, grade_item_id: 77, allow_dropbox: 1 }] });
+      return res(200, { assignment: [
       // A manually added grade column carries grade_item_id 0; it is not the configured
       // item and must never fail the read (Katherine's Biology and Forensics A2 each have one).
       { type: 'grade_column', id: 86899401 + idx, grade_item_id: 0 },
       { type: 'assignment',
       id: 20 + idx, grade_item_id: 30 + idx + (mode === 'mapping' && idx === 0 ? 1 : 0), allow_dropbox: 1 }] });
+    }
     assert.equal(gid, String(30 + idx));
     assert.equal(endpoint.searchParams.get('all_revisions'), '1');
     assert.notEqual(idx, 2, 'never assume Drive/LTI work is available through Dropbox');
@@ -105,14 +116,20 @@ config.sections.biology.baseline.activeMemberCount = 2;
 assert.deepEqual(run().sections[0].comparison, { status: 'mismatch', differences: ['activeMemberCount'] });
 delete config.sections.biology.baseline;
 assert.equal(run().sections[0].comparison.status, 'baseline_required');
-['auth', 'ambiguous', 'malformed', 'truncated', 'mapping', 'same-path-redirect', 'encoded-next', 'duplicate-next'].forEach(next => {
+['auth', 'ambiguous', 'malformed', 'truncated', 'mapping', 'same-path-redirect', 'encoded-next', 'duplicate-next',
+ 'grade-item-collision', 'assignment-collision'].forEach(next => {
   mode = next;
   const before = calls.length;
   const b = run().sections[0];
   assert.equal(b.submissions.status, 'unverified');
   assert.equal(b.submissions.value, undefined);
   const reads = calls.slice(before).filter(c => c.url.includes('/10/submissions/'));
-  if (next === 'mapping') assert.equal(reads.length, 0);
+  if (next === 'mapping' || /collision/.test(next)) {
+    // An ambiguous grade item must never be read, let alone compared.
+    assert.equal(b.gradeItem.status, 'unverified', next);
+    assert.equal(b.comparison.status, 'unverified', next);
+    assert.equal(reads.length, 0, next);
+  }
   if (/redirect|next/.test(next)) assert.equal(reads.length, 1);
 });
 ['cross-redirect', 'cycle', 'page-cap'].forEach(next => {
