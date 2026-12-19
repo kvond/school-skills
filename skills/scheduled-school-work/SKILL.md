@@ -134,7 +134,11 @@ Use this section for intake and staging, with the currently approved scoring rul
 **Every score goes to two places the moment it is graded** (Katherine, December 3, 2026: "as soon as something's graded, it should go in those two places"). This holds for every run that scores anything: the morning sweep, a run started from her message instead of in the morning run, any thread, and the cloud run. Since December 10, 2026 the UD Chrome run scores only turn-ins that are not in Drive ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)). In the same run that grades, before anything touches Schoology:
 
 1. **CSV Upload.** Write the score in the canonical Schoology CSV Upload, on the student's row, in the column titled with the exact Schoology assignment name (add the column if it is missing, as **Points** below says). Read the cell back.
-2. **Grading Checklist.** Add the batch to **Ready batches**: Batch ID, Created (the time it was graded), Course, Assignment, Row count, CSV Upload rows, Status, Checked by. Set Status to `Ready` once the section CSV passes the step 4 check in the same run, otherwise `Held: <reason>`. Read the row back.
+2. **Grading Checklist.** Add the batch to **Ready batches**: Batch ID, Created (the time it was graded), Course, Assignment, Row count, CSV Upload rows, Status, Checked by.
+
+   **Every batch carries Unique User IDs (Katherine, 2026-12-19: "approve").** A batch points at a score column in a class tab, and those tabs identify students by name only ("Last, First"), while the Schoology API matches strictly on Unique User ID. Staging resolves the identity, because it already has the roster open; nothing downstream ever matches a name to decide whose grade to write. The scheduled posting trigger refuses any row it cannot tie to a Unique User ID that staging recorded, and holds it `Held: no Unique User ID`.
+
+   The ID column is **appended to the right of each class tab's last used column, never inserted**: every stored `CSV Upload rows` value is a fixed range such as `A2 Forensics'!F2:F10`, and inserting a column would silently repoint every historical batch at the wrong assignment. Set Status to `Ready` once the section CSV passes the step 4 check in the same run, otherwise `Held: <reason>`. Read the row back.
 
 Then, when it goes into Schoology:
 
