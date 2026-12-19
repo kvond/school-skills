@@ -234,7 +234,10 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
    today or earlier. When this step runs before an assignment's due time on its due date, leave
    that one for the next run that day (the `loop2 closure` run after school) and never for the next
    morning. A zero stays open for 2 weeks: work turned in within 14 calendar days of the due date
-   is scored and the higher score replaces the 0. The Cycle 09 revision hold still stands: no
+   is scored and the higher score replaces the 0. Blood Spatter has no window: any Blood Spatter
+   turn-in (A2 and A3 Blood Spatter Webquest and Week 14 Blood Spatter, every student) is scored
+   whenever it comes in, and the higher score replaces the 0 (Katherine, 2026-12-18: "Im still
+   accepting any work from blood spatter"). The Cycle 09 revision hold still stands: no
    Cycle 09 revision zeros before December 23, 2026 (Katherine, December 10, 2026: "no they can do
    revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those. Skip too every one-per-lesson 100-point assignment made since 2026-12-16 (Biology `Cycle NN · <title>` from Cycle 10 on, and A&P and Forensics lessons): the cloud run stages its combined score, its zero included, for its due date ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#when-it-posts)).
    Every student with no turn-in (in Schoology from Notifications in step 5, on the Submission audit tab, or a

@@ -169,8 +169,78 @@ function sftNorm_(t) {
 }
 function sftIsBlank_(a) {
   var n = sftNorm_(a);
-  return !n || ['(blank)', 'idk', "i don't know", 'n/a', '.'].indexOf(n) >= 0;
+  return !n || ['(blank)', 'n/a', '.'].indexOf(n) >= 0;
 }
+// Not an answer (Katherine, 2026-12-17: "tell them why an answer was not accepted and idk counts
+// as a no answer"; SKILL.md, not-an-answer-2026-12-17): "idk", "I don't know" and the like, or the
+// question pasted back with nothing else. Same word list and pasted-question test as not_an_answer
+// in batch_feedback.py and skills/grading-manager/scripts/revision_scores.py; sftRatio_ is Python's
+// difflib SequenceMatcher ratio (a test checks they agree). Such an answer goes to the API as
+// (blank), so it is rated like a blank, and its slide gets the note below in place of a revision
+// question: it says why the answer was not accepted, with no quote of the pasted question. A paper
+// never names the student, so the note leaves out the first name a Slides comment starts with.
+var SFT_NO_ANSWER_WORDS_ = ['idk', 'i dk', 'i dont know', 'i do not know', 'dont know', 'do not know',
+  'no idea', 'i have no idea', 'not sure', 'im not sure', 'i am not sure', 'dunno', 'i dunno', 'no clue'];
+var SFT_NOT_AN_ANSWER_NOTES_ = {
+  pasted: "Your answer repeats the question, so it doesn't count yet. Can you answer it in your own words?",
+  idk: "Saying you don't know doesn't count as an answer yet. Can you answer in your own words?"
+};
+function sftNormWords_(t) {
+  t = String(t || '').toLowerCase().replace(/[\u2019\u2018\u02bc`']/g, '');
+  return t.replace(/[^a-z0-9]+/g, ' ').split(' ').filter(String).join(' ');
+}
+// SequenceMatcher(None, a, b).ratio(): the longest match, then the same on each side of it;
+// with b 200 long or more, a letter found in b more than len(b) / 100 + 1 times starts no match.
+function sftRatio_(a, b) {
+  var b2j = Object.create(null), total = 0, queue = [[0, a.length, 0, b.length]];
+  for (var j = 0; j < b.length; j++) (b2j[b[j]] = b2j[b[j]] || []).push(j);
+  if (b.length >= 200) {
+    var ntest = Math.floor(b.length / 100) + 1;
+    Object.keys(b2j).forEach(function (c) { if (b2j[c].length > ntest) delete b2j[c]; });
+  }
+  var longest = function (alo, ahi, blo, bhi) {
+    var bi = alo, bj = blo, size = 0, j2len = Object.create(null);
+    for (var i = alo; i < ahi; i++) {
+      var next = Object.create(null), at = b2j[a[i]] || [];
+      for (var k = 0; k < at.length; k++) {
+        var jj = at[k];
+        if (jj < blo) continue;
+        if (jj >= bhi) break;
+        var len = next[jj] = (j2len[jj - 1] || 0) + 1;
+        if (len > size) { bi = i - len + 1; bj = jj - len + 1; size = len; }
+      }
+      j2len = next;
+    }
+    while (bi > alo && bj > blo && a[bi - 1] === b[bj - 1]) { bi--; bj--; size++; }
+    while (bi + size < ahi && bj + size < bhi && a[bi + size] === b[bj + size]) size++;
+    return [bi, bj, size];
+  };
+  while (queue.length) {
+    var r = queue.pop(), m = longest(r[0], r[1], r[2], r[3]);
+    if (!m[2]) continue;
+    total += m[2];
+    if (r[0] < m[0] && r[2] < m[1]) queue.push([r[0], m[0], r[2], m[1]]);
+    if (m[0] + m[2] < r[1] && m[1] + m[2] < r[3]) queue.push([m[0] + m[2], r[1], m[1] + m[2], r[3]]);
+  }
+  return a.length + b.length ? 2 * total / (a.length + b.length) : 1;
+}
+function sftNotAnAnswer_(answer, question) {
+  var w = sftNormWords_(answer);
+  if (!w) return false;  // a blank is blank, handled as no text
+  if (SFT_NO_ANSWER_WORDS_.indexOf(w) >= 0) return true;
+  // A pasted question adds no word the question lacks, so a filled-in blank or a "Yes, ..."
+  // answer keeps its credit.
+  var q = sftNormWords_(question), qs = q.split(' ');
+  return q.length >= 12 && w.split(' ').every(function (x) { return qs.indexOf(x) >= 0; }) &&
+    sftRatio_(w, q) >= 0.9;
+}
+// The note for answer X ({answer, question}) when it is not an answer; '' for any other answer.
+function sftNotAnswerNote_(x) {
+  if (SFT_NO_ANSWER_WORDS_.indexOf(sftNormWords_(x.answer)) >= 0) return SFT_NOT_AN_ANSWER_NOTES_.idk;
+  return sftNotAnAnswer_(x.answer, x.question || '') ? SFT_NOT_AN_ANSWER_NOTES_.pasted : '';
+}
+// Blank or not an answer: rated Evidence unavailable, and the model writes it no revision question.
+function sftNoAnswer_(x) { return sftIsBlank_(x.answer) || sftNotAnAnswer_(x.answer, x.question || ''); }
 function sftWords_(t) { return (String(t || '').match(/[\p{L}\p{N}_']*[\p{L}\p{N}_][\p{L}\p{N}_']*/gu) || []).length; }
 
 // ---------- reading one deck ----------
@@ -418,13 +488,13 @@ function sftStudentBlock_(p) {
   var lines = ["THIS STUDENT'S ANSWERS:"];
   p.answers.forEach(function (a) {
     var t = sftBlankStudent_(a.answer, p).trim();
-    lines.push('[' + a.code + '] ' + (sftIsBlank_(t) ? '(blank)' : t));
+    lines.push('[' + a.code + '] ' + (sftNoAnswer_(a) ? '(blank)' : t));
   });
   return lines.join('\n');
 }
-// The codes with a non-blank answer: each gets a revision question.
+// The codes with a real answer: each gets a revision question from the model.
 function sftAnswered_(p) {
-  return p.answers.filter(function (x) { return !sftIsBlank_(x.answer); }).map(function (x) { return x.code; });
+  return p.answers.filter(function (x) { return !sftNoAnswer_(x); }).map(function (x) { return x.code; });
 }
 function sftQKey_(code, i) { return ('q' + (i + 1) + '_' + String(code).replace(/[^A-Za-z0-9_-]/g, '_')).slice(0, 64); }
 // revision_questions has a required field for every code in the lesson block, so a reply cannot
@@ -538,8 +608,10 @@ function sftTidy_(p, out) {
   out = JSON.parse(JSON.stringify(out || {}));
   var rq = out.revision_questions;
   if (rq && typeof rq === 'object' && !Array.isArray(rq)) {
+    // A slide whose answer is not an answer gets the not-an-answer note, whatever the reply holds.
     out.revision_questions = p.answers.map(function (x, i) {
-      var k = sftQKey_(x.code, i);
+      var k = sftQKey_(x.code, i), note = sftNotAnswerNote_(x);
+      if (note) return { code: x.code, question: note };
       return !sftIsBlank_(x.answer) && Object.prototype.hasOwnProperty.call(rq, k) ? { code: x.code, question: rq[k] } : null;
     }).filter(Boolean);
   }
@@ -564,18 +636,19 @@ function sftCheck_(p, out) {
   p.aspects.forEach(function (a) {
     var own = p.answers.filter(function (x) { return x.aspect === a; });
     var any = p.answers.filter(function (x) { return !x.aspect; });
-    byAspect[a] = own.concat(any).map(function (x) { return sftBlankStudent_(x.answer, p); });
-    open[a] = own.every(function (x) { return sftIsBlank_(x.answer); }) && any.length > 0;
+    byAspect[a] = own.concat(any);
+    open[a] = own.every(sftNoAnswer_) && any.length > 0;
   });
   var got = (out.aspects || []).map(function (a) { return a.name; });
   if (JSON.stringify(got) !== JSON.stringify(p.aspects)) problems.push('aspect names or order differ from the deck');
   (out.aspects || []).forEach(function (a) {
-    var answers = byAspect[a.name] || [], allBlank = answers.every(sftIsBlank_);
+    var answers = byAspect[a.name] || [], allBlank = answers.every(sftNoAnswer_);
+    var quotes = answers.filter(function (x) { return !sftNoAnswer_(x); }).map(function (x) { return sftBlankStudent_(x.answer, p); });
     if (SFT_LEVELS_.indexOf(a.level) < 0) problems.push('level outside the scale');
     else if (allBlank && a.level !== 'Evidence unavailable') problems.push('blank aspect rated ' + a.level);
     else if (!allBlank && !open[a.name] && a.level === 'Evidence unavailable') problems.push('answered aspect marked Evidence unavailable');
     if (a.level !== 'Evidence unavailable') {
-      if (!a.evidence || !answers.some(function (x) { return sftNorm_(x).indexOf(sftNorm_(a.evidence)) >= 0; }))
+      if (!a.evidence || !quotes.some(function (x) { return sftNorm_(x).indexOf(sftNorm_(a.evidence)) >= 0; }))
         problems.push("evidence is not the student's own words");
       else if (sftWords_(a.evidence) > 25) problems.push('evidence over 25 words');
     }
@@ -587,9 +660,13 @@ function sftCheck_(p, out) {
   var rq = out.revision_questions || [];
   if (JSON.stringify(rq.map(function (r) { return r.code; })) !== JSON.stringify(answered))
     problems.push('revision questions do not match the answered slides');
+  var notes = {};
+  p.answers.forEach(function (x) { notes[x.code] = sftNotAnswerNote_(x); });
   rq.forEach(function (r) {
     if (!SFT_QEND_.test(String(r.question).trim()) || sftWords_(r.question) > 30)
       problems.push('revision question for ' + r.code + ' must be one question under 30 words');
+    if (notes[r.code] && r.question !== notes[r.code])
+      problems.push(r.code + ' is not an answer and needs the not-an-answer note');
   });
   var studentText = [out.how_you_did || '', q].concat(rq.map(function (r) { return r.question; })).join(' ');
   if (SFT_DASHES_.test(studentText)) problems.push('dash in student text');
@@ -1038,5 +1115,8 @@ if (typeof module !== 'undefined') {
     sftLev_: sftLev_, sftBlankClass_: sftBlankClass_, sftClassQuestions_: sftClassQuestions_,
     sftSameWord_: sftSameWord_, sftPickStudent_: sftPickStudent_, sftTeachers_: sftTeachers_,
     sftPickAll_: sftPickAll_, sftStudent_: sftStudent_, sftAspectList_: sftAspectList_,
-    sftUseAspects_: sftUseAspects_, sftCommonByGroup_: sftCommonByGroup_, sftNoAspects_: sftNoAspects_ };
+    sftUseAspects_: sftUseAspects_, sftCommonByGroup_: sftCommonByGroup_, sftNoAspects_: sftNoAspects_,
+    sftIsBlank_: sftIsBlank_, sftNormWords_: sftNormWords_, sftRatio_: sftRatio_, sftNotAnAnswer_: sftNotAnAnswer_,
+    sftNotAnswerNote_: sftNotAnswerNote_, sftNoAnswer_: sftNoAnswer_, sftStudentBlock_: sftStudentBlock_,
+    SFT_NO_ANSWER_WORDS_: SFT_NO_ANSWER_WORDS_, SFT_NOT_AN_ANSWER_NOTES_: SFT_NOT_AN_ANSWER_NOTES_ };
 }
