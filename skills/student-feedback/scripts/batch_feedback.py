@@ -37,6 +37,7 @@ import os
 import re
 import sys
 import time
+from difflib import SequenceMatcher
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -156,7 +157,60 @@ def norm(text):
 
 
 def is_blank(answer):
-    return not norm(answer) or norm(answer) in {"(blank)", "idk", "i don't know", "n/a", "."}
+    return not norm(answer) or norm(answer) in {"(blank)", "n/a", "."}
+
+
+# Not an answer (Katherine, 2026-12-17: "tell them why an answer was not accepted and idk counts
+# as a no answer"; SKILL.md, not-an-answer-2026-12-17): "idk", "I don't know" and the like, or the
+# question pasted back with nothing else. Same word list and pasted-question test as
+# not_an_answer in skills/grading-manager/scripts/revision_scores.py (a test checks they agree).
+# Such an answer goes to the API as (blank), so it is rated like a blank, and its slide gets the
+# note below in place of a revision question: it says why the answer was not accepted and asks
+# for one in the student's own words, with no quote of the pasted question. A paper never names
+# the student, so the note leaves out the first name a Slides comment or Lesson Host note starts with.
+NO_ANSWER_WORDS = {"idk", "i dk", "i dont know", "i do not know", "dont know", "do not know",
+                   "no idea", "i have no idea", "not sure", "im not sure", "i am not sure",
+                   "dunno", "i dunno", "no clue"}
+NOT_AN_ANSWER_NOTES = {
+    "pasted": "Your answer repeats the question, so it doesn't count yet. Can you answer it in your own words?",
+    "idk": "Saying you don't know doesn't count as an answer yet. Can you answer in your own words?",
+}
+
+
+def _norm_words(text):
+    text = str(text or "").lower()
+    for mark in ("\u2019", "\u2018", "\u02bc", "`", "'"):
+        text = text.replace(mark, "")
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
+
+
+def not_an_answer(answer, *questions):
+    """True when the answer is only "idk" and the like, or the question pasted back."""
+    words = _norm_words(answer)
+    if not words:
+        return False  # a blank is blank, handled as no text
+    if words in NO_ANSWER_WORDS:
+        return True
+    for question in questions:
+        q = _norm_words(question)
+        # A pasted question adds no word the question lacks, so a filled-in
+        # blank or a "Yes, ..." answer keeps its credit.
+        if (len(q) >= 12 and set(words.split()) <= set(q.split())
+                and SequenceMatcher(None, words, q).ratio() >= 0.9):
+            return True
+    return False
+
+
+def not_an_answer_note(a):
+    """The note for manifest answer A when it is not an answer; "" for any other answer."""
+    if _norm_words(a.get("answer")) in NO_ANSWER_WORDS:
+        return NOT_AN_ANSWER_NOTES["idk"]
+    return NOT_AN_ANSWER_NOTES["pasted"] if not_an_answer(a.get("answer"), a.get("question") or "") else ""
+
+
+def no_answer(a):
+    """Blank or not an answer: rated Evidence unavailable, and the model writes it no revision question."""
+    return is_blank(a.get("answer")) or not_an_answer(a.get("answer"), a.get("question") or "")
 
 
 # ---------- requests ----------
@@ -193,13 +247,13 @@ def student_block(p):
     lines = ["THIS STUDENT'S ANSWERS:"]
     for a in p["answers"]:
         text = blank_name(a.get("answer") or "", name).strip()
-        lines.append("[%s] %s" % (a["code"], text if not is_blank(text) else "(blank)"))
+        lines.append("[%s] %s" % (a["code"], "(blank)" if no_answer(a) else text))
     return "\n".join(lines)
 
 
 def answered_codes(p):
-    """The codes with a non-blank answer: each gets a revision question."""
-    return [x["code"] for x in p["answers"] if not is_blank(x.get("answer"))]
+    """The codes with a real answer: each gets a revision question from the model."""
+    return [x["code"] for x in p["answers"] if not no_answer(x)]
 
 
 def question_key(code, i):
@@ -336,9 +390,11 @@ def tidy(p, out):
     out = copy.deepcopy(out or {})
     rq = out.get("revision_questions")
     if isinstance(rq, dict):
-        out["revision_questions"] = [{"code": x["code"], "question": rq[question_key(x["code"], i)]}
-                                     for i, x in enumerate(p["answers"])
-                                     if not is_blank(x.get("answer")) and question_key(x["code"], i) in rq]
+        # A slide whose answer is not an answer gets the not-an-answer note, whatever the reply holds.
+        out["revision_questions"] = [
+            {"code": x["code"], "question": not_an_answer_note(x) or rq[question_key(x["code"], i)]}
+            for i, x in enumerate(p["answers"])
+            if not_an_answer_note(x) or (not is_blank(x.get("answer")) and question_key(x["code"], i) in rq)]
     name = first_name(p["display_name"])
     for a in out.get("aspects") or []:
         if (isinstance(a, dict) and a.get("level") != "Evidence unavailable"
@@ -357,14 +413,14 @@ def check_paper(p, out):
     """Return a list of problems; an empty list means the paper can be rendered."""
     problems = []
     name = first_name(p["display_name"])
-    by_aspect = {a: [blank_name(x.get("answer") or "", name) for x in p["answers"] if x["aspect"] == a]
-                 for a in p["aspects"]}
+    by_aspect = {a: [x for x in p["answers"] if x["aspect"] == a] for a in p["aspects"]}
     got = [a["name"] for a in out.get("aspects", [])]
     if got != list(p["aspects"]):
         problems.append("aspect names or order differ from the deck")
     for a in out.get("aspects", []):
         answers = by_aspect.get(a["name"], [])
-        all_blank = all(is_blank(x) for x in answers)
+        all_blank = all(no_answer(x) for x in answers)
+        quotes = [blank_name(x.get("answer") or "", name) for x in answers if not no_answer(x)]
         if a["level"] not in LEVELS:
             problems.append("level outside the scale")
         elif all_blank and a["level"] != "Evidence unavailable":
@@ -372,7 +428,7 @@ def check_paper(p, out):
         elif not all_blank and a["level"] == "Evidence unavailable":
             problems.append("answered aspect marked Evidence unavailable")
         if a["level"] != "Evidence unavailable":
-            if not a.get("evidence") or not any(norm(a["evidence"]) in norm(x) for x in answers):
+            if not a.get("evidence") or not any(norm(a["evidence"]) in norm(x) for x in quotes):
                 problems.append("evidence is not the student's own words")
             elif words(a["evidence"]) > 25:
                 problems.append("evidence over 25 words")
@@ -385,9 +441,12 @@ def check_paper(p, out):
     rq = out.get("revision_questions", [])
     if [r["code"] for r in rq] != answered:
         problems.append("revision questions do not match the answered slides")
+    notes = {x["code"]: not_an_answer_note(x) for x in p["answers"]}
     for r in rq:
         if not QEND.search(r["question"].strip()) or words(r["question"]) > 30:
             problems.append("revision question for %s must be one question under 30 words" % r["code"])
+        if notes.get(r["code"]) and r["question"] != notes[r["code"]]:
+            problems.append("%s is not an answer and needs the not-an-answer note" % r["code"])
     student_text = " ".join([out.get("how_you_did", ""), q] + [r["question"] for r in rq])
     if DASHES.search(student_text):
         problems.append("dash in student text")

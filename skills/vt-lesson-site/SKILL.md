@@ -606,6 +606,10 @@ on p 21", "Keep typing saved" and "add it to the skill".
   back when they return. Saved answers are never changed by this. Cycle 10 has it from
   Dec 18 (lesson-host `release/c10-keep-typing`); every new cycle's page carries it.
 
+### 4.25 A model that runs inside the Lesson Host needs no link (2026-12-18)
+
+Her words: "p 11 works right out of lesson host no link needed" (Biology Cycle 10 Day 2 page 11, Enzyme Rate Model). A page whose model runs inside the Lesson Host needs no outside link; preflight, checks and briefs never flag it as a missing or broken link. Check it by running the model on the page.
+
 ## 5. Checks before staging
 
 Run all of them on every day, including the Challenge Studio.
