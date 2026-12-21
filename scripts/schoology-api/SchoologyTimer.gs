@@ -3,9 +3,11 @@
  * Katherine, 2026-12-21, to "should I add a timer so Ready scores post to Schoology while your
  * computer is closed?": "add the timer".
  *
- * A time-driven trigger runs loop2PostReadyBatches every hour on Google's servers, as Katherine
- * (her Red Clay account, which owns the Grading Checklist and the Schoology CSV Upload), so no
- * computer or Chrome needs to be open.
+ * Time-driven triggers run loop2PostReadyBatches once each weekday in the 7 AM hour, after the 6:30
+ * grading run, on Google's servers, as Katherine (her Red Clay account, which owns the Grading
+ * Checklist and the Schoology CSV Upload), so no computer or Chrome needs to be open. The 2:15 PM
+ * closure posts anything that turns Ready later. It was hourly from 2026-12-21 9 AM; Katherine,
+ * 2026-12-21: "its not needed if it runs at 2:15 and 6:30 or 7 am".
  *
  * Needs SchoologyReadOnly.gs and SchoologyGrades.gs in the same project.
  *
@@ -39,7 +41,9 @@ var LOOP2_TIMER_ = {
     'B3 A&P': '8509076512'
   },
   handler: 'loop2PostReadyBatches',
-  everyHours: 1,
+  // One weekly trigger per school weekday, each in the 7 AM hour (Apps Script picks the minute).
+  weekdays: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'],
+  atHour: 7,
   scanRows: 80,
   auditRows: 300,
   executor: 'Apps Script timer (Schoology API), her Red Clay account',
@@ -62,10 +66,13 @@ function loop2DryRun() {
   return loop2Run_({ apply: false });
 }
 
-/** Run by hand once: installs the hourly timer (replacing any earlier copy of it). */
+/** Run by hand once: installs the weekday 7 AM timer (replacing any earlier copy, hourly included). */
 function loop2InstallTimer() {
   loop2RemoveTimer();
-  ScriptApp.newTrigger(LOOP2_TIMER_.handler).timeBased().everyHours(LOOP2_TIMER_.everyHours).create();
+  LOOP2_TIMER_.weekdays.forEach(function (day) {
+    ScriptApp.newTrigger(LOOP2_TIMER_.handler).timeBased()
+      .onWeekDay(ScriptApp.WeekDay[day]).atHour(LOOP2_TIMER_.atHour).create();
+  });
   return loop2TimerStatus();
 }
 

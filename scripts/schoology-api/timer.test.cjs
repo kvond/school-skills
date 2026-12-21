@@ -59,7 +59,8 @@ function world(opts = {}) {
     ScriptApp: {
       getProjectTriggers: () => triggers.slice(),
       deleteTrigger: t => triggers.splice(triggers.indexOf(t), 1),
-      newTrigger: h => ({ timeBased: () => ({ everyHours: n => ({ create: () => { const t = { getHandlerFunction: () => h, getEventType: () => 'CLOCK', every: n }; triggers.push(t); return t; } }) }) }),
+      WeekDay: { MONDAY: 'MON', TUESDAY: 'TUE', WEDNESDAY: 'WED', THURSDAY: 'THU', FRIDAY: 'FRI', SATURDAY: 'SAT', SUNDAY: 'SUN' },
+      newTrigger: h => ({ timeBased: () => ({ onWeekDay: d => ({ atHour: n => ({ create: () => { const t = { getHandlerFunction: () => h, getEventType: () => 'CLOCK', day: d, hour: n }; triggers.push(t); return t; } }) }) }) }),
     },
     UrlFetchApp: { fetch(url, opt) {
       calls.push({ url, opt });
@@ -159,7 +160,9 @@ assert.strictEqual(w.ctx.loop2PostReadyBatches(), null); assert.strictEqual(puts
 // Timer install replaces, never duplicates; remove clears only its own.
 w = world();
 w.ctx.loop2InstallTimer(); w.ctx.loop2InstallTimer();
-assert.strictEqual(w.triggers.length, 1); assert.strictEqual(w.triggers[0].every, 1);
+assert.strictEqual(w.triggers.length, 5, 'one trigger per weekday, reinstall replaces');
+assert.deepStrictEqual(w.triggers.map(t => t.day), ['MON', 'TUE', 'WED', 'THU', 'FRI']);
+assert.ok(w.triggers.every(t => t.hour === 7 && t.getHandlerFunction() === 'loop2PostReadyBatches'));
 w.ctx.loop2RemoveTimer(); assert.strictEqual(w.triggers.length, 0);
 
 console.log('timer tests ok');

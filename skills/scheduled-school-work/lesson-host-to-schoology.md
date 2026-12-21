@@ -17,8 +17,8 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 
 From Cycle 10 on, each Biology cycle is one 100-point Formative Schoology assignment, `Cycle NN · <title>`, and every graded part of the cycle goes into it (Katherine, December 16, 2026: "From cycle 10 forward all assignments will be merged into 1 , and be worth 100 formative points"; "do it for ALL assignments moving forward in all classes"). The rule, for all classes, is [one assignment per lesson](one-assignment-per-lesson.md). For Biology:
 
-- Each taught day's Lesson Host notes is a 10-point part, scored as in step 3 below.
-- Typed revisions and the end-of-cycle Revision Paper are parts too, not `_S` or `Cycle NN · Revision Paper` columns.
+- The notes part is 70 points, shared over the taught days' scored questions; the typed revisions are the other 30 ([70/30 split](one-assignment-per-lesson.md#how-the-parts-make-the-100), Katherine, December 21, 2026). Before that, each taught day was a 10-point part.
+- Typed revisions and the end-of-cycle Revision Paper are parts too, not `_S` or `Cycle NN · Revision Paper` columns. Typed revisions are the `revision N` rows in `Biology answers`; from Cycle 10 the ones typed under a follow-up are written there too ([Cycle 10 typed revisions](../grading-manager/biology-revision-path.md#cycle-10-typed-revisions-december-21-2026)).
 - The typed-revision points are added to the notes days' points in the one score (Katherine, December 18, 2026: "so I am combining notes and revision of notes into ONE score so I want to add notes AND revisions together for points"). A revision never replaces or re-scores a day score ([notes and revisions add](one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)).
 - Cycle 09 keeps its day columns and the rest of this page as it was.
 

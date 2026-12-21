@@ -28,7 +28,7 @@ function world(opts = {}) {
         // Live Schoology answers 207 with one response_code per grade (seen Dec 18, 2026).
         const items = JSON.parse(opt.payload).grades.grade.map(g => {
           if (String(g.enrollment_id) === opts.failEnrollment) return { response_code: 400 };
-          book[String(g.enrollment_id)] = { grade: g.grade }; return { response_code: 204 };
+          book[String(g.enrollment_id)] = Object.assign({ grade: g.grade }, g.comment !== undefined ? { comment: g.comment, comment_status: g.comment_status } : (book[String(g.enrollment_id)] && book[String(g.enrollment_id)].comment !== undefined ? { comment: book[String(g.enrollment_id)].comment } : {})); return { response_code: 204 };
         });
         if (opts.putStatus) return r(opts.putStatus, opts.putBody || {});
         return r(207, { grades: { grade: items }, final_comments: { final_comment: [] }, override_grades: { section_override_grade: [] } });
@@ -130,6 +130,39 @@ assert.throws(() => w.ctx.schoologyPostScores_('77', 'Dup', [{ school_uid: 'S1',
 assert.throws(() => w.ctx.schoologyPostScores_('77/../users', 'Lab A', [{ school_uid: 'S1', score: 1 }]), /Not a Schoology id/);
 assert.throws(() => w.ctx.schoologyPutGrades_('77', [{ type: 'assignment', assignment_id: 1, enrollment_id: 1, grade: 1, comment: 'x' }]), /Refusing a grade entry/);
 assert.throws(() => w.ctx.schoologyPutGrades_('77', [{ type: 'assignment', assignment_id: 1, enrollment_id: 1, grade: 1, exception: 1 }]), /Refusing a grade entry/);
+
+// Feedback notes (Katherine, 2026-12-21: "feedback is ready for you to answer").
+w = world();
+assert.strictEqual(w.ctx.schoologyFeedbackNote_([9, 3, 8, 3]), 'Feedback is ready for you to answer on slides 3, 8 and 9. Open your notes and answer each comment.');
+assert.strictEqual(w.ctx.schoologyFeedbackNote_([44]), 'Feedback is ready for you to answer on slide 44. Open your notes and answer the comment.');
+assert.throws(() => w.ctx.schoologyFeedbackNote_([]), /at least one slide/);
+// Dry run: a scored cell would get the note, a blank cell and an excused cell are held, writes nothing.
+w = world({ book: { '903': { grade: 0, comment: 'See me about this.' } } });
+out = w.ctx.schoologyPostFeedbackNotes_('77', 'Lab A', [
+  { school_uid: 'S1', slides: [5, 15] }, { school_uid: 'S2', slides: [3] }, { school_uid: 'S3', slides: [4] },
+  { school_uid: 'S4', slides: [2] }, { school_uid: 'S1', slides: [6] }, { school_uid: 'LEFT', slides: [1] }, { school_uid: 'X', slides: [] }]);
+assert.deepStrictEqual(JSON.parse(JSON.stringify(out.results.map(x => x.outcome))), [
+  'would post (dry run)', 'held: no score in the cell yet; add the note by hand in the gradebook', 'held: cell already has another comment',
+  'held: cell marked excused, incomplete or missing', 'held: student listed twice', 'held: 0 active students match this ID', 'held: no slide numbers']);
+assert.ok(w.calls.every(c => c.opt.method === 'get'), 'dry run sends no write');
+// Apply: the same score is re-sent with the note, shown to the student, and read back.
+w = world();
+out = w.ctx.schoologyPostFeedbackNotes_('77', 'Lab A', [{ school_uid: 'S1', slides: [5, 15] }], { apply: true });
+assert.strictEqual(out.results[0].outcome, 'posted, read back');
+const np = w.calls.filter(c => c.opt.method === 'put');
+assert.strictEqual(np.length, 1);
+assert.deepStrictEqual(JSON.parse(np[0].opt.payload), { grades: { grade: [
+  { type: 'assignment', assignment_id: 500, enrollment_id: 901, grade: 50, comment: 'Feedback is ready for you to answer on slides 5 and 15. Open your notes and answer each comment.', comment_status: 1 }] } });
+assert.strictEqual(w.book['901'].grade, 50, 'score unchanged');
+// Running it again changes nothing.
+out = w.ctx.schoologyPostFeedbackNotes_('77', 'Lab A', [{ school_uid: 'S1', slides: [15, 5] }], { apply: true });
+assert.strictEqual(out.results[0].outcome, 'skipped: note already there');
+// An older feedback note is replaced by the new one; any other comment text is refused at the PUT.
+w = world({ book: { '901': { grade: 50, comment: 'Feedback is ready for you to answer on slide 5. Open your notes and answer the comment.' } } });
+out = w.ctx.schoologyPostFeedbackNotes_('77', 'Lab A', [{ school_uid: 'S1', slides: [5, 15] }], { apply: true });
+assert.strictEqual(out.results[0].outcome, 'posted, read back');
+assert.throws(() => w.ctx.schoologyPutGrades_('77', [{ type: 'assignment', assignment_id: 1, enrollment_id: 1, grade: 1, comment: 'Call me tonight', comment_status: 1 }]), /Refusing a grade entry/);
+assert.throws(() => w.ctx.schoologyPutGrades_('77', [{ type: 'assignment', assignment_id: 1, enrollment_id: 1, grade: 1, comment: w.ctx.schoologyFeedbackNote_([2]), comment_status: 0 }]), /Refusing a grade entry/);
 
 // Turn-ins: only active students, mapped to Unique User ID.
 w = world();
