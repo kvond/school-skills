@@ -14,7 +14,7 @@ Katherine, 2026-12-21: "yes a memo to them on schoology on the assignment that s
 - `schoologyPostFeedbackNotes_(sectionId, assignmentTitle, rows, opts)` adds one grade comment, shown to the student, to each listed student's cell on that assignment: `Feedback is ready for you to answer on slides 3, 8 and 9. Open your notes and answer each comment.` `rows` is `[{school_uid, slides: [3, 8, 9]}]`. Dry run unless `{apply: true}`.
 - It re-sends the score already in the cell, unchanged. A cell with no score yet, an excused or missing cell, or a cell that already holds any other comment is held, never written. An older note is replaced by the new one. Every note is read back.
 - `schoologyPutGrades_` accepts a comment only in exactly that wording, shown to the student; any other comment text is refused.
-- Until this file is copied into the live project, the run adds the same note by hand in the gradebook: click the cell, click its comment icon, type the note, leave Display to Student ticked, click outside the box, and read it back ([schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run), step 4). First posted that way 2026-12-21 on six copies.
+- Until this file is copied into the live project, the run adds the same note by hand in the gradebook: click the cell, click its comment icon, type the note, leave Display to Student ticked, click outside the box, and read it back ([schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-morning-chrome-run), step 4). First posted that way 2026-12-21 on six copies.
 
 ## Live project
 
