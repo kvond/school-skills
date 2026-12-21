@@ -164,6 +164,28 @@ assert.strictEqual(out.results[0].outcome, 'posted, read back');
 assert.throws(() => w.ctx.schoologyPutGrades_('77', [{ type: 'assignment', assignment_id: 1, enrollment_id: 1, grade: 1, comment: 'Call me tonight', comment_status: 1 }]), /Refusing a grade entry/);
 assert.throws(() => w.ctx.schoologyPutGrades_('77', [{ type: 'assignment', assignment_id: 1, enrollment_id: 1, grade: 1, comment: w.ctx.schoologyFeedbackNote_([2]), comment_status: 0 }]), /Refusing a grade entry/);
 
+// Biology Lesson Host follow-ups get the same note by day and page (Katherine, 2026-12-21: "Yes, add it").
+w = world();
+assert.strictEqual(w.ctx.schoologyLessonFeedbackNote_([{ day: 2, pages: [7, 4] }]), 'Feedback is ready for you to answer on Day 2, pages 4 and 7. Open the lesson and answer each follow-up.');
+assert.strictEqual(w.ctx.schoologyLessonFeedbackNote_([{ day: 3, pages: [5] }]), 'Feedback is ready for you to answer on Day 3, page 5. Open the lesson and answer the follow-up.');
+assert.strictEqual(w.ctx.schoologyLessonFeedbackNote_([{ day: 'Challenge Studio', pages: [2] }, { day: 2, pages: [9, 4] }, { day: 1, pages: [3] }, { day: 2, pages: [4] }]),
+  'Feedback is ready for you to answer on Day 1, page 3; Day 2, pages 4 and 9; Challenge Studio, page 2. Open the lesson and answer each follow-up.');
+assert.throws(() => w.ctx.schoologyLessonFeedbackNote_([{ day: 0, pages: [1] }, { day: 'Day 9', pages: [1] }]), /at least one lesson day/);
+// A day with an earlier question that has no page is named by the day alone (Katherine, 2026-12-21: "Add Cycle 09 notes").
+assert.strictEqual(w.ctx.schoologyLessonFeedbackNote_([{ day: 1 }]), 'Feedback is ready for you to answer on Day 1. Open the lesson and answer each follow-up.');
+assert.strictEqual(w.ctx.schoologyLessonFeedbackNote_([{ day: 2, pages: [7] }, { day: 2 }, { day: 3, pages: [3, 2] }]),
+  'Feedback is ready for you to answer on Day 2; Day 3, pages 2 and 3. Open the lesson and answer each follow-up.');
+assert.ok(w.ctx.schoologyIsFeedbackNote_('Feedback is ready for you to answer on Day 1. Open the lesson and answer each follow-up.'));
+assert.ok(w.ctx.schoologyIsFeedbackNote_('Feedback is ready for you to answer on Day 1; Day 2, pages 4 and 7. Open the lesson and answer each follow-up.'));
+assert.ok(w.ctx.schoologyIsFeedbackNote_('Feedback is ready for you to answer on Day 1, page 3; Day 2, pages 4 and 9. Open the lesson and answer each follow-up.'));
+assert.ok(!w.ctx.schoologyIsFeedbackNote_('Feedback is ready for you to answer on Day 2, pages 4 and 7. Open the lesson and call me.'));
+w = world({ book: { '901': { grade: 50, comment: 'Feedback is ready for you to answer on Day 1, page 3. Open the lesson and answer the follow-up.' } } });
+out = w.ctx.schoologyPostFeedbackNotes_('77', 'Lab A', [{ school_uid: 'S1', days: [{ day: 1, pages: [3] }, { day: 2, pages: [4, 7] }] },
+  { school_uid: 'S4', days: [] }, { school_uid: 'S2', slides: [1], days: [{ day: 1, pages: [1] }] }], { apply: true });
+assert.deepStrictEqual(JSON.parse(JSON.stringify(out.results.map(x => x.outcome))), ['posted, read back', 'held: no lesson day', 'held: give slides or days, not both']);
+assert.strictEqual(w.book['901'].comment, 'Feedback is ready for you to answer on Day 1, page 3; Day 2, pages 4 and 7. Open the lesson and answer each follow-up.');
+assert.strictEqual(w.book['901'].grade, 50, 'score unchanged');
+
 // Turn-ins: only active students, mapped to Unique User ID.
 w = world();
 const t = w.ctx.schoologyTurnIns_('77', 'Lab A');
