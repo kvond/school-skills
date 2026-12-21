@@ -231,22 +231,26 @@ function schoologyFeedbackNote_(slides) {
  * The same note for Biology Lesson Host follow-ups (Katherine, 2026-12-21: "Yes, add it").
  * days: [{day: 2, pages: [4, 7]}] -> "Feedback is ready for you to answer on Day 2, pages 4 and 7.
  * Open the lesson and answer each follow-up." Several days are joined with semicolons.
- * day is a lesson day number, or 'Challenge Studio'.
+ * day is a lesson day number, or 'Challenge Studio'. A day with no page numbers (an earlier
+ * question the Teacher View lists without a page) is named by the day alone, and if any entry
+ * for a day has no pages the whole day is named that way: "on Day 1" (Katherine, 2026-12-21:
+ * "Add Cycle 09 notes").
  */
 function schoologyLessonFeedbackNote_(days) {
-  var byDay = {}, order = [], count = 0;
+  var byDay = {}, order = [], dayOnly = {}, count = 0;
   (days || []).forEach(function (d) {
     var label = d && d.day === 'Challenge Studio' ? 'Challenge Studio'
       : (Number(d && d.day) > 0 && Math.floor(Number(d.day)) === Number(d.day) ? 'Day ' + Number(d.day) : '');
     if (!label) return;
     var pages = schoologyNumberList_(d.pages);
-    if (!pages.length) return;
     if (!byDay[label]) { byDay[label] = []; order.push(label); }
+    if (!pages.length) dayOnly[label] = true;
     pages.forEach(function (n) { if (byDay[label].indexOf(n) < 0) byDay[label].push(n); });
   });
-  if (!order.length) throw new Error('A feedback note needs at least one lesson day and page.');
+  if (!order.length) throw new Error('A feedback note needs at least one lesson day.');
   order.sort(function (a, b) { return schoologyDayRank_(a) - schoologyDayRank_(b); });
   var parts = order.map(function (label) {
+    if (dayOnly[label]) { count += 2; return label; }
     var pages = byDay[label].sort(function (a, b) { return a - b; });
     count += pages.length;
     return label + ', page' + (pages.length === 1 ? ' ' : 's ') + schoologyJoinNumbers_(pages);
@@ -271,7 +275,7 @@ function schoologyJoinNumbers_(list) {
 function schoologyIsFeedbackNote_(text) {
   var t = String(text);
   return /^Feedback is ready for you to answer on slides? [0-9][0-9, and]*\. Open your notes and answer (the|each) comment\.$/.test(t) ||
-    /^Feedback is ready for you to answer on (Day [0-9]+|Challenge Studio), pages? [0-9][0-9, and]*(; (Day [0-9]+|Challenge Studio), pages? [0-9][0-9, and]*)*\. Open the lesson and answer (the|each) follow-up\.$/.test(t);
+    /^Feedback is ready for you to answer on (Day [0-9]+|Challenge Studio)(, pages? [0-9][0-9, and]*)?(; (Day [0-9]+|Challenge Studio)(, pages? [0-9][0-9, and]*)?)*\. Open the lesson and answer (the|each) follow-up\.$/.test(t);
 }
 
 /**
@@ -304,7 +308,7 @@ function schoologyPostFeedbackNotes_(sectionId, assignmentTitleOrId, rows, opts)
     seen[sid] = true;
     if (row.days && row.slides) { r.outcome = 'held: give slides or days, not both'; return; }
     try { r.note = row.days ? schoologyLessonFeedbackNote_(row.days) : schoologyFeedbackNote_(row.slides); }
-    catch (e) { r.outcome = row.days ? 'held: no lesson day and page' : 'held: no slide numbers'; return; }
+    catch (e) { r.outcome = row.days ? 'held: no lesson day' : 'held: no slide numbers'; return; }
     var match = students.filter(function (e) { return String(e.school_uid || '').trim() === sid; });
     if (match.length !== 1) { r.outcome = 'held: ' + match.length + ' active students match this ID'; return; }
     var enrollmentId = String(match[0].id);
