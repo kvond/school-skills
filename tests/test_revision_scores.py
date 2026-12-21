@@ -253,6 +253,25 @@ class CycleSRevisionCompletion(unittest.TestCase):
         self.assertTrue(all(r["Status"] == rs.HELD_CYCLE for r in result["revision"]))
         self.assertEqual(result["first"], run()["first"])
 
+    def test_cycle_revision_out_of_answered_questions(self):
+        # From Cycle 10 (70/30 split, Katherine, 2026-12-21): revision points are out of the
+        # answers that got a follow-up, which is each answered question in scope.
+        result = run(inline=rs.read_inline(INLINE), cycle_points="30",
+                     cycle_column="Revisions (part of Cycle 99)", cycle_of="answered")
+        default = run(inline=rs.read_inline(INLINE), cycle_points="30",
+                      cycle_column="Revisions (part of Cycle 99)")
+        self.assertTrue(any(r["Answered in scope"] < r["Questions in scope"] for r in result["cycle"]))
+        for row, old in zip(result["cycle"], default["cycle"]):
+            self.assertEqual(row["Revision out of"], row["Answered in scope"])
+            self.assertEqual(old["Revision out of"], old["Questions in scope"])
+            if row["Revised"]:
+                self.assertEqual(row["Revision score"],
+                                 rs.fmt(30 * row["Revised"] / row["Answered in scope"]))
+                self.assertLessEqual(float(row["Revision score"]), 30)
+        self.assertEqual(result["summary"]["cycle_revision_out_of"], "answered")
+        with self.assertRaises(rs.InputError):
+            run(cycle_points="30", cycle_column="X", cycle_of="all")
+
     def test_never_both_per_day_and_cycle(self):
         with self.assertRaises(rs.InputError):
             run(cycle_points="10", cycle_column="Fictional Cells_S (Revision)",

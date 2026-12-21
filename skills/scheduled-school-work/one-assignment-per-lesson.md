@@ -79,7 +79,7 @@ Katherine, December 18, 2026, in her Claude Duet main chat: "so I am combining n
 
 - **A&P and Forensics: everything goes in the one student deck** (Katherine, December 16, 2026: "Put them in the deck"). A lesson's lab and revision pages are slides inside its student deck. Students turn in one copy to the one assignment and revise in that same copy (yellow boxes, or a reply to a slide comment). The morning run scores each part from that copy: notes slides, lab slides, then revisions as changed answers in the same file. The revision points are added to the notes points, never in place of them ([notes and revisions add](#notes-and-revisions-add-into-one-score)).
 - A lesson already built with its lab or revision pages in a separate file gets those pages added to its student deck before its assignment is made ([vt-skill row 32](../vt-skill/reference/whats-new.md)). Until then that part is held and the run names it.
-- **Biology:** revisions stay typed on the Lesson Host page. A Biology part that needs its own Schoology turn-in (a lab file, for example) is held and named in the run report, and asked about the first time one comes up.
+- **Biology:** revisions stay typed on the Lesson Host page. From Cycle 10 each one, typed under its follow-up, is a `revision N` row in `Biology answers`, which the run counts for the revision part ([Cycle 10 typed revisions](../grading-manager/biology-revision-path.md#cycle-10-typed-revisions-december-21-2026), December 21, 2026). A Biology part that needs its own Schoology turn-in (a lab file, for example) is held and named in the run report, and asked about the first time one comes up.
 
 ## Not in force yet
 

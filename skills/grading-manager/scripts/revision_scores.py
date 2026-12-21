@@ -86,6 +86,17 @@ Since 2026-12-10, Biology's cycle `_S` score instead (fictional title):
     --cycle-revision-points 10 \
     --cycle-revision-column "Fictional Cells_S (Revision)" \
     --out-dir /private/school/storage/run-2026-12-10
+
+From Cycle 10, the 70/30 split's revision part (Katherine, 2026-12-21): 30
+points out of the answers the student gave, since each answered question in
+scope gets a follow-up to revise under. The column is the cycle's revision
+part column in the CSV Upload, never imported (fictional title):
+    --cycle-revision-points 30 --cycle-revision-of answered \
+    --cycle-revision-column "Revisions (part of Cycle 99 · Fictional)" \
+    --conceptual rubric.json
+Revisions typed under a follow-up are `revision N` rows like a page revision
+once the Lesson Host writes them there (kvond/lesson-host
+release/c10-followup-revisions, 2026-12-21).
 """
 import argparse
 import csv
@@ -146,7 +157,7 @@ REVISION_HEADER = ["Unique User ID", "Section", "Unit", "Day", "Conceptual quest
                    "Conceptual answered", "Revised on page", "Revised inline", "Revised",
                    "Revision column", "Revision points possible", "Revision score", "Status"]
 CYCLE_HEADER = ["Unique User ID", "Section", "Unit", "Taught days", "Questions in scope",
-                "Answered in scope", "Revised on page", "Revised inline", "Revised",
+                "Answered in scope", "Revised on page", "Revised inline", "Revised", "Revision out of",
                 "Revision column", "Revision points possible", "Revision score", "Status"]
 
 
@@ -300,7 +311,8 @@ def read_inline(path):
 
 def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=None,
             revision_points=None, revision_column=None, school_year=None, section=None,
-            cutoff=None, decimals=2, question_checks=(), cycle_points=None, cycle_column=None):
+            cutoff=None, decimals=2, question_checks=(), cycle_points=None, cycle_column=None,
+            cycle_of="questions"):
     """Return {'first': [...], 'revision': [...], 'summary': {...}, 'checks': [...]}.
 
     `points` maps each taught day to its Schoology points possible (required).
@@ -360,6 +372,8 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
                              "assignment, never both. Since December 10, 2026 Biology uses the cycle's _S.")
         cyc_points = _positive(cycle_points, "Cycle revision points")
         cyc_column = str(cycle_column).strip()
+    if cycle_of not in ("questions", "answered"):
+        raise InputError("--cycle-revision-of is 'questions' or 'answered'.")
         if not cyc_column:
             raise InputError("The cycle's _S revision column is blank.")
 
@@ -504,7 +518,10 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
             row = {"Unique User ID": sid, "Section": sec, "Unit": unit,
                    "Taught days": len(taught), "Questions in scope": q, "Answered in scope": a,
                    "Revised on page": page, "Revised inline": inl, "Revised": rev}
-            row.update(_revision_score(rev, q, cyc_points, cyc_column, decimals))
+            # From Cycle 10 (70/30 split, Katherine, 2026-12-21): the revision part is out of the answers
+            # that got a follow-up to revise, which is every answered question in scope on a taught day.
+            row["Revision out of"] = a if cycle_of == "answered" else q
+            row.update(_revision_score(rev, row["Revision out of"], cyc_points, cyc_column, decimals))
             cycle_table.append(row)
 
     summary = {
@@ -516,6 +533,7 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
         "revision_days_held": [d for d in taught if d not in rev_points],
         "cycle_s_scores": sum(1 for r in cycle_table if r["Status"] == "scored"),
         "revision_scope": scope_note,
+        "cycle_revision_out_of": cycle_of if cyc_points is not None else "",
         "page_revisions_counted": len({p for p in page_revised if p in first_answered and p[1] in scope}),
         "inline_revisions_counted": len(inline_revised & first_answered),
         "inline_rows_outside_scope": inline_ignored,
@@ -587,6 +605,9 @@ def main(argv=None):
                    help='"DAY=COLUMN", the exact typed-revision Schoology column for that day; repeat per day')
     p.add_argument("--cycle-revision-points",
                    help="points possible read from the cycle's _S revision assignment (since 2026-12-10)")
+    p.add_argument("--cycle-revision-of", choices=("questions", "answered"), default="questions",
+                   help="cycle revision score out of every question in scope (Cycle 09 _S) or only the ones "
+                        "the student answered, which got a follow-up (Cycle 10 on, 70/30 split)")
     p.add_argument("--cycle-revision-column",
                    help="the exact Schoology title of the cycle's _S revision assignment")
     p.add_argument("--school-year", help="default: the newest school year in the export for this unit")
@@ -607,7 +628,7 @@ def main(argv=None):
             revision_points=rp, revision_column=rc, school_year=args.school_year,
             section=args.section, cutoff=_parse_cutoff(args.cutoff), decimals=args.decimals,
             question_checks=qchecks, cycle_points=args.cycle_revision_points,
-            cycle_column=args.cycle_revision_column)
+            cycle_column=args.cycle_revision_column, cycle_of=args.cycle_revision_of)
         write_tables(result, args.out_dir)
     except (InputError, OSError, json.JSONDecodeError) as err:
         print("HELD: %s" % err, file=sys.stderr)
