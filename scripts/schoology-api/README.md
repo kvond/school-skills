@@ -34,7 +34,9 @@ The key acts as Katherine with all her Schoology permissions. She allowed readin
 
 ## Four-section comparison pilot (manual, staged)
 
-Add `SchoologyComparison.gs` alongside the reviewed `SchoologyReadOnly.gs` in the **same private, school-owned test project** only after review and authorized access. Leave the existing section-list probe intact. Do not deploy a web app, add a trigger, or touch the Chrome writer. No real credentials or browser baseline belong in GitHub, chat, or a public sheet.
+Add `SchoologyComparison.gs` alongside the reviewed `SchoologyReadOnly.gs` in the **same private, school-owned test project** only after review and authorized access. Leave the existing section-list probe intact. The comparison probe itself stays manual: select it and Run.
+
+**Triggers.** The blanket "do not add a trigger" written here on 2026-12-18 is retired. Katherine called it stale on 2026-12-19, for the grading run she wants at 6:30 am and 2:30 pm (2026-12-19: "read for work at 6:30 am and 2:30 pm, instant scores"). An Apps Script time-driven trigger runs on Google's servers, so that run needs no computer open — which is the point. Two things are still unsettled and a trigger waits on both: which single writer posts grades, since the morning Chrome run was wired to post Ready batches through this same project on 2026-12-18, and a live check of `schoologyPutGrades_`. Deploying a web app is still not needed and still not done. No real credentials or browser baseline belong in GitHub, chat, or a public sheet.
 
 In the project's private Script Properties, create `SCHOOLOGY_PILOT_SECTIONS`. Supply the four exact section bindings and one finished comparison window. Get the IDs and aggregate baseline independently from the authorized signed-in teacher route. This example is fictional; **do not run it with example values**.
 
