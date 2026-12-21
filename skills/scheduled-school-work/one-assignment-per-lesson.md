@@ -60,10 +60,11 @@ Katherine, December 18, 2026, in her Claude Duet main chat: "so I am combining n
 
 ## When it posts
 
-- For the due date, once that day's classes have ended: the first Loop 2 run after school that day stages it (a `loop2 closure` she starts that afternoon), and if none runs, the next morning's cloud run. The cloud run stages; UD Chrome imports and reads back.
+- **Score it as it comes in, before the due date too** (Katherine, December 19, 2026: "always score as things come in don't hold til the due date just don't score anything 2 weeks from due date"). The first run that finds a turn-in scores each part it can, stages the combined score and marks the batch Ready, and the Schoology step posts it. A student with nothing turned in gets nothing before the due date: no early zero. This replaces the earlier rule that parts waited in the CSV Upload until the due date.
+- **Nothing turned in more than 2 weeks after the due date is scored.** Leave it, and name it in the run report. The one exception is Blood Spatter, which she still accepts from every student (Katherine, December 18, 2026: "Im still accepting any work from blood spatter").
+- At the due date, once that day's classes have ended: the first Loop 2 run after school that day stages the due-date score (a `loop2 closure` she starts that afternoon), and if none runs, the next morning's cloud run. The cloud run stages; UD Chrome imports and reads back.
 - That score is also the due date's zero: a student with nothing done gets 0, upgradable if the work comes in within 2 weeks (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be upgraded if they turn the work in within 2 weeks").
 - Later work raises it: a late notes answer adds to the notes part, and each revision adds its points to the revision part. Never lower it.
-- Before then, parts are counted in the CSV Upload only. Nothing partial goes into Schoology.
 
 ## Old separate items
 
