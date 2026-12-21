@@ -9,11 +9,24 @@ Katherine, 2026-12-18: "I was able to get an API key for Schoology!" then "build
 
 ## Live project
 
-"Schoology API read-only test" in her Red Clay Apps Script holds `Code.gs` (= `SchoologyReadOnly.gs`) and `Grades.gs` (= `SchoologyGrades.gs`). Copy changes from here into those files and check the SHA-256 matches.
+"Schoology API read-only test" in her Red Clay Apps Script holds `Code.gs` (= `SchoologyReadOnly.gs`), `Grades.gs` (= `SchoologyGrades.gs`) and `Timer.gs` (= `SchoologyTimer.gs`, since 2026-12-21), plus `SchoologyComparison.gs` and `PilotIdLookup.gs`. Copy changes from here into those files and check the SHA-256 matches.
 
 Tested live 2026-12-18 on one A2 Forensics score that was already in Schoology (Runs tab row 130): dry run skipped it as already held; a same-score write for that one student read back unchanged. Schoology answers a grade write with **207** and one `response_code` per grade (204 = written); the code reads those. After an independent review, the grade read was made to page through the whole section (and to read one student alone if the bulk read misses them), and a cell holding something that is not a number is held, never overwritten; a dry run the same afternoon read the same score correctly.
 
+## The hourly timer
+
+Katherine, 2026-12-21, to "should I add a timer so Ready scores post to Schoology while your computer is closed?": "add the timer". She approved Google's permission popup the same morning ("both approved").
+
+- `SchoologyTimer.gs` is `Timer.gs` in the live project. A time-driven trigger runs `loop2PostReadyBatches` every hour on Google's servers as her Red Clay account, so no computer or Chrome needs to be open. `timer.test.cjs` is its offline test.
+- Each run reads the last 80 rows of the Grading Checklist's Ready batches. Nothing exactly `Ready`: it writes nothing. Otherwise it reads each batch's cells from the CSV Upload and posts only a batch it can read exactly: a known class tab, one column, the header equal to the batch's Assignment (or named after `CSV header:` in its note), raw numbers, no student twice, and as many scores as Row count. Anything else stays `Ready` for the Chrome run, and the timer's Runs row says why once.
+- Before any other write it adds a Runs row (Job `schoology_api_post (timer)`, state `open`), then sets each batch to `Posting (timer <time>)`, reads that back, and posts with `schoologyPostScores_` (never lowers a score, skips excused cells, reads every cell back). Then it writes the Posted log row, the batch Status (`Posted <time> (timer)`, `Partly posted`, `Not posted: <reason>` or `Already in Schoology`), each Submission audit row of the batch whose score read back, and finishes its Runs row. It does not refresh the Posted tab or the Last run date row; the next Loop 2 run does.
+- A batch that fails or is not confirmed is never sent again: its Status is no longer `Ready`. Read the gradebook before any retry.
+- Run by hand from the editor: `loop2DryRun` (writes nothing), `loop2TimerStatus`, `loop2RemoveTimer` (stops it), `loop2InstallTimer`. Section ids are in `LOOP2_TIMER_`.
+- First live run 2026-12-21 9:15 AM: 23 Case of the Missing Wife scores (A2 11 posted and 1 higher kept, A3 12 posted), all read back (Runs tab).
+
 ## Using it in a run
+
+The hourly timer above posts Ready batches on its own. Use these steps only for a batch it left `Ready`, or when Katherine asks for a post right away; first set the batch's Status to `Posting (Chrome <time>)` and read it back, so the timer can't send it too.
 
 Since Katherine's 2026-12-18 pick ("Switch after merge"), `loop2 closure` posts each Ready batch this way ([schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-morning-chrome-run), step 1).
 
@@ -22,7 +35,7 @@ Since Katherine's 2026-12-18 pick ("Switch after merge"), `loop2 closure` posts 
 3. Add a temporary file with one function that calls `schoologyPostScores_(sectionId, assignmentTitle, rows)`. `rows` is the batch's Unique User IDs and scores, `[{school_uid, score}, ...]`, copied from the verified CSV; one call per assignment column. `testListMySections` in `Code.gs` lists the section ids.
 4. Run it (dry run) and compare the Execution log with the Ready batch. Stop on any row the batch doesn't expect.
 5. Change the call to `{apply: true}` and run it once. Only rows reading `posted, read back X` count as posted; log them in the Posted log (Posted by `UD Chrome (Schoology API)`; rows reading `skipped: Schoology already holds X` count as `higher in Schoology` in its Notes) and, in the same run, set the Ready batch Status as scheduled-school-work step 7 says (`Posted <date time>` only when every row sent reads back; otherwise `Partly posted` or `Not posted: <reason>`), set each Submission audit row whose score read back to `Posted (batch <id>, <date time>)`, and refresh the Posted tab (scheduled-school-work, Then, when it goes into Schoology, step 4). Read each back. A row reading `NOT CONFIRMED` is never re-sent: read that gradebook cell first.
-6. Delete the temporary file and check the project holds only `Code.gs` and `Grades.gs`.
+6. Delete the temporary file and check the project holds only the files listed under Live project.
 
 If the project won't run, the key is refused, or an assignment isn't found by its exact title, import that batch with the CSV Import wizard instead and say why in the Posted log Notes. If an apply was already sent for the batch, first read its cells in the gradebook and import only the rows not yet posted, so nothing is sent twice.
 
@@ -36,7 +49,7 @@ The key acts as Katherine with all her Schoology permissions. She allowed readin
 
 Add `SchoologyComparison.gs` alongside the reviewed `SchoologyReadOnly.gs` in the **same private, school-owned test project** only after review and authorized access. Leave the existing section-list probe intact. The comparison probe itself stays manual: select it and Run.
 
-**Triggers.** The blanket "do not add a trigger" written here on 2026-12-18 is retired. Katherine called it stale on 2026-12-19, for the grading run she wants at 6:30 am and 2:30 pm (2026-12-19: "read for work at 6:30 am and 2:30 pm, instant scores"). An Apps Script time-driven trigger runs on Google's servers, so that run needs no computer open — which is the point. Two things are still unsettled and a trigger waits on both: which single writer posts grades, since the morning Chrome run was wired to post Ready batches through this same project on 2026-12-18, and a live check of `schoologyPutGrades_`. Deploying a web app is still not needed and still not done. No real credentials or browser baseline belong in GitHub, chat, or a public sheet.
+**Triggers.** Settled 2026-12-21: the hourly timer above is the one trigger, and it is the Schoology poster for Ready batches. The blanket "do not add a trigger" written here on 2026-12-18 is retired. Katherine called it stale on 2026-12-19, for the grading run she wants at 6:30 am and 2:30 pm (2026-12-19: "read for work at 6:30 am and 2:30 pm, instant scores"). An Apps Script time-driven trigger runs on Google's servers, so that run needs no computer open — which is the point. Two things are still unsettled and a trigger waits on both: which single writer posts grades, since the morning Chrome run was wired to post Ready batches through this same project on 2026-12-18, and a live check of `schoologyPutGrades_`. Deploying a web app is still not needed and still not done. No real credentials or browser baseline belong in GitHub, chat, or a public sheet.
 
 In the project's private Script Properties, create `SCHOOLOGY_PILOT_SECTIONS`. Supply the four exact section bindings and one finished comparison window. Get the IDs and aggregate baseline independently from the authorized signed-in teacher route. This example is fictional; **do not run it with example values**.
 
