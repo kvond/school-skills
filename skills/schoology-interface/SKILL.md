@@ -37,7 +37,7 @@ off the morning Chrome run and giving it to a scheduled Apps Script trigger at 6
 loop needs no computer open (her words that day: "read for work at 6:30 am and 2:30 pm, instant scores"). She then
 approved folding the gradebook readback and the Posted log row into the same trigger, because they are the same
 API reads and doing them twice risks two different answers about what posted. **One writer:** the trigger posts;
-§6 does not. §6 keeps only what needs a browser or the work itself — the Notifications read and scoring turn-ins
+§6 does not. §6 keeps only what needs a browser or the work itself — the Infinite Campus sync press (step 6, since 2026-12-21), the Notifications read and scoring turn-ins
 that exist only in Schoology with no Drive copy — and the CSV Import wizard stays as the fallback for a batch the
 trigger could not post. The trigger function does not exist yet; until it does, §6 still posts, and this note says
 which way it is going, not that it has arrived. Any assigned AI may write
@@ -227,6 +227,12 @@ The `student_number (not an assignment; never import)` column is not an assignme
    - open the work on screen and score it by the existing rules ([Grading Manager](../grading-manager/SKILL.md) kind for the assignment; completion is the share of the work done × points possible, rounded to the nearest tenth, a real attempt counts, correctness does not, turning work in alone never earns full points; when the share done can't be counted for sure, hold it as `Held: share done unclear`, never post an approximate score: Katherine, December 9, 2026, "Rescore it": "2"; notes `_F` and changed `_S` revisions keep their own rules). Never download the file;
    - write the score to both places, the CSV Upload cell and a **Ready batches** row ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), "Every score goes to two places"), then import it as step 1 does and read the gradebook back in this same run. Keep the higher score; never lower one.
    Note the new cutoff in the Runs row's Source cutoff. The scoring part stays only while it finds some (Katherine's condition: "only if some exist only in Schoology and not in Drive"): when five school days in a row find no turn-in without a Drive copy, the overnight review proposes removing it by pull request.
+6. **Sync to Infinite Campus, last** (Katherine, 2026-12-21: "another thing that needs to happen is syncing grades between schoology and C should happen every time new grades go in"; "Add the sync step"). Schoology sends grades to Infinite Campus only when someone presses **Sync Changes**, and Schoology cannot schedule that press or let a script start it, so every `loop2 closure` ends with it, after steps 1 to 5 and after any score this run posted. It also carries the scores the 6:30 a.m. and 2:30 p.m. posting trigger put in since the last sync, because Sync Changes sends every new or updated item.
+   - For each current Biology, A&P and Forensics section, in the same Schoology tab: open the course, open the **Infinite Campus** app in the course's left menu, go to **Sync Grades** and press **Sync Changes** in the top right. Press nothing else there: no per-item sync, no setting, no Sync to SIS box.
+   - Wait, then read each item's status back: Successful, Queued, Error or Not yet synced. Read a Queued item once more before leaving the course.
+   - Write the counts for each course in the Runs row's What it did, for example `IC sync Biology: 31 Successful, 0 Error`. For an Error, note the assignment name and the error text Schoology shows on hover; no student names.
+   - When a course shows no Infinite Campus app, or Sync Changes is missing or greyed out, change nothing and press nothing else: note it in the Runs row and tell Katherine in the run report, with one recommended next step.
+   - Never open, type in or save anything in Infinite Campus itself (agreement 17). Each sync replaces the Infinite Campus score for a synced item with the Schoology score; that is the point, because Schoology is the one grade destination. Alpha marks and items with no grading category don't sync (Red Clay's Schoology Q&A; Schoology's Infinite Campus app guide).
 
 **Notifications.** Katherine's December 9, 2026 rule that every run reads Notifications back to the last verified cutoff before it scores or enters zeros (a turn-in from 9 a.m. that day was never graded, because two later runs skipped it) now applies to this run only: do step 5's Notifications read before step 2's zeros, never enter a zero past the time step 5's read has reached, and when Notifications can't be read, hold step 2 for that section and say so. The cloud run finds turn-ins in Drive instead.
 
@@ -307,7 +313,7 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
 Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
 with the due-date and turned-in counts in the Notes of the first row, and post one short report:
 batches posted, turned-in items recorded, due dates added, updated and on hold with the reason,
-and on Fridays the roster counts.
+each course's Infinite Campus sync counts (step 6), and on Fridays the roster counts.
 Course, section and lesson only; no student names, work or grades.
 
 A run started from Katherine's message is this same run. If any run scores work (the cloud run, or this run's step 5), it
@@ -322,10 +328,12 @@ in `schedule/executors/school-claude.md`; `ai-ops/DECISIONS.md`, December 10, 20
 
 ```
 Morning Chrome run. In my UD Chrome, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
-kvond/school-skills and do its five steps in order: post each Ready batch through the Schoology API (Import wizard if the API can't be used), read it back and write
+kvond/school-skills and do its six steps in order: post each Ready batch through the Schoology API (Import wizard if the API can't be used), read it back and write
 the Posted log, enter 0 and remove Missing for work given out and not turned in, do §2 for every current
 Biology, A&P and Forensics section, copy the staged Biology follow-ups into the private follow-ups sheet,
 then read Notifications: mark each turned-in Drive copy on the Submission audit tab, and score, stage, import
-and read back each turn-in with no Drive copy, logged with Source `Schoology only`. Never download a file. Post one short
+and read back each turn-in with no Drive copy, logged with Source `Schoology only`. Last, in each course's Infinite Campus app
+press Sync Changes, read each item's status back and log the counts in the Runs row. Never open Infinite Campus itself.
+Never download a file. Post one short
 list. Course, section and lesson only; no student names, work or grades.
 ```
