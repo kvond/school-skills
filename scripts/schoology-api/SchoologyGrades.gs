@@ -7,8 +7,12 @@
  * What it may do:
  *   - read a section's assignments, enrollments, turn-ins (submissions) and grades (GET);
  *   - write numeric grades to one section's gradebook (PUT sections/{id}/grades), and nothing else.
- * What it never does: delete anything, message anyone, comment, excuse, change an
- * assignment, or call any other write endpoint. schoologyPutGrades_ refuses every
+ *   - add one grade comment, the "feedback is ready" note, to a cell that already holds a
+ *     score, re-sending that same score (schoologyPostFeedbackNotes_). Katherine, 2026-12-21:
+ *     "yes a memo to them on schoology on the assignment that says feedback is ready for you
+ *     to answer".
+ * What it never does: delete anything, message anyone, write any other comment, excuse,
+ * change an assignment, or call any other write endpoint. schoologyPutGrades_ refuses every
  * other path.
  *
  * Grading rules built in (school-skills grading-manager and scheduled-school-work):
@@ -115,7 +119,10 @@ function schoologyPutGrades_(sectionId, gradeList) {
   if (!/\/v1\/sections\/\d+\/grades$/.test(url)) throw new Error('Refusing to write anywhere but a section gradebook.');
   gradeList.forEach(function (g) {
     var keys = Object.keys(g).sort().join(',');
-    if (keys !== 'assignment_id,enrollment_id,grade,type' || g.type !== 'assignment') {
+    var plain = keys === 'assignment_id,enrollment_id,grade,type';
+    var note = keys === 'assignment_id,comment,comment_status,enrollment_id,grade,type' &&
+      g.comment_status === 1 && schoologyIsFeedbackNote_(g.comment);
+    if ((!plain && !note) || g.type !== 'assignment') {
       throw new Error('Refusing a grade entry with fields ' + keys + '.');
     }
   });
@@ -207,6 +214,84 @@ function schoologyPostScores_(sectionId, assignmentTitleOrId, rows, opts) {
     Logger.log('- ID ' + r.school_uid + ': ' + r.score + (r.was === '' ? '' : ' (was ' + r.was + ')') + ' -> ' + r.outcome);
   });
   return { assignment: a.title, assignment_id: String(a.id), points: points, results: results };
+}
+
+/**
+ * The one comment this file may write. slides: slide numbers, e.g. [3, 8, 9].
+ * Katherine's words, 2026-12-21: "feedback is ready for you to answer".
+ */
+function schoologyFeedbackNote_(slides) {
+  var list = (slides || []).map(Number).filter(function (n) { return n > 0 && Math.floor(n) === n; });
+  list = list.filter(function (n, i) { return list.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+  if (!list.length) throw new Error('A feedback note needs at least one slide number.');
+  if (list.length === 1) return 'Feedback is ready for you to answer on slide ' + list[0] + '. Open your notes and answer the comment.';
+  var last = list.pop();
+  return 'Feedback is ready for you to answer on slides ' + list.join(', ') + ' and ' + last + '. Open your notes and answer each comment.';
+}
+
+function schoologyIsFeedbackNote_(text) {
+  return /^Feedback is ready for you to answer on slides? [0-9][0-9, and]*\. Open your notes and answer (the|each) comment\.$/.test(String(text));
+}
+
+/**
+ * Adds the "feedback is ready" note to ONE assignment's cells in ONE section, after the
+ * run has posted Slides comments on those students' copies.
+ * rows: [{school_uid, slides: [3, 8]}]   opts: {apply: false}
+ * The note is shown to the student (comment_status 1). The cell's score is re-sent unchanged,
+ * so a cell with no score yet is held (post that note by hand in the gradebook). A cell that
+ * already holds another comment is held, so nothing Katherine wrote is overwritten.
+ * Returns {assignment, results: [{school_uid, note, outcome}]}. Every written note is read back.
+ */
+function schoologyPostFeedbackNotes_(sectionId, assignmentTitleOrId, rows, opts) {
+  opts = opts || {};
+  if (!Array.isArray(rows) || rows.length === 0) throw new Error('No rows to post.');
+  if (rows.length > SCHOOLOGY_MAX_ROWS_PER_POST_) throw new Error('More than ' + SCHOOLOGY_MAX_ROWS_PER_POST_ + ' rows; split the batch.');
+  var a = schoologyFindAssignment_(sectionId, assignmentTitleOrId);
+  var students = schoologyStudents_(sectionId);
+  var current = schoologyGradesFor_(sectionId, a.id);
+  var seen = {}, results = [], toWrite = [];
+
+  rows.forEach(function (row) {
+    var sid = String(row.school_uid || '').trim();
+    var r = { school_uid: sid, note: '', outcome: '' };
+    results.push(r);
+    if (!sid) { r.outcome = 'held: no Unique User ID'; return; }
+    if (seen[sid]) { r.outcome = 'held: student listed twice'; return; }
+    seen[sid] = true;
+    try { r.note = schoologyFeedbackNote_(row.slides); } catch (e) { r.outcome = 'held: no slide numbers'; return; }
+    var match = students.filter(function (e) { return String(e.school_uid || '').trim() === sid; });
+    if (match.length !== 1) { r.outcome = 'held: ' + match.length + ' active students match this ID'; return; }
+    var enrollmentId = String(match[0].id);
+    var g = schoologyGradeOf_(current, sectionId, a.id, enrollmentId);
+    if (g && Number(g.exception) > 0) { r.outcome = 'held: cell marked excused, incomplete or missing'; return; }
+    var has = g && g.grade !== null && g.grade !== undefined && String(g.grade).trim() !== '' && isFinite(Number(g.grade));
+    if (!has) { r.outcome = 'held: no score in the cell yet; add the note by hand in the gradebook'; return; }
+    var old = String((g && g.comment) || '').trim();
+    if (old === r.note) { r.outcome = 'skipped: note already there'; return; }
+    if (old && !schoologyIsFeedbackNote_(old)) { r.outcome = 'held: cell already has another comment'; return; }
+    r.enrollment_id = enrollmentId;
+    r.outcome = opts.apply ? 'writing' : 'would post (dry run)';
+    toWrite.push({ type: 'assignment', assignment_id: Number(a.id), enrollment_id: Number(enrollmentId),
+      grade: Number(g.grade), comment: r.note, comment_status: 1 });
+  });
+
+  if (opts.apply && toWrite.length) {
+    var codes = schoologyPutGrades_(sectionId, toWrite);
+    Utilities.sleep(1500);
+    var after = schoologyGradesFor_(sectionId, a.id);
+    var i = 0;
+    results.forEach(function (r) {
+      if (r.outcome !== 'writing') return;
+      var c = codes[i++];
+      var g = schoologyGradeOf_(after, sectionId, a.id, r.enrollment_id);
+      var now = String((g && g.comment) || '').trim();
+      r.outcome = now === r.note ? 'posted, read back' : 'NOT CONFIRMED: Schoology answered ' + c + ', read back "' + now.slice(0, 40) + '"';
+    });
+  }
+  results = results.map(function (r) { return { school_uid: r.school_uid, note: r.note, outcome: r.outcome }; });
+  Logger.log('Feedback notes on "' + a.title + '", ' + (opts.apply ? 'APPLY' : 'dry run') + ':');
+  results.forEach(function (r) { Logger.log('- ID ' + r.school_uid + ' -> ' + r.outcome); });
+  return { assignment: a.title, assignment_id: String(a.id), results: results };
 }
 
 /** Section and assignment ids are digits only. */

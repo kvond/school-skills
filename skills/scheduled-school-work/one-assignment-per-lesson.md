@@ -25,7 +25,9 @@ This page is the rule. Other skills point here.
 
 Katherine's decision, December 16, 2026: "Use share of points".
 
-- Every graded part keeps its own points: a Biology notes day is 10. Any other part (a notes deck, a lab, an activity, the lesson's revisions) takes the points of the course's existing Schoology item of that kind, such as its `_F` notes deck. A part with no such item is held until Katherine sets its points.
+- **Notes 70, revisions 30** (Katherine, December 21, 2026: "yes change to 100 pt and I like the 70/30 split"). In every one-assignment lesson the notes part is worth 70 of the 100 and the revision part 30. Notes points = 70 × first answers counted ÷ notes questions on the taught days (for Biology, the scored `NOTES:` questions of each taught day; a challenge question counts only if answered). Revision points = 30 × answers revised ÷ answers that got a revision question (a Lesson Host follow-up or a Slides comment). A student with every note and no revisions scores 70; revising lifts it toward 100. A lesson with a lab or activity part keeps that part's own points and the 70/30 is shared over the rest, until Katherine says otherwise.
+- **Changing an old 10-point item to 100.** When a one-assignment item still set to 10 points is changed to 100 (Katherine, December 21, 2026: "Switch them now"), rescore every student already scored on it in the same pass, so no posted score turns into 10 out of 100. Never post less than the percent Schoology held: a 10 of 10 stays 100. Change the points and the scores together, read both back and sync to Infinite Campus.
+- Any other part (a notes deck, a lab, an activity) takes the points of the course's existing Schoology item of that kind, such as its `_F` notes deck. A part with no such item is held until Katherine sets its points.
 - Score = points earned ÷ points possible on the required parts × 100, rounded to the nearest tenth.
 - Extra credit, such as a Revision Paper, adds earned points only. The score stops at 100.
 - Each piece of work counts once. Where an old item and a part hold the same work (for example an old `_F` notes score and Biology's notes days), keep the higher and count it once. This is only for two records of the same work. Notes and revisions are different work: their points add, as the next section says.
@@ -49,7 +51,7 @@ Katherine, December 18, 2026, in her Claude Duet main chat: "so I am combining n
 - **The revision part is the changed answers.** Each answer the student changed from its first-graded version (A&P and Forensics), or each typed revision on the Lesson Host (Biology), counts once in the revision part. Completion, not correctness. Its points are added to the notes points.
 - **A blank filled in later is notes work, not a revision.** An answer left blank at first grading and filled in later is late notes work: it counts in the notes part under the zero rule's late-work window, not as a revision.
 - **Higher score kept only against Schoology.** The one place a higher score is kept is the combined score against the score Schoology already holds for that assignment: a new combined score that is lower is left out of the import. Adding revision points can only raise the score.
-- **Before students revise, the score is the notes share.** At the due date a student with every notes answer and no revisions yet has only the notes part's share of the points. Revisions bring it up.
+- **Before students revise, the score is the notes share.** At the due date a student with every notes answer and no revisions yet has the notes part's 70 points. Revisions bring it up.
 - **Not changed by this:** lessons made before December 16, 2026 keep their separate `_F` and `_S` items, scored as before. The zero rule, the Cycle 09 revision hold (no Cycle 09 revision zeros before December 23, 2026), never posting an estimated score, and rounding to the nearest tenth all still stand.
 
 ## Where the parts are kept
