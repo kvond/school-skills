@@ -1,4 +1,7 @@
 """Render student feedback PDFs in the four approved layouts.
+Retired for student papers on 2026-12-21: every student paper is made with paper.py
+(../reference/paper-template.md). Kept for its tests and for history.
+
 
 Input is one JSON report (see ../SKILL.md section 4 and ../examples/). Keep report JSON and
 PDFs in a private folder outside any Git checkout; the renderer refuses an output path inside one.

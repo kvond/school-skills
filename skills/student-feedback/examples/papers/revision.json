@@ -1,0 +1,15 @@
+{
+  "type": "revision",
+  "course": "Forensics",
+  "section": "A2",
+  "student": {"first": "Avery", "last_initial": "Q"},
+  "lesson": "Week 14 Blood Spatter",
+  "date": "2099-01-05",
+  "aspects": [
+    {"name": "Drop size and impact energy", "now": "Developing"},
+    {"name": "Stain shape and angle", "now": "Beginning"}
+  ],
+  "shows": "You saw that more force changes the drops. Your answer says bigger force makes bigger drops, but the lab showed the opposite. Your angle answer names the shape but not what it tells an investigator.",
+  "quote": {"text": "the more force you use the more blood comes out", "from": "Your opening vote, slide 2"},
+  "question": "Free falling blood leaves big round drops. A hard hit leaves a fine mist. What does more energy do to one drop when it lands?"
+}

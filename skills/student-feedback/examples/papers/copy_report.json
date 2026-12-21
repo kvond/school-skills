@@ -1,0 +1,10 @@
+{
+  "type": "copy_report",
+  "course": "Forensics",
+  "section": "A3",
+  "student": {"first": "Casey", "last_initial": "L"},
+  "lesson": "Week 14 Blood Spatter",
+  "date": "2099-01-05",
+  "seen": ["Your answers in the opening vote box and the 3-Tier box match another student's written answers word for word."],
+  "do": ["Rewrite those two answers in your own words in the same boxes of your copy.", "Use what you saw in class about drop size to explain your thinking."]
+}

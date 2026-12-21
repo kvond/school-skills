@@ -1,0 +1,12 @@
+{
+  "type": "growth",
+  "course": "Biology",
+  "student": {"first": "Riley", "last_initial": "M"},
+  "date": "2099-01-05",
+  "units": [
+    {"unit": "Fictional Unit A", "science": [{"idea": "how living things get their energy", "level": "Developing"}, {"idea": "food chains", "level": "Beginning"}], "explaining": "Beginning", "evidence": "Developing"},
+    {"unit": "Fictional Unit B", "science": [{"idea": "how cells release energy", "level": "Developing\u2192Proficient"}, {"idea": "where the oxygen goes", "level": "Developing"}], "explaining": "Developing", "evidence": "Developing"}
+  ],
+  "unrated_line": "You also answered Cycle 99 on the Lesson Host. Those are not rated yet.",
+  "quote": {"text": "the cell breaks down the sugar to get energy out of it", "from": "From your Fictional Unit B work"}
+}

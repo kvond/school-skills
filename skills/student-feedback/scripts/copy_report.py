@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Render a one-page Copy Report PDF from JSON.
+Retired for student papers on 2026-12-21: every student paper is made with paper.py
+(../reference/paper-template.md). Kept for its tests and for history.
+
 
 A Copy Report tells a student, without accusing them, what the teacher noticed:
 wording that matches another student's word for word, or more of their wording

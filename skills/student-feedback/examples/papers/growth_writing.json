@@ -1,0 +1,14 @@
+{
+  "type": "growth_writing",
+  "course": "Biology",
+  "student": {"first": "Jordan", "last_initial": "T"},
+  "lesson": "Cycle 99 Fictional Enzymes",
+  "date": "2099-01-05",
+  "aspects": [
+    {"name": "Lower barrier, same reaction", "first": "Beginning", "now": "Proficient"},
+    {"name": "Shape fits the job", "first": "Developing", "now": "Developing"}
+  ],
+  "changed": "Your first answer said the potato makes the reaction happen. Your revision says the catalase lowers the barrier so the same reaction goes faster. That is the big idea of the cycle.",
+  "quote": {"text": "the enzyme lowers the barrier so more molecules can react", "from": "Your Day 3 revision"},
+  "question": "If you boil the potato first, the bubbles stop. What happened to the shape of the catalase, and why does that matter for the barrier?"
+}

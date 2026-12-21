@@ -2,7 +2,7 @@
 
 Katherine, 2026-12-17, after seeing a mock of the new page: "that is so much better! remake". This is the format for each student's cumulative science and writing growth page, the one-page Doc filed in the student's folder and printed from one packet. It replaces the earlier growth-graph page. The detail (every unit, every aspect, the numbers) goes in the teacher-only DTGSS report, not on the student page.
 
-Scope: Biology, from 2026-12-17. Forensics and A&P pages stay in their current format until Katherine says otherwise.
+Scope: Biology from 2026-12-17; every course from 2026-12-21, when one format for every student paper replaced the Forensics and A&P growth-graph table ([paper-template.md](paper-template.md)). `scripts/paper.py` works out the staircases from these rules.
 
 ## What the page reads
 
@@ -51,7 +51,7 @@ For each staircase:
 
 ## Layout and filing
 
-- One page per student, Arial 13 pt, margins 0.7 in. Build as .docx and convert to a Google Doc on upload.
+- One page per student, made with `scripts/paper.py` (type `growth`) as a .docx and converted to a Google Doc on upload, as [paper-template.md](paper-template.md) says.
 - Title the Doc `YYYY-MM-DD STAIRCASE GROWTH <course> <First L>` and file it in the student's own folder. One packet Doc in `FILES`, each student starting on a new page.
 - Share each Doc and the packet with both of Katherine's accounts, as the sharing rule says.
 - Read back: the packet's PDF export has one page per student, in roster order, every title present; each page is in its own student's folder.
