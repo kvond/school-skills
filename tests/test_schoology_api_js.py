@@ -8,7 +8,7 @@ import pytest
 HERE = pathlib.Path(__file__).resolve().parent.parent / "scripts" / "schoology-api"
 
 
-@pytest.mark.parametrize("name", ["test.cjs", "grades.test.cjs", "comparison-test.cjs"])
+@pytest.mark.parametrize("name", ["test.cjs", "grades.test.cjs", "comparison-test.cjs", "timer.test.cjs"])
 def test_schoology_api_js(name):
     node = shutil.which("node")
     if not node:
