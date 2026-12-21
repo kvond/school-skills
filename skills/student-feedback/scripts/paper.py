@@ -96,7 +96,8 @@ DASHES = re.compile("[\u2013\u2014]")
 STALE = ["TYPE:", "Conceptual feedback is not a grade", "Earlier scale",
          "Your current understanding in this lesson", "1  YOUR GROWTH", "1 YOUR GROWTH",
          "1 WHAT I NOTICED", "Here is your science thinking and your science writing",
-         "HOW YOU DID ON THIS ASSIGNMENT", "2  HOW YOU DID"]
+         "HOW YOU DID ON THIS ASSIGNMENT", "2  HOW YOU DID", "MY GROWTH RECORD",
+         "A single report does not establish"]
 # The old level words with a dot after them ("Beginning ●", "Proficient ○").
 STALE_LEVELS = re.compile(r"(Beginning|Developing|Proficient|Extending)\s*[●○]")
 
@@ -470,7 +471,7 @@ def _strongest(rated):
     for ui, (u, science, writing) in enumerate(rated):
         for s in science:
             lvl = level_index(str(s["level"]).split("\u2192")[-1], "level")
-            cand = (lvl, ui, 1, s.get("idea") or s.get("name", "this idea"), False)
+            cand = (lvl, ui, 1, s.get("idea") or "this idea", False)
             best = max(best, cand, key=lambda c: c[:3]) if best else cand
         for rank, key, words in ((0.5, "explaining", "explaining your thinking"),
                                  (0.4, "evidence", "using evidence")):
@@ -510,6 +511,8 @@ ALLOWED_KEYS = {"type", "course", "section", "student", "lesson", "date", "aspec
 
 
 def render_body(spec):
+    if not isinstance(spec, dict):
+        raise PaperError("a paper is one JSON object")
     if spec.get("type") not in TYPES:
         raise PaperError("type must be one of %s" % ", ".join(TYPES))
     extra = set(spec) - ALLOWED_KEYS
@@ -534,7 +537,7 @@ def render_body(spec):
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 
 
-CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f]")
+CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
 
 
 def _x(text):
@@ -655,7 +658,7 @@ def check_text(text):
     if STALE_LEVELS.search(text):
         problems.append("old level words with dots still present")
     for word in STALE:
-        if re.search(r"^[#*\s]*" + re.escape(word), text, re.M | re.I):
+        if re.search(r"^[#*\s]*" + re.escape(word), text, re.M):
             problems.append("old format line still present: %r" % word)
     kickers = list(KICKER_RE.finditer(text))
     if not kickers:
