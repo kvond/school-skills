@@ -4,7 +4,8 @@
 // never into Lesson Host or any project that runs on a schedule. It reads one lesson's turned-in
 // Google Slides decks, sends every answer slide to Claude as one half-price overnight batch, and
 // writes the Revision Paper text it gets back into a private sheet in your Drive, with the real
-// cost. Nothing goes to students, Schoology, the Grading Checklist or any print packet.
+// cost. Nothing goes to students, Schoology, scores or any print packet; the one Grading Checklist
+// write is the run's cost row in the Runs tab.
 //
 // Script properties (Project Settings, Script Properties):
 //   ANTHROPIC_API_KEY  your Anthropic key, pasted by you
@@ -687,6 +688,45 @@ function sftCost_(model, u, batch) {
   return m * ((u.input_tokens || 0) * pr.in + (u.cache_creation_input_tokens || 0) * pr.in * 1.25 +
     (u.cache_read_input_tokens || 0) * pr.cache_read + (u.output_tokens || 0) * pr.out) / 1e6;
 }
+// ---------- Runs row (Katherine, 2026-12-21: "I'm trying to decide if the API runs are worth it") ----------
+// Every run that calls the API writes its real cost, from the usage the API returns, into its own
+// row in the Runs tab of the Grading Checklist, so the Sunday overnight review can total the week.
+// The row holds no student names: lesson, counts, tokens and cost only.
+var SFT_RUNS_ID_ = '1zVoobX67XPmDHgcYsgVNZirg__jBiYAjATqA0OIDVrI';  // Grading Checklist; script property RUNS_SHEET_ID overrides
+var SFT_RUNS_TAB_ = 'Runs';
+function sftMoney_(usd) { return usd === null ? 'unknown' : '$' + (Math.round(usd * 10000) / 10000).toFixed(4); }
+// The row's cells by Runs tab header. WHEN is the time already written as the tab writes it.
+function sftRunsCells_(x) {
+  var did = 'Slides feedback API run for ' + x.lesson + ': ' + x.papers + ' papers, ' + x.ready + ' ready, ' +
+    x.needs + ' need you. ' + (x.usd === null ? 'Cost unknown (' + x.why + '); see console.anthropic.com, Usage, then Cost.' :
+      'Real cost ' + sftMoney_(x.usd) + ' (' + sftMoney_(x.usd / Math.max(1, x.papers)) + ' a paper), from the API usage: ' +
+      [x.tokens.input_tokens, x.tokens.cache_creation_input_tokens, x.tokens.cache_read_input_tokens, x.tokens.output_tokens].join(' / ') +
+      ' tokens in / cache write / cache read / out.');
+  return {
+    'Date and time': x.when, 'Job': 'slides_feedback_api', 'What it did': did,
+    'What failed': x.usd === null ? 'cost not read from the API' : '',
+    'Waiting on': '', 'Link': x.link || '', 'Occurrence id': 'slides_feedback_api:' + x.batch,
+    'Executor': 'Apps Script, Slides feedback test (UD)', 'State': x.usd === null ? 'Partial' : 'done',
+    'Dry run': 'FALSE', 'Batch ref': x.batch, 'Finished at': x.when,
+    'Route': 'API: ' + x.model + ', half-price batch', 'Estimated cost': sftMoney_(x.usd)
+  };
+}
+// Appends CELLS under the Runs tab's own headers. Returns '' when written, else why not.
+function sftWriteRunsRow_(cells) {
+  try {
+    var id = String(sftProps_().getProperty('RUNS_SHEET_ID') || SFT_RUNS_ID_).trim();
+    var tab = SpreadsheetApp.openById(id).getSheetByName(SFT_RUNS_TAB_);
+    if (!tab) return 'no ' + SFT_RUNS_TAB_ + ' tab';
+    var head = tab.getRange(1, 1, 1, tab.getLastColumn()).getValues()[0].map(String);
+    if (head.indexOf('Route') < 0 || head.indexOf('Estimated cost') < 0) return 'the Runs tab has no Route or Estimated cost column';
+    var row = head.map(function (h) { return Object.prototype.hasOwnProperty.call(cells, h) ? cells[h] : ''; });
+    var at = tab.getLastRow() + 1;
+    tab.getRange(at, 1, 1, row.length).setNumberFormat('@').setValues([row]);  // text, never a formula
+    return '';
+  } catch (e) { return e.message.slice(0, 200); }
+}
+function sftNow_() { return Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd h:mm a'); }
+
 // Rough, offline: about 4 characters a token, 1,500 output tokens a paper. Each different lesson
 // block (and so reply format) writes the cache once; papers that share it read it.
 function sftEstimate_(papers, model) {
@@ -1071,9 +1111,14 @@ function sftCollect_(state) {
     ['Sent', state.at], ['Read', new Date().toISOString()]]);
   sftProps_().deleteProperty(SFT_STATE_);
   sftStopChecking_();
+  var cells = sftRunsCells_({ when: sftNow_(), lesson: state.lesson, papers: rows.length, ready: counts.ready,
+    needs: counts['needs you'], usd: total, tokens: tokens, model: state.model, batch: state.id, link: book.getUrl() });
+  var runsMiss = sftWriteRunsRow_(cells);
   var note = 'Slides feedback test for ' + state.lesson + ' is done: ' + rows.length + ' papers, ' + counts.ready +
     ' ready, ' + counts['needs you'] + ' need you. Real cost $' + total.toFixed(4) + ' ($' + perPaper.toFixed(5) +
-    ' a paper) on ' + state.model + ' at half price. Nothing went to students. Private results: ' + book.getUrl();
+    ' a paper) on ' + state.model + ' at half price. Nothing went to students. Private results: ' + book.getUrl() +
+    (runsMiss ? '\n\nThe cost row did not reach the Runs tab (' + runsMiss + '). Add it there: Job slides_feedback_api, Route "' +
+      cells['Route'] + '", Estimated cost ' + cells['Estimated cost'] + '.' : '\n\nThe cost is in the Runs tab of the Grading Checklist.');
   try { MailApp.sendEmail(sftMe_(), 'Slides feedback test: done', note); }
   catch (e) { console.log('Done, but the email did not send: ' + e.message); }
   console.log(note);
@@ -1094,8 +1139,14 @@ function resetSlidesFeedbackTest() {
       try {
         sftFetch_('post', '/batches/' + encodeURIComponent(state.id) + '/cancel');
         note = 'Reset. The test batch was cancelled; anything it already finished is still billed.';
+        var miss = sftWriteRunsRow_(sftRunsCells_({ when: sftNow_(), lesson: state.lesson, papers: state.n, ready: 0,
+          needs: 0, usd: null, why: 'batch cancelled before its results were read', model: state.model, batch: state.id }));
+        if (miss) note += ' The Runs row was not written (' + miss + ').';
       } catch (e) {
         note = 'Reset, but the batch could not be cancelled (' + e.message.slice(0, 120) + '). It may already be done; check the Anthropic console before starting again.';
+        var miss2 = sftWriteRunsRow_(sftRunsCells_({ when: sftNow_(), lesson: state.lesson, papers: state.n, ready: 0,
+          needs: 0, usd: null, why: 'batch not cancelled and its results not read', model: state.model, batch: state.id }));
+        if (miss2) note += ' The Runs row was not written (' + miss2 + ').';
       }
     }
     sftProps_().deleteProperty(SFT_STATE_);
@@ -1118,5 +1169,6 @@ if (typeof module !== 'undefined') {
     sftUseAspects_: sftUseAspects_, sftCommonByGroup_: sftCommonByGroup_, sftNoAspects_: sftNoAspects_,
     sftIsBlank_: sftIsBlank_, sftNormWords_: sftNormWords_, sftRatio_: sftRatio_, sftNotAnAnswer_: sftNotAnAnswer_,
     sftNotAnswerNote_: sftNotAnswerNote_, sftNoAnswer_: sftNoAnswer_, sftStudentBlock_: sftStudentBlock_,
-    SFT_NO_ANSWER_WORDS_: SFT_NO_ANSWER_WORDS_, SFT_NOT_AN_ANSWER_NOTES_: SFT_NOT_AN_ANSWER_NOTES_ };
+    SFT_NO_ANSWER_WORDS_: SFT_NO_ANSWER_WORDS_, SFT_NOT_AN_ANSWER_NOTES_: SFT_NOT_AN_ANSWER_NOTES_,
+    sftRunsCells_: sftRunsCells_, sftMoney_: sftMoney_ };
 }
