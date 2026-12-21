@@ -155,6 +155,12 @@ class SubmitCollect(unittest.TestCase):
         sonnet = bf.cost_of("claude-sonnet-5-5", {"input_tokens": 400, "cache_read_input_tokens": 1200,
                                                   "output_tokens": 600})
         self.assertAlmostEqual(s["cost_usd"], round(2 * haiku + sonnet, 4))
+        row = bf.runs_cells(s, state)
+        self.assertEqual(row["Route"], "API: claude-haiku-5-5 then claude-sonnet-5-5, half-price batch")
+        self.assertEqual(row["Estimated cost"], "$%.4f" % s["cost_usd"])
+        self.assertEqual(row["Batch ref"].count("batch"), 2)
+        self.assertTrue(row["Occurrence id"].startswith("slides_feedback_api:"))
+        self.assertEqual(bf.runs_cells(s, state, finished=False)["Estimated cost"], "unknown")
 
     def test_last_model_failure_is_held_for_katherine(self):
         id_map = bf.custom_ids(PAPERS)

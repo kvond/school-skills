@@ -10,7 +10,9 @@ Three commands:
                                         reads the batch, checks every paper, writes
                                         render-ready report JSON for the ones that pass,
                                         sends the failures to the next model, and writes
-                                        DIR/summary.json with counts and the real cost
+                                        DIR/summary.json with counts and the real cost;
+                                        its "runs_row" gives the Route and Estimated cost
+                                        cells for the run's row in the Runs tab
 
 MANIFEST is private (it holds names). It lives outside any Git checkout, like
 everything this script writes. One entry per paper:
@@ -628,6 +630,24 @@ def summary(id_map, state):
             "cost_per_paper_usd": round(cost / max(1, len(rows)), 5), "papers": rows}
 
 
+def runs_cells(s, state, finished=True):
+    """The Route and Estimated cost cells for the run's own row in the Runs tab of the Grading
+    Checklist (Katherine, 2026-12-21: "I'm trying to decide if the API runs are worth it").
+    The cost is real: priced from the usage the API returned, never from the estimate."""
+    used = []
+    for b in state.get("batches", []):
+        if b["model"] not in used:
+            used.append(b["model"])
+    ids = [b["batch_id"] for b in state.get("batches", [])]
+    return {"Job": "slides_feedback_api",
+            "Occurrence id": "slides_feedback_api:" + (ids[0] if ids else "none"),
+            "Route": "API: %s, half-price batch" % " then ".join(used or state.get("models", [])),
+            # A batch still running has not billed everything yet, so its cost is not final.
+            "Estimated cost": "$%.4f" % s["cost_usd"] if finished else "unknown",
+            "What failed": "" if finished else "batch still running; collect again for the real cost",
+            "Batch ref": " ".join(ids)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["estimate", "submit", "collect"])
@@ -673,8 +693,10 @@ def main(argv=None):
     done = collect(client(), id_map, state, out_dir, state["models"], a.wait, save=save)
     save(state)
     s = summary(id_map, state)
+    s["runs_row"] = runs_cells(s, state, done)
     (out_dir / "summary.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
-    print(json.dumps({"finished": done, "counts": s["counts"], "cost_usd": s["cost_usd"]}))
+    print(json.dumps({"finished": done, "counts": s["counts"], "cost_usd": s["cost_usd"],
+                      "runs_row": s["runs_row"]}))
     return 0 if done else 3
 
 

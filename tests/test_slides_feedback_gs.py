@@ -463,6 +463,21 @@ class SlidesFeedbackGs(unittest.TestCase):
         self.assertEqual(c["problems"], ["batch request errored"])
         self.assertAlmostEqual(cost, bf.cost_of("claude-sonnet-5-5", usage))
 
+    def test_runs_row_carries_the_real_cost_and_no_name(self):
+        usage = {"input_tokens": 300, "cache_creation_input_tokens": 1200, "cache_read_input_tokens": 0,
+                 "output_tokens": 500}
+        x = {"when": "2026-12-21 1:00 PM", "lesson": "Wk 13 Blood Evidence", "papers": 16, "ready": 12,
+             "needs": 4, "usd": 0.10237, "tokens": usage, "model": "claude-sonnet-5-5",
+             "batch": "msgbatch_FAKE", "link": "https://docs.google.com/spreadsheets/d/FAKE/edit"}
+        done, gone = gs(["sftRunsCells_", [x]], ["sftRunsCells_", [dict(x, usd=None, why="batch cancelled")]])[:-1]
+        self.assertEqual(done["Route"], "API: claude-sonnet-5-5, half-price batch")
+        self.assertEqual(done["Estimated cost"], "$0.1024")
+        self.assertEqual(done["State"], "done")
+        self.assertEqual(done["Job"], "slides_feedback_api")
+        self.assertIn("$0.0064 a paper", done["What it did"])
+        self.assertNotIn(PAPERS[0]["display_name"], json.dumps(done))
+        self.assertEqual((gone["Estimated cost"], gone["State"]), ("unknown", "Partial"))
+
     def test_custom_ids_and_links(self):
         reqs, ids = gs(["sftRequests_", [[js_paper(p) for p in PAPERS], "claude-sonnet-5-5"]],
                        ["sftIds_", ["https://drive.google.com/drive/folders/FAKEFOLDER0001xyz "

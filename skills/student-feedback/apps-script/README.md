@@ -50,8 +50,14 @@ effort), same name blanking and the same checks. A test in
    levels, the student text, one revision question per answered slide, the teacher-only notes
    and the real cost, plus a Summary tab. It emails her the totals only (counts and cost, no
    student names), then stops checking.
+6. Writes one cost row in the Runs tab of the Grading Checklist (Katherine, 2026-12-21: "I'm
+   trying to decide if the API runs are worth it"): job `slides_feedback_api`, Route
+   `API: <model>, half-price batch`, and the real cost from the API's usage. Lesson, counts,
+   tokens and cost only, no student names. A cancelled batch writes `unknown`. If the row cannot
+   be written, the email says so and gives the cells to add.
 
-Nothing goes to students, Schoology, the Grading Checklist or a print packet.
+Nothing goes to students, Schoology, scores or a print packet; the only Grading Checklist write
+is that one Runs row.
 
 ## Setup (Katherine)
 
