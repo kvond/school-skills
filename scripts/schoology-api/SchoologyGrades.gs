@@ -10,7 +10,7 @@
  *   - add one grade comment, the "feedback is ready" note, to a cell that already holds a
  *     score, re-sending that same score (schoologyPostFeedbackNotes_). Katherine, 2026-12-21:
  *     "yes a memo to them on schoology on the assignment that says feedback is ready for you
- *     to answer".
+ *     to answer"; for Biology Lesson Host follow-ups too, the same day: "Yes, add it".
  * What it never does: delete anything, message anyone, write any other comment, excuse,
  * change an assignment, or call any other write endpoint. schoologyPutGrades_ refuses every
  * other path.
@@ -221,22 +221,66 @@ function schoologyPostScores_(sectionId, assignmentTitleOrId, rows, opts) {
  * Katherine's words, 2026-12-21: "feedback is ready for you to answer".
  */
 function schoologyFeedbackNote_(slides) {
-  var list = (slides || []).map(Number).filter(function (n) { return n > 0 && Math.floor(n) === n; });
-  list = list.filter(function (n, i) { return list.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+  var list = schoologyNumberList_(slides);
   if (!list.length) throw new Error('A feedback note needs at least one slide number.');
   if (list.length === 1) return 'Feedback is ready for you to answer on slide ' + list[0] + '. Open your notes and answer the comment.';
-  var last = list.pop();
-  return 'Feedback is ready for you to answer on slides ' + list.join(', ') + ' and ' + last + '. Open your notes and answer each comment.';
+  return 'Feedback is ready for you to answer on slides ' + schoologyJoinNumbers_(list) + '. Open your notes and answer each comment.';
+}
+
+/**
+ * The same note for Biology Lesson Host follow-ups (Katherine, 2026-12-21: "Yes, add it").
+ * days: [{day: 2, pages: [4, 7]}] -> "Feedback is ready for you to answer on Day 2, pages 4 and 7.
+ * Open the lesson and answer each follow-up." Several days are joined with semicolons.
+ * day is a lesson day number, or 'Challenge Studio'.
+ */
+function schoologyLessonFeedbackNote_(days) {
+  var byDay = {}, order = [], count = 0;
+  (days || []).forEach(function (d) {
+    var label = d && d.day === 'Challenge Studio' ? 'Challenge Studio'
+      : (Number(d && d.day) > 0 && Math.floor(Number(d.day)) === Number(d.day) ? 'Day ' + Number(d.day) : '');
+    if (!label) return;
+    var pages = schoologyNumberList_(d.pages);
+    if (!pages.length) return;
+    if (!byDay[label]) { byDay[label] = []; order.push(label); }
+    pages.forEach(function (n) { if (byDay[label].indexOf(n) < 0) byDay[label].push(n); });
+  });
+  if (!order.length) throw new Error('A feedback note needs at least one lesson day and page.');
+  order.sort(function (a, b) { return schoologyDayRank_(a) - schoologyDayRank_(b); });
+  var parts = order.map(function (label) {
+    var pages = byDay[label].sort(function (a, b) { return a - b; });
+    count += pages.length;
+    return label + ', page' + (pages.length === 1 ? ' ' : 's ') + schoologyJoinNumbers_(pages);
+  });
+  return 'Feedback is ready for you to answer on ' + parts.join('; ') + '. Open the lesson and answer ' +
+    (count === 1 ? 'the follow-up.' : 'each follow-up.');
+}
+
+function schoologyDayRank_(label) { return label === 'Challenge Studio' ? 1000 : Number(label.replace('Day ', '')); }
+
+function schoologyNumberList_(nums) {
+  var list = (nums || []).map(Number).filter(function (n) { return n > 0 && Math.floor(n) === n; });
+  return list.filter(function (n, i) { return list.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+}
+
+/** [3] -> "3"; [3, 8] -> "3 and 8"; [3, 8, 9] -> "3, 8 and 9". */
+function schoologyJoinNumbers_(list) {
+  if (list.length === 1) return String(list[0]);
+  return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
 }
 
 function schoologyIsFeedbackNote_(text) {
-  return /^Feedback is ready for you to answer on slides? [0-9][0-9, and]*\. Open your notes and answer (the|each) comment\.$/.test(String(text));
+  var t = String(text);
+  return /^Feedback is ready for you to answer on slides? [0-9][0-9, and]*\. Open your notes and answer (the|each) comment\.$/.test(t) ||
+    /^Feedback is ready for you to answer on (Day [0-9]+|Challenge Studio), pages? [0-9][0-9, and]*(; (Day [0-9]+|Challenge Studio), pages? [0-9][0-9, and]*)*\. Open the lesson and answer (the|each) follow-up\.$/.test(t);
 }
 
 /**
  * Adds the "feedback is ready" note to ONE assignment's cells in ONE section, after the
- * run has posted Slides comments on those students' copies.
- * rows: [{school_uid, slides: [3, 8]}]   opts: {apply: false}
+ * run has posted Slides comments on those students' copies, or after Biology Lesson Host
+ * follow-ups went up for them.
+ * rows: [{school_uid, slides: [3, 8]}] for Slides copies, or
+ *       [{school_uid, days: [{day: 2, pages: [4, 7]}]}] for Lesson Host follow-ups.
+ * opts: {apply: false}
  * The note is shown to the student (comment_status 1). The cell's score is re-sent unchanged,
  * so a cell with no score yet is held (post that note by hand in the gradebook). A cell that
  * already holds another comment is held, so nothing Katherine wrote is overwritten.
@@ -258,7 +302,9 @@ function schoologyPostFeedbackNotes_(sectionId, assignmentTitleOrId, rows, opts)
     if (!sid) { r.outcome = 'held: no Unique User ID'; return; }
     if (seen[sid]) { r.outcome = 'held: student listed twice'; return; }
     seen[sid] = true;
-    try { r.note = schoologyFeedbackNote_(row.slides); } catch (e) { r.outcome = 'held: no slide numbers'; return; }
+    if (row.days && row.slides) { r.outcome = 'held: give slides or days, not both'; return; }
+    try { r.note = row.days ? schoologyLessonFeedbackNote_(row.days) : schoologyFeedbackNote_(row.slides); }
+    catch (e) { r.outcome = row.days ? 'held: no lesson day and page' : 'held: no slide numbers'; return; }
     var match = students.filter(function (e) { return String(e.school_uid || '').trim() === sid; });
     if (match.length !== 1) { r.outcome = 'held: ' + match.length + ' active students match this ID'; return; }
     var enrollmentId = String(match[0].id);
