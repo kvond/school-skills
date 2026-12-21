@@ -11,7 +11,7 @@ Standard library only, so it runs in any session and in CI. Output is a .docx th
 turns into a Google Doc on upload (contentMimeType
 application/vnd.openxmlformats-officedocument.wordprocessingml.document). HTML upload was tried
 on 2026-12-21 and dropped: Drive ignores its page breaks and margins. Keep input JSON and output
-outside any Git checkout: the renderer refuses a path inside one.
+outside any Git checkout; the renderer refuses to write its output inside one.
 
 Usage:
     python3 paper.py render  paper.json  out.docx     # one paper; prints the Doc title
@@ -72,7 +72,8 @@ NOT_ACCUSING = ("This is not an accusation. It tells you what I noticed in your 
 RULE_25 = ("The 25% rule: you may use AI or other sources to find information, but no more than "
            "25% of your words can come from them. The rest must be your own words.")
 RESPOND = "Write one or two sentences in your own words, then hand this page back to me."
-LEGEND = "\u2605 = where you are now     \u25cb = where you started     These are not grades."
+LEGEND = ("\u2605 = where you are now     \u25cb \u2192 = where you started     "
+          "These are not grades.")
 
 NEXT_STEPS = {  # growth-page-staircase.md, "Your next step"
     "Using evidence": ("When you use a number or a result, say what it proves. Don\u2019t just "
@@ -91,9 +92,11 @@ NO_RATING_NOW = ("None of your units has a rated record yet, so your staircases 
 LIMITS = {"shows": 40, "changed": 45, "question": 30, "quote": 20, "seen": 35, "do": 25}
 DASHES = re.compile("[\u2013\u2014]")
 # Lines from the older hand-made formats. A saved Doc that still shows one fails the check.
-STALE = ["TYPE:", "Conceptual feedback is not a grade", "/10 pts", "/100 pts", "Earlier scale",
-         "A single report does not establish", "MY GROWTH RECORD", "PAGE 1 OF", "Summative",
-         "HOW YOU DID ON THIS ASSIGNMENT"]
+# Each is matched at the start of a line only, so a lesson name can't trip it.
+STALE = ["TYPE:", "Conceptual feedback is not a grade", "Earlier scale",
+         "Your current understanding in this lesson", "1  YOUR GROWTH", "1 YOUR GROWTH",
+         "1 WHAT I NOTICED", "Here is your science thinking and your science writing",
+         "HOW YOU DID ON THIS ASSIGNMENT", "2  HOW YOU DID"]
 # The old level words with a dot after them ("Beginning ●", "Proficient ○").
 STALE_LEVELS = re.compile(r"(Beginning|Developing|Proficient|Extending)\s*[●○]")
 
@@ -108,6 +111,8 @@ def _words(text):
 
 
 def _text(spec, key, limit=None, required=True):
+    if not isinstance(spec, dict):
+        raise PaperError("expected an object holding %s" % key)
     value = spec.get(key)
     if value is None or (isinstance(value, str) and not value.strip()):
         if required:
@@ -131,9 +136,11 @@ def level_index(level, where):
 
 def _student(spec):
     s = spec.get("student") or {}
+    if not isinstance(s, dict):
+        raise PaperError("student needs first and last_initial")
     first, initial = str(s.get("first", "")).strip(), str(s.get("last_initial", "")).strip(". ")
-    if not first or " " in first or not re.fullmatch(r"[A-Z]", initial or ""):
-        raise PaperError("student needs one first name and one capital last initial")
+    if not re.fullmatch(r"[^\W\d_][\w'\u2019 -]{0,30}", first) or not re.fullmatch(r"[A-Z]", initial):
+        raise PaperError("student needs a first name and one capital last initial")
     return first, "%s %s." % (first, initial)
 
 
@@ -150,11 +157,10 @@ def _quote(spec):
     q = spec.get("quote")
     if not q:
         return None
-    if not isinstance(q, dict) or not q.get("text") or not q.get("from"):
+    if not isinstance(q, dict):
         raise PaperError("quote needs text and from")
-    if _words(q["text"]) > LIMITS["quote"]:
-        raise PaperError("quote is longer than %d words" % LIMITS["quote"])
-    return {"text": q["text"].strip().strip('"\u201c\u201d'), "from": q["from"].strip()}
+    text = _text(q, "text", LIMITS["quote"]).strip('"\u201c\u201d')
+    return {"text": text, "from": _text(q, "from", 12)}
 
 
 def doc_title(spec):
@@ -327,15 +333,17 @@ def _aspect_rows(spec, with_start):
     if not groups or not isinstance(groups, list):
         raise PaperError("aspects is missing")
     # Either a flat list of aspects or a list of {"lesson": ..., "aspects": [...]} (A&P).
+    if not all(isinstance(g, dict) for g in groups):
+        raise PaperError("each aspect is an object with name and now")
     if all("aspects" in g for g in groups):
         if len(groups) > 2:
             raise PaperError("at most two lessons on one paper")
-        bands = [(g.get("lesson", ""), g["aspects"]) for g in groups]
+        bands = [(_text(g, "lesson", 12), g["aspects"]) for g in groups]
     else:
         bands = [("", groups)]
     out = []
     for lesson, aspects in bands:
-        if not 1 <= len(aspects) <= 3:
+        if not isinstance(aspects, list) or not 1 <= len(aspects) <= 3:
             raise PaperError("one to three critical aspects per lesson")
         stairs = []
         for a in aspects:
@@ -372,8 +380,14 @@ def render_revision(spec):
 def _units_staircases(spec):
     """growth-page-staircase.md: three staircases from the unit levels."""
     units = spec.get("units") or []
+    if not isinstance(units, list) or not all(isinstance(u, dict) for u in units):
+        raise PaperError("units is a list of objects")
     rated = []
     for u in units:
+        if not isinstance(u.get("science", []), list):
+            raise PaperError("a unit's science is a list")
+        for item in u.get("science", []):
+            _text(item, "idea", 12, required=False)
         science = [s for s in u.get("science", []) if _is_level(s.get("level"))]
         writing = {k: u.get(k) for k in ("explaining", "evidence") if _is_level(u.get(k))}
         if science or writing:
@@ -503,9 +517,7 @@ def render_body(spec):
         raise PaperError("unknown keys: %s" % ", ".join(sorted(extra)))
     if spec["type"] == "growth" and not spec.get("course"):
         raise PaperError("course is missing")
-    groups = spec.get("aspects") or []
-    pages = 2 if len(groups) == 2 and all(isinstance(g, dict) and "aspects" in g
-                                          for g in groups) else 1
+    pages = 1
     try:
         for level in FIT_LEVELS:
             _FIT.update(level)
@@ -514,16 +526,19 @@ def render_body(spec):
                 return blocks
     finally:
         _FIT.update(FIT_LEVELS[0])
-    raise PaperError("too long for %s; shorten the longest text (shows, changed, question "
-                     "or quote)" % ("two pages" if pages == 2 else "one page"))
+    raise PaperError("too long for one page; shorten the longest text (shows, changed, "
+                     "question or quote)")
 
 
 # ---- .docx writer (standard library only) ---------------------------------------------------
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 
 
+CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
 def _x(text):
-    return html.escape(text, quote=False)
+    return html.escape(CONTROL.sub(" ", text), quote=False)
 
 
 def _p_xml(text, st, page_break=False, center=False):
@@ -561,8 +576,8 @@ NO_BORDERS = "".join('<w:%s w:val="nil"/>' % side
 
 def _table_xml(rows, widths):
     grid = "".join('<w:gridCol w:w="%d"/>' % w for w in widths)
-    tbl = ('<w:tbl><w:tblPr><w:tblW w:w="%d" w:type="dxa"/><w:tblLayout w:type="fixed"/>'
-           '<w:tblBorders>%s</w:tblBorders><w:tblCellMar><w:left w:w="40" w:type="dxa"/>'
+    tbl = ('<w:tbl><w:tblPr><w:tblW w:w="%d" w:type="dxa"/>'
+           '<w:tblBorders>%s</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="40" w:type="dxa"/>'
            '<w:right w:w="40" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>%s</w:tblGrid>'
            % (sum(widths), NO_BORDERS, grid))
     for row in rows:
@@ -626,7 +641,7 @@ def render_docx(spec):
     return docx_bytes([render_body(spec)])
 
 
-KICKER_RE = re.compile(r"^[A-Z0-9&' ]+ \u00b7 (REVISION PAPER|GROWTH AND WRITING|MY GROWTH|"
+KICKER_RE = re.compile(r"^[^\n\u00b7]+ \u00b7 (REVISION PAPER|GROWTH AND WRITING|MY GROWTH|"
                        r"COPY REPORT)[ \t]*$", re.M)
 
 
@@ -640,7 +655,7 @@ def check_text(text):
     if STALE_LEVELS.search(text):
         problems.append("old level words with dots still present")
     for word in STALE:
-        if word in text:
+        if re.search(r"^[#*\s]*" + re.escape(word), text, re.M | re.I):
             problems.append("old format line still present: %r" % word)
     kickers = list(KICKER_RE.finditer(text))
     if not kickers:
@@ -655,7 +670,7 @@ def check_text(text):
         page = text[m.end():end]
         title = page.strip().splitlines()[0] if page.strip() else ""
         titles = [TITLES[kind]] + ([NO_RATING_TITLE] if kind == "growth" else [])
-        if not any(re.fullmatch(t.format(first=r"\S+"), title.strip()) for t in titles):
+        if not any(re.fullmatch(t.format(first=r".+?"), title.strip()) for t in titles):
             problems.append("paper %d: title %r is not the %s title" % (n + 1, title, kind))
         heads = [h for h in SECTIONS[kind] if h not in OPTIONAL[kind]]
         if kind == "growth" and "here is where your growth starts" in title:
@@ -673,7 +688,7 @@ def check_text(text):
 
 # ---- Files --------------------------------------------------------------------------------
 def _inside_git(path):
-    d = os.path.dirname(os.path.abspath(path))
+    d = os.path.dirname(os.path.realpath(path))
     while True:
         if os.path.exists(os.path.join(d, ".git")):
             return True
@@ -724,6 +739,6 @@ def main(argv):
 if __name__ == "__main__":
     try:
         sys.exit(main(sys.argv[1:]))
-    except PaperError as err:
+    except (PaperError, OSError, ValueError) as err:
         print("refused: %s" % err, file=sys.stderr)
         sys.exit(1)

@@ -99,7 +99,7 @@ class Refusals(unittest.TestCase):
     def test_refuses_bad_input(self):
         self.bad("revision", type="feedback")
         self.bad("revision", date="Dec 21")
-        self.bad("revision", student={"first": "Avery Quinn", "last_initial": "Q"})
+        self.bad("revision", student={"first": "Avery", "last_initial": "Quinn"})
         self.bad("revision", shows="word " * 41)
         self.bad("revision", question="Why \u2014 really?")
         self.bad("revision", colour="blue")
@@ -186,6 +186,49 @@ class StaircaseRules(unittest.TestCase):
         text = doc_text(paper.render_docx(spec))
         self.assertIn("Riley, here is where your growth starts", text)
         self.assertEqual(paper.check_text(text), [])
+
+
+class ReviewFixes(unittest.TestCase):
+    """Cases from the independent review on 2026-12-21."""
+
+    def render_text(self, name, **change):
+        spec = copy.deepcopy(SAMPLES[name])
+        spec.update(change)
+        return doc_text(paper.render_docx(spec)), paper.render_docx(spec)
+
+    def test_control_characters_never_reach_the_file(self):
+        _, data = self.render_text("revision", shows="Line one\x0bline two.")
+        import xml.dom.minidom
+        with zipfile.ZipFile(__import__("io").BytesIO(data)) as z:
+            xml.dom.minidom.parseString(z.read("word/document.xml"))
+
+    def test_quote_gets_the_same_checks(self):
+        for q in ({"text": "a \u2014 b", "from": "x"}, {"text": 5, "from": "x"},
+                  {"text": "word " * 21, "from": "x"}):
+            spec = copy.deepcopy(SAMPLES["revision"])
+            spec["quote"] = q
+            with self.assertRaises(paper.PaperError):
+                paper.render_docx(spec)
+
+    def test_lesson_and_course_names_do_not_trip_the_check(self):
+        text, _ = self.render_text("revision", lesson="Cycle 99 Summative", course="A.P. Biology")
+        self.assertEqual(paper.check_text(text), [])
+
+    def test_two_word_first_name(self):
+        text, _ = self.render_text("copy_report", student={"first": "Mary Kate",
+                                                           "last_initial": "L"})
+        self.assertIn("Mary Kate, here is what I noticed", text)
+        self.assertEqual(paper.check_text(text), [])
+
+    def test_two_lessons_still_one_page_or_refused(self):
+        spec = copy.deepcopy(SAMPLES["revision"])
+        spec["aspects"] = [{"lesson": "Fictional Lesson A", "aspects": spec["aspects"]},
+                           {"lesson": "Fictional Lesson B", "aspects": spec["aspects"][:1]}]
+        try:
+            blocks = paper.render_body(spec)
+        except paper.PaperError:
+            return
+        self.assertLessEqual(paper.estimate_height(blocks), paper.PAGE_PT)
 
 
 if __name__ == "__main__":

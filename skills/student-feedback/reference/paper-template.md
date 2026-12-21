@@ -35,22 +35,22 @@ The look is the staircase growth page she approved on 2026-12-17 ("that is so mu
 
 ## Short and airy
 
-`paper.py` refuses text over these limits, any dash, and a paper that won't fit on one page (an A&P paper with two lessons may take two). Shorten the text and render again.
+`paper.py` refuses text over these limits, any dash, and a paper that won't fit on one page. When the text runs long it first gives less room to write, then refuses. Shorten the text and render again.
 
 - What your answers show: 40 words. What changed: 45. The one question: 30. A quote: 20.
-- One to three critical aspects per lesson.
+- One to three critical aspects per lesson, at most two lessons on one paper.
 - Copy Report: one to four "noticed" lines of up to 35 words, one to three "to do" lines of up to 25.
 
 ## How a run makes a paper
 
 1. Write the paper's JSON (the shape is in the examples) in private scratch outside any Git checkout.
 2. `python3 skills/student-feedback/scripts/paper.py render paper.json "<Doc title>.docx"`.
-3. Upload the `.docx` to the student's folder with the Google Drive connector's `create_file`, `contentMimeType` `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, so Drive turns it into a Google Doc.
+3. Upload the `.docx` to the student's folder with the Google Drive connector's `create_file` (base64Content, `contentMimeType` `application/vnd.openxmlformats-officedocument.wordprocessingml.document`, no `disableConversionToGoogleType`). Drive turns it into a Google Doc; this was checked on 2026-12-21 with the sample, which came back four pages for four papers. Don't upload HTML: Drive drops its page breaks.
 4. For the day's packet, `paper.py packet packet.docx a.json b.json ...` makes one file with each paper on its own page. Upload it the same way.
 5. Read back: export the Doc as plain text and run `paper.py check exported.txt`. It must say OK. Export the packet as PDF too: its page count must equal the number of papers.
 6. Share each Doc and the packet with both of Katherine's accounts, as the sharing rule says.
 
-A paper that fails a check is held and counted in the run report, never filed in another format.
+A paper that fails a check is held and counted in the run report, never filed in another format. An executor with no shell, such as UD Chrome, writes no paper: it leaves the paper for the Loop 2 cloud run and says so. A growth page with no quote leaves "In your own words" out; list that student in the run report.
 
 ## What changed on 2026-12-21
 
