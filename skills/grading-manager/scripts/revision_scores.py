@@ -372,10 +372,10 @@ def compute(answers, scored, unit, taught_days, points, conceptual=None, inline=
                              "assignment, never both. Since December 10, 2026 Biology uses the cycle's _S.")
         cyc_points = _positive(cycle_points, "Cycle revision points")
         cyc_column = str(cycle_column).strip()
-    if cycle_of not in ("questions", "answered"):
-        raise InputError("--cycle-revision-of is 'questions' or 'answered'.")
         if not cyc_column:
             raise InputError("The cycle's _S revision column is blank.")
+    if cycle_of not in ("questions", "answered"):
+        raise InputError("--cycle-revision-of is 'questions' or 'answered'.")
 
     # Rows for this unit and school year.
     unit_rows = [r for r in answers if r["Unit"].strip() == unit]

@@ -280,6 +280,8 @@ class CycleSRevisionCompletion(unittest.TestCase):
             run(cycle_points="10")
         with self.assertRaises(rs.InputError):
             run(cycle_points="0", cycle_column="Fictional Cells_S (Revision)")
+        with self.assertRaises(rs.InputError):
+            run(cycle_points="10", cycle_column="   ")
         self.assertEqual(run()["cycle"], [])
 
 
