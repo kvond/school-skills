@@ -11,7 +11,8 @@
  * A second weekday run after the 2:15 PM closure is a backup, so scores and zeros the closure
  * staged still post if the closure is stopped (Katherine, 2026-12-22, to "Add the 2:20 backup?":
  * "Add it"). Apps Script picks its minute: nearMinute(35) runs it between about 2:20 and 2:50 PM,
- * never before the closure starts.
+ * never before 2:15. If the closure is still posting, a batch either run has claimed is not Ready, so
+ * the other leaves it.
  *
  * Needs SchoologyReadOnly.gs and SchoologyGrades.gs in the same project.
  *
