@@ -545,34 +545,37 @@ it (tags, descriptions, writing level on the page). Cycle 11 was done 2026-12-02
 in `kvond/lesson-host` PR 6; her answer on its two aspects was "yes for now", so
 they may change. Do these as one pull request in `kvond/lesson-host`;
 never merge your own, and nothing goes live until it is released on her
-yes (`skills/lesson-site-release/`). Model for each step, per her rule (Fable for the hardest thinking, then
-Opus, Sonnet, Haiku):
+yes (`skills/lesson-site-release/`). Model for each step, per her rule (Katherine, 2026-12-22: "Claude thinks
+Sonnet 5.6 can handle almost all of it with opus researved for complext
+failures or architectural changes"; it replaces her 2026-12-02 order of Fable,
+Opus, Sonnet, Haiku). Move a step to Opus only when it still fails after one
+retry:
 
-1. **Pick the aspects (Fable).** Start from the page's own day labels (`"ca":`
+1. **Pick the aspects (Sonnet 5.6).** Start from the page's own day labels (`"ca":`
    in the lesson page, one per day) and the deck's "Critical aspect" labels;
    names must match the deck exactly. Two per lesson unless she names more. If
    the page and deck disagree, or a label is not an idea students must discern,
    ask her before tagging; otherwise propose the names in your report and write
    `(proposed <date>; Katherine to confirm)` in the README table.
-2. **Write what each looks like (Fable).** For each aspect: `idea` (the
+2. **Write what each looks like (Sonnet 5.6).** For each aspect: `idea` (the
    relationship in one sentence) and `discerned`, `partly`, `not_yet` (what an
    answer at that level says, in plain words). Rate the relationship, not
    vocabulary or length.
-3. **Tag every question (Opus).** One entry per response code on the served
+3. **Tag every question (Sonnet 5.6).** One entry per response code on the served
    question list (`lesson-site-backups/<date>/serving-*/questions/<unit>.json`):
    `aspect`, `focus`, `code`. `code` is false for tables, links, word roots,
    recall, word cards, planning notes, Relates to me and bridges to the next
    cycle. Add `day_order` (the page's own day names) and `writing_evidence` (the
    lesson's own evidence words as one pattern, such as `checkpoint|tally|tumou?r`;
    no `/`, backtick, `$` or line break).
-4. **Turn on the writing level (Opus to build, Sonnet to check).** At the next
+4. **Turn on the writing level (Sonnet 5.6 to build and check).** At the next
    release, after `tools/lesson-host/add-question-details.cjs`, run
    `tools/lesson-host/add-writing-level.cjs BUNDLE_ZIP OUT_DIR --units <unit>`,
    then `--check` on the new zip. It changes only the `writingLevel` stub and
    `saveMeta`, never question text or codes, and refuses to write if anything
    else would change. Only answers saved after the import get a level. Never
    release a bundle that changes a page taught tomorrow.
-5. **Check (Sonnet).** Add the unit to `LISTS` in `critical-aspects/check.cjs`,
+5. **Check (Sonnet 5.6).** Add the unit to `LISTS` in `critical-aspects/check.cjs`,
    run `node critical-aspects/check.cjs`, and re-read every `code: true` tag
    against its question.
 6. **Copy rows (Haiku).** When the coding service runs, copy the lesson's aspect
