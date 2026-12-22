@@ -89,14 +89,14 @@ class SlidesFeedbackGs(unittest.TestCase):
 
     def test_request_holds_no_name_or_deck(self):
         p = dict(js_paper(PAPERS[0]), deck="FAKE-DECK-ID-0001", display="Avery Q.")
-        params, = gs(["sftParams_", [p, "claude-sonnet-5-5"]])[:-1]
+        params, = gs(["sftParams_", [p, "claude-sonnet-5-6"]])[:-1]
         text = json.dumps(params)
         self.assertNotIn("FAKE-DECK-ID", text)
         self.assertNotIn("Avery", text)
         self.assertIn("[name] thinks", text)
         self.assertEqual(params["system"][0]["text"], bf.SYSTEM_PROMPT)
         self.assertEqual([b.get("cache_control") for b in params["system"]], [{"type": "ephemeral"}] * 2)
-        py = bf.request_params(PAPERS[0], "claude-sonnet-5-5")
+        py = bf.request_params(PAPERS[0], "claude-sonnet-5-6")
         self.assertEqual(params, py)
 
     def test_reads_a_vt_deck(self):
@@ -229,8 +229,8 @@ class SlidesFeedbackGs(unittest.TestCase):
 
     def test_estimate_writes_the_cache_once_per_lesson_block(self):
         papers = [PAPERS[0], PAPERS[1], PAPERS[1]]
-        js, = gs(["sftEstimate_", [[js_paper(p) for p in papers], "claude-sonnet-5-5"]])[:-1]
-        py, _ = bf.estimate(papers, "claude-sonnet-5-5")
+        js, = gs(["sftEstimate_", [[js_paper(p) for p in papers], "claude-sonnet-5-6"]])[:-1]
+        py, _ = bf.estimate(papers, "claude-sonnet-5-6")
         self.assertEqual(js["tokens"], py)
         block = len(bf.SYSTEM_PROMPT) // 4 + len(bf.lesson_block(PAPERS[0])) // 4
         self.assertEqual(py["cache_creation_input_tokens"], block)
@@ -457,20 +457,20 @@ class SlidesFeedbackGs(unittest.TestCase):
         refused = {"type": "succeeded", "message": {"stop_reason": "refusal", "usage": usage, "content": []}}
         a, b, c, cost = gs(["sftResult_", [p, ok]], ["sftResult_", [p, refused]],
                            ["sftResult_", [p, {"type": "errored"}]],
-                           ["sftCost_", ["claude-sonnet-5-5", usage]])[:-1]
+                           ["sftCost_", ["claude-sonnet-5-6", usage]])[:-1]
         self.assertEqual((a["status"], a["problems"]), ("ready", []))
         self.assertEqual(b["problems"], ["model declined"])
         self.assertEqual(c["problems"], ["batch request errored"])
-        self.assertAlmostEqual(cost, bf.cost_of("claude-sonnet-5-5", usage))
+        self.assertAlmostEqual(cost, bf.cost_of("claude-sonnet-5-6", usage))
 
     def test_runs_row_carries_the_real_cost_and_no_name(self):
         usage = {"input_tokens": 300, "cache_creation_input_tokens": 1200, "cache_read_input_tokens": 0,
                  "output_tokens": 500}
         x = {"when": "2026-12-21 1:00 PM", "lesson": "Wk 13 Blood Evidence", "papers": 16, "ready": 12,
-             "needs": 4, "usd": 0.10237, "tokens": usage, "model": "claude-sonnet-5-5",
+             "needs": 4, "usd": 0.10237, "tokens": usage, "model": "claude-sonnet-5-6",
              "batch": "msgbatch_FAKE", "link": "https://docs.google.com/spreadsheets/d/FAKE/edit"}
         done, gone = gs(["sftRunsCells_", [x]], ["sftRunsCells_", [dict(x, usd=None, why="batch cancelled")]])[:-1]
-        self.assertEqual(done["Route"], "API: claude-sonnet-5-5, half-price batch")
+        self.assertEqual(done["Route"], "API: claude-sonnet-5-6, half-price batch")
         self.assertEqual(done["Estimated cost"], "$0.1024")
         self.assertEqual(done["State"], "done")
         self.assertEqual(done["Job"], "slides_feedback_api")
@@ -479,7 +479,7 @@ class SlidesFeedbackGs(unittest.TestCase):
         self.assertEqual((gone["Estimated cost"], gone["State"]), ("unknown", "Partial"))
 
     def test_custom_ids_and_links(self):
-        reqs, ids = gs(["sftRequests_", [[js_paper(p) for p in PAPERS], "claude-sonnet-5-5"]],
+        reqs, ids = gs(["sftRequests_", [[js_paper(p) for p in PAPERS], "claude-sonnet-5-6"]],
                        ["sftIds_", ["https://drive.google.com/drive/folders/FAKEFOLDER0001xyz "
                                     "https://docs.google.com/presentation/d/FAKEDECK00000000002/edit"]])[:-1]
         self.assertEqual([r["custom_id"] for r in reqs], ["p0001", "p0002"])
@@ -493,7 +493,7 @@ class SlidesFeedbackGs(unittest.TestCase):
         p = dict(js_paper(PAPERS[0]), allNames=parts, lesson="Avery Quill-Moss Cycle 09",
                  answers=[dict(PAPERS[0]["answers"][0], question="Name: Avery Quill-Moss. Where does mass come from?"),
                           PAPERS[0]["answers"][1]])
-        block, params = gs(["sftLessonBlock_", [p]], ["sftParams_", [p, "claude-sonnet-5-5"]])[:-1]
+        block, params = gs(["sftLessonBlock_", [p]], ["sftParams_", [p, "claude-sonnet-5-6"]])[:-1]
         for name in ("Avery", "Quill", "Moss"):
             self.assertNotIn(name, block)
             self.assertNotIn(name, json.dumps(params))

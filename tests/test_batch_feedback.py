@@ -79,7 +79,12 @@ class FakeBatches:
             out = self.replies[model][self.id_map[r["custom_id"]]["paper_id"]]
             usage = {"input_tokens": 400, "cache_creation_input_tokens": 0,
                      "cache_read_input_tokens": 1200, "output_tokens": 600}
-            msg = NS(content=[NS(type="text", text=json.dumps(out))], usage=usage, stop_reason="end_turn")
+            stop = "end_turn"
+            if isinstance(out, tuple):  # (output, stop_reason) for a reply that did not end normally
+                out, stop = out
+            # Sonnet 5.6 replies can start with a thinking block before the text (2026-12-22).
+            msg = NS(content=[NS(type="thinking", thinking=""), NS(type="text", text=json.dumps(out))],
+                     usage=usage, stop_reason=stop)
             yield NS(custom_id=r["custom_id"], result=NS(type="succeeded", message=msg))
 
 
@@ -92,14 +97,14 @@ def fake_client(replies, id_map):
 class PayloadPrivacy(unittest.TestCase):
     def test_no_name_id_or_date_reaches_the_api(self):
         id_map = bf.custom_ids(PAPERS)
-        body = json.dumps(bf.build_requests(id_map, "claude-sonnet-5-5"))
+        body = json.dumps(bf.build_requests(id_map, "claude-sonnet-5-6"))
         for secret in ["Avery", "Jordan", "FAKE-0001", "FAKE-0002", "2026-11-16", "Q.", "T."]:
             self.assertNotIn(secret, body)
         self.assertIn("[name] thinks the plant", body)
         self.assertEqual(sorted(r["custom_id"] for r in json.loads(body)), ["p0001", "p0002"])
 
     def test_system_blocks_are_cached_and_same_lesson_papers_sit_together(self):
-        reqs = bf.build_requests(bf.custom_ids(PAPERS), "claude-sonnet-5-5")
+        reqs = bf.build_requests(bf.custom_ids(PAPERS), "claude-sonnet-5-6")
         for r in reqs:
             self.assertEqual([b["cache_control"]["type"] for b in r["params"]["system"]], ["ephemeral"] * 2)
             self.assertEqual(r["params"]["output_config"]["format"]["type"], "json_schema")
@@ -136,9 +141,9 @@ class SubmitCollect(unittest.TestCase):
     def test_failed_paper_goes_to_the_next_model_and_cost_is_counted(self):
         id_map = bf.custom_ids(PAPERS)
         replies = {"claude-haiku-5-5": {"FAKE-0001": GOOD_1, "FAKE-0002": BAD_2},
-                   "claude-sonnet-5-5": {"FAKE-0002": GOOD_2}}
+                   "claude-sonnet-5-6": {"FAKE-0002": GOOD_2}}
         api = fake_client(replies, id_map)
-        models = ["claude-haiku-5-5", "claude-sonnet-5-5"]
+        models = ["claude-haiku-5-5", "claude-sonnet-5-6"]
         state = {"models": models, "batches": [bf.submit(api, id_map, models[0])]}
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
@@ -152,11 +157,11 @@ class SubmitCollect(unittest.TestCase):
         self.assertEqual(s["counts"], {"ready": 2})
         haiku = bf.cost_of("claude-haiku-5-5", {"input_tokens": 400, "cache_read_input_tokens": 1200,
                                                 "output_tokens": 600})
-        sonnet = bf.cost_of("claude-sonnet-5-5", {"input_tokens": 400, "cache_read_input_tokens": 1200,
+        sonnet = bf.cost_of("claude-sonnet-5-6", {"input_tokens": 400, "cache_read_input_tokens": 1200,
                                                   "output_tokens": 600})
         self.assertAlmostEqual(s["cost_usd"], round(2 * haiku + sonnet, 4))
         row = bf.runs_cells(s, state)
-        self.assertEqual(row["Route"], "API: claude-haiku-5-5 then claude-sonnet-5-5, half-price batch")
+        self.assertEqual(row["Route"], "API: claude-haiku-5-5 then claude-sonnet-5-6, half-price batch")
         self.assertEqual(row["Estimated cost"], "$%.4f" % s["cost_usd"])
         self.assertEqual(row["Batch ref"].count("batch"), 2)
         self.assertTrue(row["Occurrence id"].startswith("slides_feedback_api:"))
@@ -164,10 +169,24 @@ class SubmitCollect(unittest.TestCase):
 
     def test_last_model_failure_is_held_for_katherine(self):
         id_map = bf.custom_ids(PAPERS)
-        api = fake_client({"claude-sonnet-5-5": {"FAKE-0001": GOOD_1, "FAKE-0002": BAD_2}}, id_map)
-        state = {"models": ["claude-sonnet-5-5"], "batches": [bf.submit(api, id_map, "claude-sonnet-5-5")]}
+        api = fake_client({"claude-sonnet-5-6": {"FAKE-0001": GOOD_1, "FAKE-0002": BAD_2}}, id_map)
+        state = {"models": ["claude-sonnet-5-6"], "batches": [bf.submit(api, id_map, "claude-sonnet-5-6")]}
         with tempfile.TemporaryDirectory() as tmp:
-            bf.collect(api, id_map, state, Path(tmp), ["claude-sonnet-5-5"])
+            bf.collect(api, id_map, state, Path(tmp), ["claude-sonnet-5-6"])
+            self.assertFalse((Path(tmp) / "p0002.json").exists())
+        self.assertEqual(bf.summary(id_map, state)["counts"], {"ready": 1, "needs you": 1})
+
+
+class StopReasons(unittest.TestCase):
+    def test_a_reply_that_did_not_end_normally_is_held_even_if_it_parses(self):
+        # Sonnet 5.6 can stop with schema_enforcement_failed or max_tokens (2026-12-22).
+        id_map = bf.custom_ids(PAPERS)
+        api = fake_client({"claude-sonnet-5-6": {"FAKE-0001": GOOD_1,
+                                                 "FAKE-0002": (GOOD_2, "schema_enforcement_failed")}}, id_map)
+        state = {"models": ["claude-sonnet-5-6"], "batches": [bf.submit(api, id_map, "claude-sonnet-5-6")]}
+        with tempfile.TemporaryDirectory() as tmp:
+            bf.collect(api, id_map, state, Path(tmp), ["claude-sonnet-5-6"])
+            self.assertTrue((Path(tmp) / "p0001.json").exists())
             self.assertFalse((Path(tmp) / "p0002.json").exists())
         self.assertEqual(bf.summary(id_map, state)["counts"], {"ready": 1, "needs you": 1})
 
@@ -207,9 +226,9 @@ class Interruption(unittest.TestCase):
     def test_retry_batch_is_saved_before_the_wait_and_never_sent_twice(self):
         id_map = bf.custom_ids(PAPERS)
         replies = {"claude-haiku-5-5": {"FAKE-0001": GOOD_1, "FAKE-0002": BAD_2},
-                   "claude-sonnet-5-5": {"FAKE-0002": GOOD_2}}
+                   "claude-sonnet-5-6": {"FAKE-0002": GOOD_2}}
         api = fake_client(replies, id_map)
-        models = ["claude-haiku-5-5", "claude-sonnet-5-5"]
+        models = ["claude-haiku-5-5", "claude-sonnet-5-6"]
         state = {"models": models, "batches": [bf.submit(api, id_map, models[0])]}
         saved = []
         real_retrieve = api.messages.batches.retrieve
@@ -236,10 +255,10 @@ class Interruption(unittest.TestCase):
         id_map = bf.custom_ids(papers)
         keyed = dict(GOOD_2, revision_questions={"q1_NOTES_99_CA1": "Where could the mass come from besides soil?",
                                                  "q2_NOTES_99_CA2": "Where does the heat go after it leaves?"})
-        api = fake_client({"claude-sonnet-5-5": {"FAKE-0002": keyed}}, id_map)
-        state = {"batches": [bf.submit(api, id_map, "claude-sonnet-5-5")]}
+        api = fake_client({"claude-sonnet-5-6": {"FAKE-0002": keyed}}, id_map)
+        state = {"batches": [bf.submit(api, id_map, "claude-sonnet-5-6")]}
         with tempfile.TemporaryDirectory() as d:
-            self.assertTrue(bf.collect(api, id_map, state, Path(d), ["claude-sonnet-5-5"]))
+            self.assertTrue(bf.collect(api, id_map, state, Path(d), ["claude-sonnet-5-6"]))
             out = json.loads((Path(d) / "p0001.json").read_text(encoding="utf-8"))
         self.assertEqual(state["results"]["p0001"][-1]["problems"], [])
         self.assertEqual([r["code"] for r in out["revision_questions"]], ["NOTES:99:CA1", "NOTES:99:CA2"])
@@ -253,11 +272,11 @@ class Interruption(unittest.TestCase):
 class Cost(unittest.TestCase):
     def test_batch_is_half_price(self):
         u = {"input_tokens": 1_000_000, "output_tokens": 1_000_000}
-        self.assertAlmostEqual(bf.cost_of("claude-sonnet-5-5", u), 6.0)
-        self.assertAlmostEqual(bf.cost_of("claude-sonnet-5-5", u, batch=False), 12.0)
+        self.assertAlmostEqual(bf.cost_of("claude-sonnet-5-6", u), 6.0)
+        self.assertAlmostEqual(bf.cost_of("claude-sonnet-5-6", u, batch=False), 12.0)
 
     def test_estimate_runs_offline(self):
-        usage, cost = bf.estimate(PAPERS, "claude-sonnet-5-5")
+        usage, cost = bf.estimate(PAPERS, "claude-sonnet-5-6")
         self.assertGreater(usage["cache_read_input_tokens"], 0)
         self.assertLess(cost, 0.05)
 
