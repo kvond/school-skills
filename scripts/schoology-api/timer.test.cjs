@@ -101,6 +101,7 @@ assert.ok(P("A2 Forensics'!Z1").error, 'header row refused');
 w = world({ batches: [['B0', '', 'A2 Forensics', 'Lab A', '1', "A2 Forensics'!D2", 'Posted 2026-12-19']] });
 assert.deepStrictEqual(JSON.parse(JSON.stringify(w.ctx.loop2PostReadyBatches())), { ready: 0 });
 assert.strictEqual(w.runs.rows.length, 1); assert.strictEqual(puts(w), 0);
+assert.ok(/^9:00 AM Schoology API timer: nothing Ready to post/.test(w.lastRun.rows[1][1]), 'a run with nothing Ready still shows on Last run date');
 
 // Dry run: writes nothing anywhere.
 const B1 = ['B1', '', 'A2 Forensics', 'Lab A', '2', "A2 Forensics'!D2:D4 (row 3 blank)", 'Ready'];
@@ -136,10 +137,12 @@ w = world({ batches: [B1.slice(0, 6).concat('Ready')], lastRun: [['2026-12-21', 
 w.ctx.loop2PostReadyBatches();
 assert.strictEqual(w.lastRun.rows.length, 2);
 assert.ok(/^6:45 AM cloud run: 1 batch Ready \| 9:00 AM Schoology API timer: B1 1 posted/.test(w.lastRun.rows[1][1]), w.lastRun.rows[1][1]);
-// Nothing postable (only skips): Last run date is left alone.
+// Nothing postable (only skips): the run still shows on Last run date.
 w = world({ batches: [['B2', '', 'A2 Forensics', 'Lab A', '3', "A2 Forensics'!D2:D4", 'Ready']] });
 w.ctx.loop2PostReadyBatches();
-assert.strictEqual(w.lastRun.rows.length, 2); assert.strictEqual(w.lastRun.rows[1][1], 'older');
+assert.ok(/nothing posted; 1 not posted/.test(w.lastRun.rows[1][1]), w.lastRun.rows[1][1]);
+// Dry run never writes Last run date.
+w = world({ batches: [] }); w.ctx.loop2DryRun(); assert.strictEqual(w.lastRun.rows[1][1], 'older');
 
 // Row count mismatch or header mismatch: stays Ready, reported once, never sent.
 w = world({ batches: [['B2', '', 'A2 Forensics', 'Lab A', '3', "A2 Forensics'!D2:D4", 'Ready'], ['B3', '', 'A2 Forensics', 'Lab B', '1', "A2 Forensics'!D2", 'Ready']] });
