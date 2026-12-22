@@ -19,6 +19,7 @@ function sheet(rows) {
       };
     },
     appendRow: v => s.rows.push(v.slice()),
+    insertRowBefore: r => { s.rows.splice(r - 1, 0, []); },
   };
   return s;
 }
@@ -46,7 +47,8 @@ function world(opts = {}) {
   const ready = sheet([['Batch ID', 'Created', 'Course', 'Assignment', 'Row count', 'CSV Upload rows', 'Status', 'Checked by']].concat(opts.batches || []));
   const runs = sheet([['h']]); const posted = sheet([['h']]);
   const audit = sheet([['h'], ['t', 'Notes score', 'A2 Forensics', '', 'n', 'S1', 'Lab A', '10', '', '', '6', 'Ready (batch B1)']]);
-  const checklist = { 'Ready batches': ready, 'Runs': runs, 'Posted log': posted, 'Submission audit': audit };
+  const lastRun = sheet([['Date', 'IC handoff', 'Printables', 'Printed out']].concat(opts.lastRun || [['2026-12-20', 'older', '', '✓']]));
+  const checklist = { 'Ready batches': ready, 'Runs': runs, 'Posted log': posted, 'Submission audit': audit, 'Last run date': lastRun };
   const ctx = {
     PropertiesService: { getScriptProperties: () => ({ getProperties: () => Object.assign({}, props), getProperty: n => (n in props ? props[n] : null), setProperty: (n, v) => { props[n] = v; } }) },
     Utilities: { getUuid: () => 'u', sleep: () => {}, formatDate: () => '2026-12-21 9:00 AM' },
@@ -77,7 +79,7 @@ function world(opts = {}) {
     Date, Math, JSON, encodeURIComponent, Array, String, Number, Object, Error, isFinite,
   };
   vm.createContext(ctx); vm.runInContext(ro, ctx); vm.runInContext(gr, ctx); vm.runInContext(tm, ctx);
-  return { ctx, calls, book, logs, props, ready, runs, posted, audit, triggers };
+  return { ctx, calls, book, logs, props, ready, runs, posted, audit, triggers, lastRun };
 }
 const puts = w => w.calls.filter(c => c.opt.method === 'put').length;
 
@@ -119,9 +121,25 @@ assert.ok(/1 higher in Schoology/.test(w.posted.rows[1][4]));
 assert.strictEqual(w.audit.rows[1][11], 'Posted (batch B1, 2026-12-21 9:00 AM, timer)');
 assert.strictEqual(w.runs.rows.length, 2); assert.strictEqual(w.runs.rows[1][8], 'done');
 assert.ok(!/S1|S3/.test(w.runs.rows[1].join(' ') + w.posted.rows[1].join(' ')), 'no student IDs in Runs or Posted log');
+// No row for today: a new one goes on top (row 2), older rows stay below; the Runs row says so.
+assert.strictEqual(w.lastRun.rows[1][0], "'2026-12-21");
+assert.ok(/^9:00 AM Schoology API timer: B1 1 posted, 1 higher kept, read back/.test(w.lastRun.rows[1][1]), w.lastRun.rows[1][1]);
+assert.strictEqual(w.lastRun.rows[2][0], '2026-12-20'); assert.strictEqual(w.lastRun.rows.length, 3);
+assert.ok(/Last run date row updated and read back/.test(w.runs.rows[1][2]), w.runs.rows[1][2]);
+assert.ok(!/S1|S3/.test(w.lastRun.rows[1].join(' ')), 'no student IDs in Last run date');
 // Second run: the batch is no longer Ready, nothing is sent again.
 w.ctx.loop2PostReadyBatches();
 assert.strictEqual(puts(w), 1); assert.strictEqual(w.runs.rows.length, 2);
+
+// A row for today already: the timer extends it, adds no row.
+w = world({ batches: [B1.slice(0, 6).concat('Ready')], lastRun: [['2026-12-21', '6:45 AM cloud run: 1 batch Ready', '', '']] });
+w.ctx.loop2PostReadyBatches();
+assert.strictEqual(w.lastRun.rows.length, 2);
+assert.ok(/^6:45 AM cloud run: 1 batch Ready \| 9:00 AM Schoology API timer: B1 1 posted/.test(w.lastRun.rows[1][1]), w.lastRun.rows[1][1]);
+// Nothing postable (only skips): Last run date is left alone.
+w = world({ batches: [['B2', '', 'A2 Forensics', 'Lab A', '3', "A2 Forensics'!D2:D4", 'Ready']] });
+w.ctx.loop2PostReadyBatches();
+assert.strictEqual(w.lastRun.rows.length, 2); assert.strictEqual(w.lastRun.rows[1][1], 'older');
 
 // Row count mismatch or header mismatch: stays Ready, reported once, never sent.
 w = world({ batches: [['B2', '', 'A2 Forensics', 'Lab A', '3', "A2 Forensics'!D2:D4", 'Ready'], ['B3', '', 'A2 Forensics', 'Lab B', '1', "A2 Forensics'!D2", 'Ready']] });
