@@ -8,6 +8,10 @@
  * Checklist and the Schoology CSV Upload), so no computer or Chrome needs to be open. The 2:15 PM
  * closure posts anything that turns Ready later. It was hourly from 2026-12-21 9 AM; Katherine,
  * 2026-12-21: "its not needed if it runs at 2:15 and 6:30 or 7 am".
+ * A second weekday run after the 2:15 PM closure is a backup, so scores and zeros the closure
+ * staged still post if the closure is stopped (Katherine, 2026-12-22, to "Add the 2:20 backup?":
+ * "Add it"). Apps Script picks its minute: nearMinute(35) runs it between about 2:20 and 2:50 PM,
+ * never before the closure starts.
  *
  * Needs SchoologyReadOnly.gs and SchoologyGrades.gs in the same project.
  *
@@ -41,9 +45,10 @@ var LOOP2_TIMER_ = {
     'B3 A&P': '8509076512'
   },
   handler: 'loop2PostReadyBatches',
-  // One weekly trigger per school weekday, each in the 7 AM hour (Apps Script picks the minute).
+  // Two weekly triggers per school weekday: the 7 AM hour (Apps Script picks the minute), and the
+  // 2:20 PM backup after the closure (nearMinute 35 = about 2:20 to 2:50 PM).
   weekdays: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'],
-  atHour: 7,
+  times: [{ hour: 7 }, { hour: 14, nearMinute: 35 }],
   scanRows: 80,
   auditRows: 300,
   executor: 'Apps Script timer (Schoology API), her Red Clay account',
@@ -66,12 +71,16 @@ function loop2DryRun() {
   return loop2Run_({ apply: false });
 }
 
-/** Run by hand once: installs the weekday 7 AM timer (replacing any earlier copy, hourly included). */
+/** Run by hand once: installs the weekday 7 AM and 2:20 PM timers (replacing any earlier copy, hourly included). */
 function loop2InstallTimer() {
   loop2RemoveTimer();
   LOOP2_TIMER_.weekdays.forEach(function (day) {
-    ScriptApp.newTrigger(LOOP2_TIMER_.handler).timeBased()
-      .onWeekDay(ScriptApp.WeekDay[day]).atHour(LOOP2_TIMER_.atHour).create();
+    LOOP2_TIMER_.times.forEach(function (t) {
+      var b = ScriptApp.newTrigger(LOOP2_TIMER_.handler).timeBased()
+        .onWeekDay(ScriptApp.WeekDay[day]).atHour(t.hour);
+      if (t.nearMinute !== undefined) b = b.nearMinute(t.nearMinute);
+      b.create();
+    });
   });
   return loop2TimerStatus();
 }
