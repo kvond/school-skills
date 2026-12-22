@@ -28,8 +28,9 @@
  *      never lowers a score, never touches an excused cell, reads every posted cell back.
  *   4. Writes the Posted log row, the batch Status, the Submission audit rows for scores that
  *      read back, writes or extends today's Last run date row, and finishes the Runs row.
- *      Every Loop 2 run writes or extends that day's Last run date row (Katherine, 2026-12-22, main
- *      chat: "grading checklist doesn't show a 12-222 run").
+ *      Every Loop 2 run writes or extends that day's Last run date row, at the top (row 2), newest
+ *      day first (Katherine, 2026-12-22, main chat: "grading checklist doesn't show a 12-222 run";
+ *      "its not the runs tab I check its the last run date tab and latest runs go at the TOP").
  * A batch that fails or is not confirmed is never sent again by the timer: its Status is no longer
  * "Ready", and the Runs row says to read the gradebook before any retry.
  * It never computes, changes or estimates a score, and never writes anything but grades.
