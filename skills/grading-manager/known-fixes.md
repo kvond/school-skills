@@ -6,6 +6,13 @@ Every entry here was seen in a pull request, a skill or a dated record. Nothing 
 
 An entry whose fix is still in an open pull request says so. Until that pull request merges, the fix is proposed, not live.
 
+## Posted scores left the posting records behind
+
+- **Date:** seen December 18 to 21, 2026 (overnight reviews of December 19, 20 and 21); records caught up December 22, 2026.
+- **What went wrong:** Scores posted from Katherine's messages, in the Chrome gradebook and through the Schoology API, left their records half done: 11 batches from December 21 had no **Posted log** rows, the **Ready batches** rows for two December 19 batches were written over by later batches, two more read a bare `Posted`, 14 **Submission audit** rows still read `Ready` days after posting, some Posted at cells had turned into date numbers, and the **Posted** tab showed #REF! because typed rows sat under its list. The rules already said to write these records; nothing caught a run that skipped them.
+- **What fixed it:** The records were caught up from the Runs rows on December 22, 2026, and the Posted tab's counts became formulas, so it never needs a refresh. Every posting route now writes the same records itself ([intake step 7](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), "Every route writes the same records"), and the 2:15 closure ends with [Close the records](../schoology-interface/SKILL.md#6-the-morning-chrome-run), step 7, which writes anything that slipped. Proposed in the pull request that added this entry; live once it merges.
+- **How the next AI checks:** Reopen **Ready batches**, the **Posted log** and **Submission audit**. Every Ready batches Status that starts `Posted` has a time and a Posted log row with the same Batch ID; no Submission audit Status reads `Ready (batch <id>)` for a batch that has settled; every Posted log Posted at cell is text; the Posted tab's row 11 shows postings, not #REF!. The latest closure's Runs row counts `Records closed`.
+
 ## A cycle had no Schoology day columns for its Lesson Host scores
 
 - **Date:** seen and decided December 3, 2026.

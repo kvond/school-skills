@@ -76,10 +76,7 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 
 ### The Posted page
 
-- **Open:** since [PR #23](https://github.com/kvond/school-skills/pull/23) merged on the evening of December 3, 2026, the posting steps in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) (**Note when it was posted**, step 7 and the lines around them) tell runs to refresh or write the **Posted** tab, while `ai-ops/NAMES.md` in kvond/ai-operations says that page is built by formula and nobody types on it. The Grading Manager leaves the Posted page out of every receipt.
-- **Next action:** open the Grading Checklist's Posted tab and see whether its counts are formulas, then correct whichever of the posting steps or NAMES.md is wrong, in a pull request in its own repository.
-- **Owner:** the next AI that runs the morning Chrome run or edits the posting steps.
-- **Closed when:** the posting steps and NAMES.md agree.
+- **Closed December 22, 2026.** The Posted tab's per-class counts and its list of postings are formulas over the Posted log and Ready batches, as `ai-ops/NAMES.md` says; the posting steps in [intake and CSV staging](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) now say it fills itself and no run types on it. The list had shown #REF! since about December 16 because three typed rows sat under it; they were cleared (each was already in the Posted log) and the counts were turned from typed numbers into formulas.
 
 ### The Lesson Host follow-up timer fix going live
 
