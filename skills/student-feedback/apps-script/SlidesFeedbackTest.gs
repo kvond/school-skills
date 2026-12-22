@@ -28,7 +28,7 @@
 var SFT_KEY_ = 'ANTHROPIC_API_KEY';
 var SFT_API_ = 'https://api.anthropic.com/v1/messages';
 var SFT_VERSION_ = '2026-10-21';
-var SFT_MODEL_ = 'claude-sonnet-5-5';
+var SFT_MODEL_ = 'claude-sonnet-5-6'; // Katherine, 2026-12-22: "move anyway to 5.6"
 var SFT_STATE_ = 'SFT_BATCH';
 var SFT_HANDLER_ = 'collectSlidesFeedbackTest';
 var SFT_MAX_PAPERS_ = 80;  // one lesson; more than this is not a one-lesson test
@@ -37,6 +37,7 @@ var SFT_LEVELS_ = ['Beginning', 'Developing', 'Proficient', 'Extending', 'Eviden
 var SFT_PRICES_ = {
   'claude-haiku-5-5': { in: 0.10, out: 0.50, cache_read: 0.01 },
   'claude-sonnet-5-5': { in: 2.00, out: 10.00, cache_read: 0.10 },
+  'claude-sonnet-5-6': { in: 2.00, out: 10.00, cache_read: 0.10 },
   'claude-opus-5-5': { in: 4.00, out: 20.00, cache_read: 0.20 }
 };
 var SFT_BATCH_DISCOUNT_ = 0.5;
@@ -517,7 +518,7 @@ function sftSchemaFor_(p) {
 // Only course, lesson, aspects, questions, codes and answers (names blanked) reach the API.
 function sftParams_(p, model) {
   return {
-    model: model, max_tokens: 6000,
+    model: model, max_tokens: 12000, // room for Sonnet 5.6 adaptive thinking (2026-12-22)
     output_config: { effort: 'low', format: { type: 'json_schema', schema: sftSchemaFor_(p) } },
     system: [
       { type: 'text', text: SFT_SYSTEM_, cache_control: { type: 'ephemeral' } },

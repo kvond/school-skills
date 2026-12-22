@@ -46,12 +46,13 @@ HERE = Path(__file__).resolve().parent
 SYSTEM_PROMPT = (HERE.parent / "reference" / "batch-feedback-system.md").read_text(encoding="utf-8")
 
 LEVELS = ["Beginning", "Developing", "Proficient", "Extending", "Evidence unavailable"]
-DEFAULT_MODELS = ["claude-sonnet-5-5"]
+DEFAULT_MODELS = ["claude-sonnet-5-6"]  # Katherine, 2026-12-22: "move anyway to 5.6"
 # USD per million tokens, standard price (claude-api skill, cached 2026-11-03).
 # Batches are half price. Cache writes cost 1.25x input; cache reads are listed.
 PRICES = {
     "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "cache_read": 0.01},
     "claude-sonnet-5-5": {"in": 2.00, "out": 10.00, "cache_read": 0.10},
+    "claude-sonnet-5-6": {"in": 2.00, "out": 10.00, "cache_read": 0.10},
     "claude-opus-5-5": {"in": 4.00, "out": 20.00, "cache_read": 0.20},
 }
 BATCH_DISCOUNT = 0.5
@@ -282,7 +283,7 @@ def schema_for(p):
 def request_params(p, model):
     return {
         "model": model,
-        "max_tokens": 6000,
+        "max_tokens": 12000,  # room for Sonnet 5.6 adaptive thinking (2026-12-22)
         "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema_for(p)}},
         "system": [
             {"type": "text", "text": SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}},
@@ -570,8 +571,11 @@ def collect(api, id_map, state, out_dir, models, wait=0, poll=30, save=lambda st
             if res.type == "succeeded":
                 msg = res.message
                 entry["usage"] = as_dict(msg.usage)
-                if getattr(msg, "stop_reason", None) == "refusal":
+                stop = getattr(msg, "stop_reason", None)
+                if stop == "refusal":
                     entry["problems"] = ["model declined"]
+                elif stop not in (None, "end_turn"):
+                    entry["problems"] = ["reply cut off (%s)" % stop]
                 else:
                     try:
                         out = tidy(p, json.loads(text_of(msg)))

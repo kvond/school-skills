@@ -84,7 +84,7 @@ class PaperFlow(unittest.TestCase):
         self.assertEqual(block.splitlines()[1:], [
             "[NOTES:99:CA1] (blank)", "[NOTES:99:CA2] (blank)", "[NOTES:99:CA3] (blank)",
             "[NOTES:99:CA4] (blank)", "[NOTES:99:CA5] " + REAL])
-        self.assertNotIn("Avery", json.dumps(bf.build_requests(bf.custom_ids([paper()]), "claude-sonnet-5-5")))
+        self.assertNotIn("Avery", json.dumps(bf.build_requests(bf.custom_ids([paper()]), "claude-sonnet-5-6")))
         self.assertEqual(bf.answered_codes(paper()), ["NOTES:99:CA5"])
 
     def test_tidy_puts_the_note_on_each_no_answer_and_the_paper_passes(self):

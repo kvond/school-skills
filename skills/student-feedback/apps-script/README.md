@@ -5,7 +5,7 @@ Properties like Lesson Host, entered by her. Real Revision Paper runs (the morni
 she says yes after the test.
 
 [SlidesFeedbackTest.gs](SlidesFeedbackTest.gs) does in Apps Script what
-[batch_feedback.py](../scripts/batch_feedback.py) does: same prompt, same model (Sonnet 5.5 at low
+[batch_feedback.py](../scripts/batch_feedback.py) does: same prompt, same model (Sonnet 5.6 at low
 effort), same name blanking and the same checks. A test in
 [tests/test_slides_feedback_gs.py](../../../tests/test_slides_feedback_gs.py) keeps the two the same.
 
