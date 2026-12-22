@@ -18,7 +18,9 @@
  *
  * What one run does:
  *   1. Reads the last rows of the Grading Checklist's Ready batches tab. Only a row whose Status is
- *      exactly "Ready" is a candidate. Nothing Ready: it stops and writes nothing.
+ *      exactly "Ready" is a candidate. Nothing Ready: it adds "nothing Ready to post" to today's
+ *      Last run date row and stops, so every run shows there (Katherine, 2026-12-22: "can we get
+ *      some proof now?").
  *   2. Reads each candidate's cells from the CSV Upload, and posts only when it can read them
  *      exactly: a known class tab, one column, the column's header equal to the batch's Assignment
  *      (or named after "CSV header:" in the row's note), and as many scores as the batch's Row count.
@@ -243,7 +245,11 @@ function loop2Run_(opts) {
     }
   });
   if (apply) props.setProperty('LOOP2_TIMER_LAST', loop2Now_() + ', ' + candidates.length + ' Ready');
-  if (!candidates.length) { Logger.log('Nothing Ready.'); return { ready: 0 }; }
+  if (!candidates.length) {
+    Logger.log('Nothing Ready.');
+    if (apply) loop2NoteSafely_(book, 'nothing Ready to post');
+    return { ready: 0 };
+  }
 
   var csv = SpreadsheetApp.openById(LOOP2_TIMER_.csvId);
   var reported = JSON.parse(props.getProperty('LOOP2_TIMER_REPORTED') || '{}');
@@ -275,7 +281,10 @@ function loop2Run_(opts) {
     return { ready: candidates.length, postable: plans.length, skipped: newSkips.length };
   }
 
-  if (!plans.length && !newSkips.length) return { ready: candidates.length, postable: 0 };
+  if (!plans.length && !newSkips.length) {
+    loop2NoteSafely_(book, 'nothing posted; ' + candidates.length + ' Ready batch(es) already reported, left for the Chrome run');
+    return { ready: candidates.length, postable: 0 };
+  }
 
   var runs = book.getSheetByName('Runs');
   var log = book.getSheetByName('Posted log');
@@ -365,13 +374,11 @@ function loop2Run_(opts) {
     waiting.push('Check any batch left at Posting.');
   } finally {
     var noted = false;
-    if (plans.length) {
-      try {
-        noted = loop2NoteLastRunDate_(book, started, (did.length ? did.join('; ') + ', read back' : 'nothing posted') +
-          (failed.length ? '; ' + failed.length + ' not posted (see Runs)' : ''));
-      } catch (e) {
-        failed.push('Last run date row not written: ' + String(e.message).slice(0, 120));
-      }
+    try {
+      noted = loop2NoteLastRunDate_(book, started, (did.length ? did.join('; ') + ', read back' : 'nothing posted') +
+        (failed.length || newSkips.length ? '; ' + (failed.length + newSkips.length) + ' not posted (see Runs)' : ''));
+    } catch (e) {
+      failed.push('Last run date row not written: ' + String(e.message).slice(0, 120));
     }
     loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates, did, failed, waiting, csvLink, started, first, last, noted);
   }
@@ -402,6 +409,12 @@ function loop2NoteLastRunDate_(book, started, what) {
   SpreadsheetApp.flush();
   var back = sh.getRange(2, 1, 1, 2).getDisplayValues()[0];
   return String(back[0]).replace(/^'/, '') === today && String(back[1]) === text;
+}
+
+/** Last run date line for a run that wrote no Runs row; a failure only goes to the log. */
+function loop2NoteSafely_(book, what) {
+  try { return loop2NoteLastRunDate_(book, loop2Now_(), what); }
+  catch (e) { Logger.log('Last run date row not written: ' + e.message); return false; }
 }
 
 /** Finishes this run's own Runs row (found by its occurrence id) and keeps the skip list short. */
