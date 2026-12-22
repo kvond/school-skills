@@ -27,7 +27,10 @@
  *      to "Posting (timer ...)" so no other run sends it, and posts it with schoologyPostScores_:
  *      never lowers a score, never touches an excused cell, reads every posted cell back.
  *   4. Writes the Posted log row, the batch Status, the Submission audit rows for scores that
- *      read back, and finishes the Runs row.
+ *      read back, writes or extends today's Last run date row, and finishes the Runs row.
+ *      Every Loop 2 run writes or extends that day's Last run date row, at the top (row 2), newest
+ *      day first (Katherine, 2026-12-22, main chat: "grading checklist doesn't show a 12-222 run";
+ *      "its not the runs tab I check its the last run date tab and latest runs go at the TOP").
  * A batch that fails or is not confirmed is never sent again by the timer: its Status is no longer
  * "Ready", and the Runs row says to read the gradebook before any retry.
  * It never computes, changes or estimates a score, and never writes anything but grades.
@@ -361,13 +364,48 @@ function loop2Run_(opts) {
     failed.push('The run stopped: ' + String(e.message).slice(0, 160) + '. A batch left at Posting needs its gradebook read before any retry.');
     waiting.push('Check any batch left at Posting.');
   } finally {
-    loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates, did, failed, waiting, csvLink, started, first, last);
+    var noted = false;
+    if (plans.length) {
+      try {
+        noted = loop2NoteLastRunDate_(book, started, (did.length ? did.join('; ') + ', read back' : 'nothing posted') +
+          (failed.length ? '; ' + failed.length + ' not posted (see Runs)' : ''));
+      } catch (e) {
+        failed.push('Last run date row not written: ' + String(e.message).slice(0, 120));
+      }
+    }
+    loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates, did, failed, waiting, csvLink, started, first, last, noted);
   }
   return { ready: candidates.length, posted: did, failed: failed };
 }
 
+/**
+ * Writes or extends today's Last run date row (newest on top, at row 2), then reads it back.
+ * A row for today: adds " | <time> Schoology API timer: <what>" to its IC handoff cell.
+ * No row for today: inserts one at row 2 with the date as plain text. Returns true when it reads back.
+ */
+function loop2NoteLastRunDate_(book, started, what) {
+  var sh = book.getSheetByName('Last run date');
+  if (!sh) return false;
+  var today = String(started).split(' ')[0];
+  var line = String(started).split(' ').slice(1).join(' ') + ' Schoology API timer: ' + what + ' (Runs, timer row).';
+  var top = sh.getRange(2, 1, 1, 2).getDisplayValues()[0];
+  var text;
+  if (String(top[0]).trim() === today) {
+    var had = String(top[1]).trim();
+    text = had ? had + ' | ' + line : line;
+    sh.getRange(2, 2).setValue(text);
+  } else {
+    sh.insertRowBefore(2);
+    sh.getRange(2, 1, 1, 2).setValues([["'" + today, line]]);
+    text = line;
+  }
+  SpreadsheetApp.flush();
+  var back = sh.getRange(2, 1, 1, 2).getDisplayValues()[0];
+  return String(back[0]).replace(/^'/, '') === today && String(back[1]) === text;
+}
+
 /** Finishes this run's own Runs row (found by its occurrence id) and keeps the skip list short. */
-function loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates, did, failed, waiting, csvLink, started, first, last) {
+function loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates, did, failed, waiting, csvLink, started, first, last, noted) {
   newSkips.forEach(function (s) {
     failed.push(s.id + ' stays Ready for the Chrome run: ' + s.why);
     reported[s.id] = s.why;
@@ -377,7 +415,8 @@ function loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates
   props.setProperty('LOOP2_TIMER_REPORTED', JSON.stringify(keep));
 
   var doneText = (did.length ? 'Posted through the Schoology API, each cell read back: ' + did.join('; ') + '.' : 'Nothing posted.') +
-    ' The Posted tab and Last run date row are left to the next Loop 2 run.';
+    (noted ? ' Today\'s Last run date row updated and read back.' : ' Last run date row not updated.') +
+    ' The Posted tab is left to the next Loop 2 run.';
   var rLast = runs.getLastRow();
   var rFirst = Math.max(1, rLast - 50);
   var ids = runs.getRange(rFirst, 7, rLast - rFirst + 1, 1).getDisplayValues();
