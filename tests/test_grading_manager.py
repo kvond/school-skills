@@ -90,6 +90,16 @@ class StageTableTest(unittest.TestCase):
             self.assertIn("Duet", stage["next_action"], stage["id"])
             self.assertIn("Chrome never scores", stage["next_action"], stage["id"])
 
+    def test_cycle_10_revisions_are_part_of_combined_score_not_separate_s_batch(self):
+        revision = next(stage for kind in self.data["kinds"] for stage in kind["stages"]
+                        if stage["id"] == "lh_revision.staged")
+        ready = next(stage for kind in self.data["kinds"] for stage in kind["stages"]
+                     if stage["id"] == "lh_revision.ready")
+        self.assertIn("From Cycle 10 on", revision["next_action"])
+        self.assertIn("Never stage a separate `_S` batch for Cycle 10+", revision["next_action"])
+        self.assertIn("only the combined assignment score", revision["next_action"])
+        self.assertIn("never the revision part column", ready["next_action"])
+
     def test_unknown_stage_and_kind_error(self):
         self.assertEqual(run("next", "notes", "--verified", "notes.invented").returncode, gm.EXIT_UNKNOWN)
         self.assertEqual(run("next", "no_such_kind", "--verified", "none").returncode, gm.EXIT_UNKNOWN)

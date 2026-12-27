@@ -134,7 +134,7 @@
     {
       "id": "lesson_host_inline_revisions",
       "name": "Biology Lesson Host inline revisions",
-      "matches": "Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). The notes part and the revision part's points add into the combined score, and a revision never re-scores the notes part (Katherine, 2026-12-18; [notes and revisions add](../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)).",
+      "matches": "Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. For Cycle 09 and other lessons made before 2026-12-16 with separate Schoology items, use the existing `_S` revision assignment. From Cycle 10 on, typed-revision points are an internal part column for the one 100-point Formative assignment, never a separate `_S` batch; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). The notes part and revision part add into the combined score, and a revision never re-scores the notes part (Katherine, 2026-12-18; [notes and revisions add](../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)).",
       "rule_link": "../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision",
       "stages": [
         {
@@ -171,18 +171,18 @@
         },
         {
           "id": "lh_revision.staged",
-          "name": "Cycle's _S revision score staged",
+          "name": "Typed-revision score staged",
           "evidence": {
-            "where": "Schoology CSV Upload, the section's tab, the cycle's existing `_S` revision column, titled `<topic> (Revision)` in Schoology; Grading Checklist, Ready batches tab",
-            "proves": "this student's typed-revision completion score for the cycle, read back, in the `_S` column and its own batch, apart from the cycle's first-answer day scores"
+            "where": "Schoology CSV Upload, the section's tab: the legacy `_S` assignment column for separate-item lessons made before 2026-12-16, or the revision part column for the exact combined assignment from Cycle 10 on; Grading Checklist, Ready batches tab",
+            "proves": "this student's typed-revision completion points are staged to the correct target: a separate `_S` score only for legacy separate-item work, or a part of the combined assignment score from Cycle 10 on"
           },
-          "next_action": "Since 2026-12-10 (Katherine: \"whatever revisions they do for all questions are a completion score for _S\"): in the first feedback run after the cycle's last taught day on the verified Agenda, the same run that writes the end-of-cycle growth papers, score the cycle's typed revisions with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, passing the points possible and exact title read from the cycle's `_S` assignment. Score = points possible × questions the student revised ÷ questions in scope over every taught day of the cycle, counting a challenge question only if the student answered it, each question once; pass the conceptual list when the page offers a revision box only on those. No typed revision yet stays blank, never 0. Stage it in a batch of its own, never with first-answer scores, and never change a first-answer score. A later revision may raise a staged or posted score under the higher-score rule, never lower it. If the `_S` assignment has no verified mapping, hold the batch as `Held: no _S mapping` and add one line to the Waiting on you tab. Only readable `revision N` rows count: a cycle whose revisions are inline, such as Cycle 09, is held as `Held: inline revisions not countable` until the Lesson Host change is released. No per-day typed-revision column is used from 2026-12-10.",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10) (its end-of-cycle step)",
+          "next_action": "Count readable `revision N` rows with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, counting each changed answer once and never re-scoring a first answer. Keep no typed revision blank, never 0; hold inline revisions until their approved source is readable. For Cycle 09 and other pre-2026-12-16 separate-item lessons, score in the first feedback run after the cycle's last taught day, use the points and exact `_S` assignment title read from Schoology, and stage a separate legacy `_S` batch. From Cycle 10 on, follow the one-assignment rule and score revisions as they become available; use its revision-part points and exact combined assignment, write the revision part to its CSV Upload part column, add it to the notes part, and stage only the combined assignment score. Part columns are never imported. Never stage a separate `_S` batch for Cycle 10+. Keep the higher combined score only against what Schoology already holds.",
+          "owner": "Claude Duet Loop 2 cloud run (grading, feedback and score staging)",
           "owner_kind": "ai",
-          "destination": "Schoology CSV Upload, the cycle's `_S` revision column; Grading Checklist, Ready batches tab",
-          "verify": "Reopen the CSV Upload cells for the cycle's `_S` column and the Ready batches row. The cycle's first-answer day columns are unchanged.",
-          "receipt": "a Ready batches row for the `_S` revision batch",
-          "rule_link": "biology-revision-path.md#katherines-decision-december-10-2026",
+          "destination": "Schoology CSV Upload, the applicable legacy `_S` or combined-assignment part/score columns; Grading Checklist, Ready batches tab",
+          "verify": "Reopen the CSV Upload cells and the Ready batches row. For a legacy lesson, verify its separate `_S` batch; from Cycle 10 on, verify the part column and combined score column, with only the combined score in the Ready batch.",
+          "receipt": "a Ready batches row for the legacy `_S` score or the combined assignment score, as applicable",
+          "rule_link": "../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score",
           "established": true
         },
         {
@@ -190,9 +190,9 @@
           "name": "Batch checked and marked Ready",
           "evidence": {
             "where": "Grading Checklist, Ready batches tab, Status column",
-            "proves": "Status exactly `Ready` for the `_S` revision batch, and that run's Sweep receipts row"
+            "proves": "Status exactly `Ready` for the applicable legacy `_S` batch or Cycle 10+ combined-assignment batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the cycle's `_S` column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "next_action": "Generate the section CSV and check it against verified rows, student IDs, exact section, correct assignment target, points scale and batch version. For Cycle 10+, the target is only the combined 100-point assignment, never the revision part column. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
           "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10) (its end-of-cycle step)",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
@@ -203,10 +203,10 @@
         },
         {
           "id": "lh_revision.posted",
-          "name": "Cycle's _S revision score posted and read back",
+          "name": "Typed-revision score posted and read back",
           "evidence": {
-            "where": "the Schoology gradebook for the exact section and the cycle's `_S` column; Grading Checklist, Posted log tab",
-            "proves": "the intended `_S` revision score in the student's gradebook cell, separate from the day scores, and a Posted log row for the batch"
+            "where": "the Schoology gradebook for the exact section and applicable assignment; Grading Checklist, Posted log tab",
+            "proves": "the intended gradebook score read back: separate `_S` score only for a legacy separate-item lesson, or combined assignment score from Cycle 10 on, plus a Posted log row for the batch"
           },
           "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 2:20–2:50 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
@@ -214,7 +214,7 @@
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
           "verify": "Reopen every intended gradebook cell and confirm it matches the staged batch; also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
           "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
-          "rule_link": "biology-revision-path.md#katherines-decision-december-10-2026",
+          "rule_link": "../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score",
           "established": true
         }
       ]

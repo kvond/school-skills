@@ -6,13 +6,13 @@
  * Time-driven triggers run loop2PostReadyBatches once each weekday in the 7 AM hour, after the 6:30
  * grading run, on Google's servers, as Katherine (her Red Clay account, which owns the Grading
  * Checklist and the Schoology CSV Upload), so no computer or Chrome needs to be open. The 2:15 PM
- * closure posts anything that turns Ready later. It was hourly from 2026-12-21 9 AM; Katherine,
+ * closure is browser-only and never posts grades. It was hourly from 2026-12-21 9 AM; Katherine,
  * 2026-12-21: "its not needed if it runs at 2:15 and 6:30 or 7 am".
- * A second weekday run after the 2:15 PM closure is a backup, so scores and zeros the closure
- * staged still post if the closure is stopped (Katherine, 2026-12-22, to "Add the 2:20 backup?":
+ * A second weekday run after the 2:15 PM closure is a backup, so eligible scores and zeros Duet
+ * staged still post if the browser closure is stopped (Katherine, 2026-12-22, to "Add the 2:20 backup?":
  * "Add it"). Apps Script picks its minute: nearMinute(35) runs it between about 2:20 and 2:50 PM,
- * never before 2:15. If the closure is still posting, a batch either run has claimed is not Ready, so
- * the other leaves it.
+ * never before 2:15. A batch either timer invocation has claimed is no longer Ready, so a second
+ * invocation leaves it alone.
  *
  * Needs SchoologyReadOnly.gs and SchoologyGrades.gs in the same project.
  *
@@ -24,7 +24,7 @@
  *   2. Reads each candidate's cells from the CSV Upload, and posts only when it can read them
  *      exactly: a known class tab, one column, the column's header equal to the batch's Assignment
  *      (or named after "CSV header:" in the row's note), and as many scores as the batch's Row count.
- *      Anything else stays "Ready" for the Chrome run, and the Runs row says why (once per batch).
+ *      Anything else stays "Ready" for Duet to reconcile; the Runs row says why (once per batch).
  *   3. Writes a Runs row (claim, state open) before any other write, then sets the batch's Status
  *      to "Posting (timer ...)" so no other run sends it, and posts it with schoologyPostScores_:
  *      never lowers a score, never touches an excused cell, reads every posted cell back.
@@ -282,7 +282,7 @@ function loop2Run_(opts) {
   }
 
   if (!plans.length && !newSkips.length) {
-    loop2NoteSafely_(book, 'nothing posted; ' + candidates.length + ' Ready batch(es) already reported, left for the Chrome run');
+    loop2NoteSafely_(book, 'nothing posted; ' + candidates.length + ' Ready batch(es) already reported, left for Duet reconciliation');
     return { ready: candidates.length, postable: 0 };
   }
 
@@ -420,7 +420,7 @@ function loop2NoteSafely_(book, what) {
 /** Finishes this run's own Runs row (found by its occurrence id) and keeps the skip list short. */
 function loop2FinishRun_(runs, occurrence, props, reported, newSkips, candidates, did, failed, waiting, csvLink, started, first, last, noted) {
   newSkips.forEach(function (s) {
-    failed.push(s.id + ' stays Ready for the Chrome run: ' + s.why);
+    failed.push(s.id + ' stays Ready for Duet reconciliation: ' + s.why);
     reported[s.id] = s.why;
   });
   var keep = {};
