@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check, creates each new lesson deck's Google Drive assignment, and preserves existing due dates. Claude Duet owns Loop 2 grading and feedback staging; the existing Schoology API timer posts eligible staged scores during its weekday 7 a.m. hour and its approximate 2:20–2:50 p.m. backup. UD Chrome handles the 2:15 p.m. browser closure and any batch the timer leaves Ready. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from Katherine's end-of-day changes, runs a daily Agenda-to-Schoology check, creates each new lesson deck's Google Drive assignment, and preserves existing due dates. Claude Duet owns Loop 2 grading, feedback and score staging; the existing Schoology API timer is the only score poster in its weekday 7 a.m. and approximate 2:20–2:50 p.m. windows. UD Chrome handles browser-only work in the 2:15 p.m. closure. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -17,9 +17,9 @@ submit-and-grade loop:
 And on the nightly run: "the nightly check on Schoology to just go through. If there's a mistake,
 students will tell me and I'll change it."
 
-**Where it runs.** Claude Duet owns Loop 2 grading and feedback: it reads work, scores it, stages feedback and marks validated score batches Ready. The existing Schoology Apps Script timer posts eligible Ready score batches in its weekday 7 a.m. window and existing approximate 2:20–2:50 p.m. backup. UD Chrome runs the separate 2:15 p.m. browser closure (§6) for browser-only work and any batch still Ready after the timer. Do not add, alter or replay a timer. Use only the signed-in Red Clay Chrome profile for browser work; a schedule entry does not prove browser access.
+**Where it runs.** Claude Duet owns Loop 2 grading, feedback and score staging: it reads work, scores it, stages feedback and marks validated score batches Ready. The existing Schoology Apps Script timer is the only score poster; it posts eligible Ready batches in its weekday 7 a.m. window and existing approximate 2:20–2:50 p.m. backup. UD Chrome runs the separate 2:15 p.m. browser closure (§6) for browser-only work and never scores, stages, imports or posts grades. Do not add, alter or replay a timer. Use only the signed-in Red Clay Chrome profile for browser work; a schedule entry does not prove browser access.
 
-**Current ownership; historical trigger requests are not current configuration.** The existing Apps Script timer is the score poster, not an unbuilt plan. Duet stages grading and feedback; the 2:15 p.m. UD Chrome closure handles browser-only steps and only claims a batch the timer has left Ready. Katherine reports the Dec 22 API posting/readback and Dec 23–25 timer checks as independently verified through the private Grading Checklist. This repository does not verify every live trigger, feedback route or Lesson Host release. Reconcile private state before retrying, and keep one browser worker and one score writer per batch.
+**Current ownership; historical trigger requests are not current configuration.** The existing Apps Script timer is the only score poster, not an unbuilt plan. Duet owns grading, feedback and score staging; the 2:15 p.m. UD Chrome closure handles browser-only steps, not Ready batches. Katherine reports the Dec 22 API posting/readback and Dec 23–25 timer checks as independently verified through the private Grading Checklist. This repository does not verify every live trigger, feedback route or Lesson Host release. Reconcile private state before retrying, and keep one browser worker and one score writer per batch.
 
 
 ## Executor portability (Katherine, December 4, 2026)
@@ -66,7 +66,7 @@ it moves to Week 11", update the Agenda when she tells you, before the next dail
 
 ## 2. The daily check: apply the changes
 
-The check runs once each school day in the 2:15 p.m. browser closure (§6), after the morning API timer pass. Run it even when there is no Ready grade batch or the import stops early. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes. The Teaching Hub is not part of this check (Katherine, December 9, 2026: "I think you should take the hub out of it").
+The check runs once each school day in the 2:15 p.m. browser closure (§6), after the morning API timer pass. Run it even when there is no Ready grade batch or the afternoon timer pass is still pending. It does not import grades. The old weekday 3 p.m. due-date task (Dot, then School Claude) is retired (Katherine, 2026-12-03). The rule stays: when the Agenda changes, the Schoology due date changes. The Teaching Hub is not part of this check (Katherine, December 9, 2026: "I think you should take the hub out of it").
 
 1. **Read the Agenda** for every current Biology, A&P and Forensics section: each lesson's week,
    teaching dates and first-assigned date.
@@ -167,7 +167,7 @@ lesson:
 
 ## 5. Never
 
-Change scores, grades or submissions, apart from the scores and end-of-day zeros in §6 steps 3 and 4; delete or re-create an assignment that has student work;
+Change scores, grades or submissions; delete or re-create an assignment that has student work;
 change sharing beyond the copy the Google Drive Assignments app makes; message students or
 families; edit the deck itself (that is `vt-skill`).
 
@@ -191,16 +191,13 @@ Route each Ready batch and each turned-in item from its last verified stage in [
 
 The `student_number (not an assignment; never import)` column is not an assignment. It never goes in an import file, and it is never mapped to a gradebook column.
 
-**Since December 10, 2026 this is UD Chrome's short browser run, and it scores only turn-ins that have no Drive copy** (Katherine, December 10, 2026: "redesign Loop 2 so the cloud does the work and the Claude extension (UD Chrome) does only the Schoology step"; "UD Chrome extension, one short run: import Ready batches into Schoology, read the gradebook back, mark them Posted. Add an extension step to list turn-ins only if some exist only in Schoology and not in Drive"; then "the district allows Red Clay student data in my UD Claude account" and "approve"; ai-operations [DECISIONS](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md), "December 10, 2026: Loop 2 work moves to the cloud; UD Chrome does the Schoology step"). The Loop 2 cloud run (scheduled task `loop 2 grading`, Sonnet 5.6, weekdays at 6:30 a.m. on its own) does intake, scoring, staging, Revision Papers and the scan growth check, and marks batches Ready ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The existing Schoology API timer normally posts eligible Ready batches during the 7 a.m. hour; its afternoon backup runs about 2:20–2:50 p.m., after this 2:15 closure. The scheduled closure is started in Katherine's Claude Duet main chat at 2:15 p.m. on school days and uses UD Chrome on her work computer. It posts only batches the timer left Ready, after claiming the batch before the timer can take it; it also does the browser-only work below. The CSV Import wizard is the fallback only when the API cannot post a remaining batch. A scheduled task is a cloud routine and cannot reach Chrome; if Chrome is not connected or Schoology shows a sign-in page, stop and say which; never type a password. Use the Schoology tab already open at `redclayschools.schoology.com`; check the address before reporting a sign-in stop. The run does the steps below in order, with step 5's Notifications read done before step 2:
+**Current ownership.** Claude Duet owns all grading, feedback decisions and score staging. It runs weekdays at 6:30 a.m., reads the approved Drive and Sheets sources, and marks validated score batches Ready ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)). The existing Schoology API timer is the only score poster: it posts eligible staged batches in its weekday 7 a.m. window and its existing approximate 2:20–2:50 p.m. backup window. UD Chrome's scheduled 2:15 p.m. closure is for browser-only work; it does not score, stage, import or post grades. The afternoon timer pass is independent of the browser closure, so there is no competing browser writer and no CSV Import fallback. If a batch remains Ready after the backup pass, leave it Ready and report it to Duet for reconciliation; do not take over posting in Chrome. If Chrome is not connected or Schoology shows a sign-in page, stop and say which; never type a password. Use the Schoology tab already open at `redclayschools.schoology.com`; check the address before reporting a sign-in stop. The run does the steps below in order, with step 5's Notifications read done before step 2:
 
-**Post without waiting for her go** (Katherine, December 21, 2026: "don't hold any posting on my go - I review after"): post, enter the day's zeros, add the student-folder shortcuts and press Sync Changes without asking her first, then report; she reviews afterward ([Grading Manager](../grading-manager/SKILL.md)).
+**Do browser-only work without waiting for her go** (Katherine, December 21, 2026: "don't hold any posting on my go - I review after"): record turn-ins, update due dates, add the student-folder shortcuts and press Sync Changes without asking her first, then report; the API timer posts staged scores and she reviews afterward ([Grading Manager](../grading-manager/SKILL.md)).
 
-1. **Import.** Since December 21, 2026 a timer posts the morning's Ready batches on its own in the 7 AM hour on weekdays, with no computer open (Katherine: "add the timer"; "its not needed if it runs at 2:15 and 6:30 or 7 am"), and runs again after this closure, about 2:20 to 2:50 PM, as a backup (Katherine, 2026-12-22: "Add it"; [the timer](../../scripts/schoology-api/README.md#the-7-am-timer-and-the-220-pm-backup)). This step posts only a batch still `Ready` that the timer left for it, after setting its Status to `Posting (Chrome <time>)` and reading that back so the timer can't send it too. Post each such batch through the Schoology API, as [Using it in a run](../../scripts/schoology-api/README.md#using-it-in-a-run)
-   says: dry run, compare with the batch, then apply, and only read-back matches count. If the API can't be used for a batch,
-   import its CSV with the Import wizard instead ([scheduled-school-work](../scheduled-school-work/SKILL.md) intake steps 6 and 7).
-   Either way, set each batch's Status and write the Posted log.
-   **Timer receipt:** a timer pass with no `Ready` batch is verified by reading back its entry in the current day's **Last run date** row; no `Posted log` row is expected. A batch the timer posts is verified only when every intended gradebook cell reads back and a matching **Posted log** row with the same Batch ID is present. The Last run date row or a `Runs` receipt alone never proves a posted score.
-2. **Zeros for undone work.** Step 4 below, unchanged: it is Schoology-side work.
+1. **Check timer receipts; never post scores.** The existing timer posts eligible Ready batches itself in the 7 a.m. hour and retries them in its existing approximate 2:20–2:50 p.m. backup window ([timer procedure and receipts](../../scripts/schoology-api/README.md#the-7-am-timer-and-the-220-pm-backup)). Do not set a batch to `Posting (Chrome ...)`, import a CSV, type a score or write the Posted log. At 2:15, a batch still `Ready` remains with the timer for its afternoon pass; if it is still Ready after that pass, leave it Ready and report the hold to Duet. The Chrome closure must not compete with the timer or retry its work.
+   **Timer receipt:** a pass with no `Ready` batch is verified by reading back its entry in the current day's **Last run date** row; no **Posted log** row is expected. A batch the timer posts is verified only when every intended gradebook cell reads back and a matching **Posted log** row with the same Batch ID is present. The Last run date row or a `Runs` receipt alone never proves a posted score.
+2. **Zeros for undone work.** The browser closure does not decide, stage or post zero scores. Record the verified end-of-day evidence for Duet in the existing private handoff; Duet applies the approved scoring rule and stages any validated score for the timer. Do not write a grade if Duet cannot access the evidence through an approved source.
 3. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 4. **Copy the staged Biology follow-ups and post the staged Slides comments.** For each **Submission audit** row with Row type `Biology follow-up` and Status `Staged`, copy its follow-up text, exactly as written, into its row in the private Lesson Host follow-ups sheet (the sheet and its Status label are in [vt-lesson-site](../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision)), read it back, and set the Submission audit row to `Copied <date time>`. Change no wording and judge nothing. This is the one step that is not Schoology: it stays in this Chrome only because that sheet must stay private to her Red Clay account, so the cloud cannot write it.
    **Post the staged Slides comments** (since December 12, 2026; [Student feedback, 2026-12-12](../student-feedback/SKILL.md#slides-comments-2026-12-12)). For each **Submission audit** row with Row type `Slides comment` and Status `Staged`, open the student's turned-in copy from its Drive link in Chrome signed in to her Red Clay account, check it is in `Schoology Google Drive Assignments` and owned by her, read the comments already on that slide, and add the staged text as a comment on the named answer box, exactly as written, unless the same text is already there, with or without the closing line. A staged text that lacks the current closing line, or ends with the older "A reply here won't be seen." line, is posted with the current line from student-feedback as its last line. Read it back and set the row to `Posted <date time>`. Never @-mention anyone, never change sharing, roles or slide content, and touch no other file. A copy that can't be opened, or a box that can't be found, is set to `Held: <reason>`. Apart from that line, change no wording and judge nothing. This is Drive, not Schoology: it is here because the cloud run cannot comment on a Slides file.
@@ -210,20 +207,19 @@ The `student_number (not an assignment; never import)` column is not an assignme
 5. **Turn-ins with no Drive copy.** Schoology's Google Drive assignments save each student's copy in her Red Clay Drive under `Schoology Google Drive Assignments` (one folder per course, one subfolder per assignment; checked December 10, 2026), and the cloud run reads those. Read [Schoology Notifications](https://redclayschools.schoology.com/home/notifications?from_popup) back to the last verified cutoff. For each turned-in item, verify the exact course section, assignment, student, submitted version and submission time, then:
    - **Shortcut in the student folder** (Katherine, main chat, December 21, 2026 11:41 AM: "make sure once something comes in from a student you make a shortcut to it in their student folder"). For every turn-in recorded, in every class, add one Google Drive shortcut (never a copy) to the turned-in file in that student's folder in her Red Clay Drive, skip it if one is already there, read it back, and count shortcuts in the Runs row. Use the same student and folder match as the [record sheets](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging): hold anything unclear, never create a folder, and skip students who left the class. A turn-in with no Drive file (a Schoology-only upload) gets no shortcut; count it as skipped.
    - **It has a Drive copy:** mark it on the **Submission audit** tab as turned in (Row type `Turned in`, Source `Drive copy, turned in per Schoology`, with Turned in at (NY)), so the cloud run knows that copy was submitted and never scores an untouched one. Score nothing.
-   - **It has no Drive copy** (an uploaded file, for example): score it here, as below.
+   - **It has no Drive copy** (an uploaded file, for example): record it as a verified turn-in and hand it to Duet for grading. Do not download, score, stage or post it in Chrome. If the work itself is not available to Duet through an approved source, leave the grade held and report the missing source; do not infer a score.
    For a turn-in with no Drive copy:
    - write its **Submission audit** row first: Row type `Turned in`, Source `Schoology only`, the exact assignment name and points possible as Schoology shows them, and Turned in at (NY);
-   - open the work on screen and score it by the existing rules ([Grading Manager](../grading-manager/SKILL.md) kind for the assignment; completion is the share of the work done × points possible, rounded to the nearest tenth, a real attempt counts, correctness does not, turning work in alone never earns full points; when the share done can't be counted for sure, hold it as `Held: share done unclear`, never post an approximate score: Katherine, December 9, 2026, "Rescore it": "2"; notes `_F` and changed `_S` revisions keep their own rules). Never download the file;
-   - write the score to both places, the CSV Upload cell and a **Ready batches** row ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging), "Every score goes to two places"), then import it as step 1 does and read the gradebook back in this same run. Keep the higher score; never lower one.
-   Note the new cutoff in the Runs row's Source cutoff. The scoring part stays only while it finds some (Katherine's condition: "only if some exist only in Schoology and not in Drive"): when five school days in a row find no turn-in without a Drive copy, the overnight review proposes removing it by pull request.
-6. **Sync to Infinite Campus, the last gradebook step** (Katherine, 2026-12-21: "another thing that needs to happen is syncing grades between schoology and C should happen every time new grades go in"; "Add the sync step"). Schoology sends grades to Infinite Campus only when someone presses **Sync Changes**, and Schoology cannot schedule that press or let a script start it, so every `loop2 closure` ends with it, after steps 1 to 5 and after any score this run posted. It carries scores the API timer posted since the last sync, because Sync Changes sends every new or updated item.
+   - include the private Submission audit reference in Duet's handoff and leave scoring, feedback and staging to Duet; do not download the file or enter a grade.
+   Note the new cutoff in the Runs row's Source cutoff. The turn-in receipt and handoff step stays only while it finds some (Katherine's condition: "only if some exist only in Schoology and not in Drive"): when five school days in a row find no turn-in without a Drive copy, the overnight review proposes removing it by pull request.
+7. **Sync to Infinite Campus, the last gradebook step** (Katherine, 2026-12-21: "another thing that needs to happen is syncing grades between schoology and C should happen every time new grades go in"; "Add the sync step"). Schoology sends grades to Infinite Campus only when someone presses **Sync Changes**, and Schoology cannot schedule that press or let a script start it, so every `loop2 closure` ends with it, after the browser-only work. It carries scores the API timer posted since the last sync, because Sync Changes sends every new or updated item. The 2:20–2:50 backup runs after the 2:15 closure; do not claim a sync included a score that the timer posted afterward. Record that pending sync for the next authorized browser closure and report it to Duet.
    - For each current Biology, A&P and Forensics section, in the same Schoology tab: open the course, open the **Infinite Campus** app in the course's left menu, go to **Sync Grades** and press **Sync Changes** in the top right. Press nothing else there: no per-item sync, no setting, no Sync to SIS box.
    - Wait, then read each item's status back: Successful, Queued, Error or Not yet synced. Read a Queued item once more before leaving the course.
    - Write the counts for each course in the Runs row's What it did, for example `IC sync Biology: 31 Successful, 0 Error`. For an Error, note the assignment name and the error text Schoology shows on hover; no student names.
    - When a course shows no Infinite Campus app, or Sync Changes is missing or greyed out, change nothing and press nothing else: note it in the Runs row and tell Katherine in the run report, with one recommended next step.
    - Never open, type in or save anything in Infinite Campus itself (agreement 17). Each sync replaces the Infinite Campus score for a synced item with the Schoology score; that is the point, because Schoology is the one grade destination. Alpha marks and items with no grading category don't sync (Red Clay's Schoology Q&A; Schoology's Infinite Campus app guide).
 
-7. **Close the records, before the report** (added December 22, 2026, from Katherine's December 2, 2026 rules as intake step 7 quotes them: "Write every import to the Posted log" and "Ready means waiting, and nothing else"). The December 19 to 21 overnight reviews found 11 posted batches with no Posted log rows, 2 Ready batches rows written over by later batches, and 14 Submission audit rows still reading `Ready` days after their batches posted. Every score that went into a gradebook since the last closure, by any route (the timer, the API, a CSV import, or a score typed in a gradebook cell, which step 3 of "Then, when it goes into Schoology" forbids but which still happens), must leave the same records. This step grants no new way into a gradebook. After step 6, read the Runs, Ready batches, Posted log and Submission audit tabs and fix what is missing, using the Runs row of the run that posted it as the source:
+8. **Close the records, before the report** (added December 22, 2026, from Katherine's December 2, 2026 rules as intake step 7 quotes them: "Write every import to the Posted log" and "Ready means waiting, and nothing else"). The December 19 to 21 overnight reviews found 11 posted batches with no Posted log rows, 2 Ready batches rows written over by later batches, and 14 Submission audit rows still reading `Ready` days after their batches posted. Every score that went into a gradebook since the last closure, by the timer, must leave the same records. This step grants no new way into a gradebook. After step 7, read the Runs, Ready batches, Posted log and Submission audit tabs and fix what is missing, using the Runs row of the run that posted it as the source:
    - every Ready batches row whose Status starts `Posted` or `Partly posted` has a Posted log row with the same Batch ID; write any missing one after the last filled row, with Posted at as plain text from that Runs row (`<date> before <time>` when the minute wasn't recorded), and say in its Notes which Runs row it came from;
    - a Batch ID that the Posted log or a Runs row names but Ready batches no longer has is appended back to Ready batches from those rows, with its settled Status from them, never `Ready`, so the backup timer can't post it again;
    - a score typed with no Ready batch has a Posted log row with Batch ID `none`;
@@ -243,31 +239,9 @@ The `student_number (not an assignment; never import)` column is not an assignme
    blank. Student names and IDs stay on this tab and never go into
    receipts, posts or this repository.
 
-Before December 10, 2026 this run scored all the work it logged (Katherine, December 7, 2026: "several students show work they turned into schoology with no grade"); since then it scores only step 5's turn-ins with no Drive copy, and the rest of that scoring lives in the cloud run, under [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging) and [Grading Manager](../grading-manager/SKILL.md), with every rule it had (completion share, `_S` changed revisions, rounding to the nearest tenth, no approximate scores, keep the higher score).
+Before December 10, 2026 this run scored all the work it logged (Katherine, December 7, 2026: "several students show work they turned into schoology with no grade"). Current ownership is different: Duet performs all grading and score staging, and the existing API timer posts eligible staged batches; Chrome records Schoology-only turn-ins for Duet but does not score or stage them.
 
-4. **Zeros for undone work** (Katherine, December 3, 2026: "Make sure if something was assigned
-   and not done by the end of the day put 0s in right away all classes - remove missing and add 0
-   otherwise they don't know what grades are doing"). **Zeros go in on the due date**
-   (Katherine, December 16, 2026: "always give zeros on the same day it is due. zeros can be
-   upgraded if they turn the work in within 2 weeks"). In every current Biology, A&P and Forensics
-   section, take each native assignment in the current grading period whose Schoology due date is
-   today or earlier. When this step runs before an assignment's due time on its due date, leave
-   that one for the next run that day (the `loop2 closure` run after school) and never for the next
-   morning. A zero stays open for 2 weeks: work turned in within 14 calendar days of the due date
-   is scored and the higher score replaces the 0. Blood Spatter has no window: any Blood Spatter
-   turn-in (A2 and A3 Blood Spatter Webquest and Week 14 Blood Spatter, every student) is scored
-   whenever it comes in, and the higher score replaces the 0 (Katherine, 2026-12-18: "Im still
-   accepting any work from blood spatter"). The Cycle 09 revision hold still stands: no
-   Cycle 09 revision zeros before December 23, 2026 (Katherine, December 10, 2026: "no they can do
-   revisions"). Skip the Lesson Host `(Day N)` columns; the morning sweep stages those. Skip too every one-per-lesson 100-point assignment made since 2026-12-16 (Biology `Cycle NN · <title>` from Cycle 10 on, and A&P and Forensics lessons): the cloud run stages its combined score as turn-ins arrive, and its zero at its due date ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#when-it-posts)).
-   Every student with no turn-in (in Schoology from Notifications in step 5, on the Submission audit tab, or a
-   paper return in SCANS) and no score gets 0: write it in that column of the CSV
-   Upload, make a Ready batch and import it as step 1 does, then read the gradebook back. Where a
-   Missing mark is still on a cell that now shows 0, remove the mark. Leave alone any score, a
-   turn-in waiting to be scored, Excused or Incomplete, and the other cases in
-   [scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)
-   ("Not done by the end of the day it was assigned"). Put the counts (zeros entered, Missing
-   marks removed) in the Notes of the first Posted log row and in the report; no student names.
+4. **Zeros for undone work.** Duet owns zero decisions, score staging and feedback under the current rules in [Grading Manager](../grading-manager/SKILL.md) and [one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#when-it-posts). The browser closure may record verified evidence and hand it to Duet, but it does not decide, stage, import or post a zero. The API timer posts only a validated batch Duet has marked Ready.
 5. **Due dates.** Do §2 for every current Biology, A&P and Forensics section.
 6. **Roster check, Fridays only** (Katherine, December 10, 2026, approving "Friday step in the
    7:30 run: compare Schoology and IC enrollment with the Grading Checklist and CSV Upload, add new
@@ -308,29 +282,28 @@ Before December 10, 2026 this run scored all the work it logged (Katherine, Dece
      held for an ID, flagged as left)
      and in the report, with no student names.
 
-Then write the run's Posted log rows (one per batch, or one `none` row when there is no batch),
-with the due-date and turned-in counts in the Notes of the first row, and post one short report:
-batches posted, turned-in items recorded, due dates added, updated and on hold with the reason,
-each course's Infinite Campus sync counts (step 6), and on Fridays the roster counts.
-Course, section and lesson only; no student names, work or grades.
+Do not write Posted log rows or batch statuses for scores; the timer owns score posting and its
+receipts. Read those records back and report any missing or conflicting evidence to Duet. Finish
+the closure's Runs row and post one short report: timer receipt status, turn-in handoffs, due dates
+added, updated and on hold with the reason, each course's Infinite Campus sync counts (step 7),
+and on Fridays the roster counts. Course, section and lesson only; no student names, work or grades.
 
-A run started from Katherine's message is this same run. If any run scores work (the cloud run, or this run's step 5), it
-first writes each score to the CSV Upload and a Ready batches row, then imports it; it never types a
-score into a gradebook cell, and it notes the posting in the Posted log, the batch Status, the Submission audit row and today's Last run date row ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging),
-"Every score goes to two places", Katherine, December 3, 2026).
+A run started from Katherine's message is this same browser-only run. Duet writes each score to
+the CSV Upload and a Ready batches row; the existing timer posts eligible batches and records
+the gradebook readback, Posted log, batch Status and Last run date. Chrome never scores, stages,
+imports or types a score into a gradebook cell ([scheduled-school-work](../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging)).
 
-Model: her main chat's model, for the whole run: it judges no growth and writes no papers; step 5's completion scores follow the counting rules above. It is `loop2 closure`: she sends "run loop2" or "loop2 closure" in her main chat, not a saved shortcut
+Model: her main chat's model, for the whole run: it makes no grading or feedback decisions, judges no growth and writes no papers. It is `loop2 closure`: she sends "run loop2" or "loop2 closure" in her main chat, not a saved shortcut
 ([Scheduled shortcuts](https://github.com/kvond/ai-operations/blob/main/schedule/executors/school-claude.md#scheduled-shortcuts)
 in `schedule/executors/school-claude.md`; `ai-ops/DECISIONS.md`, December 10, 2026). The cloud run, on Sonnet 5.6, does all scoring and judgment.
 
 ```
-Morning Chrome run. In my UD Chrome, signed in to Red Clay Schoology, read skills/schoology-interface/SKILL.md §6 in
-kvond/school-skills and do its six steps in order: post each Ready batch through the Schoology API (Import wizard if the API can't be used), read it back and write
-the Posted log, enter 0 and remove Missing for work given out and not turned in, do §2 for every current
-Biology, A&P and Forensics section, copy the staged Biology follow-ups into the private follow-ups sheet,
-then read Notifications: mark each turned-in Drive copy on the Submission audit tab, and score, stage, import
-and read back each turn-in with no Drive copy, logged with Source `Schoology only`. Last, in each course's Infinite Campus app
-press Sync Changes, read each item's status back and log the counts in the Runs row. Never open Infinite Campus itself.
-Never download a file. Post one short
-list. Course, section and lesson only; no student names, work or grades.
+Schoology closure. In my UD Chrome signed in to Red Clay Schoology, follow skills/schoology-interface/SKILL.md §6
+in kvond/school-skills. This is browser-only work: record verified turn-ins, hand off Schoology-only
+submissions to Duet, do due dates, Friday roster checks, copy staged Biology follow-ups, post staged
+Slides comments, reconcile records, and press Sync Changes in each course's Infinite Campus app.
+The existing Schoology API timer is the only score poster; do not score, stage, import, type grades or
+write score receipts in Chrome. If the timer's afternoon backup has not run yet, leave eligible Ready
+batches for it. Never open Infinite Campus itself or download a file. Post one short report with
+counts only; no student names, work or grades.
 ```

@@ -73,6 +73,23 @@ class StageTableTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Katherine reviews posted grades afterward", result.stdout)
 
+    def test_posted_score_stages_are_timer_owned_with_complete_receipts(self):
+        posted = [stage for kind in self.data["kinds"] for stage in kind["stages"]
+                  if stage["id"].endswith(".posted")]
+        self.assertEqual(len(posted), 5)
+        for stage in posted:
+            self.assertEqual(stage["owner_kind"], "schoology_timer", stage["id"])
+            self.assertIn("only score poster", stage["next_action"], stage["id"])
+            self.assertIn("gradebook cell", stage["verify"], stage["id"])
+            self.assertIn("Batch ID", stage["verify"], stage["id"])
+            self.assertIn("Last run date", stage["receipt"], stage["id"])
+
+        turn_ins = [stage for kind in self.data["kinds"] for stage in kind["stages"]
+                    if stage["id"].endswith(".turned_in")]
+        for stage in turn_ins:
+            self.assertIn("Duet", stage["next_action"], stage["id"])
+            self.assertIn("Chrome never scores", stage["next_action"], stage["id"])
+
     def test_unknown_stage_and_kind_error(self):
         self.assertEqual(run("next", "notes", "--verified", "notes.invented").returncode, gm.EXIT_UNKNOWN)
         self.assertEqual(run("next", "no_such_kind", "--verified", "none").returncode, gm.EXIT_UNKNOWN)
