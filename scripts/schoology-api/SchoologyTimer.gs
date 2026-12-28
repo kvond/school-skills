@@ -376,7 +376,8 @@ function loop2Run_(opts) {
     var noted = false;
     try {
       noted = loop2NoteLastRunDate_(book, started, (did.length ? did.join('; ') + ', read back' : 'nothing posted') +
-        (failed.length || newSkips.length ? '; ' + (failed.length + newSkips.length) + ' not posted (see Runs)' : ''));
+        (failed.length || newSkips.length ? '; ' + (failed.length + newSkips.length) + ' not posted (see Runs)' : '') +
+        ' (Runs, timer row)');
     } catch (e) {
       failed.push('Last run date row not written: ' + String(e.message).slice(0, 120));
     }
@@ -394,7 +395,7 @@ function loop2NoteLastRunDate_(book, started, what) {
   var sh = book.getSheetByName('Last run date');
   if (!sh) return false;
   var today = String(started).split(' ')[0];
-  var line = String(started).split(' ').slice(1).join(' ') + ' Schoology API timer: ' + what + ' (Runs, timer row).';
+  var line = String(started).split(' ').slice(1).join(' ') + ' Schoology API timer: ' + what + '.';
   var top = sh.getRange(2, 1, 1, 2).getDisplayValues()[0];
   var text;
   if (String(top[0]).trim() === today) {

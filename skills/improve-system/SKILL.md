@@ -1,6 +1,6 @@
 ---
 name: improve-system
-description: Run the School Operations Weekly Review, on demand or as Saturday's part of the 11 PM overnight review, the nightly troubleshooting and the monthly skill prune. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "overnight review", "skill prune", "a job is Missing or Partial".
+description: Run the School Operations Weekly Review, on demand or as Sunday's part of the 11 PM overnight review, the nightly troubleshooting and the monthly skill prune. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "overnight review", "skill prune", "a job is Missing or Partial".
 ---
 
 # improve-system (School Operations Weekly Review, on demand)
@@ -10,7 +10,7 @@ This skill runs the **School Operations Weekly Review** for the scope Katherine 
 This GitHub main skill governs the review procedure. Katherine's private
 **School Operations Weekly Review** Page records this on-demand route (November 19, 2026)
 and may hold operational evidence and outcomes; it is not a skill source.
-The scheduled run is Part C of `overnight_review`, the 11 p.m. Eastern overnight review on Saturdays, on the
+The scheduled run is Part C of `overnight_review`, the 11 p.m. Eastern overnight review on Sundays (Katherine, 2026-12-21: "Sun to Thu only"), on the
 [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md). The old `weekly_review` job (Saturday 8 a.m.) is folded into it
 (Katherine, December 10, 2026: "Yes, build it"; `ai-ops/DECISIONS.md`). The older saved
 automation "Review school and book systems" is not the schedule; no AI holds the timetable
@@ -128,14 +128,14 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
 ## 6. Re-check, then report
 
 1. Re-read the Current Working Agreements and the assigned skill on GitHub `main` for a newer revision. Reconcile anything that changed.
-2. Report in this order (a scheduled Saturday run puts a one-line summary of the review in its LAST NIGHT row and links the batch pull requests there):
+2. Report in this order (a scheduled Sunday run puts a one-line summary of the review in its LAST NIGHT row and links the batch pull requests there):
    - scope line;
    - sources read, with revision dates;
    - the Redundancy, Contradiction and Necessary complexity tables;
    - the cost-route table (job | current route | estimated cost this week, with price dates | table estimate | proposed route | estimated savings);
    - draft PR links;
    - decisions Katherine needs to make, numbered, one per line.
-3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the overnight review as job `overnight_review`, one row a night, Saturday's review and the 1st's prune included. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the nightly 11 p.m. overnight review.
+3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the overnight review as job `overnight_review`, one row a night, Sunday's review and the 1st's prune included. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the nightly 11 p.m. overnight review.
 4. Report in the requesting conversation or follow the saved run’s notification rules. The overnight review posts nothing at night (quiet hours); its findings go in its LAST NIGHT Runs row, which the next morning brief shows. Only if something can't wait until morning, such as a run about to send something wrong, it posts one short line starting "Overnight review:". Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
 
 ## 7. Close the loop (Working Agreement 22)
