@@ -68,7 +68,7 @@
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen every intended gradebook cell and confirm it matches the staged batch; also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
           "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
@@ -124,7 +124,7 @@
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen every intended gradebook cell and confirm it matches the staged batch; also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
           "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
           "established": true
@@ -176,7 +176,7 @@
             "where": "Schoology CSV Upload, the section's tab: the legacy `_S` assignment column for separate-item lessons made before 2026-12-16, or the revision part column for the exact combined assignment from Cycle 10 on; Grading Checklist, Ready batches tab",
             "proves": "this student's typed-revision completion points are staged to the correct target: a separate `_S` score only for legacy separate-item work, or a part of the combined assignment score from Cycle 10 on"
           },
-          "next_action": "Count readable `revision N` rows with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, counting each changed answer once and never re-scoring a first answer. Keep no typed revision blank, never 0; hold inline revisions until their approved source is readable. For Cycle 09 and other pre-2026-12-16 separate-item lessons, score in the first feedback run after the cycle's last taught day, use the points and exact `_S` assignment title read from Schoology, and stage a separate legacy `_S` batch. From Cycle 10 on, follow the one-assignment rule and score revisions as they become available; use its revision-part points and exact combined assignment, write the revision part to its CSV Upload part column, add it to the notes part, and stage only the combined assignment score. Part columns are never imported. Never stage a separate `_S` batch for Cycle 10+. Keep the higher combined score only against what Schoology already holds.",
+          "next_action": "Count readable `revision N` rows with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, counting each changed answer once and never re-scoring a first answer. Keep no typed revision blank, never 0; hold inline revisions until their approved source is readable. For Cycle 09 and other pre-2026-12-16 separate-item lessons, score in the first feedback run after the cycle's last taught day, use the points and exact `_S` assignment title read from Schoology, retain the default question denominator, and stage a separate legacy `_S` batch. From Cycle 10 on, pass `--cycle-revision-of answered` and the applicable rubric codes as `--conceptual`; follow the one-assignment rule and score revisions as they become available. Use its revision-part points and exact combined assignment, write the revision part to its CSV Upload part column, add it to the notes part, and stage only the combined assignment score. Part columns are never imported. Never stage a separate `_S` batch for Cycle 10+. Keep the higher combined score only against what Schoology already holds.",
           "owner": "Claude Duet Loop 2 cloud run (grading, feedback and score staging)",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload, the applicable legacy `_S` or combined-assignment part/score columns; Grading Checklist, Ready batches tab",
@@ -212,7 +212,7 @@
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen every intended gradebook cell and confirm it matches the staged batch; also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
           "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score",
           "established": true
@@ -360,7 +360,7 @@
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen every intended gradebook cell and confirm it matches the staged batch; also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
           "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
@@ -432,7 +432,7 @@
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen every intended gradebook cell and confirm it matches the staged batch; also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
           "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
