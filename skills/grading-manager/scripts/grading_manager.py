@@ -31,7 +31,7 @@ SKILL_MD = SKILL_DIR / "SKILL.md"
 # Files other lanes add to this skill folder; links to them count as present.
 PLANNED_FILES = {"biology-revision-path.md", "known-fixes.md", "OPEN-WORK.md"}
 NOT_ESTABLISHED_LINKS = {"biology-revision-path.md", "OPEN-WORK.md"}
-OWNER_KINDS = {"ai", "katherine", "lesson_host_timer"}
+OWNER_KINDS = {"ai", "katherine", "lesson_host_timer", "schoology_timer"}
 HANDOFF_CHANNEL = "Morning School Brief"
 STAGE_KEYS = {"id", "name", "evidence", "next_action", "owner", "owner_kind",
               "destination", "verify", "receipt", "rule_link", "established",

@@ -62,7 +62,7 @@
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "notes.ready"}
       ],
       "expected_next_stage": "notes.posted",
-      "expected_owner_kind": "ai",
+      "expected_owner_kind": "schoology_timer",
       "expected_exit": 0
     },
     {
@@ -78,7 +78,7 @@
         {"where": "the Schoology gradebook", "shows": "the intended score, but no Posted log row for the batch, so it is not a verified posting", "proves_stage": null}
       ],
       "expected_next_stage": "notes.posted",
-      "expected_owner_kind": "ai",
+      "expected_owner_kind": "schoology_timer",
       "expected_exit": 0
     },
     {
@@ -125,7 +125,7 @@
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "lh_first.ready"}
       ],
       "expected_next_stage": "lh_first.posted",
-      "expected_owner_kind": "ai",
+      "expected_owner_kind": "schoology_timer",
       "expected_exit": 0
     },
     {
@@ -247,7 +247,7 @@
         {"where": "Grading Checklist, Ready batches tab, Status column", "shows": "Status exactly `Ready`", "proves_stage": "completion.ready"}
       ],
       "expected_next_stage": "completion.posted",
-      "expected_owner_kind": "ai",
+      "expected_owner_kind": "schoology_timer",
       "expected_exit": 0
     }
   ]

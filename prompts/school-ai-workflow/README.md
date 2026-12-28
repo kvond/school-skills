@@ -26,13 +26,9 @@ that account is what actually runs.
 | 19 | [One 100-point assignment per lesson, all classes](19-cycle-10-one-assignment.md) | Claude extension in the Chrome signed in to Red Clay Schoology | Once, when Katherine pastes it (Dec 16, 2026) |
 | — | [Schoology: Import CSV](schoology-import-csv.md) (drafted December 1, 2026) | Retired 2026-12-03 | History only; now the morning Chrome run, [schoology-interface §6](../../skills/schoology-interface/SKILL.md#6-the-afternoon-chrome-run) |
 
-Limits every prompt keeps:
+Historical prompt archive note: the old limits below described the retired Chrome-import route and do not govern current Loop 2 work. The current route is Duet for grading, feedback and staging, the existing API timer as the sole score poster, and UD Chrome for browser-only closure; see [scheduled-school-work](../../skills/scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging).
 
-- One writer per live destination per batch. The only Schoology writer is the morning Chrome run,
-  for now UD Chrome on Katherine's work computer, signed in to Red Clay Schoology (Katherine,
-  2026-12-10). It replaces School Claude in her Red Clay Chrome (Katherine, 2026-12-07; this replaces her
-  2026-12-03 rule naming Claude Duet), which is paused. Agenda writing follows the [schoology-interface](../../skills/schoology-interface/SKILL.md) skill. No AI writes to Infinite Campus, which fills from the Schoology sync.
-  If the writer is blocked, the batch waits; no second writer starts.
+- One writer per live destination per batch. No AI writes directly to Infinite Campus, which fills from the Schoology sync. If the authorized writer is blocked, the batch waits; no second writer starts.
 - Student and family records stay in approved school tools, never in Slack, GitHub or personal AI
   accounts. Reports use batch row numbers, never student names.
 - School Gemini hands back files only and writes to no live system.

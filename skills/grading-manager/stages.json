@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-27",
   "done_note": "Done. Katherine reviews posted grades afterward and may ask for a revert. Nothing waits on her for this item.",
   "kinds": [
     {
@@ -16,13 +16,13 @@
             "where": "Grading Checklist, Submission audit tab",
             "proves": "a `Turned in` row from the Chrome run for this section, Unique User ID and exact assignment name, with points possible as Schoology shows them"
           },
-          "next_action": "The cloud run (weekdays 6:30 a.m. on its own, Sonnet 5.6) finds turn-ins in Drive: files modified since the last verified cutoff in the FILES course folders and the `Schoology Google Drive Assignments` folders. A copy saved within seconds of being created is untouched and is not a turn-in; a copy UD Chrome marked turned in on the Submission audit tab, or one the student clearly worked in, is. Check section, assignment, student and version, and write one `Turned in` row, then score it in this same run. A turn-in with no Drive copy (an uploaded file, for example) is UD Chrome's: its short Schoology run reads the Schoology Notifications page back to the last verified cutoff (never skipped; Katherine, 2026-12-09), confirms it on the assignment's submissions list, writes the `Turned in` row with Source `Schoology only`, and scores, stages, imports and reads it back in that run (schoology-interface §6, step 5).",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10), from Drive FILES and the `Schoology Google Drive Assignments` folders (a copy saved within seconds of being created is untouched, not a turn-in); a turn-in with no Drive copy is logged by  UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology with Source `Schoology only`",
+          "next_action": "Duet owns scoring and feedback. For work accessible through an approved Drive or Checklist source, score and stage it under the applicable rule. For a Schoology-only upload, UD Chrome records the verified submission in Submission audit and hands it to Duet; if Duet cannot access the work through an approved source, hold it and report the missing source. Chrome never scores, stages or posts it.",
+          "owner": "UD Chrome records verified Schoology turn-ins; Claude Duet owns all grading and feedback.",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Submission audit tab",
-          "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a `Turned in` row on the Submission audit tab, Status `Scored in Chrome run` or, when the work could not be opened or is held, `Held: <reason>`",
-          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
+          "verify": "Reopen the Submission audit row and the Schoology assignment submissions list; confirm the same section, assignment and submission time. For Schoology-only work, record the Duet handoff; a Posted log row is not evidence that the browser closure ran.",
+          "receipt": "a verified Turned in row in Submission audit; Schoology-only rows remain Waiting for Duet or Held: source unavailable until Duet can access the work through an approved source",
+          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-closure",
           "established": true
         },
         {
@@ -33,7 +33,7 @@
             "proves": "this student's score in that column, read back, and a Ready batches row for its batch"
           },
           "next_action": "Open the submitted deck (in Schoology or FILES) and score it with its own Notes rule; a pasted-back question or \"idk\" counts as not answered (student-feedback, 2026-12-17). At first grading of native Slides `_F`, append and read back exact answers and source-version timing in the existing private Grading Checklist's Slides answer history tab, before revision feedback invites editing, under intake's December 15, 2026 first-grading procedure (Katherine: \"the first grading could add their answers to a spreadsheet for comparison rather than find and insert slides\"). Preserve the baseline; an exact retry reuses it, a conflict or unavailable baseline holds the comparison, and historical edited work is never backfilled as first grading. Capture failure is recorded but does not block an otherwise verified first-answer grade; hold that answer's revision feedback until capture is reconciled. For a later verified `_S` turn-in, compare its current answers with that baseline, using existing answer fields and reviewed partner mappings, never added slides or revision boxes. A changed answer in the same Drive file is valid revision evidence; file ID alone never holds it. A genuinely unchanged duplicate is held without a second grade, while a distinct verified unchanged observation may still be kept in history. Missing or uncertain comparison evidence is held, not guessed. A changed revision is scored in its own `_S` column with the same Notes rule, on that column's points possible, keeping the higher of that and any score already there; the `_F` score stays (Katherine, 2026-12-09: \"1\", score the revision and keep the higher score). For a one-per-lesson deck, the changed answers go to its revision part instead, added to the notes part, never in place of it (Katherine, 2026-12-18; [notes and revisions add](../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)). A score that is not a whole number is rounded to the nearest tenth, never cut off (Katherine, 2026-12-09). Keep the higher of this score and any existing one; an existing 0 is a placeholder. Write the score to the CSV Upload column, read it back, and add the batch to Ready batches in the same run.",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10); a `Schoology only` turn-in is scored and staged by  UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology in the same run; any authorized run that grades writes the same two records",
+          "owner": "AI, Claude Duet Loop 2 cloud routine (`loop 2 grading`, Sonnet 5.6); owns all grading, feedback and score staging.",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row. For native Slides first grading, also reopen its immutable Slides answer history rows and verify the exact captured source, answers and timing before revision feedback; record a held capture separately from a verified first-answer score. For `_S`, verify the comparison's baseline reference and later submitted version, without altering the baseline.",
@@ -48,8 +48,8 @@
             "where": "Grading Checklist, Ready batches tab, Status column",
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. The cloud run writes the Sweep receipts row; UD Chrome notes the check for its own `Schoology only` batches in its Posted log row instead. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10), or  UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology for the `Schoology only` batches it staged itself",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Duet writes the Sweep receipts row; Chrome does not stage Schoology-only batches. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "owner": "AI, Claude Duet Loop 2 cloud routine (`loop 2 grading`, Sonnet 5.6); sole owner of grading, feedback and score staging.",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -64,12 +64,12 @@
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "On school days the morning Chrome run takes every batch whose Status is exactly `Ready`, including the batches it staged earlier in the same run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "AI, UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology",
-          "owner_kind": "ai",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
+          "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
         }
@@ -120,12 +120,12 @@
             "where": "the Schoology gradebook for the exact section and day column; Grading Checklist, Posted log tab",
             "proves": "the intended day score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "On school days the morning Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact day column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "AI, UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology",
-          "owner_kind": "ai",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
+          "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended day cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/lesson-host-to-schoology.md#the-steps",
           "established": true
         }
@@ -134,7 +134,7 @@
     {
       "id": "lesson_host_inline_revisions",
       "name": "Biology Lesson Host inline revisions",
-      "matches": "Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. Since 2026-12-16, for a lesson made as one 100-point Formative assignment (Biology from Cycle 10, every new A&P and Forensics lesson), the Schoology column in the stages below is that lesson's part column in the CSV Upload, never imported; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). The notes part and the revision part's points add into the combined score, and a revision never re-scores the notes part (Katherine, 2026-12-18; [notes and revisions add](../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)).",
+      "matches": "Biology typed revisions on the Lesson Host: a revision a student types on the page, saved as a `revision N` row, and, for Cycle 09 conceptual answers, the revision typed in the box under the 2:15 p.m. follow-up. The follow-up itself is a feedback suggestion, not a revision. Not a paper revision, and never first-answer credit. For Cycle 09 and other lessons made before 2026-12-16 with separate Schoology items, use the existing `_S` revision assignment. From Cycle 10 on, typed-revision points are an internal part column for the one 100-point Formative assignment, never a separate `_S` batch; only the combined score is staged, posted and read back ([one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md)). The notes part and revision part add into the combined score, and a revision never re-scores the notes part (Katherine, 2026-12-18; [notes and revisions add](../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score)).",
       "rule_link": "../vt-lesson-site/SKILL.md#cycle-09-biology-lesson-host-feedback-and-inline-revision",
       "stages": [
         {
@@ -171,18 +171,18 @@
         },
         {
           "id": "lh_revision.staged",
-          "name": "Cycle's _S revision score staged",
+          "name": "Typed-revision score staged",
           "evidence": {
-            "where": "Schoology CSV Upload, the section's tab, the cycle's existing `_S` revision column, titled `<topic> (Revision)` in Schoology; Grading Checklist, Ready batches tab",
-            "proves": "this student's typed-revision completion score for the cycle, read back, in the `_S` column and its own batch, apart from the cycle's first-answer day scores"
+            "where": "Schoology CSV Upload, the section's tab: the legacy `_S` assignment column for separate-item lessons made before 2026-12-16, or the revision part column for the exact combined assignment from Cycle 10 on; Grading Checklist, Ready batches tab",
+            "proves": "this student's typed-revision completion points are staged to the correct target: a separate `_S` score only for legacy separate-item work, or a part of the combined assignment score from Cycle 10 on"
           },
-          "next_action": "Since 2026-12-10 (Katherine: \"whatever revisions they do for all questions are a completion score for _S\"): in the first feedback run after the cycle's last taught day on the verified Agenda, the same run that writes the end-of-cycle growth papers, score the cycle's typed revisions with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, passing the points possible and exact title read from the cycle's `_S` assignment. Score = points possible × questions the student revised ÷ questions in scope over every taught day of the cycle, counting a challenge question only if the student answered it, each question once; pass the conceptual list when the page offers a revision box only on those. No typed revision yet stays blank, never 0. Stage it in a batch of its own, never with first-answer scores, and never change a first-answer score. A later revision may raise a staged or posted score under the higher-score rule, never lower it. If the `_S` assignment has no verified mapping, hold the batch as `Held: no _S mapping` and add one line to the Waiting on you tab. Only readable `revision N` rows count: a cycle whose revisions are inline, such as Cycle 09, is held as `Held: inline revisions not countable` until the Lesson Host change is released. No per-day typed-revision column is used from 2026-12-10.",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10) (its end-of-cycle step)",
+          "next_action": "Count readable `revision N` rows with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, counting each changed answer once and never re-scoring a first answer. Keep no typed revision blank, never 0; hold inline revisions until their approved source is readable. For Cycle 09 and other pre-2026-12-16 separate-item lessons, score in the first feedback run after the cycle's last taught day, use the points and exact `_S` assignment title read from Schoology, retain the default question denominator, and stage a separate legacy `_S` batch. From Cycle 10 on, pass `--cycle-revision-of answered` and the applicable rubric codes as `--conceptual`; follow the one-assignment rule and score revisions as they become available. Use its revision-part points and exact combined assignment, write the revision part to its CSV Upload part column, add it to the notes part, and stage only the combined assignment score. Part columns are never imported. Never stage a separate `_S` batch for Cycle 10+. Keep the higher combined score only against what Schoology already holds.",
+          "owner": "Claude Duet Loop 2 cloud run (grading, feedback and score staging)",
           "owner_kind": "ai",
-          "destination": "Schoology CSV Upload, the cycle's `_S` revision column; Grading Checklist, Ready batches tab",
-          "verify": "Reopen the CSV Upload cells for the cycle's `_S` column and the Ready batches row. The cycle's first-answer day columns are unchanged.",
-          "receipt": "a Ready batches row for the `_S` revision batch",
-          "rule_link": "biology-revision-path.md#katherines-decision-december-10-2026",
+          "destination": "Schoology CSV Upload, the applicable legacy `_S` or combined-assignment part/score columns; Grading Checklist, Ready batches tab",
+          "verify": "Reopen the CSV Upload cells and the Ready batches row. For a legacy lesson, verify its separate `_S` batch; from Cycle 10 on, verify the part column and combined score column, with only the combined score in the Ready batch.",
+          "receipt": "a Ready batches row for the legacy `_S` score or the combined assignment score, as applicable",
+          "rule_link": "../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score",
           "established": true
         },
         {
@@ -190,9 +190,9 @@
           "name": "Batch checked and marked Ready",
           "evidence": {
             "where": "Grading Checklist, Ready batches tab, Status column",
-            "proves": "Status exactly `Ready` for the `_S` revision batch, and that run's Sweep receipts row"
+            "proves": "Status exactly `Ready` for the applicable legacy `_S` batch or Cycle 10+ combined-assignment batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, the cycle's `_S` column, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "next_action": "Generate the section CSV and check it against verified rows, student IDs, exact section, correct assignment target, points scale and batch version. For Cycle 10+, the target is only the combined 100-point assignment, never the revision part column. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
           "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10) (its end-of-cycle step)",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
@@ -203,18 +203,18 @@
         },
         {
           "id": "lh_revision.posted",
-          "name": "Cycle's _S revision score posted and read back",
+          "name": "Typed-revision score posted and read back",
           "evidence": {
-            "where": "the Schoology gradebook for the exact section and the cycle's `_S` column; Grading Checklist, Posted log tab",
-            "proves": "the intended `_S` revision score in the student's gradebook cell, separate from the day scores, and a Posted log row for the batch"
+            "where": "the Schoology gradebook for the exact section and applicable assignment; Grading Checklist, Posted log tab",
+            "proves": "the intended gradebook score read back: separate `_S` score only for a legacy separate-item lesson, or combined assignment score from Cycle 10 on, plus a Posted log row for the batch"
           },
-          "next_action": "On school days the morning Chrome run takes every batch whose Status is exactly `Ready`, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact `_S` column, check Preview, then Confirm. Reopen the gradebook and read back every intended change. This is its own posting, apart from the first-answer import.",
-          "owner": "AI, UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology",
-          "owner_kind": "ai",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
+          "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended `_S` cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
-          "rule_link": "biology-revision-path.md#katherines-decision-december-10-2026",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
+          "rule_link": "../scheduled-school-work/one-assignment-per-lesson.md#notes-and-revisions-add-into-one-score",
           "established": true
         }
       ]
@@ -356,12 +356,12 @@
             "where": "the Schoology gradebook for the exact section and the lesson's Revision Paper column; Grading Checklist, Posted log tab",
             "proves": "the intended Revision Paper score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "The cloud run's scan growth check stages the score and marks the batch `Ready` (Katherine, 2026-12-09: \"the last step still at schoology\"); it never opens Schoology. UD Chrome's short Schoology run imports it with every other Ready batch, with no Go tap (Katherine, 2026-12-05). Read the gradebook first. Import only rows not already there and never lower a score already in Schoology: Gradebook, Import, Upload File, map Unique User ID and the exact Revision Paper column, check Preview, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "AI, UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology: it imports every Ready batch, the cloud run's Revision Paper batches included",
-          "owner_kind": "ai",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
+          "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended Revision Paper cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every UD Chrome Schoology run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
         }
@@ -380,13 +380,13 @@
             "where": "Grading Checklist, Submission audit tab",
             "proves": "a `Turned in` row from the Chrome run for this section, Unique User ID and exact assignment name, with points possible as Schoology shows them"
           },
-          "next_action": "The cloud run (weekdays 6:30 a.m. on its own, Sonnet 5.6) finds turn-ins in Drive: files modified since the last verified cutoff in the FILES course folders and the `Schoology Google Drive Assignments` folders. A copy saved within seconds of being created is untouched and is not a turn-in; a copy UD Chrome marked turned in on the Submission audit tab, or one the student clearly worked in, is. Check section, assignment, student and version, and write one `Turned in` row, then score it in this same run. A turn-in with no Drive copy (an uploaded file, for example) is UD Chrome's: its short Schoology run reads the Schoology Notifications page back to the last verified cutoff (never skipped; Katherine, 2026-12-09), confirms it on the assignment's submissions list, writes the `Turned in` row with Source `Schoology only`, and scores, stages, imports and reads it back in that run (schoology-interface §6, step 5).",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10), from Drive FILES, the `Schoology Google Drive Assignments` folders and SCANS (a copy saved within seconds of being created is untouched, not a turn-in); a turn-in with no Drive copy is logged by  UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology with Source `Schoology only`",
+          "next_action": "Duet owns scoring and feedback. For work accessible through an approved Drive or Checklist source, score and stage it under the applicable rule. For a Schoology-only upload, UD Chrome records the verified submission in Submission audit and hands it to Duet; if Duet cannot access the work through an approved source, hold it and report the missing source. Chrome never scores, stages or posts it.",
+          "owner": "UD Chrome records verified Schoology turn-ins; Claude Duet owns all grading and feedback.",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Submission audit tab",
-          "verify": "Reopen the Submission audit row and the Schoology assignment's submissions list. Both must show the same student, assignment and submission time. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a `Turned in` row on the Submission audit tab, Status `Scored in Chrome run` or, when the work could not be opened or is held, `Held: <reason>`",
-          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
+          "verify": "Reopen the Submission audit row and the Schoology assignment submissions list; confirm the same section, assignment and submission time. For Schoology-only work, record the Duet handoff; a Posted log row is not evidence that the browser closure ran.",
+          "receipt": "a verified Turned in row in Submission audit; Schoology-only rows remain Waiting for Duet or Held: source unavailable until Duet can access the work through an approved source",
+          "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-closure",
           "established": true
         },
         {
@@ -397,7 +397,7 @@
             "proves": "this student's completion score in that column, read back, and a Ready batches row for its batch"
           },
           "next_action": "Open the submitted work itself, or the paper return in SCANS, estimate the share of the assignment done, multiply by the points possible and round to the nearest tenth. This is completion, not correctness, and turning work in alone never earns full points. If the work cannot be opened, hold it. Keep the higher score. Write the CSV Upload cell, read it back, and add the batch to Ready batches in the same run. When the share done can't be counted for sure, hold it as `Held: share done unclear` and list it under Needs Katherine; never post an approximate score (Katherine, 2026-12-09).",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10); a turn-in with no Drive copy (`Schoology only`) is scored on screen and staged by  UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology in the same run; any authorized run that grades writes the same two records",
+          "owner": "AI, Claude Duet Loop 2 cloud routine (`loop 2 grading`, Sonnet 5.6); owns all grading, feedback and score staging.",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload; Grading Checklist, Ready batches tab",
           "verify": "Reopen the CSV Upload cell and the Ready batches row.",
@@ -412,8 +412,8 @@
             "where": "Grading Checklist, Ready batches tab, Status column",
             "proves": "Status exactly `Ready` for this batch, and that run's Sweep receipts row"
           },
-          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. The sweep writes the Sweep receipts row; the Chrome run notes the check in its Posted log row instead. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
-          "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10), or  UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology for the `Schoology only` batches it staged itself",
+          "next_action": "Generate the section CSV and check it against the verified rows, student IDs, exact section, assignment, points scale and batch version. Set Status `Ready` only after that check, otherwise `Held: <reason>`. Duet writes the Sweep receipts row; Chrome does not stage Schoology-only batches. Write the Sweep receipts row and update today's Last run date row. A CSV marked Ready is not a posted grade.",
+          "owner": "AI, Claude Duet Loop 2 cloud routine (`loop 2 grading`, Sonnet 5.6); sole owner of grading, feedback and score staging.",
           "owner_kind": "ai",
           "destination": "Grading Checklist, Ready batches, Sweep receipts and Last run date tabs",
           "verify": "Reopen the Ready batches row and the Sweep receipts row. Status must read exactly `Ready`.",
@@ -428,12 +428,12 @@
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "On school days the morning Chrome run takes every batch whose Status is exactly `Ready`, including the batches it staged earlier in the same run, with no Go tap (Katherine, 2026-12-05); her own message can also start the run. Read the gradebook first. Import only rows not already there: Gradebook, Import, Upload File, map Unique User ID and the exact assignment, check Preview keeps higher scores and leaves held rows out, then Confirm. Reopen the gradebook and read back every intended change.",
-          "owner": "AI, UD Chrome's short Schoology run (started by `run loop2`), signed in to Red Clay Schoology",
-          "owner_kind": "ai",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
+          "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
-          "verify": "Reopen the exact section gradebook and read back every intended cell. The gradebook confirms the score; the Posted log row and Status only record it. If the run seems not to have happened, reopen the Posted log tab: every morning Chrome run writes at least one row, Batch ID `none` when it had no batch, and no row that school day means the run did not happen.",
-          "receipt": "a Posted log row, then the batch's Status set to `Posted <date time>`, `Partly posted` or `Not posted: <reason>`",
+          "verify": "Reopen every intended gradebook cell: written scores must match the staged values; separately verify any documented retained equal or higher scores against the staged values. Held, skipped for another reason, or unconfirmed cells are not verified. Also require a Posted log row with the same Batch ID. Read the timer Status and Last run date as supporting receipts. If the batch remains Ready after the backup, leave it Ready and report it to Duet; Chrome is not a fallback.",
+          "receipt": "every intended gradebook cell read back and a Posted log row with the same Batch ID; an empty timer pass uses today’s Last run date readback and has no Posted log row",
           "rule_link": "../scheduled-school-work/SKILL.md#schoology-submission-intake-and-csv-staging",
           "established": true
         }
@@ -478,21 +478,21 @@
       ],
       "name": "Schoology signed in or Claude in Chrome reconnected",
       "evidence": {
-        "where": "the morning Chrome run's own report naming the stop, then a Posted log row from the run after it",
+        "where": "the browser closure Runs row naming the sign-in stop, followed by the next closure run after Katherine reconnects Chrome",
         "proves": "the run could not reach Schoology until Katherine signed in or reconnected Chrome. No AI types a password."
       },
-      "next_action": "Sign in to Red Clay Schoology in your UD Chrome on your work computer, or reconnect Claude in Chrome. Every batch stays Ready until the next morning run, or until her own message starts the run sooner.",
+      "next_action": "Sign in to Red Clay Schoology in your UD Chrome on your work computer, or reconnect Claude in Chrome. The browser closure resumes browser-only work; eligible Ready batches remain with the existing API timer.",
       "owner": "Katherine",
       "owner_kind": "katherine",
       "destination": "Katherine's UD Chrome on her work computer, signed in to Red Clay Schoology",
-      "verify": "Reopen the Posted log: a row from a run after her sign-in exists.",
-      "receipt": "Grading Checklist, Posted log tab",
-      "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-run",
+      "verify": "Reopen the closure Runs row after sign-in and read the timer receipt separately; Chrome does not write score-posting receipts.",
+      "receipt": "the Schoology browser closure Runs row",
+      "rule_link": "../schoology-interface/SKILL.md#6-the-afternoon-chrome-closure",
       "established": true,
       "handoff": {
-        "action": "Sign in to Red Clay Schoology in your UD Chrome on your work computer, or reconnect Claude in Chrome. The next morning run imports every Ready batch; a message from you can start it sooner.",
-        "when": "Only when the morning Chrome run reports that Chrome is not connected or Schoology shows a sign-in page.",
-        "link_name": "the Schoology gradebook, in her UD Chrome on her work computer",
+        "action": "Sign in to Red Clay Schoology in your UD Chrome on your work computer, or reconnect Claude in Chrome. The next browser closure resumes browser-only work; the API timer remains the score poster.",
+        "when": "Only when the browser closure reports that Chrome is not connected or Schoology shows a sign-in page.",
+        "link_name": "the Schoology browser closure in UD Chrome on her work computer",
         "channel": "Morning School Brief"
       }
     },

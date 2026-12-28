@@ -73,6 +73,39 @@ class StageTableTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("Katherine reviews posted grades afterward", result.stdout)
 
+    def test_posted_score_stages_are_timer_owned_with_complete_receipts(self):
+        posted = [stage for kind in self.data["kinds"] for stage in kind["stages"]
+                  if stage["id"].endswith(".posted")]
+        self.assertEqual(len(posted), 5)
+        for stage in posted:
+            self.assertEqual(stage["owner_kind"], "schoology_timer", stage["id"])
+            self.assertIn("only score poster", stage["next_action"], stage["id"])
+            self.assertIn("gradebook cell", stage["verify"], stage["id"])
+            self.assertIn("Batch ID", stage["verify"], stage["id"])
+            self.assertIn("Last run date", stage["receipt"], stage["id"])
+            self.assertIn("written scores must match the staged values", stage["verify"], stage["id"])
+            self.assertIn("documented retained equal or higher scores", stage["verify"], stage["id"])
+            self.assertIn("unconfirmed cells are not verified", stage["verify"], stage["id"])
+
+        turn_ins = [stage for kind in self.data["kinds"] for stage in kind["stages"]
+                    if stage["id"].endswith(".turned_in")]
+        for stage in turn_ins:
+            self.assertIn("Duet", stage["next_action"], stage["id"])
+            self.assertIn("Chrome never scores", stage["next_action"], stage["id"])
+
+    def test_cycle_10_revisions_are_part_of_combined_score_not_separate_s_batch(self):
+        revision = next(stage for kind in self.data["kinds"] for stage in kind["stages"]
+                        if stage["id"] == "lh_revision.staged")
+        ready = next(stage for kind in self.data["kinds"] for stage in kind["stages"]
+                     if stage["id"] == "lh_revision.ready")
+        self.assertIn("From Cycle 10 on", revision["next_action"])
+        self.assertIn("Never stage a separate `_S` batch for Cycle 10+", revision["next_action"])
+        self.assertIn("only the combined assignment score", revision["next_action"])
+        self.assertIn("--cycle-revision-of answered", revision["next_action"])
+        self.assertIn("--conceptual", revision["next_action"])
+        self.assertIn("retain the default question denominator", revision["next_action"])
+        self.assertIn("never the revision part column", ready["next_action"])
+
     def test_unknown_stage_and_kind_error(self):
         self.assertEqual(run("next", "notes", "--verified", "notes.invented").returncode, gm.EXIT_UNKNOWN)
         self.assertEqual(run("next", "no_such_kind", "--verified", "none").returncode, gm.EXIT_UNKNOWN)
@@ -166,7 +199,7 @@ class StageTableTest(unittest.TestCase):
 
     def test_no_go_tap_stage(self):
         # Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it".
-        # The morning Chrome run imports Ready batches with no Go tap.
+        # Ready batches post with no Go tap; the existing Schoology API timer posts them.
         texts = []
         for kind in self.data["kinds"]:
             for stage in kind["stages"]:

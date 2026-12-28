@@ -9,7 +9,7 @@ Why it exists (Katherine, December 3, 2026): "It doesn't look like they went in 
 - **Score only days already taught.** A day the Agenda has not reached yet counts for nothing.
 - **Not started by the end of the day it was taught gets 0** (Katherine, December 3, 2026: "if something was assigned and not done by the end of the day put 0s in right away all classes"). A student with no saved notes answer for a taught day gets 0, and a later answer replaces it. This replaces the earlier "not started stays blank" rule ([intake section](SKILL.md#schoology-submission-intake-and-csv-staging)).
 - **Never lower a score already in Schoology.** Keep the higher one.
-- **Every import writes a Posted log row.** No grade goes into Schoology any other way, including typed by hand.
+- **The existing Schoology API timer is the only score poster.** It writes a Posted log row for each posted batch; no grade goes into Schoology any other way, including typed by hand. An empty timer pass is verified by today's Last run date readback. A posted batch requires every intended gradebook cell read back and a Posted log row with the same Batch ID.
 - **Every score goes to the CSV Upload and the Grading Checklist as soon as it is graded** ([intake section](SKILL.md#schoology-submission-intake-and-csv-staging), Katherine, December 3, 2026). From Cycle 10 on, a day score goes to its part column, and only the combined score is imported.
 - **Change no scores while reading.** Reading the teacher page, the answers sheet or Schoology changes nothing.
 
@@ -29,8 +29,8 @@ From Cycle 10 on, each Biology cycle is one 100-point Formative Schoology assign
 - Names: `Cycle NN · <title> (Day 1)`, `(Day 2)`, `(Day 3)`, one for each day the cycle has.
 - Each day scores on its own: that day's scored notes questions only.
 - A day gets a score only once it has been taught.
-- **No day columns yet: wait.** If a cycle's Schoology gradebook has no day columns, hold its Lesson Host scores until the day columns exist. Never put them in the cycle's single `_F` or `_S` column instead (Katherine, December 3, 2026, on Cycle 10, which had only `Enzymes_F` and `_S`: "Wait for day columns"). Typed revisions are different: since December 10, 2026 they go in the cycle's `_S` column ([Katherine's December 10 decision](../grading-manager/biology-revision-path.md#katherines-decision-december-10-2026)).
-- **Who makes the columns: the daily check in the morning Chrome run** ([schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes)), the same step that already adds Schoology assignments for scheduled decks. For a Lesson Host cycle the Agenda schedules, each column the cycle needs and Schoology does not have yet is an **Add**: each day's `Cycle NN · <title> (Day N)` column, at the points Katherine sets for that cycle's day columns: 10 points each for Cycle 10 (Katherine, December 5, 2026: "10 ok"); for a later cycle whose points she has not set, the day columns are a Hold and the report says so; and the cycle's extra credit `Cycle NN · Revision Paper` column for its end-of-cycle growth paper, worth 10 points unless Katherine sets otherwise. Since December 10, 2026 no per-day typed-revision column is added: typed revisions score in the cycle's existing `_S` column, which is never re-created. Per-day `· Typed revisions` columns already made stay as they are ([biology revision path](../grading-manager/biology-revision-path.md)). Each new column is read back and counted with the other Adds. A column that already has student scores is never re-created. A batch held for a missing column goes ahead at the next import once the column exists. (Named December 4, 2026, closing the Grading Manager's open item.)
+- **No day columns yet: wait.** For the legacy Cycle 09 day assignments, hold Lesson Host scores until the exact day assignments exist; never put them in an `_F` or `_S` assignment instead. From Cycle 10, the one-per-lesson rule governs: do not create or import separate day, `_F`, `_S`, or Revision Paper columns; parts stay in CSV Upload and only the combined assignment score is posted ([one assignment per lesson](one-assignment-per-lesson.md)).
+- **Who makes assignments:** UD Chrome's daily Schoology check creates only the assignments required by the Agenda under [schoology-interface §2](../schoology-interface/SKILL.md#2-the-daily-check-apply-the-changes). For Cycle 09, that includes each missing `Cycle NN · <title> (Day N)` assignment and any explicitly authorized legacy Revision Paper assignment. From Cycle 10 on, create only the one 100-point assignment named `Cycle NN · <title>`; never create a Schoology assignment for an internal part column. Typed revisions use an existing `_S` only for legacy separate-item work made before December 16, 2026; from Cycle 10 they add to the combined score, never `_S`. Reopen created assignments and their due dates.
 
 For Cycle 09, points possible always come from the Schoology assignment itself, never from this page. From Cycle 10 on, each notes day is a 10-point part of the 100.
 
@@ -57,9 +57,9 @@ From Cycle 10 on, step 3 writes each day score to its part column in the CSV Upl
    - When: the one weekday intake sweep, in the Loop 2 cloud run at 6:30 a.m. on weekdays (Katherine, 2026-12-10)
 
 4. **The higher score is kept.**
-   - Who: the sweep, then the AI that runs the import. Owner: school-system-map.
-   - Where: the sweep compares with the value already in that `Schoology CSV Upload` column. At import, Preview shows Schoology's current score.
-   - How: keep the higher one, and leave out any row that would lower a score. An existing 0 is a placeholder and gets replaced. If the scales differ and it can't tell which is higher, hold that score. From Cycle 10 on, this compares the cycle's combined score with the score Schoology holds; it never compares the notes part with the revision part, which add.
+   - Who: Duet stages the score; the existing API timer applies the no-lowering rule when posting.
+   - Where: the sweep compares with the value already in that `Schoology CSV Upload` column. The timer reads the staged column and current gradebook value.
+   - How: keep the higher one, and leave out any row that would lower a score. An existing 0 is a placeholder and gets replaced. If the scales differ and it can't tell which is higher, hold that score. From Cycle 10 on, compare the cycle's combined score with the score Schoology holds; never compare the notes part with the revision part, which add.
 
 5. **The sweep stages a Ready batch.**
    - Who: the sweep. Owner: school-system-map.
@@ -67,15 +67,15 @@ From Cycle 10 on, step 3 writes each day score to its part column in the CSV Upl
    - Check before `Ready`: the batch covers the whole section. Each student on the section's roster in the CSV Upload has a cell for each taught day, a score or a 0. A student the answers sheet shows with answers for a day but no cell is a gap (the December 8, 2026 sweep left three): stage that score when the student matches the roster for sure; otherwise hold only that student's cells, stage the rest, and count the holds in the receipt, with no names. Every Unique User ID must be a Schoology Unique User ID ([intake step 4](SKILL.md#schoology-submission-intake-and-csv-staging)).
    - When: same morning run. It writes the **Sweep receipts** row and updates **Last run date**.
 
-6. **Claude in Chrome imports it.**
-   - Who: the AI that runs the morning Chrome run. Owner: school-system-map.
-   - Where: for now, UD Chrome, on her work computer, signed in to Red Clay Schoology (Katherine, December 10, 2026).
-   - How: Gradebook → Import, map Unique User ID and the exact assignment, check each Preview row against the score Schoology holds now (a higher one, even typed by hand, comes out of the file), Confirm, then read the gradebook back. Write one **Posted log** row and set the batch's Status.
-   - When: on school days, in the short Chrome run when Katherine sends `run loop2` in her Claude Duet main chat, after the 6:30 a.m. Loop 2 cloud run has finished its rows, with no Go tap ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run)).
+6. **The existing Schoology API timer posts it.**
+   - Who: `loop2PostReadyBatches`, the existing Red Clay Apps Script timer; Duet remains the sole grading, feedback and staging owner.
+   - Where: the exact assignment and section in Schoology, with the batch's Posted log and Last run date receipts.
+   - How: the timer posts only eligible validated Ready batches, does not lower a score or overwrite an excused cell, reads back posted cells, writes the matching Posted log Batch ID and updates batch status. An empty pass has no Posted log row and is verified through Last run date. See the [timer procedure](../../scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup).
+   - When: in its existing weekday 7 a.m. run and independent 3:00–3:30 p.m. backup. UD Chrome's 2:15 closure is browser-only; if a batch remains Ready after the backup, Duet reconciles it. No timer is added; the afternoon pass moved to about 3:00 p.m. on December 28, 2026 (Katherine, 2026-12-28: "keep same day zeros").
 
 7. **Katherine looks it over.**
    - Who: Katherine, on the teacher page. Owner: biology-lesson-host. No step here reads from or writes to the Teaching Hub (Katherine, December 9, 2026).
-   - When: any time after the import.
+   - When: after the timer's posted-batch receipts are verified.
 
 ## Why not a snapshot of the teacher page
 

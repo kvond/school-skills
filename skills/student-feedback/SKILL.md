@@ -74,7 +74,7 @@ Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claud
 - **Writing papers.** The cloud run makes each paper and the all-class packet as Google Docs with the Google Drive connector's `create_file` (it opens her Red Clay account), in the student's folder and in School Drive `FILES`, and writes the Printables link in the Grading Checklist through the Sheets connector.
 - **Biology follow-ups are staged, then copied.** The cloud run cannot write the private **Lesson Host follow-ups (private)** sheet: it must stay private to her Red Clay account. So it writes each follow-up, in the voice and form below, as a **Submission audit** row (Row type `Biology follow-up`, Status `Staged`, with the follow-up's row key and the exact text). UD Chrome's short run copies it into **Your edit** unchanged and sets the row to `Copied` ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run), step 4).
 - **Filing a scan.** The Drive connector can add a file to a folder but may refuse to move a file it didn't make. When moving the scan into the student's folder is refused, copy it into the folder, reopen the copy, leave the original in SCANS and say so in the Submission audit row's Notes.
-- **Schoology.** The scan growth check ends at `Ready`. UD Chrome's short run imports it with its readback; the cloud run never opens Schoology.
+- **Schoology.** The scan growth check ends at `Ready`. The existing Schoology API timer posts it and reads it back; the cloud run never opens Schoology.
 
 <a id="feedback-run-2026-12-09"></a>
 **Dated update — 2026-12-09: the morning feedback run and the scan growth check.**
@@ -87,7 +87,7 @@ Katherine, 2026-12-09: "a 3:15 feedback run on a higher model that provides revi
   2. Evaluate growth: compare what the student wrote on the paper with the answer the paper was written from, under the rules above, and add a Growth record row. Hold a comparison you are unsure of; the scan still goes on to the next steps.
   3. Store the scan once in the student's own folder beside the original work, reopen it, and add its Submission audit row with SCANS as its Source.
   4. Grade the revision completion: the share of the paper's revision the student completed, times the points possible, in the lesson's own extra credit column, `<lesson> · Revision Paper` (for a one-per-lesson assignment since 2026-12-16, its Revision Paper part column instead, [one assignment per lesson](../scheduled-school-work/one-assignment-per-lesson.md#where-the-parts-are-kept); [Grading Manager `paper.staged`](../grading-manager/STAGES.md#paper-revisions)). Completion, not correctness; growth never changes the score.
-  5. Last step, Schoology: check the batch and mark it `Ready`. Since 2026-12-10 the cloud run stops there and UD Chrome's short run imports it with its readback, as [schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run) says ([cloud run, 2026-12-10](#cloud-run-2026-12-10)).
+  5. Last step, Schoology: check the batch and mark it `Ready`. The cloud run stops there and the existing Schoology API timer posts it with its readback, as [the timer README](../../scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup) says ([cloud run, 2026-12-10](#cloud-run-2026-12-10)).
 - Tests and examples use fictional students only. No student work, scan or growth row goes into this repository.
 
 <a id="biology-on-site-2026-12-10"></a>
