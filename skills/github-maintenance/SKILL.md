@@ -1,14 +1,14 @@
 ---
 name: github-maintenance
 description: >
-  Review and steer the monthly maintenance of the kvond GitHub account: read the latest
-  report, decide which proposals to approve, start archive or enforce runs, change a
-  retention rule, undo an action, or renew the token. Triggers: "maintenance report",
-  "stale repos", "archive that repo", "GitHub cleanup", "retention rule", "MAINT_TOKEN",
-  or any question about what the maintenance process did or will do.
+  Retired December 28, 2026. The monthly maintenance of the kvond GitHub account no longer
+  runs. Kept as history; do not start a run from it.
 ---
 
-# GitHub Maintenance
+# GitHub Maintenance (retired)
+
+**Retired by Katherine on December 28, 2026** ([decision](https://github.com/kvond/ai-operations/blob/main/ai-ops/DECISIONS.md)). The monthly check no longer runs. Do not start a run, renew its token or ask Katherine for a maintenance review. Its last home was the private `kvond/github-maintenance` repository, which keeps the old reports and `docs/UNDO.md`. Everything below is history, not instructions.
+
 
 The process itself lives in the public repository `kvond/ai-operations` (checked 2026-12-10) at `tools/github-maintenance/` (moved from `kvond/optimized-system` on 2026-12-02; until `optimized-system` is archived, its monthly scheduled run still happens there, and the `ai-operations` copy runs only by hand. Archiving it and switching the monthly run on here wait on Katherine's final yes, per `ai-ops/DECISIONS.md`, December 2, 2026). Read its
 `README.md` for the rules and `AGENTS.md` for how an agent behaves inside it. This skill
