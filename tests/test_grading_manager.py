@@ -193,7 +193,7 @@ class StageTableTest(unittest.TestCase):
 
     def test_no_go_tap_stage(self):
         # Katherine, 2026-12-05: "there should be no need for a GO if school claude is handling it".
-        # The morning Chrome run imports Ready batches with no Go tap.
+        # Ready batches post with no Go tap; the existing Schoology API timer posts them.
         texts = []
         for kind in self.data["kinds"]:
             for stage in kind["stages"]:

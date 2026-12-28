@@ -12,7 +12,8 @@
  * staged still post if the browser closure is stopped (Katherine, 2026-12-22, to "Add the 2:20 backup?":
  * "Add it"). It moved from about 2:20 to about 3:00 to 3:30 PM so that it runs after the closure stages
  * that day's zeros (Katherine, 2026-12-28: "keep same day zeros"). Apps Script picks its minute:
- * atHour(15) with nearMinute(15) runs it between about 3:00 and 3:30 PM, never before 2:15. A batch either timer invocation has claimed is no longer Ready, so a second
+ * atHour(15) with nearMinute(15) runs it between about 3:00 and
+ * 3:30 PM, never before 3:00. A batch either timer invocation has claimed is no longer Ready, so a second
  * invocation leaves it alone.
  *
  * Needs SchoologyReadOnly.gs and SchoologyGrades.gs in the same project.
