@@ -83,6 +83,9 @@ class StageTableTest(unittest.TestCase):
             self.assertIn("gradebook cell", stage["verify"], stage["id"])
             self.assertIn("Batch ID", stage["verify"], stage["id"])
             self.assertIn("Last run date", stage["receipt"], stage["id"])
+            self.assertIn("written scores must match the staged values", stage["verify"], stage["id"])
+            self.assertIn("documented retained equal or higher scores", stage["verify"], stage["id"])
+            self.assertIn("unconfirmed cells are not verified", stage["verify"], stage["id"])
 
         turn_ins = [stage for kind in self.data["kinds"] for stage in kind["stages"]
                     if stage["id"].endswith(".turned_in")]
@@ -98,6 +101,9 @@ class StageTableTest(unittest.TestCase):
         self.assertIn("From Cycle 10 on", revision["next_action"])
         self.assertIn("Never stage a separate `_S` batch for Cycle 10+", revision["next_action"])
         self.assertIn("only the combined assignment score", revision["next_action"])
+        self.assertIn("--cycle-revision-of answered", revision["next_action"])
+        self.assertIn("--conceptual", revision["next_action"])
+        self.assertIn("retain the default question denominator", revision["next_action"])
         self.assertIn("never the revision part column", ready["next_action"])
 
     def test_unknown_stage_and_kind_error(self):
