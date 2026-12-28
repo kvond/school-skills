@@ -102,6 +102,7 @@ w = world({ batches: [['B0', '', 'A2 Forensics', 'Lab A', '1', "A2 Forensics'!D2
 assert.deepStrictEqual(JSON.parse(JSON.stringify(w.ctx.loop2PostReadyBatches())), { ready: 0 });
 assert.strictEqual(w.runs.rows.length, 1); assert.strictEqual(puts(w), 0);
 assert.ok(/^9:00 AM Schoology API timer: nothing Ready to post/.test(w.lastRun.rows[1][1]), 'a run with nothing Ready still shows on Last run date');
+assert.ok(!/Runs, timer row/.test(w.lastRun.rows[1][1]), 'a run that wrote no Runs row names none: ' + w.lastRun.rows[1][1]);
 
 // Dry run: writes nothing anywhere.
 const B1 = ['B1', '', 'A2 Forensics', 'Lab A', '2', "A2 Forensics'!D2:D4 (row 3 blank)", 'Ready'];
@@ -125,6 +126,7 @@ assert.ok(!/S1|S3/.test(w.runs.rows[1].join(' ') + w.posted.rows[1].join(' ')), 
 // No row for today: a new one goes on top (row 2), older rows stay below; the Runs row says so.
 assert.strictEqual(w.lastRun.rows[1][0], "'2026-12-21");
 assert.ok(/^9:00 AM Schoology API timer: B1 1 posted, 1 higher kept, read back/.test(w.lastRun.rows[1][1]), w.lastRun.rows[1][1]);
+assert.ok(/\(Runs, timer row\)\.$/.test(w.lastRun.rows[1][1]), 'a run that wrote a Runs row names it: ' + w.lastRun.rows[1][1]);
 assert.strictEqual(w.lastRun.rows[2][0], '2026-12-20'); assert.strictEqual(w.lastRun.rows.length, 3);
 assert.ok(/Last run date row updated and read back/.test(w.runs.rows[1][2]), w.runs.rows[1][2]);
 assert.ok(!/S1|S3/.test(w.lastRun.rows[1].join(' ')), 'no student IDs in Last run date');
@@ -185,7 +187,7 @@ assert.strictEqual(w.triggers.length, 10, 'two triggers per weekday, reinstall r
 assert.deepStrictEqual(w.triggers.map(t => t.day), ['MON', 'MON', 'TUE', 'TUE', 'WED', 'WED', 'THU', 'THU', 'FRI', 'FRI']);
 assert.ok(w.triggers.every(t => t.getHandlerFunction() === 'loop2PostReadyBatches'));
 assert.strictEqual(w.triggers.filter(t => t.hour === 7 && t.minute === undefined).length, 5, '7 AM hour each weekday');
-assert.strictEqual(w.triggers.filter(t => t.hour === 14 && t.minute === 35).length, 5, '2:20 PM backup each weekday');
+assert.strictEqual(w.triggers.filter(t => t.hour === 15 && t.minute === 15).length, 5, '3 PM backup each weekday');
 w.ctx.loop2RemoveTimer(); assert.strictEqual(w.triggers.length, 0);
 
 console.log('timer tests ok');

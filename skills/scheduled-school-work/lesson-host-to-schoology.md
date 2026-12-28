@@ -70,8 +70,8 @@ From Cycle 10 on, step 3 writes each day score to its part column in the CSV Upl
 6. **The existing Schoology API timer posts it.**
    - Who: `loop2PostReadyBatches`, the existing Red Clay Apps Script timer; Duet remains the sole grading, feedback and staging owner.
    - Where: the exact assignment and section in Schoology, with the batch's Posted log and Last run date receipts.
-   - How: the timer posts only eligible validated Ready batches, does not lower a score or overwrite an excused cell, reads back posted cells, writes the matching Posted log Batch ID and updates batch status. An empty pass has no Posted log row and is verified through Last run date. See the [timer procedure](../../scripts/schoology-api/README.md#the-7-am-timer-and-the-220-pm-backup).
-   - When: in its existing weekday 7 a.m. run and independent 2:20–2:50 p.m. backup. UD Chrome's 2:15 closure is browser-only; if a batch remains Ready after the backup, Duet reconciles it. No timer is added or changed.
+   - How: the timer posts only eligible validated Ready batches, does not lower a score or overwrite an excused cell, reads back posted cells, writes the matching Posted log Batch ID and updates batch status. An empty pass has no Posted log row and is verified through Last run date. See the [timer procedure](../../scripts/schoology-api/README.md#the-7-am-timer-and-the-3-pm-backup).
+   - When: in its existing weekday 7 a.m. run and independent 3:00–3:30 p.m. backup. UD Chrome's 2:15 closure is browser-only; if a batch remains Ready after the backup, Duet reconciles it. No timer is added or changed.
 
 7. **Katherine looks it over.**
    - Who: Katherine, on the teacher page. Owner: biology-lesson-host. No step here reads from or writes to the Teaching Hub (Katherine, December 9, 2026).

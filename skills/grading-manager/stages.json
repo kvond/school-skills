@@ -64,7 +64,7 @@
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 2:20–2:50 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
@@ -120,7 +120,7 @@
             "where": "the Schoology gradebook for the exact section and day column; Grading Checklist, Posted log tab",
             "proves": "the intended day score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 2:20–2:50 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
@@ -208,7 +208,7 @@
             "where": "the Schoology gradebook for the exact section and applicable assignment; Grading Checklist, Posted log tab",
             "proves": "the intended gradebook score read back: separate `_S` score only for a legacy separate-item lesson, or combined assignment score from Cycle 10 on, plus a Posted log row for the batch"
           },
-          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 2:20–2:50 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
@@ -356,7 +356,7 @@
             "where": "the Schoology gradebook for the exact section and the lesson's Revision Paper column; Grading Checklist, Posted log tab",
             "proves": "the intended Revision Paper score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 2:20–2:50 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",
@@ -428,7 +428,7 @@
             "where": "the Schoology gradebook for the exact section and assignment; Grading Checklist, Posted log tab",
             "proves": "the intended score in the student's gradebook cell, and a Posted log row for the batch"
           },
-          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 2:20–2:50 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
+          "next_action": "The existing Schoology API timer is the only score poster. It posts eligible Ready batches in its weekday 7 a.m. run and existing approximate 3:00–3:30 p.m. backup. Do not post or import scores through Chrome or another manual route. Verify every intended gradebook cell and the matching Posted log Batch ID; a timer Runs receipt or Last run date alone does not prove posting.",
           "owner": "Existing Red Clay Schoology Apps Script API timer (loop2PostReadyBatches); Claude Duet owns grading, feedback and score staging.",
           "owner_kind": "schoology_timer",
           "destination": "the Schoology gradebook; Grading Checklist, Posted log, Ready batches and Last run date tabs",

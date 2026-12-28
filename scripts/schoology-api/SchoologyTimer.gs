@@ -10,8 +10,9 @@
  * 2026-12-21: "its not needed if it runs at 2:15 and 6:30 or 7 am".
  * A second weekday run after the 2:15 PM closure is a backup, so eligible scores and zeros Duet
  * staged still post if the browser closure is stopped (Katherine, 2026-12-22, to "Add the 2:20 backup?":
- * "Add it"). Apps Script picks its minute: nearMinute(35) runs it between about 2:20 and 2:50 PM,
- * never before 2:15. A batch either timer invocation has claimed is no longer Ready, so a second
+ * "Add it"). It moved from about 2:20 to about 3:00 to 3:30 PM so that it runs after the closure stages
+ * that day's zeros (Katherine, 2026-12-28: "keep same day zeros"). Apps Script picks its minute:
+ * atHour(15) with nearMinute(15) runs it between about 3:00 and 3:30 PM, never before 2:15. A batch either timer invocation has claimed is no longer Ready, so a second
  * invocation leaves it alone.
  *
  * Needs SchoologyReadOnly.gs and SchoologyGrades.gs in the same project.
@@ -52,9 +53,9 @@ var LOOP2_TIMER_ = {
   },
   handler: 'loop2PostReadyBatches',
   // Two weekly triggers per school weekday: the 7 AM hour (Apps Script picks the minute), and the
-  // 2:20 PM backup after the closure (nearMinute 35 = about 2:20 to 2:50 PM).
+  // backup after the closure at hour 15 (nearMinute 15 = about 3:00 to 3:30 PM).
   weekdays: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'],
-  times: [{ hour: 7 }, { hour: 14, nearMinute: 35 }],
+  times: [{ hour: 7 }, { hour: 15, nearMinute: 15 }],
   scanRows: 80,
   auditRows: 300,
   executor: 'Apps Script timer (Schoology API), her Red Clay account',
@@ -77,7 +78,7 @@ function loop2DryRun() {
   return loop2Run_({ apply: false });
 }
 
-/** Run by hand once: installs the weekday 7 AM and 2:20 PM timers (replacing any earlier copy, hourly included). */
+/** Run by hand once: installs the weekday 7 AM and 3 PM timers (replacing any earlier copy, hourly included). */
 function loop2InstallTimer() {
   loop2RemoveTimer();
   LOOP2_TIMER_.weekdays.forEach(function (day) {
