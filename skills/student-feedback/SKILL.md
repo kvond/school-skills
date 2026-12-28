@@ -74,7 +74,7 @@ Katherine, 2026-12-10: "redesign Loop 2 so the cloud does the work and the Claud
 - **Writing papers.** The cloud run makes each paper and the all-class packet as Google Docs with the Google Drive connector's `create_file` (it opens her Red Clay account), in the student's folder and in School Drive `FILES`, and writes the Printables link in the Grading Checklist through the Sheets connector.
 - **Biology follow-ups are staged, then copied.** The cloud run cannot write the private **Lesson Host follow-ups (private)** sheet: it must stay private to her Red Clay account. So it writes each follow-up, in the voice and form below, as a **Submission audit** row (Row type `Biology follow-up`, Status `Staged`, with the follow-up's row key and the exact text). UD Chrome's short run copies it into **Your edit** unchanged and sets the row to `Copied` ([schoology-interface §6](../schoology-interface/SKILL.md#6-the-afternoon-chrome-run), step 4).
 - **Filing a scan.** The Drive connector can add a file to a folder but may refuse to move a file it didn't make. When moving the scan into the student's folder is refused, copy it into the folder, reopen the copy, leave the original in SCANS and say so in the Submission audit row's Notes.
-- **Schoology.** The scan growth check ends at `Ready`. the existing Schoology API timer posts it and reads it back; the cloud run never opens Schoology.
+- **Schoology.** The scan growth check ends at `Ready`. The existing Schoology API timer posts it and reads it back; the cloud run never opens Schoology.
 
 <a id="feedback-run-2026-12-09"></a>
 **Dated update — 2026-12-09: the morning feedback run and the scan growth check.**
