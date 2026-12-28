@@ -279,6 +279,8 @@ In this order:
 
 ## 6. Daily check (read only, no yes needed)
 
+Thursday prep now opens the upcoming lesson pages and day links as part of its routine check (Katherine, 2026-12-28: "isn't this preflight?"), so this check runs only when Katherine asks.
+
 Katherine wanted this to run every day (2026-11-22). It runs when she asks or taps, in her UD Chrome, because a scheduled run cannot drive her Chrome. It changes nothing,
 so it needs no yes. It never opens the editor's script properties, the data
 sheet, the roster sheet or any student record.

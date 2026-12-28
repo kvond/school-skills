@@ -54,6 +54,8 @@ material still apply in §3.
 
 ## 1. Update the Agenda from Katherine's end-of-day changes
 
+Katherine updates the Agenda herself at the end of the day (Katherine, 2026-12-28: "me end of day"). Use this section only when she asks an AI for a specific change; the next 2:15 closure carries due-date changes into Schoology either way.
+
 When Katherine says at the end of the day what happened, for example "we didn't finish Cycle 9;
 it moves to Week 11", update the Agenda when she tells you, before the next daily check:
 
