@@ -1,6 +1,6 @@
 ---
 name: improve-system
-description: Run the School Operations Weekly Review, on demand or as Sunday's part of the 11 PM overnight review, the nightly troubleshooting and the monthly skill prune. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "overnight review", "skill prune", "a job is Missing or Partial".
+description: Run the School Operations Weekly Review, on demand or as Sunday's part of the 11 PM School Workflow Review, the nightly troubleshooting and the monthly skill prune. Reviews the school and book systems for redundancy, contradictions, cost and quality, using actual run evidence; fixes a stopped part with the troubleshooting playbook. Triggers - "/improve-system", "improve the system", "run the weekly review now", "audit the system", "nightly maintenance", "School Workflow Review", "overnight review", "skill prune", "a job is Missing or Partial".
 ---
 
 # improve-system (School Operations Weekly Review, on demand)
@@ -10,14 +10,14 @@ This skill runs the **School Operations Weekly Review** for the scope Katherine 
 This GitHub main skill governs the review procedure. Katherine's private
 **School Operations Weekly Review** Page records this on-demand route (November 19, 2026)
 and may hold operational evidence and outcomes; it is not a skill source.
-The scheduled run is Part C of `overnight_review`, the 11 p.m. Eastern overnight review on Sundays (Katherine, 2026-12-21: "Sun to Thu only"), on the
+The scheduled run is Part C of `overnight_review`, the 11 p.m. Eastern School Workflow Review on Sundays (Katherine, 2026-12-21: "Sun to Thu only"), on the
 [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md). The old `weekly_review` job (Saturday 8 a.m.) is folded into it
 (Katherine, December 10, 2026: "Yes, build it"; `ai-ops/DECISIONS.md`). The older saved
 automation "Review school and book systems" is not the schedule; no AI holds the timetable
 (Katherine, December 4, 2026, `ai-ops/DECISIONS.md`).
 The finding sort and cost-route table do not add work to that run.
 
-The nightly overnight review (`overnight_review`, 11 p.m. Eastern on the map; it replaced `nightly_maintenance`) and
+The nightly School Workflow Review (`overnight_review`, 11 p.m. Eastern on the map; it replaced `nightly_maintenance`) and
 any AI that wakes and sees a run labeled Missing or Partial use **Stopped parts: the
 troubleshooting playbook** below. The weekly review uses **The weekly cost review** in
 section 4. Both come from the system design Katherine approved on December 5, 2026
@@ -61,9 +61,9 @@ Use this section for a failure found in the requested review or an existing scho
 
 ### Stopped parts: the troubleshooting playbook
 
-Use this when a run is labeled Missing or Partial, or the overnight review finds an expected run with no finished receipt. The record is the Grading Checklist: its **Runs** tab holds claims and receipts, and its **Waiting on you** tab holds what only Katherine can do (Decisions 1 and 2, December 5, 2026).
+Use this when a run is labeled Missing or Partial, or the School Workflow Review finds an expected run with no finished receipt. The record is the Grading Checklist: its **Runs** tab holds claims and receipts, and its **Waiting on you** tab holds what only Katherine can do (Decisions 1 and 2, December 5, 2026).
 
-1. **Claim first.** The first AI that sees the label, or the 11 p.m. overnight review, whichever comes first, writes its own claim row in the Runs tab, reads it back, and stops if another AI's open claim for the same fix is already there.
+1. **Claim first.** The first AI that sees the label, or the 11 p.m. School Workflow Review, whichever comes first, writes its own claim row in the Runs tab, reads it back, and stops if another AI's open claim for the same fix is already there.
 2. **Read.** The occurrence's claim and receipt rows, the job's skill, the job's `catch_up` and `idempotency` rules in `schedule/school-schedule.json`, and the last verified run.
 3. **Sort the cause** into one of five kinds, then diagnose with steps 1 to 4 of Failure diagnosis and recovery above:
 
@@ -135,8 +135,8 @@ When an AI runs out of usage it writes the handoff note and stops; the next AI w
    - the cost-route table (job | current route | estimated cost this week, with price dates | table estimate | proposed route | estimated savings);
    - draft PR links;
    - decisions Katherine needs to make, numbered, one per line.
-3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the overnight review as job `overnight_review`, one row a night, Sunday's review and the 1st's prune included. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the nightly 11 p.m. overnight review.
-4. Report in the requesting conversation or follow the saved run’s notification rules. The overnight review posts nothing at night (quiet hours); its findings go in its LAST NIGHT Runs row, which the next morning brief shows. Only if something can't wait until morning, such as a run about to send something wrong, it posts one short line starting "Overnight review:". Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
+3. A scheduled run hands in one run receipt under [Run receipts](../scheduled-school-work/SKILL.md#run-receipts-for-every-scheduled-job): the School Workflow Review as job `overnight_review`, one row a night, Sunday's review and the 1st's prune included. An on-demand `/improve-system` run hands in none. Historical (2026-12-05): `dot_monday_reconcile`, `dot_wednesday_rewrites` and `sis_workflow_watch` are not on the [System Map](https://github.com/kvond/ai-operations/blob/main/SYSTEM_MAP.md), and `ai-ops/architecture/expected-receipts.json` keeps them only under `historical_jobs`. The map's Old Dot jobs table routes Dot's Mon/Wed/Thu 11 p.m. runs to the nightly 11 p.m. School Workflow Review.
+4. Report in the requesting conversation or follow the saved run’s notification rules. The School Workflow Review posts nothing at night (quiet hours); its findings go in its LAST NIGHT Runs row, which the next morning brief shows. Only if something can't wait until morning, such as a run about to send something wrong, it posts one short line starting "School Workflow Review:". Use existing private records for blockers and decisions. Do not post to Slack or delegate outside the AI running the review unless the user has authorized the specific destination, recipient and scope.
 
 ## 7. Close the loop (Working Agreement 22)
 
@@ -148,7 +148,7 @@ Do not post, pin or thread skill changes in Slack (Katherine, 2026-11-22: "leave
 
 ## 8. Monthly skill prune
 
-On the 1st of each month, the overnight review adds this as its Part D (Katherine, December 10, 2026: "Yes, build it"; it replaces the old Monthly skill prune routine). On demand, run it when Katherine asks to prune the skills.
+On the 1st of each month, the School Workflow Review adds this as its Part D (Katherine, December 10, 2026: "Yes, build it"; it replaces the old Monthly skill prune routine). On demand, run it when Katherine asks to prune the skills.
 
 1. **Read first:** the Project Manager skill and its Working Agreements in `kvond/ai-operations`, then `skills/how-i-teach` on `main` if it exists. If it doesn't, list that as a gap and leave teaching principles where they are.
 2. **Scope:** the skills under `skills/` in this repo, on `main`.
