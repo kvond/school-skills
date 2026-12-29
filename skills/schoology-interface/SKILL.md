@@ -150,8 +150,18 @@ lesson:
 
 - **The lesson moved.** When the Agenda moves a lesson's first-assigned date before students were
   given it, move each of that lesson's due dates by the same number of calendar days the
-  first-assigned date moved, so her spacing is kept. Once it has been assigned, moving a later class
-  meeting does not move the due date.
+  first-assigned date moved, so her spacing is kept.
+- **The lesson wasn't finished** (Katherine, 2026-12-29, asked whether the due date should move when a
+  lesson isn't finished and moves to another day: "Move the due date"). When the Agenda moves an
+  assigned lesson's last class day for a section to a later date, move the due date too:
+  - One assignment per lesson: the new due date is the lesson's new last class day.
+  - Older separate items: move each due date not yet passed later by the same number of calendar days
+    the last class day moved. Take the old last class day from the lesson's saved Schoology dates or
+    the run's own record of the Agenda change. If neither shows it, Hold; do not guess.
+  - Only ever move it later. If the due date is already on or after the new date, or the last class
+    day moved earlier or did not move, keep it. Read it back; a second run changes nothing.
+  - If the change arrives after a 0 has posted, still move a one-per-lesson due date. Leave the 0; a
+    later turn-in replaces it.
 - **The lesson left the Agenda's dates.** When a Schoology due date belongs to a lesson the Agenda
   no longer schedules on a date (moved to a flex or catch-up week, or to a later unit), Hold it and
   report it; do not guess a date.
