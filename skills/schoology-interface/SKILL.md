@@ -58,7 +58,9 @@ material still apply in §3.
 Katherine decides every Agenda change (Katherine, 2026-12-28: "me end of day") and dictates it to Claude Duet by 2:30 p.m. on school days (2026-12-28: "I say what moved, and it changes those dates on the agenda"). Change only what she says; the next 2:35 closure carries due-date changes into Schoology either way.
 
 When Katherine dictates what happened (by 2:30 p.m. on school days), for example "we didn't finish Cycle 9;
-it moves to Week 11", update the Agenda when she tells you, before the next daily check:
+it moves to Week 11", update the Agenda when she tells you, before the next daily check. When a
+lesson's class days change, record the section, lesson, and old and new first and last class days in
+the Runs row; the due-date rule (§4) needs them:
 
 1. Find the exact course tab and lesson rows for each section she named. A week is a scheduling
    container, not a lesson; two lessons in one week stay separate.
@@ -150,8 +152,25 @@ lesson:
 
 - **The lesson moved.** When the Agenda moves a lesson's first-assigned date before students were
   given it, move each of that lesson's due dates by the same number of calendar days the
-  first-assigned date moved, so her spacing is kept. Once it has been assigned, moving a later class
-  meeting does not move the due date.
+  first-assigned date moved, so her spacing is kept.
+- **The lesson wasn't finished** (Katherine, 2026-12-29, asked whether the due date should move when a
+  lesson isn't finished and moves to another day: "Move the due date"). When the Agenda moves an
+  assigned lesson's last class day for a section to a later date, its due date moves later too:
+  - **Find the old last class day** in the recorded Agenda change (§1) or the item's saved Schoology
+    title date. If several recorded changes haven't been applied yet, use the earliest one's old day
+    and the latest one's new day. If neither source shows it and the due date doesn't match the
+    Agenda, Hold; do not guess.
+  - **One assignment per lesson:** if the due date equals the old last class day, change it to the new
+    last class day. If it is any other date, Katherine set it: keep it. Before students are given the
+    lesson, the due date follows the last class day either way, earlier or later, by this same check,
+    in place of the shift above.
+  - **Older separate items** due today or later: new due date = original due date + (new last class
+    day − old last class day), so her spacing is kept.
+  - **Once only.** Before changing Schoology, record the section, item, old and new last class day,
+    and old and new due date in the Runs row. Then change the date and read it back. If that change is already recorded and the due date is
+    already the new one, keep it.
+  - Once work is given out, never move a due date earlier. If a 0 has already posted, still move a
+    one-per-lesson due date and leave the 0; a later turn-in replaces it.
 - **The lesson left the Agenda's dates.** When a Schoology due date belongs to a lesson the Agenda
   no longer schedules on a date (moved to a flex or catch-up week, or to a later unit), Hold it and
   report it; do not guess a date.

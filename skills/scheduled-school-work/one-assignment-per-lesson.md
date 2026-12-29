@@ -17,7 +17,7 @@ This page is the rule. Other skills point here.
 
 - 100 points, in the Formative grading category, in every section that has the lesson.
 - Named as above. If Schoology already has the assignment under another name she gave it, use that exact name everywhere.
-- Due date: the lesson's last class day for that section on the Agenda.
+- Due date: the lesson's last class day for that section on the Agenda. If the lesson isn't finished and the Agenda moves that day later, the due date moves with it ([schoology-interface §4](../schoology-interface/SKILL.md#4-due-dates)).
 - It carries the lesson's student page: the Lesson Host page for Biology, the lesson's student deck as its Google Drive file for A&P and Forensics ([schoology-interface §3](../schoology-interface/SKILL.md#3-create-a-lessons-assignment)).
 - No separate Schoology item is made for any part: no `_F`, `_S`, day, lab, activity or Revision Paper column.
 
