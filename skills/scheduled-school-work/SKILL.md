@@ -33,7 +33,7 @@ The assigned eligible AI writes this brief each school-day morning at 4:30 a.m. 
 6. **Put the same parts on her Roam daily page, with the names she needs** (Katherine, 2026-12-29: "I need student names on my roam daily page because if I have to contact them or parents I need to know who it is AND roam is very protected"). The Workplan run that writes this brief also builds that page, so there is no separate summary page.
    - **What it holds:** the parts of the step 3 message in the same order, one short line each, in the page's School brief section.
    - **Names:** on any line of the page, every day, that needs her to act on a student's work or to contact or answer a student or parent, name the student, and the parent when there is one, and say what she needs to do. Big counts stay counts. As in step 5, no grades or other student data beyond the name and the action.
-   - **Only her Roam page and the step 3 message carry names.** The Runs row, GitHub and Slack still never do.
+   - **For this brief, only her Roam page and the step 3 message carry names.** The Runs row, GitHub and Slack still never do.
    - **One writer.** Only the Workplan run writes the page. No AI uses Muse's Roam token. How the rest of the page is built is in its saved task, not here. If Roam cannot be reached, the step 3 message is the brief, with one line saying the page was not written.
 
 Models: Sonnet 5.6 gathers and writes the brief.
