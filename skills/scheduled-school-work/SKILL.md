@@ -40,11 +40,11 @@ The assigned eligible AI writes this brief each school-day morning at 4:27 a.m. 
    - Then set `updated.at` on `datasets/brief` and `datasets/routines` to the time of the write. Past 84 hours the page marks the rows stale: 84, not the plan rows' 48, because this brief runs on school days only and Friday to Monday is 72 hours.
    - Write nothing else in the dashboard: no page file, no other dataset, and none of the rows the 11 p.m. `overnight_review` owns (`data/plan/jobs`, `data/plan/loops`).
 
-7. **Write a no-names summary for Muse** (Katherine, 2026-12-28, asked whether Claude Duet should keep writing a no-names school summary for Muse's 4:30 brief: "Keep Duet summary"). Muse puts the school brief on her Roam daily page and has no access to school records, so this run is its only source.
+7. **Write a no-names summary for Muse** (Katherine, 2026-12-28, asked whether Claude Duet should keep writing a no-names school summary for Muse's 4:30 brief: "Keep Duet summary"). Muse is to put the school brief on her Roam daily page and has no access to school records, so this run is its only source.
    - **What it holds:** the date on the first line, then the parts of the step 3 message in the same order, one short line each.
    - **No names of students, parents or family members**, and nothing that points to one. Use a count, a batch ID or an assignment name. Count an email from a family, or about a student, and do not describe it ("1 family email needs a reply"). She reads the names in the step 3 message.
-   - **Where it goes:** one Roam page of its own, titled "School brief from Claude Duet", which only this run writes. Replace the lines this run wrote last time, change nothing else in Roam, and read the page back. The School brief section of her daily page links to that page, so it does not matter whether Muse or this run finishes first.
-   - **Not live yet.** It starts when the account that runs this brief has her Roam connector and one write is read back. Until then skip this step without a note; the step 3 message is the brief.
+   - **Where it goes** (the AI's design, December 28, 2026, not her words): one Roam page of its own, titled "School brief from Claude Duet", which only this run writes. Replace the lines this run wrote last time, change nothing else in Roam, and read the page back. This run never writes her daily page: Muse, its one writer, adds a link to this page in the School brief section, so it does not matter which of them finishes first.
+   - **Not live yet.** It starts when Katherine has added the Roam connector herself to the account that runs this brief and one write is read back. No AI adds the connector or uses Muse's Roam token. Until then skip this step without a note; the step 3 message is the brief.
 
 Models: Sonnet 5.6 gathers and writes the brief.
 
