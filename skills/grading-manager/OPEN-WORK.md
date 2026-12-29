@@ -41,10 +41,7 @@ Answered Katherine, December 9, 2026, choosing "Score the revision, keep the hig
 
 ### Make Cycle 09 inline revisions countable
 
-- **Open:** an inline revision is saved only inside Protected JSON, which no AI opens, so no AI can count it.
-- **Next action:** an AI with access to kvond/lesson-host opens a pull request with the change in [Proposed Lesson Host change for inline revisions](biology-revision-path.md#proposed-lesson-host-change-for-inline-revisions), with its tests on fictional students only.
-- **Owner:** an authorized AI prepares it; Katherine's yes releases it under [lesson-site-release](../lesson-site-release/SKILL.md#5-go-live-only-with-a-release-prompt). Nothing goes live without her.
-- **Closed when:** the change is live and a `Biology answers` row with Version `revision 1` appears for an inline revision.
+- **Closed December 29, 2026.** The change is live as Version 17, and `Biology answers` has 21 `c09` rows with Version `revision 1` ([Cycle 09 typed revisions](biology-revision-path.md#cycle-09-typed-revisions-december-29-2026)).
 
 ### Who makes a cycle's Schoology columns
 

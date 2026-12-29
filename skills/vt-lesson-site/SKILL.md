@@ -248,7 +248,7 @@ Clay Drive and open only in her Red Clay account. Find each by its exact name.
 If more than one file has the name, or the tab or header differs from below,
 treat that file as unverified.
 - **Saved answers:** spreadsheet `Biology answers`, tab `answers` (its only
-  tab). Rows are only added, one per saved first answer and per page revision;
+  tab). Rows are only added, one per saved first answer and per typed revision;
   only the Concept (teacher mark) and Saved for discussion cells change later.
   Version says which: `first answer`, `first answer, saved again` or
   `revision N`. Match on Unit, Section, Unique User ID, Response code, Version
@@ -260,9 +260,10 @@ treat that file as unverified.
   Protected JSON. Each row under the header is one follow-up posted and read
   back. Count rows only. Never open or copy Protected JSON, and never share
   this file: the timer stops posting if anyone else can open it.
-- **Inline revisions:** a revision written in the box under a follow-up is
-  saved only inside that follow-up's Protected JSON, not in `Biology answers`.
-  Don't look for it there, and don't count it.
+- **Inline revisions:** since 2026-12-29 a revision written in the box under a
+  Cycle 09 follow-up is also a `revision N` row in `Biology answers`, as on
+  Cycle 10 since 2026-12-21. Count it there, once per question
+  ([Cycle 09 typed revisions](../grading-manager/biology-revision-path.md#cycle-09-typed-revisions-december-29-2026)).
 - **No access, no count.** Cloud runs open `Biology answers` through the
   Composio Google Sheets connection on her Red Clay account (verified December
   3 and 4, 2026: the morning sweep counted its rows, and the December 4
