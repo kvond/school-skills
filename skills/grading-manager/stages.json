@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "done_note": "Done. Katherine reviews posted grades afterward and may ask for a revert. Nothing waits on her for this item.",
   "kinds": [
     {
@@ -158,13 +158,13 @@
           "name": "Typed revision saved on the page",
           "evidence": {
             "where": "`Biology answers`, tab `answers`: a row with Version `revision N` and Answer text that is not blank, for a question the same student has a first answer to",
-            "proves": "the student's own typed revision on the page, kept apart from the follow-up, which is a feedback suggestion and never a revision. A typed revision under a Cycle 09 follow-up, called an inline revision, is saved only inside Protected JSON and does not show here yet."
+            "proves": "the student's own typed revision on the page, kept apart from the follow-up, which is a feedback suggestion and never a revision. A typed revision under a follow-up, called an inline revision, shows here too: Cycle 10 since 2026-12-21 and Cycle 09 since 2026-12-29."
           },
           "next_action": "Count each revised question once with `scripts/revision_scores.py`, writing only to approved private school storage: since 2026-12-10, once for the whole cycle with `--cycle-revision-points` and `--cycle-revision-column`. First-answer day scores go ahead without it.",
           "owner": "AI, the Loop 2 cloud run (UD Claude cloud routine `loop 2 grading`, Sonnet 5.6; Katherine, 2026-12-10) (its end-of-cycle step)",
           "owner_kind": "ai",
           "destination": "the cycle `_S` revision completion table in approved private school storage",
-          "verify": "Reopen `Biology answers`, tab `answers`, and find the row by Unit, Unique User ID, Response code and Version. It never changes the first-answer day score. Say in the run report that Cycle 09 inline revisions were not counted.",
+          "verify": "Reopen `Biology answers`, tab `answers`, and find the row by Unit, Unique User ID, Response code and Version. It never changes the first-answer day score.",
           "receipt": null,
           "rule_link": "../vt-lesson-site/SKILL.md#419-three-revision-grades-and-feedback-without-an-approval-step-2026-11-23",
           "established": true
@@ -176,7 +176,7 @@
             "where": "Schoology CSV Upload, the section's tab: the legacy `_S` assignment column for separate-item lessons made before 2026-12-16, or the revision part column for the exact combined assignment from Cycle 10 on; Grading Checklist, Ready batches tab",
             "proves": "this student's typed-revision completion points are staged to the correct target: a separate `_S` score only for legacy separate-item work, or a part of the combined assignment score from Cycle 10 on"
           },
-          "next_action": "Count readable `revision N` rows with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, counting each changed answer once and never re-scoring a first answer. Keep no typed revision blank, never 0; hold inline revisions until their approved source is readable. For Cycle 09 and other pre-2026-12-16 separate-item lessons, score in the first feedback run after the cycle's last taught day, use the points and exact `_S` assignment title read from Schoology, retain the default question denominator, and stage a separate legacy `_S` batch. From Cycle 10 on, pass `--cycle-revision-of answered` and the applicable rubric codes as `--conceptual`; follow the one-assignment rule and score revisions as they become available. Use its revision-part points and exact combined assignment, write the revision part to its CSV Upload part column, add it to the notes part, and stage only the combined assignment score. Part columns are never imported. Never stage a separate `_S` batch for Cycle 10+. Keep the higher combined score only against what Schoology already holds.",
+          "next_action": "Count readable `revision N` rows with `scripts/revision_scores.py --cycle-revision-points --cycle-revision-column`, counting each changed answer once and never re-scoring a first answer. Keep no typed revision blank, never 0; count inline revisions from their `revision N` rows (Cycle 10 since 2026-12-21, Cycle 09 since 2026-12-29), and hold a later cycle's until it has such rows. For Cycle 09 and other pre-2026-12-16 separate-item lessons, score in the first feedback run after the cycle's last taught day, use the points and exact `_S` assignment title read from Schoology, retain the default question denominator, and stage a separate legacy `_S` batch. From Cycle 10 on, pass `--cycle-revision-of answered` and the applicable rubric codes as `--conceptual`; follow the one-assignment rule and score revisions as they become available. Use its revision-part points and exact combined assignment, write the revision part to its CSV Upload part column, add it to the notes part, and stage only the combined assignment score. Part columns are never imported. Never stage a separate `_S` batch for Cycle 10+. Keep the higher combined score only against what Schoology already holds.",
           "owner": "Claude Duet Loop 2 cloud run (grading, feedback and score staging)",
           "owner_kind": "ai",
           "destination": "Schoology CSV Upload, the applicable legacy `_S` or combined-assignment part/score columns; Grading Checklist, Ready batches tab",
