@@ -25,7 +25,7 @@ This GitHub file is the skill. GitHub is the only maintained copy of Katherine's
 Katherine, 2026-12-28: "claude duet should automate this". The class growth summary runs on its own as job `class_growth_summary`, last in the 6:30 a.m. Loop 2 cloud run (Claude Duet), for each lesson that completed for a section since the last cutoff: its due date has passed and every turn-in the run can see is scored or held. Until the first summary is read back, it does one verified Biology section per run, as step 1 says; after that, every section with a completed lesson. Its first cutoff is 2026-12-28 00:00 Eastern.
 
 - The cloud run never opens Schoology, so for step 2 above it takes verified turn-ins from the intake records (Submission audit and the scored CSV Upload rows) and the rated levels from the Growth record. A turn-in or level it cannot verify is unavailable, never a zero or no growth.
-- It writes the summary and teaching note, aggregate only and with small cells suppressed, in its own Runs row and reads the row back. That row is the private report to Katherine; the overnight review carries the teaching note to the Morning Brief. It writes nothing else: no deck, lesson, Agenda, score, chart, gradebook or feedback record.
+- It writes the summary and teaching note, aggregate only and with small cells suppressed, in its own Runs row and reads the row back. That row is the private report to Katherine; the School Workflow Review carries the teaching note to the Morning Brief. It writes nothing else: no deck, lesson, Agenda, score, chart, gradebook or feedback record.
 - The first real summary is the pilot in the checks below. Until one is read back, the job is not called working.
 
 ## DTGSS across lessons
