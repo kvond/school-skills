@@ -1,6 +1,6 @@
 ---
 name: schoology-interface
-description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Updates the Agenda from the notes Katherine dictates, runs a daily Agenda-to-Schoology check, creates each new lesson deck's Google Drive assignment, and preserves existing due dates. Claude Duet owns Loop 2 grading, feedback and score staging; the existing Schoology API timer is the only score poster in its weekday 7 a.m. and approximate 3:00–3:30 p.m. windows. UD Chrome handles browser-only work in the 2:35 p.m. closure. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
+description: Step 1B of the lesson loop - get each lesson into Schoology and keep Schoology matched to the Agenda. Claude Duet, the only agenda-notes writer, updates the Agenda from the notes Katherine dictates. The skill also runs a daily Agenda-to-Schoology check, creates each new lesson deck's Google Drive assignment, and preserves existing due dates. Claude Duet owns Loop 2 grading, feedback and score staging; the existing Schoology API timer is the only score poster in its weekday 7 a.m. and approximate 3:00–3:30 p.m. windows. UD Chrome handles browser-only work in the 2:35 p.m. closure. Triggers - "Schoology", "put this lesson in Schoology", "Schoology assignment", "student copy", "due dates", "update the agenda", "the lesson moved", "daily Schoology check", "nightly Schoology check".
 ---
 
 # schoology-interface — lessons into Schoology, matched to the Agenda
@@ -55,9 +55,11 @@ material still apply in §3.
 <a id="1-update-the-agenda-from-katherines-end-of-day-changes"></a>
 ## 1. Update the Agenda from the notes Katherine dictates
 
-Katherine decides every Agenda change (Katherine, 2026-12-28: "me end of day") and dictates it to Claude Duet by 2:30 p.m. on school days (2026-12-28: "I say what moved, and it changes those dates on the agenda"). Change only what she says; the next 2:35 closure carries due-date changes into Schoology either way.
+Katherine decides every Agenda change (Katherine, 2026-12-28: "me end of day") and dictates it to Claude Duet right after each class she teaches (Katherine, 2026-12-30: "Im going to give agenda notes right after I teach each class"), by 2:30 p.m. at the latest on school days (2026-12-28: "I say what moved, and it changes those dates on the agenda"). Change only what she says; the next 2:35 closure carries due-date changes into Schoology either way.
 
-When Katherine dictates what happened (by 2:30 p.m. on school days), for example "we didn't finish Cycle 9;
+**Only Claude Duet writes agenda notes into the Agenda**, meaning what was taught or moved and its dates (Katherine, 2026-12-30: "lets mae it be duet - duet is basically running school now. keeping ai for certain categories is less mentally stressful for me"). If you are any other AI, UD Chrome included, make no such change: tell Katherine to give it to Claude Duet, and stop. Every other AI reads the Agenda. Claude Duet also writes the Agenda's Lab / prep cells, from Thursday prep's list, in that night's School Workflow Review (Katherine, 2026-12-30: "Move to Duet"); Thursday prep writes no Agenda cell ([scheduled-school-work](../scheduled-school-work/SKILL.md#buy--bring--mix-or-test--print-list)).
+
+When Katherine dictates what happened (right after each class, by 2:30 p.m. on school days), for example "we didn't finish Cycle 9;
 it moves to Week 11", update the Agenda when she tells you, before the next daily check. When a
 lesson's class days change, record the section, lesson, and old and new first and last class days in
 the Runs row; the due-date rule (§4) needs them:
