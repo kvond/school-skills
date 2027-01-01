@@ -27,6 +27,8 @@ noticing. It usually means the content decision underneath has not been made yet
 
 ## 1. Before any slide exists
 
+Before building, design to the full [shared instructional quality review](21-instructional-quality.md), including its [dialogue-before-explanation-and-writing sequence](21-instructional-quality.md#dialogue-before-explanation-and-writing-2027-01-01). Build in all applicable current preflight standards, not a later repair pass. The five core questions below remain; plan their oral discussion before independent writing, and do not expose a target answer early.
+
 Answer these three, in writing, before building.
 
 **1. What is the critical aspect?** The one feature of this phenomenon a student
