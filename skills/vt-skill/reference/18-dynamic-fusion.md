@@ -4,7 +4,7 @@ Added November 12, 2026, from Katherine's explicit request to add closing fusion
 
 ## Purpose and placement
 
-After critical aspects have been made available separately, return to the functioning whole and guide students in using them together to explain what happens. Definitions and word maps can bring terms into awareness, but naming or connecting terms alone does not establish that students can coordinate the system's operation. Make the relevant vocabulary and active review available, then place the guided return and closing what-if before Relates to me. Preserve unrelated teacher-edited order.
+After critical aspects have been made available separately, return to the functioning whole and guide students in using them together to explain what happens. Definitions and word maps can bring terms into awareness, but naming or connecting terms alone does not establish that students can coordinate the system's operation. Make the relevant vocabulary and active review available, then place the guided return and closing what-if after the critical aspects. Relates to me may come earlier once students have enough information for a meaningful personal connection (Katherine, 2027-01-01; [§21](21-instructional-quality.md#dialogue-before-explanation-and-writing-2027-01-01)); it is no longer a required endpoint after fusion. Preserve unrelated teacher-edited order.
 
 ## Two linked moments
 

@@ -57,12 +57,13 @@ Never write to a deck Katherine is editing herself. The Photosynthesis reference
 
 ### 17.3 "Relates to me": every personal-connection page
 
+Placement is flexible: use the personal connection after enough relevant information, often early enough to motivate inquiry. It does not have to close the lesson (Katherine, 2027-01-01; [§21](21-instructional-quality.md#dialogue-before-explanation-and-writing-2027-01-01)). Do not duplicate an assigned response or reorder protected originals without authority.
+
 Every "Relates to me" / personal-connection page in every lesson, all of them per
 deck, not a sample:
 
 - A `PERSONAL CONNECTION` label and a clear `Relates to me` title.
-- The lesson's real critical aspects in distinct pale cards with teal top borders and
-  numbered badges, side by side or stacked, keeping type readable.
+- The relevant critical aspects or knowledge already made available at this point, in distinct pale cards with teal top borders and numbered badges, side by side or stacked, keeping type readable. Do not reveal a target explanation students have yet to discern.
 - A separate pale green prompt panel: `Pick ONE. In your own words, how does it
   connect to you — your body, your food, your home, someone you know, or something you
   have wondered about?`
