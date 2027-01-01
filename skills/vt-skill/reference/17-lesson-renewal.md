@@ -63,8 +63,7 @@ Every "Relates to me" / personal-connection page in every lesson, all of them pe
 deck, not a sample:
 
 - A `PERSONAL CONNECTION` label and a clear `Relates to me` title.
-- The lesson's real critical aspects in distinct pale cards with teal top borders and
-  numbered badges, side by side or stacked, keeping type readable.
+- The relevant critical aspects or knowledge already made available at this point, in distinct pale cards with teal top borders and numbered badges, side by side or stacked, keeping type readable. Do not reveal a target explanation students have yet to discern.
 - A separate pale green prompt panel: `Pick ONE. In your own words, how does it
   connect to you — your body, your food, your home, someone you know, or something you
   have wondered about?`
