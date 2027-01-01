@@ -56,6 +56,8 @@ Rules for teacher guides, worksheets, lab sheets and Schoology are not deck rows
 | 31 | 2026-12-15 | All | Every preflight, including catch-up at the same revision. Inspect visuals, test simulations against student directions and trace conceptual sequencing. Record all three results with slide evidence and fixes. | [§21](21-instructional-quality.md) | any |
 | 32 | 2026-12-16 | A&P, Forensics | The lesson's lab and revision pages are slides inside its one student deck, each with an answer box students type in; no separate lab or revision file for students to turn in (Katherine: "Put them in the deck"). | [One assignment per lesson, turn-ins](../../scheduled-school-work/one-assignment-per-lesson.md#turn-ins) | any |
 
+| 33 | 2027-01-01 | All | Dialogue-first design: map continuity, show the contrast before revealing its explanation, oral discussion before independent writing, space for class thinking, and prepare the next opening review from real anonymous responses when available. Apply the full §21 review during new builds and every preflight. Preserve original slides and bindings. | [§21 dialogue before explanation and writing](21-instructional-quality.md#dialogue-before-explanation-and-writing-2027-01-01) | any; use existing authorized teaching-note evidence |
+
 ## Adding a row
 
 Add new rows at the bottom with the next number, known source date and concise acceptance

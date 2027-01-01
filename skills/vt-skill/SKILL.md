@@ -96,7 +96,7 @@ reread the whole standard on every bounded catch-up.
    applicable with its slide or object; remaining owner and next step. A ready deck is not a
    released lesson (§17.9).
 
-9. **Review teaching quality every time.** For every lesson preflight, new build, renewal, catch-up or readiness check, follow the [§21 instructional quality review](reference/21-instructional-quality.md). Inspect visuals, operate each simulation against the student task and trace conceptual sequencing across the whole lesson. Record the three outcomes and any slide-specific fixes. A checkpoint never waives this review. A narrow repair alone leaves whole-lesson readiness unverified.
+9. **Review teaching quality every time.** For every lesson preflight, new build, renewal, catch-up or readiness check, follow the [§21 instructional quality review](reference/21-instructional-quality.md). Inspect visuals, operate each simulation against the student task and trace conceptual sequencing across the whole lesson. Include the [dialogue-before-explanation-and-writing standard](reference/21-instructional-quality.md#dialogue-before-explanation-and-writing-2027-01-01) in Conceptual sequencing. In job A, design to the entire current §21 review before building; apply all current preflight standards and relevant What's new rows, not just the new dialogue rule, and verify the completed deck before delivery. Record the three outcomes and any slide-specific fixes. A checkpoint never waives this review. A narrow repair alone leaves whole-lesson readiness unverified.
 
 ## 3. Catch up from the last-checked line
 
