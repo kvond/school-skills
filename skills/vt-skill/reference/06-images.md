@@ -13,6 +13,8 @@ this requirement. Keep suitable existing pictures rather than adding duplicates.
 See [the renewal acceptance rule](17-lesson-renewal.md#177-visual-reasoning-response-mode-and-titles),
 which applies to Biology, Forensics and A&P.
 
+**Real pictures before drawn graphics (Katherine, 2027-01-01).** "actual pictures vs your graphics is always better". Where a real photograph or micrograph shows the case, use it instead of a graphic an AI drew. Draw only what no picture can show, such as the class map, a graph of the class's data or a pathway, and keep that drawing plain. In a preflight, list each AI-drawn graphic that a real picture could replace.
+
 **Where to put an image**
 
 - Contrast slides and case-pair slides. Use one image for each case. Use the same
