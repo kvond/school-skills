@@ -57,6 +57,8 @@ Never write to a deck Katherine is editing herself. The Photosynthesis reference
 
 ### 17.3 "Relates to me": every personal-connection page
 
+Placement is flexible: use the personal connection after enough relevant information, often early enough to motivate inquiry. It does not have to close the lesson (Katherine, 2027-01-01; [§21](21-instructional-quality.md#dialogue-before-explanation-and-writing-2027-01-01)). Do not duplicate an assigned response or reorder protected originals without authority.
+
 Every "Relates to me" / personal-connection page in every lesson, all of them per
 deck, not a sample:
 
