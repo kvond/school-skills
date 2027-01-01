@@ -36,6 +36,24 @@ The assigned eligible AI writes this brief each school-day morning at 4:30 a.m. 
    - **For this brief, only her Roam page and the step 3 message carry names.** The Runs row, GitHub and Slack still never do.
    - **One writer.** Only the Workplan run writes the page. No AI uses Muse's Roam token. How the rest of the page is built is in its saved task, not here. If Roam cannot be reached, the step 3 message is the brief, with one line saying the page was not written.
 
+7. **Folder steps, every school day** (Katherine, 2027-01-01: "add these to my school brief directions in github"). Her lines, in her words. `01 Start school`, `02 End school`, `Teacher controls` and `Teaching display` are her bookmark folders.
+
+   **1st period 7:00**
+   - School computer, UD browser: open `01 Start school`, sign in to ClassLink
+   - School computer, Red Clay browser: open `Teacher controls`, leave it open all day
+   - Smartboard, Red Clay browser: open `Teaching display`, leave it open all day, and review and adjust: [Forensics lesson] · [Biology lesson]
+   - Print feedback: newest Revision Papers print packet in FILES
+   - Scan student papers into SCANS
+
+   **After school 2:10**
+   - School computer, UD browser: open `02 End school`, check that ClassLink and the Claude extension are signed in
+   - Leave that browser open and the computer on for the 2:35 closure. Close `Teacher controls`
+
+   How to fill them in:
+   - **Lessons:** those two are an A day's. On a B day, put [Anatomy lesson] there instead. Name and link only the courses that meet, each from its Agenda row for that day. If a row has no link, write the lesson's name and say so in the report.
+   - **FILES and SCANS:** link both. The addresses are in the Workplan's private memory note, not in this repository. Always link the FILES folder, never one packet, because a new packet can arrive after 4:30 a.m.
+   - **Show each line once.** They go in the page's Workplan, under 1st period and After school, where the day's plan is, not a second time under School brief. If the Workplan already has a line for the same folder, use this wording for it. If the page cannot be written, put them in the step 3 message, after To do.
+
 Models: Sonnet 5.6 gathers and writes the brief.
 
 The section order and the held-columns line were moved here from the saved morning brief task on December 7, 2026, so GitHub holds the rule (the Hub row, its columns and its failed-write line were removed on December 9, 2026). Katherine approved the swap on December 15, 2026 ("yes of course"), and it was made in her main chat the same day: the saved 4:27 a.m. task became a short GitHub wake-up (replaced on December 29, 2026 by the Workplan task, which runs this section) that read [`schedule/jobs/morning_brief.md`](https://github.com/kvond/ai-operations/blob/main/schedule/jobs/morning_brief.md) and this section, and kept only her private ids: the Master Agenda, Grading Checklist and CSV Upload spreadsheets, her udel mail, her main chat and the channel memories. This section is the rule, and a routine prompt never restates it.
